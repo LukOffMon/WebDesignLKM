@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="UTF-8" />
+<title>Imprimibles · Nozomi Sushi Cuatro Hojas</title>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Old+Mincho:wght@700;900&display=block" rel="stylesheet" />
+<style>
+@page{size:letter;margin:0}
+:root{--bg:#f6f1e7;--ink:#17182b;--ink2:#56586e;--blue:#2457c5;--pink:#e2456c;--bark:#8a5a5e;--serif:"Zen Old Mincho",Georgia,serif;--sans:Arial,Helvetica,sans-serif}
+*{box-sizing:border-box;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{margin:0;font-family:var(--sans);color:var(--ink);background:#fff}
+.page{width:8.5in;height:11in;position:relative;overflow:hidden;break-after:page}
+.page:last-child{break-after:auto}
+.serif{font-family:var(--serif);font-weight:900}
+.wash{background:var(--bg) radial-gradient(circle at 0 0,transparent .14in,rgba(23,24,43,.05) .15in,transparent .16in) 0 0/.38in .38in}
+.sk{position:absolute;pointer-events:none}
+.qr{background:#fff;border-radius:.16in;padding:.1in;box-shadow:0 .04in .14in rgba(23,24,43,.18)}
+.qr img{width:100%;height:100%;display:block}
+.logo{display:block;margin:0 auto}
+.label{position:absolute;bottom:.25in;left:0;right:0;text-align:center;font-size:8pt;color:#8c857a}
+
+/* ---- tarjeta de mesa 4x6 ---- */
+.cards{display:flex;gap:.1in;justify-content:center;padding-top:.75in}
+.cut{position:relative;padding:.05in;border:1px dashed #b9b2a6}
+.cut::after{content:"✂";position:absolute;top:-.12in;left:.2in;font-size:12px;color:#8c857a;background:#fff;padding:0 3px}
+.card{width:4in;height:6in;position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:center;text-align:center;padding:.32in .25in 0}
+.card .logo{width:1.25in}
+.card .k{font:700 7pt/1 var(--sans);letter-spacing:.26em;text-transform:uppercase;color:var(--pink);margin:.12in 0 0}
+.card h1{font-size:25pt;line-height:1;margin:.06in 0 .14in}
+.card .qr{width:2.15in;height:2.15in}
+.card .url{font-size:7pt;color:var(--ink2);margin:.08in 0 0}
+.card .steps{display:flex;gap:.08in;margin:.14in 0 0;width:100%}
+.card .steps div{flex:1;font:700 7pt/1.25 var(--sans)}
+.card .steps b{display:block;margin:0 auto .04in;width:.26in;height:.26in;border-radius:50%;background:var(--blue);color:#fff;font:900 11pt/.26in var(--serif)}
+.card .foot{margin-top:auto;width:calc(100% + .5in);background:var(--blue);color:#fff;padding:.1in .1in .09in}
+.card .foot .serif{font-size:13pt}
+.card .foot small{display:block;font-size:7pt;opacity:.85;margin-top:.02in}
+
+/* ---- póster ---- */
+.poster{display:flex;flex-direction:column;align-items:center;text-align:center;padding:.8in .7in 0}
+.poster .logo{width:2.1in}
+.poster .jp{font:700 15pt var(--serif);color:var(--blue);letter-spacing:.4em;margin:.14in 0 0}
+.poster h1{font-size:54pt;line-height:.95;margin:.28in 0 .1in}
+.poster p.lede{font-size:15pt;color:var(--ink2);margin:0 0 .35in;max-width:5.6in}
+.poster .qr{width:3.4in;height:3.4in;padding:.16in;border-radius:.24in}
+.poster .scan{font-size:20pt;margin:.25in 0 .04in}
+.poster .url{font-size:10pt;color:var(--ink2)}
+.poster .band{position:absolute;bottom:0;left:0;right:0;background:var(--blue);color:#fff;padding:.22in .5in;display:flex;justify-content:space-between;align-items:center}
+.poster .band .serif{font-size:20pt}
+.poster .band span{font-size:11pt;opacity:.9}
+
+/* ---- jueves 2x1 ---- */
+.thu{background:var(--pink);color:#fff;display:flex;flex-direction:column;align-items:center;text-align:center;padding:.85in .7in 0}
+.thu .k{font:700 12pt var(--sans);letter-spacing:.3em;text-transform:uppercase;opacity:.9}
+.thu .big{font-size:150pt;line-height:.9;margin:.1in 0 0}
+.thu h2{font-size:34pt;margin:.05in 0 .1in}
+.thu p{font-size:13pt;margin:0 0 .4in;opacity:.95}
+.thu .qr{width:2.6in;height:2.6in}
+.thu .scan{font-size:16pt;margin:.2in 0 0}
+.thu .foot{position:absolute;bottom:.45in;left:0;right:0;font-size:10pt;opacity:.9}
+
+/* ---- stickers ---- */
+.sheet{display:grid;grid-template-columns:repeat(3,2.25in);grid-auto-rows:2.25in;gap:.2in;justify-content:center;padding-top:.55in}
+.st{border-radius:50%;border:1px dashed #b9b2a6;display:grid;place-items:center;padding:.05in}
+.st .in{width:100%;height:100%;border-radius:50%;background:var(--blue);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.st .qr{width:1.2in;height:1.2in;padding:.06in;border-radius:.1in;box-shadow:none}
+.st b{font:900 12pt/1 var(--serif);margin-top:.08in}
+.st small{font-size:6.5pt;letter-spacing:.18em;text-transform:uppercase;margin-top:.04in;opacity:.9}
+.st.alt .in{background:var(--bg);color:var(--ink)}
+.st.alt small{color:var(--pink);opacity:1}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute">
+  <symbol id="logo" viewBox="0 0 200 200">
+    <circle cx="100" cy="100" r="96" fill="#2457c5"/>
+    <text x="100" y="62" text-anchor="middle" font-family="Zen Old Mincho,Georgia,serif" font-weight="900" font-size="30" fill="#fff" letter-spacing="2">nozomi</text>
+    <path d="M58 76h84l-7 10H65z" fill="#e2456c"/><path d="M70 92h60v7H70z" fill="#e2456c"/><path d="M78 99h9v14h-9zM113 99h9v14h-9z" fill="#e2456c"/>
+    <text x="100" y="142" text-anchor="middle" font-family="Arial Black,Arial,sans-serif" font-weight="900" font-size="30" fill="#17182b" letter-spacing="1">SUSHI</text>
+    <path d="M40 150h120v3H40zM40 156h120v2H40z" fill="#17182b"/>
+    <text x="100" y="178" text-anchor="middle" font-family="Zen Old Mincho,serif" font-weight="700" font-size="17" fill="#17182b">信仰と希望</text>
+  </symbol>
+  <symbol id="branch" viewBox="0 0 400 220">
+    <g fill="none" stroke="#8a5a5e" stroke-linecap="round">
+      <path stroke-width="9" d="M-10 30 C 70 40, 130 70, 200 80 S 330 110, 410 190"/>
+      <path stroke-width="5" d="M140 70 C 150 110, 140 140, 112 170"/><path stroke-width="5" d="M260 96 C 280 70, 310 60, 340 64"/>
+    </g>
+    <g id="fl"><g fill="#f4a3b8"><ellipse cx="0" cy="-9" rx="6.5" ry="9"/><ellipse cx="0" cy="-9" rx="6.5" ry="9" transform="rotate(72)"/><ellipse cx="0" cy="-9" rx="6.5" ry="9" transform="rotate(144)"/><ellipse cx="0" cy="-9" rx="6.5" ry="9" transform="rotate(216)"/><ellipse cx="0" cy="-9" rx="6.5" ry="9" transform="rotate(288)"/></g><circle r="3.4" fill="#fff4d6"/></g>
+    <use href="#fl" transform="translate(112 170) scale(1.2)"/><use href="#fl" transform="translate(132 132) scale(.8)"/>
+    <use href="#fl" transform="translate(340 64) scale(1.1)"/><use href="#fl" transform="translate(305 64) scale(.75)"/>
+    <use href="#fl" transform="translate(200 80) scale(.9)"/><use href="#fl" transform="translate(380 160) scale(1)"/>
+    <use href="#fl" transform="translate(60 36) scale(.8)"/><use href="#fl" transform="translate(240 88) scale(.7)"/>
+    <ellipse cx="170" cy="200" rx="5" ry="8" fill="#e2456c" transform="rotate(30 170 200)"/><ellipse cx="300" cy="150" rx="4" ry="7" fill="#f4a3b8" transform="rotate(-20 300 150)"/>
+  </symbol>
+</svg>
+
+<!-- 1. Tarjetas de mesa -->
+<section class="page">
+  <div class="cards">
+    <div class="cut"><div class="card wash" data-card>
+      <svg class="sk" style="top:-.1in;right:-.9in;width:2.6in;height:1.4in" viewBox="0 0 400 220"><use href="#branch"/></svg>
+      <svg class="logo"><use href="#logo"/></svg>
+      <p class="k">Plaza Cuatro Hojas</p>
+      <h1 class="serif">Nuestra carta</h1>
+      <div class="qr"><img src="../qr.svg" alt=""></div>
+      <p class="url">lukoffmon.github.io/WebDesignLKM/nozomi-sushi</p>
+      <div class="steps"><div><b>1</b>Abre la cámara</div><div><b>2</b>Apunta al código</div><div><b>3</b>Elige y muestra tu orden</div></div>
+      <div class="foot"><div class="serif">Jueves 2x1 en sushi</div><small>Aplican restricciones · Pregunta a tu mesero</small></div>
+    </div></div>
+    <div class="cut"><div class="card wash">
+      <svg class="sk" style="top:-.1in;left:-.9in;width:2.6in;height:1.4in;transform:scaleX(-1)" viewBox="0 0 400 220"><use href="#branch"/></svg>
+      <svg class="logo"><use href="#logo"/></svg>
+      <p class="k">Plaza Cuatro Hojas</p>
+      <h1 class="serif">Nuestra carta</h1>
+      <div class="qr"><img src="../qr.svg" alt=""></div>
+      <p class="url">lukoffmon.github.io/WebDesignLKM/nozomi-sushi</p>
+      <div class="steps"><div><b>1</b>Abre la cámara</div><div><b>2</b>Apunta al código</div><div><b>3</b>Elige y muestra tu orden</div></div>
+      <div class="foot"><div class="serif">Jueves 2x1 en sushi</div><small>Aplican restricciones · Pregunta a tu mesero</small></div>
+    </div></div>
+  </div>
+  <p class="label">Tarjeta de mesa · 4 × 6 in · para portamenú de acrílico · recorta por la línea punteada</p>
+</section>
+
+<!-- 2. Póster entrada / mostrador -->
+<section class="page wash poster">
+  <svg class="sk" style="top:-.2in;right:-1.4in;width:5in;height:2.75in" viewBox="0 0 400 220"><use href="#branch"/></svg>
+  <svg class="sk" style="top:5.9in;left:-2.3in;width:4.4in;height:2.4in;transform:scaleX(-1) rotate(10deg)" viewBox="0 0 400 220"><use href="#branch"/></svg>
+  <svg class="logo"><use href="#logo"/></svg>
+  <h1 class="serif">Mira la carta<br>en tu celular</h1>
+  <p class="lede">Más de 250 platillos con foto y precio. Arma tu orden y muéstrasela a tu mesero.</p>
+  <div class="qr"><img src="../qr.svg" alt=""></div>
+  <p class="scan serif">Escanea con la cámara</p>
+  <p class="url">lukoffmon.github.io/WebDesignLKM/nozomi-sushi</p>
+  <div class="band"><div class="serif">Nozomi Sushi</div><span>Plaza Cuatro Hojas · Jesús María, Ags.</span></div>
+  <p class="label" style="bottom:1.05in">Póster carta · para entrada, mostrador o caja</p>
+</section>
+
+<!-- 3. Jueves 2x1 -->
+<section class="page thu">
+  <svg class="sk" style="top:-.2in;left:-1.2in;width:4.6in;height:2.5in;opacity:.55;transform:scaleX(-1)" viewBox="0 0 400 220"><use href="#branch"/></svg>
+  <svg class="sk" style="bottom:1in;right:-1.4in;width:4.6in;height:2.5in;opacity:.55" viewBox="0 0 400 220"><use href="#branch"/></svg>
+  <p class="k">Todos los jueves</p>
+  <div class="big serif">2x1</div>
+  <h2 class="serif">en sushi</h2>
+  <p>Aplican restricciones · Pregunta a tu mesero</p>
+  <div class="qr"><img src="../qr.svg" alt=""></div>
+  <p class="scan serif">Elige tus rollos en la carta</p>
+  <p class="foot">Nozomi Sushi · Plaza Cuatro Hojas · Jesús María, Ags.</p>
+</section>
+
+<!-- 4. Stickers -->
+<section class="page">
+  <div class="sheet">
+    <div class="st"><div class="in"><div class="qr"><img src="../qr.svg" alt=""></div><b>Nuestra carta</b><small>Escanea aquí</small></div></div>
+    <div class="st alt"><div class="in"><div class="qr"><img src="../qr.svg" alt=""></div><b>Nuestra carta</b><small>Escanea aquí</small></div></div>
+    <div class="st"><div class="in"><div class="qr"><img src="../qr.svg" alt=""></div><b>Nuestra carta</b><small>Escanea aquí</small></div></div>
+    <div class="st alt"><div class="in"><div class="qr"><img src="../qr.svg" alt=""></div><b>Nuestra carta</b><small>Escanea aquí</small></div></div>
+    <div class="st"><div class="in"><div class="qr"><img src="../qr.svg" alt=""></div><b>Nuestra carta</b><small>Escanea aquí</small></div></div>
+    <div class="st alt"><div class="in"><div class="qr"><img src="../qr.svg" alt=""></div><b>Nuestra carta</b><small>Escanea aquí</small></div></div>
+    <div class="st"><div class="in"><div class="qr"><img src="../qr.svg" alt=""></div><b>Nuestra carta</b><small>Escanea aquí</small></div></div>
+    <div class="st alt"><div class="in"><div class="qr"><img src="../qr.svg" alt=""></div><b>Nuestra carta</b><small>Escanea aquí</small></div></div>
+    <div class="st"><div class="in"><div class="qr"><img src="../qr.svg" alt=""></div><b>Nuestra carta</b><small>Escanea aquí</small></div></div>
+    <div class="st alt"><div class="in"><div class="qr"><img src="../qr.svg" alt=""></div><b>Nuestra carta</b><small>Escanea aquí</small></div></div>
+    <div class="st"><div class="in"><div class="qr"><img src="../qr.svg" alt=""></div><b>Nuestra carta</b><small>Escanea aquí</small></div></div>
+    <div class="st alt"><div class="in"><div class="qr"><img src="../qr.svg" alt=""></div><b>Nuestra carta</b><small>Escanea aquí</small></div></div>
+  </div>
+  <p class="label">Hoja de 12 stickers redondos · 2.25 in · para mesas, barra, puerta o empaques para llevar</p>
+</section>
+</body>
+</html>
