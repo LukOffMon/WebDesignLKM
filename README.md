@@ -9,6 +9,7 @@
 | MiCarpintero | `micarpintero/` | Taller digital de muebles a medida (Next.js + Three.js): diseño paramétrico en 3D, despiece, plano de corte optimizado, presupuesto, PDF de fabricación y guía de armado desde manuales PDF. Todo en el navegador. |
 | Ki'jaw Cochinita Pibil | `kijaw/` | Cochinita pibil yucateca a domicilio (zona norte). Noche yucateca con GSAP + Lenis: vapor en canvas, escena fija de la tradición del pib, calculadora por personas, armador de pedido que abre WhatsApp (449 439 0199), medidor de habanero, ideas para servir y QR para compartir. |
 | The Crunchy Corner · Cuatro Hojas | `crunchy-corner/` | Menú QR de la sucursal Plaza Cuatro Hojas: carta completa con precios, 18 salsas con ruleta, promo de cada día y pedidos por WhatsApp (449 446 4730). Sin frameworks. Kit de venta en `crunchy-corner/entrega/`. |
+| Nozomi Sushi · Cuatro Hojas | `nozomi-sushi/` | Carta digital completa (257 platillos y bebidas), intro de cerezo, buscador, filtros, media orden, "Mi orden" para el mesero y aviso del jueves 2x1. Funciona sin señal. |
 
 `index.html` en la raíz es el portafolio de LKM'r: enlaza todos los proyectos públicos de los cuatro repos (WebDesignLKM, LKMLPR, CuauhtemocUca y HighPerformanceClaude). Para agregar o quitar uno, edita la lista `GROUPS` del script.
 
