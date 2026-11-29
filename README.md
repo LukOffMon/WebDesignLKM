@@ -7,6 +7,7 @@
 | JkJ Stock | `jkj-stock/` | Perfumería (diseñador y árabes) con carrito, 5 % de descuento desde $2,000 y pedidos por WhatsApp (449 209 4034). |
 | MiCarpintero | `micarpintero/` | Taller digital de muebles a medida (Next.js + Three.js): diseño paramétrico en 3D, despiece, plano de corte optimizado, presupuesto, PDF de fabricación y guía de armado desde manuales PDF. Todo en el navegador. |
 | The Crunchy Corner · Cuatro Hojas | `crunchy-corner/` | Menú QR de la sucursal Plaza Cuatro Hojas: carta completa con precios, 18 salsas con ruleta, promo de cada día y pedidos por WhatsApp (449 446 4730). Sin frameworks. |
+| Nozomi Sushi · Cuatro Hojas | `nozomi-sushi/` | Carta digital completa (257 platillos y bebidas con precios), intro animada de un cerezo con pétalos, buscador, filtros, media orden, "Mi orden" para mostrar al mesero y aviso del jueves 2x1. Funciona sin señal (service worker). Sin frameworks. |
 
 `index.html` en la raíz es el portafolio de LKM'r: enlaza todos los proyectos públicos de los cuatro repos (WebDesignLKM, LKMLPR, CuauhtemocUca y HighPerformanceClaude). Para agregar o quitar uno, edita la lista `GROUPS` del script.
 
@@ -24,6 +25,8 @@ Regla para todos los sitios: **solo fotos reales del negocio** (nada de bancos d
 - **MiCarpintero:** el código fuente está en `micarpintero/` (Next.js, TypeScript estricto). Después de editarlo hay que correr `npm install && npm run publish` dentro de `micarpintero/` para regenerar `index.html` y `_next/`. Precios de tableros y herrajes de referencia en `lib/engine/materials.ts` y `lib/engine/calculator.ts`.
 
 - **The Crunchy Corner (Cuatro Hojas):** menú, precios y promos = carta oficial en PDF y los 7 carteles de "Promociones Semanales" de su OneDrive (consulta del 17 nov. 2026). Las fotos son las de la carta (recortes con transparencia en `crunchy-corner/img/`). Todo vive en `crunchy-corner/index.html`: platillos en `MENU`, salsas en `SAUCES`, bebidas en `DRINKS` y promos en `PROMOS`. La promo del día se elige con la hora de la Ciudad de México. Los pedidos van al WhatsApp de Cuatro Hojas (449 446 4730). Kit de venta en `crunchy-corner/entrega/` (propuesta PDF, imprimibles, QR y mensaje; ver su `LEEME.md`); precio acordado $1,200 pago único. Por confirmar: dirección exacta y horario de la sucursal, si las promos de 2024 (domingo, miércoles, jueves y sábado) siguen vigentes, y el enlace de su tienda en Uber Eats.
+
+- **Nozomi Sushi (Cuatro Hojas):** carta y precios = las 16 fotos de la carta impresa (nov. 2026). Toda la carta vive en `nozomi-sushi/data.js` (`CATS`: `[nombre, descripción, precio o [orden, media], foto, etiqueta]`) y el glosario en `GLOSSARY`. Las fotos son recortes de la carta (`nozomi-sushi/img/*.webp`). Al cambiar la carta sube `VERSION` en `nozomi-sushi/sw.js`. No hay WhatsApp del negocio: "Mi orden" se muestra al mesero o se comparte. El 2x1 del jueves se anuncia con la hora de la Ciudad de México, pero no se descuenta (aplican restricciones). Por confirmar: teléfono y horario, dirección exacta dentro de la plaza, nombres de los tres "Vaso ___" de cerveza ($30, $30, $35; la foto tiene reflejo), si "Ultra" es Michelob Ultra, tamaño de la Sapporo, "Camelado" (¿caramelado?) y "Teishoku" sin descripción.
 
 ---
 Sitios diseñados y desarrollados por **LKM’r**.

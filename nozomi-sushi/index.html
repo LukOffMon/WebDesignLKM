@@ -1,0 +1,666 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Nozomi Sushi · Carta digital · Plaza Cuatro Hojas, Jesús María</title>
+<meta name="description" content="Carta completa de Nozomi Sushi en Plaza Cuatro Hojas, Jesús María, Aguascalientes: más de 60 makimonos, nigiris, sashimi, ramen, udon, donburi, teppanyaki y postres con precios. Jueves 2x1 en sushi.">
+<meta name="theme-color" content="#f6f1e7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f1222" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://lukoffmon.github.io/WebDesignLKM/nozomi-sushi/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_MX">
+<meta property="og:title" content="Nozomi Sushi · Carta digital">
+<meta property="og:description" content="Makimonos, ramen, donburi y más en Plaza Cuatro Hojas, Jesús María. Jueves 2x1 en sushi.">
+<meta property="og:image" content="https://lukoffmon.github.io/WebDesignLKM/nozomi-sushi/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="img/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="img/icon-192.png">
+<link rel="preload" as="image" href="img/hero.webp" fetchpriority="high">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Old+Mincho:wght@700;900&display=swap" media="print" onload="this.media='all'">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Restaurant","name":"Nozomi Sushi","alternateName":"Nozomi Sushi · 信仰と希望","servesCuisine":["Japonesa","Sushi"],"priceRange":"$$","currenciesAccepted":"MXN",
+"address":{"@type":"PostalAddress","streetAddress":"Plaza Cuatro Hojas","addressLocality":"Jesús María","addressRegion":"Aguascalientes","addressCountry":"MX"},
+"hasMenu":"https://lukoffmon.github.io/WebDesignLKM/nozomi-sushi/#carta","url":"https://lukoffmon.github.io/WebDesignLKM/nozomi-sushi/"}
+</script>
+<style>
+:root{
+  --bg:#f6f1e7;--bg2:#efe7d8;--card:#fffdf8;--ink:#17182b;--ink2:#56586e;--line:#e3d9c6;
+  --blue:#2457c5;--blue2:#1b3f94;--pink:#e2456c;--pink2:#f7b8c8;--bark:#8a5a5e;--gold:#b88a3e;
+  --shadow:0 1px 2px rgba(23,24,43,.06),0 8px 24px -12px rgba(23,24,43,.18);
+  --r:18px;--serif:"Zen Old Mincho","Hiragino Mincho ProN","Yu Mincho",Georgia,serif;
+  --sans:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0f1222;--bg2:#161a30;--card:#1a1e36;--ink:#f3eee4;--ink2:#a7a9c0;--line:#2a2f4d;
+  --blue:#6f97ff;--blue2:#a9c0ff;--pink:#ff7f9f;--pink2:#5a2838;--bark:#c49a9d;--gold:#e0b768;
+  --shadow:0 1px 2px rgba(0,0,0,.3),0 10px 30px -14px rgba(0,0,0,.6);color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0f1222;--bg2:#161a30;--card:#1a1e36;--ink:#f3eee4;--ink2:#a7a9c0;--line:#2a2f4d;
+  --blue:#6f97ff;--blue2:#a9c0ff;--pink:#ff7f9f;--pink2:#5a2838;--bark:#c49a9d;--gold:#e0b768;
+  --shadow:0 1px 2px rgba(0,0,0,.3),0 10px 30px -14px rgba(0,0,0,.6);color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:128px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 var(--sans);overflow-x:hidden;
+  background-image:radial-gradient(circle at 0 0,transparent 15px,var(--line) 16px,transparent 17px),radial-gradient(circle at 20px 20px,transparent 15px,var(--line) 16px,transparent 17px);
+  background-size:40px 40px;background-attachment:fixed}
+body::before{content:"";position:fixed;inset:0;background:linear-gradient(var(--bg) 0,color-mix(in srgb,var(--bg) 88%,transparent) 100%);pointer-events:none;z-index:-1}
+img{max-width:100%;display:block}
+button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+a{color:var(--blue)}
+[hidden]{display:none!important}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+:focus-visible{outline:3px solid var(--pink);outline-offset:2px;border-radius:8px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 16px}
+
+/* ---------- intro ---------- */
+#intro{position:fixed;inset:0;z-index:100;background:var(--bg);color:var(--ink);display:grid;place-items:center;transition:opacity .6s ease,visibility .6s}
+#intro.out{opacity:0;visibility:hidden}
+#intro svg{width:min(78vw,420px);height:auto;overflow:visible}
+#intro .branch{fill:none;stroke:var(--bark);stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;animation:draw 1s cubic-bezier(.6,.1,.3,1) forwards}
+#intro .b2{animation-delay:.35s}#intro .b3{animation-delay:.5s}#intro .b4{animation-delay:.6s}
+#intro .fl{transform-box:fill-box;transform-origin:center;transform:scale(0) rotate(-40deg);animation:bloom .55s cubic-bezier(.3,1.6,.5,1) forwards}
+#intro .word{opacity:0;animation:fade .6s ease 1.05s forwards}
+#intro .skip{position:absolute;bottom:max(24px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);background:none;border:0;color:var(--ink2);font-size:14px;padding:12px 18px}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes bloom{to{transform:scale(1) rotate(0)}}
+@keyframes fade{to{opacity:1}}
+
+/* ---------- petals ---------- */
+#petals{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
+
+/* ---------- top bar ---------- */
+.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 86%,transparent);backdrop-filter:saturate(1.4) blur(14px);-webkit-backdrop-filter:saturate(1.4) blur(14px);border-bottom:1px solid var(--line)}
+.top .row{display:flex;align-items:center;gap:10px;padding:10px 0}
+.brand{display:flex;align-items:center;gap:8px;text-decoration:none;color:var(--ink);font:900 18px/1 var(--serif);letter-spacing:.02em;flex:none}
+.brand svg{width:34px;height:34px}
+.search{flex:1;position:relative;min-width:0}
+.search input{width:100%;height:42px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:0 40px 0 40px;font:inherit;font-size:16px}
+.search input::-webkit-search-cancel-button{-webkit-appearance:none;display:none}
+.search input::placeholder{color:var(--ink2)}
+.search svg{position:absolute;left:13px;top:11px;width:20px;height:20px;color:var(--ink2)}
+.search .clr{position:absolute;right:4px;top:3px;width:36px;height:36px;border:0;background:none;border-radius:50%;display:none;color:var(--ink2);font-size:20px}
+.search.has .clr{display:block}
+.icon-btn{flex:none;width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:var(--card);display:grid;place-items:center}
+.icon-btn svg{width:20px;height:20px}
+.chips{display:flex;gap:6px;overflow-x:auto;padding:0 0 10px;scrollbar-width:none;scroll-snap-type:x proximity;-webkit-mask:linear-gradient(90deg,#000 92%,transparent)}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;scroll-snap-align:start;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:7px 14px;font-size:14px;font-weight:600;white-space:nowrap;text-decoration:none;color:var(--ink);transition:background .2s,color .2s,border-color .2s}
+.chip.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chip small{opacity:.6;font-weight:500;margin-left:4px}
+
+/* ---------- hero ---------- */
+.hero{position:relative;z-index:2;padding:28px 0 8px}
+.hero .grid{display:grid;gap:22px;align-items:center}
+.kicker{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--pink)}
+.kicker::before{content:"";width:22px;height:2px;background:currentColor;border-radius:2px}
+h1{font:900 clamp(40px,10vw,76px)/.95 var(--serif);margin:10px 0 6px;letter-spacing:-.01em}
+h1 .jp{display:block;font-size:.36em;color:var(--blue);letter-spacing:.3em;margin-top:12px;font-weight:700}
+.lede{font-size:17px;color:var(--ink2);max-width:34ch;margin:12px 0 18px}
+.cta{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-flex;align-items:center;gap:8px;height:48px;padding:0 20px;border-radius:999px;font-weight:700;text-decoration:none;border:0;font-size:15px}
+.btn.pri{background:var(--blue);color:#fff;box-shadow:0 8px 20px -8px var(--blue)}
+:root[data-theme="dark"] .btn.pri{color:#0f1222}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .btn.pri{color:#0f1222}}
+.btn.sec{background:var(--card);color:var(--ink);border:1px solid var(--line)}
+.btn svg{width:18px;height:18px}
+.hero-pic{position:relative;aspect-ratio:1/1;max-width:440px;width:100%;justify-self:center}
+.hero-pic .disc{position:absolute;inset:6%;border-radius:50%;background:var(--blue);box-shadow:0 30px 60px -30px var(--blue)}
+.hero-pic img{position:absolute;inset:14%;width:72%;height:72%;object-fit:cover;border-radius:50%;border:6px solid var(--card)}
+.hero-pic .stamp{position:absolute;right:2%;bottom:8%;width:110px;height:110px;border-radius:50%;background:var(--pink);color:#fff;display:grid;place-items:center;text-align:center;font:900 15px/1.1 var(--serif);transform:rotate(-12deg);box-shadow:var(--shadow)}
+.hero-pic .stamp b{display:block;font-size:34px}
+.facts{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.fact{font-size:13px;padding:6px 12px;border-radius:999px;background:var(--bg2);color:var(--ink2);border:1px solid var(--line)}
+.today{margin:18px 0 0;padding:14px 16px;border-radius:var(--r);background:linear-gradient(120deg,var(--pink),#f07a5a);color:#fff;display:flex;gap:12px;align-items:center;box-shadow:var(--shadow)}
+.today b{font:900 26px/1 var(--serif)}
+.today[hidden]{display:none}
+@media (min-width:820px){.hero .grid{grid-template-columns:1.1fr .9fr}.hero{padding:56px 0 16px}}
+
+/* ---------- featured carousel ---------- */
+.sec-h{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:40px 0 14px}
+.sec-h h2{font:900 clamp(26px,6vw,36px)/1.1 var(--serif);margin:0}
+.sec-h h2 .jp{font-size:.55em;color:var(--pink);margin-left:8px;font-weight:700}
+.sec-h p{margin:0;color:var(--ink2);font-size:14px}
+.rail{display:grid;grid-auto-flow:column;grid-auto-columns:min(72%,260px);gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 16px 18px;margin:0 -16px;scrollbar-width:none}
+.rail::-webkit-scrollbar{display:none}
+.feat{scroll-snap-align:start;border:0;padding:0;text-align:left;background:var(--card);border-radius:var(--r);overflow:hidden;box-shadow:var(--shadow);transition:transform .25s}
+.feat:active{transform:scale(.98)}
+.feat .ph{aspect-ratio:4/3.4;overflow:hidden;background:var(--bg2)}
+.feat .ph img{width:100%;height:100%;object-fit:cover;transform:scale(1.04);transition:transform .6s}
+.feat:hover .ph img{transform:scale(1.1)}
+.feat .tx{padding:12px 14px 14px}
+.feat .tx b{display:block;font:900 18px/1.2 var(--serif)}
+.feat .tx span{color:var(--pink);font-weight:800}
+.tag{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:3px 8px;border-radius:6px;background:var(--pink);color:#fff;vertical-align:middle}
+.tag.alt{background:var(--blue)}
+@media (min-width:820px){.rail{grid-auto-columns:240px}}
+
+/* ---------- filters ---------- */
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin:26px 0 0}
+.filt{border:1px dashed var(--line);background:transparent;border-radius:999px;padding:7px 13px;font-size:14px;font-weight:600}
+.filt[aria-pressed="true"]{background:var(--pink);border-color:var(--pink);color:#fff;border-style:solid}
+
+/* ---------- menu ---------- */
+.cat{content-visibility:auto;contain-intrinsic-size:auto 900px}
+.cat-h{display:flex;align-items:flex-end;gap:12px;margin:44px 0 6px;padding-bottom:10px;border-bottom:2px solid var(--ink)}
+.cat-h h2{font:900 clamp(26px,6vw,34px)/1 var(--serif);margin:0}
+.cat-h .jp{font:700 15px/1 var(--serif);color:var(--pink);margin-left:auto;letter-spacing:.15em;white-space:nowrap}
+.cat-sub{color:var(--ink2);font-size:14px;margin:0 0 6px}
+.cat-sub em{color:var(--pink);font-style:normal;font-weight:700}
+.items{display:grid;gap:0 28px}
+@media (min-width:820px){.items{grid-template-columns:1fr 1fr}}
+.it{display:grid;grid-template-columns:1fr auto;gap:4px 14px;padding:14px 0;border-bottom:1px dashed var(--line);align-items:start}
+.it.ph{grid-template-columns:76px 1fr auto}
+.it .th{width:76px;height:76px;border-radius:14px;overflow:hidden;border:0;padding:0;background:var(--bg2);grid-row:span 2}
+.it .th img{width:100%;height:100%;object-fit:cover;transform:scale(1.06)}
+.it h3{font:700 17px/1.25 var(--sans);margin:0}
+.it h3 .tag{margin-left:6px;font-size:10px}
+.it p{grid-column:1/-1;margin:0;color:var(--ink2);font-size:14px;line-height:1.45}
+.it.ph p{grid-column:2/-1}
+.it .pr{text-align:right;white-space:nowrap}
+.price{font-weight:800;font-variant-numeric:tabular-nums;font-size:17px}
+.price small{font-size:12px;font-weight:600;color:var(--ink2);margin-right:3px}
+.it .act{grid-column:1/-1;display:flex;justify-content:flex-end;align-items:center;gap:8px;margin-top:6px}
+.it.ph .act{grid-column:2/-1}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;padding:2px;background:var(--bg2)}
+.seg button{border:0;background:none;border-radius:999px;padding:5px 11px;font-size:13px;font-weight:700;color:var(--ink2)}
+.seg button[aria-pressed="true"]{background:var(--card);color:var(--ink);box-shadow:var(--shadow)}
+.add{width:38px;height:38px;border-radius:50%;border:0;background:var(--ink);color:var(--bg);display:grid;place-items:center;font-size:22px;line-height:1;transition:transform .15s}
+.add:active{transform:scale(.88)}
+.add.pop{animation:pop .45s}
+@keyframes pop{40%{transform:scale(1.25);background:var(--pink)}}
+.qty{font-weight:800;color:var(--pink);font-size:14px;min-width:22px;text-align:center}
+.qty:empty{display:none}
+mark{background:color-mix(in srgb,var(--pink) 28%,transparent);color:inherit;border-radius:3px;padding:0 1px}
+.it.solo .pr{display:flex;align-items:center;gap:10px;grid-row:span 2}
+.it.solo:not(:has(p)) .pr{grid-row:auto}
+.it.solo p{grid-column:1}.it.solo.ph p{grid-column:2}
+@media (max-width:420px){.brand span{display:none}}
+main,footer{position:relative;z-index:2}
+.note-foot{color:var(--ink2);font-size:13px;margin:10px 0 0}
+.empty{padding:60px 0;text-align:center;color:var(--ink2)}
+.empty b{display:block;font:900 22px var(--serif);color:var(--ink);margin-bottom:6px}
+
+/* ---------- glossary ---------- */
+.gloss{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}
+.gl{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px}
+.gl b{font:900 17px var(--serif);display:block;margin-bottom:4px;color:var(--blue)}
+.gl p{margin:0;font-size:14px;color:var(--ink2)}
+
+/* ---------- visit ---------- */
+.visit{margin:48px 0 0;border-radius:24px;background:var(--blue);color:#fff;padding:28px 22px;position:relative;overflow:hidden}
+.visit h2{font:900 clamp(26px,6vw,36px)/1.1 var(--serif);margin:0 0 8px}
+.visit p{margin:0 0 16px;opacity:.9;max-width:46ch}
+.visit .btn.sec{background:#fff;color:#1b3f94;border:0}
+.visit .btn.ghost{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.5)}
+.visit::after{content:"希望";position:absolute;right:-6px;bottom:-30px;font:900 140px/1 var(--serif);opacity:.1}
+:root[data-theme="dark"] .visit{background:#1b2b66}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .visit{background:#1b2b66}}
+footer{padding:36px 0 140px;color:var(--ink2);font-size:13px;text-align:center}
+footer p{margin:4px 0}
+
+/* ---------- order bar & sheets ---------- */
+.bag{position:fixed;left:50%;bottom:max(16px,env(safe-area-inset-bottom));transform:translate(-50%,140%);z-index:30;display:flex;align-items:center;gap:12px;height:58px;padding:0 10px 0 20px;border-radius:999px;border:0;background:var(--ink);color:var(--bg);box-shadow:0 16px 40px -12px rgba(0,0,0,.5);transition:transform .45s cubic-bezier(.3,1.4,.5,1);width:min(420px,calc(100% - 32px));justify-content:space-between}
+.bag.show{transform:translate(-50%,0)}
+.bag .n{background:var(--pink);color:#fff;border-radius:999px;min-width:26px;height:26px;display:inline-grid;place-items:center;font-size:13px;font-weight:800;padding:0 7px;margin-right:8px}
+.bag .go{background:var(--bg);color:var(--ink);border-radius:999px;height:40px;padding:0 16px;display:grid;place-items:center;font-weight:800}
+.scrim{position:fixed;inset:0;background:rgba(10,10,20,.45);z-index:40;opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s}
+.scrim.on{opacity:1;visibility:visible}
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:41;max-height:88dvh;background:var(--card);border-radius:24px 24px 0 0;transform:translateY(105%);transition:transform .4s cubic-bezier(.2,.9,.3,1);display:flex;flex-direction:column;box-shadow:0 -20px 60px -20px rgba(0,0,0,.4);max-width:640px;margin:0 auto}
+.sheet.on{transform:none}
+.sheet .grab{width:44px;height:5px;border-radius:5px;background:var(--line);margin:10px auto 0;flex:none}
+.sheet .hd{display:flex;align-items:center;justify-content:space-between;padding:10px 18px 8px;flex:none}
+.sheet .hd h2{font:900 24px var(--serif);margin:0}
+.sheet .bd{overflow:auto;padding:0 18px 12px;overscroll-behavior:contain}
+.sheet .ft{padding:12px 18px max(16px,env(safe-area-inset-bottom));border-top:1px solid var(--line);flex:none}
+.x{width:38px;height:38px;border-radius:50%;border:0;background:var(--bg2);font-size:20px}
+.line{display:grid;grid-template-columns:1fr auto;gap:2px 10px;padding:12px 0;border-bottom:1px dashed var(--line)}
+.line b{font-weight:700}
+.line small{color:var(--ink2)}
+.stp{display:flex;align-items:center;gap:6px;grid-row:span 2;align-self:center}
+.stp button{width:32px;height:32px;border-radius:50%;border:1px solid var(--line);background:var(--bg2);font-weight:800}
+.stp span{min-width:20px;text-align:center;font-weight:800}
+.total{display:flex;justify-content:space-between;align-items:baseline;margin:0 0 12px;font-size:15px}
+.total b{font:900 28px var(--serif)}
+.ft .btns{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.ft .btn{justify-content:center;width:100%}
+.hint{font-size:12px;color:var(--ink2);margin:10px 0 0;text-align:center}
+.detail .pic{aspect-ratio:4/3;border-radius:18px;overflow:hidden;background:var(--bg2);margin:0 0 14px}
+.detail .pic img{width:100%;height:100%;object-fit:cover}
+.detail h3{font:900 26px/1.15 var(--serif);margin:0 0 6px}
+.detail p{color:var(--ink2);margin:0 0 14px}
+/* show-to-waiter */
+#waiter{position:fixed;inset:0;z-index:60;background:#fffdf8;color:#17182b;overflow:auto;padding:max(20px,env(safe-area-inset-top)) 22px 40px;display:none}
+#waiter.on{display:block}
+#waiter h2{font:900 30px var(--serif);margin:0 0 4px}
+#waiter .w{font-size:22px;line-height:1.35;padding:10px 0;border-bottom:1px solid #e3d9c6;display:flex;gap:14px}
+#waiter .w b{color:#e2456c;min-width:44px}
+#waiter .tt{font:900 34px var(--serif);margin-top:16px;text-align:right}
+#toast{position:fixed;left:50%;bottom:calc(max(16px,env(safe-area-inset-bottom)) + 70px);transform:translate(-50%,40px);opacity:0;max-width:calc(100% - 32px);text-align:center;background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:999px;font-weight:700;font-size:14px;z-index:70;transition:transform .35s cubic-bezier(.3,1.4,.5,1),opacity .25s}
+#toast.on{transform:translate(-50%,0);opacity:1}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}html{scroll-behavior:auto}}
+@media print{#petals,.top,.bag,#intro,.filters,.add,.seg,.rail,.visit .cta{display:none!important}body{background:#fff}}
+</style>
+</head>
+<body>
+
+<div id="intro" aria-hidden="true">
+  <svg viewBox="0 0 400 300" role="presentation">
+    <g stroke-width="9"><path class="branch" pathLength="1" d="M-10 250 C 70 230, 120 200, 190 190 S 320 160, 410 90"/></g>
+    <g stroke-width="5"><path class="branch b2" pathLength="1" d="M150 196 C 160 160, 150 130, 120 100"/>
+      <path class="branch b3" pathLength="1" d="M250 176 C 270 150, 300 140, 330 145"/>
+      <path class="branch b4" pathLength="1" d="M300 150 C 300 120, 285 95, 270 70"/></g>
+    <g id="fls"></g>
+    <g class="word"><text x="200" y="290" text-anchor="middle" font-family="Zen Old Mincho,Georgia,serif" font-weight="900" font-size="40" fill="currentColor">Nozomi</text></g>
+  </svg>
+  <button class="skip" type="button">Saltar</button>
+</div>
+
+<canvas id="petals" aria-hidden="true"></canvas>
+
+<header class="top" id="top">
+  <div class="wrap">
+    <div class="row">
+      <a class="brand" href="#inicio" aria-label="Nozomi Sushi, inicio">
+        <svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="#2457c5"/><path d="M14 22h36l-3 5H17z" fill="#e2456c"/><path d="M20 29h24v4H20z" fill="#e2456c"/><path d="M23 33h5v14h-5zM36 33h5v14h-5z" fill="#e2456c"/><path d="M14 50h36v3H14z" fill="#17182b"/></svg>
+        <span>Nozomi</span>
+      </a>
+      <label class="search" id="searchBox">
+        <span class="sr">Buscar en la carta</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input id="q" type="search" inputmode="search" autocomplete="off" placeholder="Buscar platillo…">
+        <button class="clr" type="button" aria-label="Borrar búsqueda">×</button>
+      </label>
+      <button class="icon-btn" id="theme" type="button" aria-label="Cambiar tema claro u oscuro">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      </button>
+    </div>
+    <nav class="chips" id="chips" aria-label="Secciones de la carta"></nav>
+  </div>
+</header>
+
+<main id="inicio">
+  <section class="hero">
+    <div class="wrap grid">
+      <div>
+        <span class="kicker">Plaza Cuatro Hojas · Jesús María</span>
+        <h1>Nozomi Sushi<span class="jp">信仰と希望</span></h1>
+        <p class="lede">Fe y esperanza en cada rollo. Sushi, ramen, donburi y teppanyaki preparados al momento.</p>
+        <div class="cta">
+          <a class="btn pri" href="#carta">Ver la carta
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14m-6-6 6 6 6-6"/></svg></a>
+          <a class="btn sec" href="#visita">Cómo llegar</a>
+        </div>
+        <div class="today" id="today" hidden><b>2x1</b><span><strong>Hoy es jueves:</strong> 2x1 en sushi. Aplican restricciones, pregúntale a tu mesero.</span></div>
+        <div class="facts"><span class="fact" id="count">Carta completa</span><span class="fact">Jueves 2x1 en sushi</span><span class="fact">Precios en MXN</span></div>
+      </div>
+      <div class="hero-pic">
+        <div class="disc"></div>
+        <img src="img/hero.webp" alt="Rollos de sushi de Nozomi con aguacate y ajonjolí" width="496" height="470" fetchpriority="high" decoding="async">
+        <div class="stamp"><span><b>2x1</b>jueves<br>en sushi</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap" aria-labelledby="nuevos-h">
+    <div class="sec-h"><h2 id="nuevos-h">Nuevos makimonos<span class="jp">新作</span></h2><p>¡Pruébalos!</p></div>
+    <div class="rail" id="rail"></div>
+  </section>
+
+  <section class="wrap" id="carta" aria-label="Carta">
+    <div class="filters" role="group" aria-label="Filtros">
+      <button class="filt" type="button" data-f="foto" aria-pressed="false">📷 Con foto</button>
+      <button class="filt" type="button" data-f="picante" aria-pressed="false">🌶️ Picante</button>
+      <button class="filt" type="button" data-f="crujiente" aria-pressed="false">✨ Crujiente</button>
+      <button class="filt" type="button" data-f="medio" aria-pressed="false">½ Hay media orden</button>
+      <button class="filt" type="button" data-f="barato" aria-pressed="false">💸 Hasta $100</button>
+    </div>
+    <div id="menu"></div>
+    <div class="empty" id="empty" hidden><b>No encontramos ese platillo</b>Prueba con otra palabra o quita los filtros.</div>
+  </section>
+
+  <section class="wrap" id="glosario" aria-labelledby="gl-h">
+    <div class="sec-h"><h2 id="gl-h">¿Qué es…?<span class="jp">用語</span></h2><p>Para pedir sin dudas.</p></div>
+    <div class="gloss" id="gloss"></div>
+  </section>
+
+  <section class="wrap" id="visita">
+    <div class="visit">
+      <h2>Te esperamos</h2>
+      <p>Plaza Cuatro Hojas, Jesús María, Aguascalientes. Todos nuestros platillos se preparan al momento: agradecemos tu comprensión.</p>
+      <div class="cta">
+        <a class="btn sec" href="https://share.google/YOEb62wN5q9SVXfSd" target="_blank" rel="noopener">Abrir en Google Maps</a>
+        <button class="btn ghost" type="button" id="shareSite">Compartir la carta</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="wrap">
+  <p>Precios en pesos mexicanos, sujetos a cambio sin previo aviso. Todo extra tiene costo adicional.</p>
+  <p>Nozomi Sushi · Carta digital por <a href="../">LKM’r</a></p>
+</footer>
+
+<button class="bag" id="bag" type="button" aria-label="Ver mi orden">
+  <span><span class="n" id="bagN">0</span><span id="bagT">$0</span></span>
+  <span class="go">Mi orden</span>
+</button>
+
+<div class="scrim" id="scrim"></div>
+
+<section class="sheet" id="orderSheet" role="dialog" aria-modal="true" aria-labelledby="ord-h">
+  <div class="grab"></div>
+  <div class="hd"><h2 id="ord-h">Mi orden</h2><button class="x" type="button" data-close aria-label="Cerrar">×</button></div>
+  <div class="bd" id="orderList"></div>
+  <div class="ft">
+    <div class="total"><span>Total estimado</span><b id="orderTotal">$0</b></div>
+    <div class="btns">
+      <button class="btn pri" type="button" id="showWaiter">Mostrar al mesero</button>
+      <button class="btn sec" type="button" id="shareOrder">Compartir</button>
+    </div>
+    <p class="hint" id="orderHint">Tu lista se guarda en este teléfono. El 2x1 de los jueves lo aplica tu mesero.</p>
+  </div>
+</section>
+
+<section class="sheet detail" id="detailSheet" role="dialog" aria-modal="true" aria-labelledby="det-h">
+  <div class="grab"></div>
+  <div class="hd"><span></span><button class="x" type="button" data-close aria-label="Cerrar">×</button></div>
+  <div class="bd" id="detailBody"></div>
+</section>
+
+<div id="waiter" role="dialog" aria-modal="true" aria-labelledby="w-h">
+  <button class="x" type="button" id="closeWaiter" aria-label="Cerrar" style="float:right;background:#efe7d8">×</button>
+  <h2 id="w-h">Nuestra orden</h2>
+  <p style="margin:0 0 10px;color:#56586e">Nozomi Sushi · Cuatro Hojas</p>
+  <div id="waiterList"></div>
+  <div class="tt" id="waiterTotal"></div>
+</div>
+
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script src="data.js"></script>
+<script>
+(function () {
+"use strict";
+var $ = function (s, r) { return (r || document).querySelector(s); };
+var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+var store = {
+  get: function (k, d) { try { var v = localStorage.getItem("nozomi:" + k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
+  set: function (k, v) { try { localStorage.setItem("nozomi:" + k, JSON.stringify(v)); } catch (e) {} }
+};
+var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+var money = function (n) { return "$" + n.toLocaleString("es-MX"); };
+var esc = function (s) { return String(s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); };
+var norm = function (s) { return s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase(); };
+
+/* ---------- theme ---------- */
+var theme = store.get("theme", null);
+if (theme) document.documentElement.dataset.theme = theme;
+$("#theme").addEventListener("click", function () {
+  var dark = document.documentElement.dataset.theme ? document.documentElement.dataset.theme === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+  theme = dark ? "light" : "dark";
+  document.documentElement.dataset.theme = theme; store.set("theme", theme);
+});
+
+/* ---------- intro (once per session) ---------- */
+var intro = $("#intro");
+var seen = false; try { seen = sessionStorage.getItem("nozomi:intro") === "1"; } catch (e) {}
+function endIntro() { intro.classList.add("out"); try { sessionStorage.setItem("nozomi:intro", "1"); } catch (e) {} setTimeout(function () { intro.remove(); }, 700); }
+if (seen || reduce) { intro.remove(); }
+else {
+  var spots = [[120,100,1.1],[135,128,.8],[330,145,1],[312,140,.7],[270,70,1.15],[282,96,.8],[190,188,.9],[230,180,.75],[365,118,.9],[95,232,.8],[60,240,.7],[160,160,.7]];
+  var g = $("#fls"), html = "";
+  spots.forEach(function (s, i) {
+    var p = "";
+    for (var k = 0; k < 5; k++) p += '<ellipse cx="0" cy="-9" rx="6.5" ry="9" transform="rotate(' + (k * 72) + ')"/>';
+    html += '<g class="fl" style="animation-delay:' + (0.45 + i * 0.06).toFixed(2) + 's" transform="translate(' + s[0] + ' ' + s[1] + ') scale(' + s[2] + ')"><g fill="' + (i % 3 ? "#f4a3b8" : "#e2456c") + '">' + p + '</g><circle r="3.4" fill="#fff4d6"/></g>';
+  });
+  g.innerHTML = html;
+  $(".skip", intro).addEventListener("click", endIntro);
+  intro.addEventListener("click", endIntro);
+  setTimeout(endIntro, 1900);
+}
+
+/* ---------- falling petals (canvas) ---------- */
+(function petals() {
+  if (reduce) return;
+  var cv = $("#petals"), ctx = cv.getContext("2d"), dpr = Math.min(2, window.devicePixelRatio || 1), W, H, list = [], running = true;
+  var N = window.innerWidth < 700 ? 14 : 24;
+  function size() { W = cv.width = innerWidth * dpr; H = cv.height = innerHeight * dpr; }
+  function mk(top) { return { x: Math.random() * W, y: top ? -20 * dpr : Math.random() * H, s: (6 + Math.random() * 7) * dpr, vy: (0.35 + Math.random() * 0.6) * dpr, vx: (0.2 + Math.random() * 0.5) * dpr, a: Math.random() * 6.28, va: (Math.random() - 0.5) * 0.04, w: Math.random() * 6.28, c: Math.random() < 0.3 ? "#e2456c" : "#f4a3b8" }; }
+  size(); for (var i = 0; i < N; i++) list.push(mk(false));
+  addEventListener("resize", size, { passive: true });
+  document.addEventListener("visibilitychange", function () { running = !document.hidden; if (running) requestAnimationFrame(tick); });
+  function tick() {
+    if (!running) return;
+    ctx.clearRect(0, 0, W, H);
+    for (var i = 0; i < list.length; i++) {
+      var p = list[i];
+      p.w += 0.02; p.y += p.vy; p.x += p.vx + Math.sin(p.w) * 0.5 * dpr; p.a += p.va;
+      if (p.y > H + 20 * dpr || p.x > W + 20 * dpr) list[i] = mk(true), list[i].x = Math.random() * W * 0.9 - W * 0.1;
+      ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.a); ctx.scale(1, 0.55 + 0.45 * Math.abs(Math.sin(p.w)));
+      ctx.globalAlpha = 0.75; ctx.fillStyle = p.c;
+      ctx.beginPath(); ctx.moveTo(0, -p.s); ctx.bezierCurveTo(p.s * 0.9, -p.s * 0.6, p.s * 0.7, p.s * 0.7, 0, p.s);
+      ctx.bezierCurveTo(-p.s * 0.7, p.s * 0.7, -p.s * 0.9, -p.s * 0.6, 0, -p.s); ctx.fill(); ctx.restore();
+    }
+    requestAnimationFrame(tick);
+  }
+  requestAnimationFrame(tick);
+})();
+
+/* ---------- Thursday 2x1 (Mexico City time) ---------- */
+var weekday = new Intl.DateTimeFormat("en-US", { timeZone: "America/Mexico_City", weekday: "short" }).format(new Date());
+var isThu = weekday === "Thu";
+if (isThu) $("#today").hidden = false;
+
+/* ---------- data prep ---------- */
+var ALL = [];
+CATS.forEach(function (c) {
+  c.items = c.items.map(function (r, i) {
+    var it = { id: c.id + "-" + i, cat: c, n: r[0], d: r[1] || "", p: r[2], img: r[3] || "", badge: r[4] || "" };
+    var t = norm(it.n + " " + it.d);
+    it.text = norm(it.n + " " + it.d + " " + c.name + " " + c.sub);
+    it.picante = /picante|spicy|serrano|chipotle|sirasha|siracha/.test(t);
+    it.crujiente = /empaniz|capead|frit|tempura|kushi age|katsu|karaag|korokke|kakiag/.test(t);
+    it.medio = Array.isArray(it.p);
+    it.min = it.medio ? Math.min(it.p[0], it.p[1]) : it.p;
+    ALL.push(it);
+    return it;
+  });
+});
+var BY = {}; ALL.forEach(function (it) { BY[it.id] = it; });
+$("#count").textContent = ALL.length + " platillos y bebidas";
+
+/* ---------- order state ---------- */
+var order = store.get("order", {}); // key "id|o" or "id|m" -> qty
+Object.keys(order).forEach(function (k) { if (!BY[k.split("|")[0]]) delete order[k]; });
+var sizeSel = {}; // id -> "o" | "m"
+function unit(it, sz) { return it.medio ? (sz === "m" ? it.p[1] : it.p[0]) : it.p; }
+function qtyOf(id) { var q = 0; Object.keys(order).forEach(function (k) { if (k.split("|")[0] === id) q += order[k]; }); return q; }
+
+/* ---------- render ---------- */
+var imgTag = function (name, alt, eager) { return '<img src="img/' + name + '.webp" alt="' + esc(alt) + '" loading="' + (eager ? "eager" : "lazy") + '" decoding="async" width="160" height="160">'; };
+function priceHTML(it) {
+  if (!it.medio) return '<span class="price">' + money(it.p) + '</span>';
+  return '<span class="price"><small>Orden</small>' + money(it.p[0]) + '</span><br><span class="price" style="font-size:14px"><small>½</small>' + money(it.p[1]) + '</span>';
+}
+function itemHTML(it) {
+  var ph = !!it.img, q = qtyOf(it.id);
+  var btn = '<span class="qty" data-q>' + (q ? "×" + q : "") + '</span><button class="add" type="button" data-add="' + it.id + '" aria-label="Agregar ' + esc(it.n) + ' a mi orden">+</button>';
+  return '<article class="it' + (ph ? " ph" : "") + (it.medio ? "" : " solo") + '" data-id="' + it.id + '">' +
+    (ph ? '<button class="th" type="button" data-open="' + it.id + '" aria-label="Ver foto de ' + esc(it.n) + '">' + imgTag(it.img, it.n) + '</button>' : '') +
+    '<h3>' + esc(it.n) + (it.badge ? '<span class="tag' + (it.badge === "Nuevo" ? "" : " alt") + '">' + esc(it.badge) + '</span>' : '') + '</h3>' +
+    '<div class="pr">' + priceHTML(it) + (it.medio ? '' : btn) + '</div>' +
+    (it.d ? '<p>' + esc(it.d) + '</p>' : '') +
+    (it.medio ? '<div class="act"><span class="seg" role="group" aria-label="Tamaño"><button type="button" data-sz="o" aria-pressed="true">Orden</button><button type="button" data-sz="m" aria-pressed="false">½ orden</button></span>' + btn + '</div>' : '') +
+    '</article>';
+}
+var menu = $("#menu"), chips = $("#chips");
+menu.innerHTML = CATS.map(function (c) {
+  return '<section class="cat" id="' + c.id + '" data-cat="' + c.id + '"><div class="cat-h"><h2>' + esc(c.name) + '</h2><span class="jp">' + c.jp + '</span></div>' +
+    '<p class="cat-sub">' + esc(c.sub) + (c.id === "makimonos" && isThu ? ' · <em>¡Hoy aplica el 2x1!</em>' : '') + '</p>' +
+    '<div class="items">' + c.items.map(itemHTML).join("") + '</div>' + (c.note ? '<p class="note-foot">' + esc(c.note) + '</p>' : '') + '</section>';
+}).join("");
+chips.innerHTML = CATS.map(function (c) { return '<a class="chip" href="#' + c.id + '" data-chip="' + c.id + '">' + esc(c.name) + '<small>' + c.items.length + '</small></a>'; }).join("");
+
+var feats = ALL.filter(function (it) { return it.img && it.cat.id === "makimonos"; }).concat(ALL.filter(function (it) { return it.img && it.cat.id !== "makimonos" && it.cat.id !== "bebidas"; }));
+$("#rail").innerHTML = feats.map(function (it, i) {
+  return '<button class="feat" type="button" data-open="' + it.id + '"><div class="ph">' + imgTag(it.img, it.n, i < 2) + '</div><div class="tx">' +
+    (it.badge ? '<span class="tag">' + esc(it.badge) + '</span> ' : '') + '<b>' + esc(it.n) + '</b><span>' + money(it.medio ? it.p[0] : it.p) + '</span></div></button>';
+}).join("");
+$("#gloss").innerHTML = GLOSSARY.map(function (g) { return '<div class="gl"><b>' + esc(g[0]) + '</b><p>' + esc(g[1]) + '</p></div>'; }).join("");
+
+/* ---------- scrollspy ---------- */
+var activeChip = null;
+var spy = new IntersectionObserver(function (es) {
+  es.forEach(function (e) {
+    if (!e.isIntersecting) return;
+    var c = chips.querySelector('[data-chip="' + e.target.id + '"]');
+    if (!c || c === activeChip) return;
+    if (activeChip) activeChip.classList.remove("on");
+    c.classList.add("on"); activeChip = c;
+    chips.scrollTo({ left: c.offsetLeft - 16, behavior: reduce ? "auto" : "smooth" });
+  });
+}, { rootMargin: "-140px 0px -60% 0px" });
+$$(".cat").forEach(function (s) { spy.observe(s); });
+
+/* ---------- search + filters ---------- */
+var q = $("#q"), filters = {};
+function hl(text, terms) {
+  var out = esc(text); if (!terms.length) return out;
+  var n = norm(text), marks = [];
+  terms.forEach(function (t) { var i = n.indexOf(t); while (i > -1) { marks.push([i, i + t.length]); i = n.indexOf(t, i + t.length); } });
+  if (!marks.length) return out;
+  marks.sort(function (a, b) { return a[0] - b[0]; });
+  var res = "", last = 0;
+  marks.forEach(function (m) { if (m[0] < last) return; res += esc(text.slice(last, m[0])) + "<mark>" + esc(text.slice(m[0], m[1])) + "</mark>"; last = m[1]; });
+  return res + esc(text.slice(last));
+}
+function apply() {
+  var terms = norm(q.value.trim()).split(/\s+/).filter(Boolean);
+  $("#searchBox").classList.toggle("has", !!q.value);
+  var shown = 0;
+  ALL.forEach(function (it) {
+    var ok = terms.every(function (t) { return it.text.indexOf(t) > -1; }) &&
+      (!filters.foto || it.img) && (!filters.picante || it.picante) && (!filters.crujiente || it.crujiente) &&
+      (!filters.medio || it.medio) && (!filters.barato || it.min <= 100);
+    var el = menu.querySelector('[data-id="' + it.id + '"]');
+    el.hidden = !ok; if (ok) shown++;
+    var h = el.querySelector("h3"), p = el.querySelector("p");
+    h.innerHTML = hl(it.n, terms) + (it.badge ? '<span class="tag' + (it.badge === "Nuevo" ? "" : " alt") + '">' + esc(it.badge) + '</span>' : '');
+    if (p) p.innerHTML = hl(it.d, terms);
+  });
+  $$(".cat").forEach(function (s) {
+    var any = s.querySelector(".it:not([hidden])");
+    s.hidden = !any;
+    var c = chips.querySelector('[data-chip="' + s.id + '"]'); if (c) c.hidden = !any;
+  });
+  $("#empty").hidden = shown > 0;
+}
+var tmr; q.addEventListener("input", function () { clearTimeout(tmr); tmr = setTimeout(function () { apply(); var c = document.getElementById("carta").getBoundingClientRect(); if (q.value && (c.top < 0 || c.top > innerHeight * 0.6)) document.getElementById("carta").scrollIntoView({ block: "start" }); }, 90); });
+q.addEventListener("keydown", function (e) { if (e.key === "Enter") { q.blur(); var f = $(".it:not([hidden])"); if (f) f.scrollIntoView({ block: "center" }); } });
+$(".search .clr").addEventListener("click", function (e) { e.preventDefault(); q.value = ""; apply(); q.focus(); });
+$$(".filt").forEach(function (b) {
+  b.addEventListener("click", function () {
+    var on = b.getAttribute("aria-pressed") !== "true";
+    b.setAttribute("aria-pressed", on); filters[b.dataset.f] = on; apply();
+    if (on) document.getElementById("carta").scrollIntoView({ block: "start" });
+  });
+});
+
+/* ---------- interactions ---------- */
+function toast(msg) { var t = $("#toast"); t.textContent = msg; t.classList.add("on"); clearTimeout(toast.t); toast.t = setTimeout(function () { t.classList.remove("on"); }, 1600); }
+function add(id, sz, btn) {
+  var it = BY[id]; sz = it.medio ? (sz || sizeSel[id] || "o") : "o";
+  var k = id + "|" + sz; order[k] = (order[k] || 0) + 1; save();
+  if (btn) { btn.classList.remove("pop"); void btn.offsetWidth; btn.classList.add("pop"); }
+  if (navigator.vibrate) try { navigator.vibrate(12); } catch (e) {}
+  toast("Agregado: " + it.n + (it.medio && sz === "m" ? " (½)" : ""));
+}
+function save() {
+  Object.keys(order).forEach(function (k) { if (order[k] <= 0) delete order[k]; });
+  store.set("order", order);
+  var n = 0, t = 0;
+  Object.keys(order).forEach(function (k) { var a = k.split("|"); n += order[k]; t += order[k] * unit(BY[a[0]], a[1]); });
+  $("#bagN").textContent = n; $("#bagT").textContent = money(t);
+  $("#bag").classList.toggle("show", n > 0);
+  $$(".it").forEach(function (el) { var qn = qtyOf(el.dataset.id); el.querySelector("[data-q]").textContent = qn ? "×" + qn : ""; });
+  if ($("#orderSheet").classList.contains("on")) renderOrder();
+  return { n: n, t: t };
+}
+document.addEventListener("click", function (e) {
+  var b = e.target.closest("[data-add]"); if (b) { add(b.dataset.add, null, b); return; }
+  var s = e.target.closest("[data-sz]");
+  if (s) { var art = s.closest("[data-id]"); sizeSel[art.dataset.id] = s.dataset.sz; $$("[data-sz]", s.parentNode).forEach(function (x) { x.setAttribute("aria-pressed", x === s); }); return; }
+  var o = e.target.closest("[data-open]"); if (o) { openDetail(o.dataset.open); return; }
+  if (e.target.closest("[data-close]") || e.target.id === "scrim") closeSheets();
+});
+
+var lastFocus = null;
+function openSheet(el) { lastFocus = document.activeElement; $("#scrim").classList.add("on"); el.classList.add("on"); setTimeout(function () { var x = $(".x", el); if (x) x.focus({ preventScroll: true }); }, 50); }
+function closeSheets() { $$(".sheet.on").forEach(function (s) { s.classList.remove("on"); }); $("#scrim").classList.remove("on"); if (lastFocus) lastFocus.focus({ preventScroll: true }); }
+document.addEventListener("keydown", function (e) { if (e.key === "Escape") { closeSheets(); $("#waiter").classList.remove("on"); } });
+
+function openDetail(id) {
+  var it = BY[id];
+  var hasM = it.medio;
+  $("#detailBody").innerHTML = (it.img ? '<div class="pic"><img src="img/' + it.img + '.webp" alt="' + esc(it.n) + '"></div>' : '') +
+    '<p style="margin:0 0 4px;color:var(--pink);font-weight:700;font-size:13px;text-transform:uppercase;letter-spacing:.08em">' + esc(it.cat.name) + '</p>' +
+    '<h3 id="det-h">' + esc(it.n) + '</h3>' + (it.d ? '<p>' + esc(it.d) + '</p>' : '') +
+    '<div class="btns" style="display:grid;gap:8px;grid-template-columns:' + (hasM ? "1fr 1fr" : "1fr") + ';padding-bottom:max(16px,env(safe-area-inset-bottom))">' +
+    (hasM ? '<button class="btn pri" type="button" data-dadd="o" style="justify-content:center">+ Orden ' + money(it.p[0]) + '</button><button class="btn sec" type="button" data-dadd="m" style="justify-content:center">+ ½ orden ' + money(it.p[1]) + '</button>'
+          : '<button class="btn pri" type="button" data-dadd="o" style="justify-content:center">Agregar · ' + money(it.p) + '</button>') + '</div>';
+  $$("[data-dadd]", $("#detailBody")).forEach(function (b) { b.addEventListener("click", function () { add(id, b.dataset.dadd); closeSheets(); }); });
+  openSheet($("#detailSheet"));
+}
+
+function lines() {
+  return Object.keys(order).map(function (k) { var a = k.split("|"), it = BY[a[0]]; return { k: k, it: it, sz: a[1], q: order[k], u: unit(it, a[1]) }; })
+    .sort(function (a, b) { return CATS.indexOf(a.it.cat) - CATS.indexOf(b.it.cat); });
+}
+function label(l) { return l.it.n + (l.it.medio ? (l.sz === "m" ? " (½ orden)" : " (orden)") : ""); }
+function renderOrder() {
+  var ls = lines(), t = 0;
+  $("#orderList").innerHTML = ls.length ? ls.map(function (l) {
+    t += l.q * l.u;
+    return '<div class="line"><b>' + esc(label(l)) + '</b><div class="stp"><button type="button" data-dec="' + l.k + '" aria-label="Quitar uno">−</button><span>' + l.q + '</span><button type="button" data-inc="' + l.k + '" aria-label="Agregar uno">+</button></div><small>' + money(l.u) + ' c/u · ' + esc(l.it.cat.name) + '</small></div>';
+  }).join("") + '<button type="button" id="clearOrder" style="margin:14px 0 4px;border:0;background:none;color:var(--pink);font-weight:700;padding:6px 0">Vaciar orden</button>'
+  : '<p class="empty" style="padding:30px 0">Aún no agregas nada.</p>';
+  $("#orderTotal").textContent = money(t);
+  var c = $("#clearOrder"); if (c) c.addEventListener("click", function () { order = {}; save(); renderOrder(); });
+}
+$("#orderList").addEventListener("click", function (e) {
+  var d = e.target.closest("[data-dec]"), i = e.target.closest("[data-inc]");
+  if (d) { order[d.dataset.dec]--; save(); } if (i) { order[i.dataset.inc]++; save(); }
+});
+$("#bag").addEventListener("click", function () { renderOrder(); openSheet($("#orderSheet")); });
+function orderText() {
+  var ls = lines(), t = 0;
+  var body = ls.map(function (l) { t += l.q * l.u; return l.q + " × " + label(l) + " — " + money(l.q * l.u); }).join("\n");
+  return "Mi orden en Nozomi Sushi (Cuatro Hojas):\n" + body + "\nTotal estimado: " + money(t) + (isThu ? "\n(Jueves 2x1 en sushi, aplican restricciones)" : "");
+}
+$("#showWaiter").addEventListener("click", function () {
+  var ls = lines(), t = 0; if (!ls.length) return;
+  $("#waiterList").innerHTML = ls.map(function (l) { t += l.q * l.u; return '<div class="w"><b>' + l.q + '×</b><span>' + esc(label(l)) + '</span></div>'; }).join("");
+  $("#waiterTotal").textContent = "Total " + money(t);
+  closeSheets(); $("#waiter").classList.add("on");
+  try { if (navigator.wakeLock) navigator.wakeLock.request("screen").catch(function () {}); } catch (e) {}
+});
+$("#closeWaiter").addEventListener("click", function () { $("#waiter").classList.remove("on"); });
+function share(text, url) {
+  if (navigator.share) { navigator.share({ title: "Nozomi Sushi", text: text, url: url }).catch(function () {}); return; }
+  window.open("https://wa.me/?text=" + encodeURIComponent(text + (url ? "\n" + url : "")), "_blank", "noopener");
+}
+$("#shareOrder").addEventListener("click", function () { if (lines().length) share(orderText()); });
+$("#shareSite").addEventListener("click", function () { share("Mira la carta de Nozomi Sushi (Cuatro Hojas, Jesús María) 🍣", location.href.split("#")[0]); });
+
+save();
+if ("serviceWorker" in navigator && location.protocol === "https:") addEventListener("load", function () { navigator.serviceWorker.register("sw.js").catch(function () {}); });
+})();
+</script>
+</body>
+</html>
