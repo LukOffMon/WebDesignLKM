@@ -1,0 +1,833 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>El Yuca · Cocina yucateca en Aguascalientes · Cochinita, panuchos y yuca-quiles</title>
+<meta name="description" content="El Yuca, 100 % cocina yucateca en Aguascalientes: cochinita pibil, panuchos, salbutes, Yuca-Kekas y yuca-quiles. Carta con precios, promo de cada día, cochinita por kilo y sucursales Centro (Larreategui) y Norte (Cuatro Hojas).">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#c8175d">
+<link rel="canonical" href="https://lukoffmon.github.io/WebDesignLKM/el-yuca/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_MX">
+<meta property="og:title" content="El Yuca · 100 % cocina yucateca">
+<meta property="og:description" content="Cochinita, panuchos, salbutes y yuca-quiles en Aguascalientes. Carta, promo del día y cochinita por kilo.">
+<meta property="og:image" content="https://lukoffmon.github.io/WebDesignLKM/el-yuca/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="img/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="img/icon-192.png">
+<link rel="preload" as="image" href="img/fachada.webp" fetchpriority="high">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Outfit:wght@400;500;600;700;800&display=swap">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Restaurant","name":"El Yuca","alternateName":"El Yuca · cocina yucateca","servesCuisine":["Yucateca","Mexicana"],"priceRange":"$","currenciesAccepted":"MXN",
+"url":"https://lukoffmon.github.io/WebDesignLKM/el-yuca/","hasMenu":"https://lukoffmon.github.io/WebDesignLKM/el-yuca/#carta","image":"https://lukoffmon.github.io/WebDesignLKM/el-yuca/img/fachada.webp",
+"sameAs":["https://www.instagram.com/elyuca_ags/"],
+"department":[
+ {"@type":"Restaurant","name":"El Yuca Centro","telephone":"+52 449 916 5015","address":{"@type":"PostalAddress","streetAddress":"Larreategui","addressLocality":"Aguascalientes","addressRegion":"Ags.","addressCountry":"MX"}},
+ {"@type":"Restaurant","name":"El Yuca Norte","telephone":"+52 449 438 0280","address":{"@type":"PostalAddress","streetAddress":"Plaza Cuatro Hojas","addressLocality":"Aguascalientes","addressRegion":"Ags.","addressCountry":"MX"}}]}
+</script>
+<style>
+:root{
+  --mag:#c8175d;--mag2:#9e0f47;--pink:#f58cc0;--pink2:#ffe3f0;--yel:#f6c445;--yel2:#fff3cf;--ora:#e8823a;--teal:#1fb3a3;
+  --ink:#221b3f;--ink2:#5b5575;--bg:#fffaf3;--card:#ffffff;--line:#f0e4d6;
+  --r:22px;--shadow:0 1px 2px rgba(34,27,63,.06),0 14px 34px -18px rgba(34,27,63,.28);
+  --disp:"Lilita One","Arial Black",system-ui,sans-serif;--sans:"Outfit",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --safe-b:env(safe-area-inset-bottom,0px);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 var(--sans);overflow-x:hidden}
+img{max-width:100%;display:block}
+a{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--teal);outline-offset:3px;border-radius:8px}
+.wrap{width:min(1120px,100% - 36px);margin-inline:auto}
+.ico{width:1em;height:1em;flex:none}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* ---------- intro ---------- */
+#intro{position:fixed;inset:0;z-index:100;background:var(--mag);display:grid;place-items:center;color:#fff;transition:opacity .5s ease,visibility .5s}
+#intro.out{opacity:0;visibility:hidden}
+#intro .grid{display:grid;grid-template-columns:repeat(3,64px);gap:16px}
+#intro .grid span{width:64px;height:64px;display:grid;place-items:center;font-size:52px;opacity:0;transform:scale(.4) rotate(-20deg);animation:pop .5s cubic-bezier(.2,1.6,.4,1) forwards}
+#intro .grid .lg{font-size:64px;color:#fff}
+#intro .grid .lg svg{width:64px;height:64px}
+@keyframes pop{to{opacity:1;transform:none}}
+
+/* ---------- header ---------- */
+header.top{position:sticky;top:0;z-index:40;background:rgba(255,250,243,.86);backdrop-filter:saturate(1.4) blur(14px);-webkit-backdrop-filter:saturate(1.4) blur(14px);border-bottom:1px solid transparent;transition:border-color .2s}
+header.top.scrolled{border-color:var(--line)}
+.top .bar{display:flex;align-items:center;gap:14px;height:64px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--mag)}
+.brand .logo{width:40px;height:40px}
+.brand b{font:22px/1 var(--disp);letter-spacing:.3px}
+.brand small{display:block;font:600 11px/1.2 var(--sans);color:var(--ink2);letter-spacing:.4px;text-transform:uppercase}
+.top nav{margin-left:auto;display:flex;gap:4px}
+.top nav a{padding:8px 12px;border-radius:999px;text-decoration:none;font-weight:600;font-size:15px;color:var(--ink2)}
+.top nav a:hover{background:var(--pink2);color:var(--mag)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:999px;padding:13px 22px;font-weight:700;font-size:16px;text-decoration:none;transition:transform .15s,box-shadow .2s,background .2s;white-space:nowrap}
+.btn:active{transform:scale(.97)}
+.btn.pri{background:var(--mag);color:#fff;box-shadow:0 10px 24px -10px rgba(200,23,93,.7)}
+.btn.pri:hover{background:var(--mag2)}
+.btn.yel{background:var(--yel);color:var(--ink)}
+.btn.ghost{background:rgba(255,255,255,.16);color:#fff;border:2px solid rgba(255,255,255,.6)}
+.btn.line{background:#fff;color:var(--ink);border:2px solid var(--line)}
+.btn.sm{padding:9px 16px;font-size:14px}
+.top .call{margin-left:6px}
+@media (max-width:820px){.top nav{display:none}.top .call{margin-left:auto}}
+
+/* ---------- hero ---------- */
+.hero{position:relative;overflow:hidden;background:var(--mag);color:#fff}
+.hero .inner{display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center;padding:56px 0 72px;position:relative;z-index:2}
+.hero .pattern{position:absolute;inset:0;opacity:.13;color:#fff;display:grid;grid-template-columns:repeat(auto-fill,64px);gap:26px;padding:20px;pointer-events:none;mask-image:linear-gradient(90deg,#000 10%,transparent 75%);-webkit-mask-image:linear-gradient(90deg,#000 10%,transparent 75%)}
+.hero .pattern svg{width:44px;height:44px}
+.kicker{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.35);padding:6px 14px 6px 8px;border-radius:999px;font-weight:600;font-size:14px}
+.kicker i{width:22px;height:22px;border-radius:50%;background:var(--yel);display:grid;place-items:center;color:var(--mag);font-style:normal;font-size:14px}
+.hero h1{font:clamp(48px,8.6vw,104px)/.9 var(--disp);margin:18px 0 16px;letter-spacing:.5px}
+.hero h1 span{color:var(--yel);display:block}
+.hero p.lead{font-size:clamp(17px,2vw,20px);max-width:30ch;margin:0 0 26px;color:#ffe6f1}
+.hero .ctas{display:flex;flex-wrap:wrap;gap:12px}
+.hero .facts{display:flex;flex-wrap:wrap;gap:22px;margin-top:30px;font-size:14px;color:#ffd6e8}
+.hero .facts b{display:block;font:26px/1 var(--disp);color:#fff}
+.hero .photo{position:relative;justify-self:center;width:min(420px,100%)}
+.hero .photo .frame{border-radius:28px;overflow:hidden;aspect-ratio:4/5;box-shadow:0 30px 60px -20px rgba(60,0,25,.6);transform:rotate(2deg);border:8px solid #fff}
+.hero .photo .frame img{width:100%;height:100%;object-fit:cover;object-position:50% 30%}
+.hero .sticker{position:absolute;left:-26px;bottom:34px;background:var(--yel);color:var(--ink);border-radius:20px;padding:14px 16px;transform:rotate(-6deg);box-shadow:var(--shadow);font-weight:700;font-size:14px;max-width:190px;line-height:1.25}
+.hero .sticker b{display:block;font:24px/1 var(--disp);color:var(--mag)}
+.hero .stamp{position:absolute;right:-18px;top:-18px;width:104px;height:104px;border-radius:50%;background:#fff;color:var(--mag);display:grid;place-items:center;text-align:center;font:15px/1.05 var(--disp);transform:rotate(12deg);box-shadow:var(--shadow);animation:spin 18s linear infinite}
+@keyframes spin{to{transform:rotate(372deg)}}
+@media (max-width:860px){.hero .inner{grid-template-columns:1fr;padding:36px 0 56px;gap:34px}.hero .photo{width:min(340px,88%)}.hero .sticker{left:-14px}}
+
+/* greca (como la del salón) */
+.greca{height:30px;background:var(--mag) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='30' viewBox='0 0 60 30'%3E%3Cpath d='M0 26h22V6H6v14h10v-6' fill='none' stroke='%23fffaf3' stroke-width='3.4'/%3E%3Cpath d='M30 26h22V6H36v14h10v-6' fill='none' stroke='%23fffaf3' stroke-width='3.4'/%3E%3Cpath d='M22 26h8M52 26h8' stroke='%23fffaf3' stroke-width='3.4'/%3E%3C/svg%3E") repeat-x center/60px 30px}
+.greca.y{background-color:var(--yel)}
+
+/* ---------- secciones ---------- */
+section{scroll-margin-top:72px}
+.sec{padding:72px 0}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;color:var(--ora);font:800 13px/1 var(--sans);letter-spacing:1.6px;text-transform:uppercase}
+.eyebrow .ico{font-size:18px;color:var(--mag)}
+h2.t{font:clamp(34px,5vw,54px)/1 var(--disp);margin:10px 0 12px;color:var(--ink)}
+h2.t em{font-style:normal;color:var(--mag)}
+.sub{color:var(--ink2);max-width:58ch;margin:0 0 28px;font-size:17px}
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}
+.reveal.in{opacity:1;transform:none}
+
+/* hoy */
+.today{display:grid;grid-template-columns:1.3fr 1fr;gap:18px;margin-top:-46px;position:relative;z-index:5}
+.panel{background:var(--card);border-radius:var(--r);box-shadow:var(--shadow);padding:24px;border:1px solid var(--line)}
+.promo-now{display:flex;gap:20px;align-items:center;overflow:hidden;position:relative}
+.promo-now .badge{flex:none;width:96px;height:96px;border-radius:24px;display:grid;place-items:center;color:#fff;font-size:56px;background:var(--c,var(--mag))}
+.promo-now h3{margin:2px 0 4px;font:28px/1.05 var(--disp)}
+.promo-now .day{font-weight:800;font-size:13px;letter-spacing:1.4px;text-transform:uppercase;color:var(--c,var(--mag))}
+.promo-now .price{font:40px/1 var(--disp);color:var(--c,var(--mag))}
+.promo-now p{margin:4px 0 0;color:var(--ink2);font-size:14px}
+.clock{display:flex;flex-direction:column;justify-content:center;gap:6px;background:var(--yel2);border-color:#f7e3a3}
+.clock .h{display:flex;align-items:center;gap:10px;font-weight:800}
+.clock .h .dot{width:10px;height:10px;border-radius:50%;background:#2fb35a;box-shadow:0 0 0 0 rgba(47,179,90,.6);animation:pulse 1.8s infinite}
+.clock.off .h .dot{background:#b9b2a3;animation:none}
+@keyframes pulse{70%{box-shadow:0 0 0 10px rgba(47,179,90,0)}100%{box-shadow:0 0 0 0 rgba(47,179,90,0)}}
+.clock .big{font:30px/1.05 var(--disp)}
+.clock p{margin:0;color:var(--ink2);font-size:14px}
+.meter{height:10px;border-radius:99px;background:#f4dfa0;overflow:hidden;margin-top:6px}
+.meter i{display:block;height:100%;background:linear-gradient(90deg,var(--ora),var(--mag));border-radius:inherit;width:0;transition:width 1s ease}
+@media (max-width:860px){.today{grid-template-columns:1fr;margin-top:-34px}.promo-now .badge{width:76px;height:76px;font-size:44px}}
+
+/* semana */
+.week{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.wk{position:relative;border-radius:var(--r);padding:22px 20px 20px;background:var(--card);border:1px solid var(--line);box-shadow:var(--shadow);overflow:hidden;min-height:220px;display:flex;flex-direction:column}
+.wk .art{position:absolute;right:-18px;bottom:-18px;font-size:120px;color:var(--c);opacity:.14}
+.wk .d{font:26px/1 var(--disp);color:var(--c)}
+.wk h3{margin:10px 0 0;font-size:18px;line-height:1.2}
+.wk .p{font:44px/1 var(--disp);margin-top:auto;padding-top:14px}
+.wk small{color:var(--ink2);font-size:12.5px;line-height:1.35;display:block;margin-top:6px;max-width:24ch}
+.wk.is-today{border:3px solid var(--c);transform:translateY(-6px)}
+.wk.is-today::before{content:"HOY";position:absolute;top:16px;right:16px;background:var(--c);color:#fff;font:800 11px/1 var(--sans);letter-spacing:1.4px;padding:6px 9px;border-radius:99px}
+@media (max-width:900px){.week{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:480px){.week{grid-template-columns:1fr 1fr;gap:10px}.wk{min-height:190px;padding:16px}.wk .p{font-size:34px}.wk h3{font-size:15px}}
+
+/* carta */
+#carta{background:#fff;border-block:1px solid var(--line)}
+.tabs{position:sticky;top:64px;z-index:20;background:rgba(255,255,255,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);padding:12px 0;margin-bottom:10px}
+.tabs .row{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;align-items:center}
+.tabs .row::-webkit-scrollbar{display:none}
+.tab{flex:none;display:inline-flex;align-items:center;gap:8px;border:2px solid var(--line);background:#fff;border-radius:999px;padding:9px 16px;font-weight:700;font-size:15px;color:var(--ink2);transition:.15s}
+.tab .ico{font-size:18px;color:var(--mag)}
+.tab[aria-selected="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+.tab[aria-selected="true"] .ico{color:var(--yel)}
+.search{flex:1 0 200px;min-width:180px;display:flex;align-items:center;gap:8px;border:2px solid var(--line);border-radius:999px;padding:0 14px;background:var(--bg)}
+.search input{border:0;background:none;outline:none;padding:10px 0;font:inherit;width:100%;color:var(--ink)}
+.cat{padding:22px 0 8px}
+.cat h3{display:flex;align-items:center;gap:12px;font:30px/1 var(--disp);margin:8px 0 4px}
+.cat h3 .ico{font-size:34px;color:var(--mag)}
+.cat .note{color:var(--ink2);margin:0 0 14px}
+.items{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+@media (max-width:760px){.items{grid-template-columns:1fr}}
+.item{display:flex;gap:14px;align-items:flex-start;padding:18px;border-radius:18px;border:1px solid var(--line);background:var(--bg);transition:border-color .2s,transform .2s}
+.item:hover{border-color:var(--pink)}
+.item .main{flex:1;min-width:0}
+.item h4{margin:0;font-size:18px;line-height:1.2;font-weight:800}
+.item h4 small{font-weight:600;color:var(--ink2);font-size:14px}
+.item p{margin:5px 0 0;color:var(--ink2);font-size:14.5px;line-height:1.45}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.tag{font:700 11.5px/1 var(--sans);padding:5px 9px;border-radius:99px;background:var(--pink2);color:var(--mag);letter-spacing:.2px}
+.tag.t1{background:var(--mag);color:#fff}
+.tag.house{background:var(--yel2);color:#8a5a00}
+.tag.star{background:#e6f7f4;color:#0f7f73}
+.tag.promo{background:var(--c,var(--teal));color:#fff}
+.tag.off{background:#eee8de;color:#7a7265}
+.extras{margin-top:8px;font-size:13px;color:var(--ink2)}
+.extras b{color:var(--ink)}
+.item .side{text-align:right;display:flex;flex-direction:column;align-items:flex-end;gap:10px}
+.item .pr{font:26px/1 var(--disp);color:var(--ink);white-space:nowrap}
+.item .pr.na{font:600 13px/1.2 var(--sans);color:var(--ink2);max-width:9ch}
+.add{width:44px;height:44px;border-radius:50%;border:0;background:var(--mag);color:#fff;font-size:26px;line-height:1;display:grid;place-items:center;box-shadow:0 8px 18px -8px rgba(200,23,93,.8);transition:transform .15s}
+.add:hover{transform:scale(1.08)}
+.add:disabled{background:#d8d0c4;box-shadow:none;cursor:not-allowed}
+.sizes{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.size{border:2px solid var(--line);background:#fff;border-radius:14px;padding:8px 12px;font-weight:700;text-align:left;display:flex;align-items:center;gap:10px}
+.size:hover{border-color:var(--mag)}
+.size span{font:20px/1 var(--disp);color:var(--mag)}
+.size i{font-style:normal;color:var(--mag);font-size:20px}
+.empty{padding:30px;text-align:center;color:var(--ink2)}
+
+/* calculadora fiesta */
+.party{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:center;background:var(--ink);color:#fff;border-radius:32px;padding:40px;position:relative;overflow:hidden}
+.party .art{position:absolute;right:-40px;top:-40px;font-size:260px;color:#fff;opacity:.05}
+.party h2.t{color:#fff}
+.party h2.t em{color:var(--yel)}
+.party .sub{color:#cfc9e6}
+.ppl{display:flex;align-items:center;gap:14px;margin:6px 0 18px}
+.ppl button{width:52px;height:52px;border-radius:50%;border:2px solid #4b4370;background:#2e2652;color:#fff;font-size:26px}
+.ppl output{font:56px/1 var(--disp);min-width:2.2ch;text-align:center}
+.ppl label{color:#cfc9e6;font-weight:600}
+input[type=range]{width:100%;accent-color:var(--yel)}
+.result{background:#fff;color:var(--ink);border-radius:24px;padding:24px;position:relative;z-index:2}
+.result .k{font:800 12px/1 var(--sans);letter-spacing:1.4px;text-transform:uppercase;color:var(--ora)}
+.result .combo{font:34px/1.05 var(--disp);margin:8px 0 4px;color:var(--mag)}
+.result .tot{font:22px/1 var(--disp);margin:12px 0}
+.result ul{margin:0 0 14px;padding-left:18px;color:var(--ink2);font-size:14.5px}
+.result .fine{font-size:12px;color:var(--ink2);margin:10px 0 0}
+@media (max-width:820px){.party{grid-template-columns:1fr;padding:26px;border-radius:26px}}
+
+/* diccionario */
+.dict{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.dict details{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 18px;box-shadow:var(--shadow)}
+.dict summary{cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;font:22px/1.1 var(--disp);color:var(--ink)}
+.dict summary::-webkit-details-marker{display:none}
+.dict summary::after{content:"+";font:28px/1 var(--disp);color:var(--mag);transition:transform .2s}
+.dict details[open] summary::after{transform:rotate(45deg)}
+.dict p{margin:10px 0 0;color:var(--ink2)}
+@media (max-width:860px){.dict{grid-template-columns:1fr 1fr}}
+@media (max-width:520px){.dict{grid-template-columns:1fr}}
+
+/* galería */
+.gal{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:14px}
+.gal figure{margin:0;border-radius:24px;overflow:hidden;position:relative;aspect-ratio:3/4;background:var(--line)}
+.gal figure img{width:100%;height:100%;object-fit:cover;transition:transform .8s ease}
+.gal figure:hover img{transform:scale(1.04)}
+.gal figcaption{position:absolute;left:12px;right:12px;bottom:12px;background:rgba(255,255,255,.92);border-radius:14px;padding:10px 14px;font-weight:700;font-size:14px}
+.gal figcaption span{display:block;font-weight:500;color:var(--ink2);font-size:13px}
+@media (max-width:760px){.gal{grid-template-columns:1fr 1fr}.gal figure:first-child{grid-column:1/-1;aspect-ratio:4/3}}
+
+/* sucursales */
+#sucursales{background:var(--yel)}
+#sucursales .sub{color:#5a4a1c}
+.br{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.bcard{background:#fff;border-radius:28px;padding:28px;box-shadow:var(--shadow);position:relative;overflow:hidden}
+.bcard .z{font:800 12px/1 var(--sans);letter-spacing:1.6px;text-transform:uppercase;color:var(--ora)}
+.bcard h3{font:40px/1 var(--disp);margin:8px 0 4px;color:var(--mag)}
+.bcard .pl{font-size:18px;font-weight:600;margin:0}
+.bcard .tel{display:inline-block;margin:14px 0 18px;font:28px/1 var(--disp);text-decoration:none;color:var(--ink)}
+.bcard .acts{display:flex;gap:10px;flex-wrap:wrap}
+.bcard .art{position:absolute;right:-24px;bottom:-24px;font-size:150px;color:var(--mag);opacity:.07}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.chip{display:inline-flex;align-items:center;gap:10px;background:#fff;border-radius:999px;padding:10px 16px;font-weight:700;text-decoration:none;box-shadow:var(--shadow)}
+.chip svg{width:20px;height:20px}
+@media (max-width:760px){.br{grid-template-columns:1fr}}
+
+footer{background:var(--ink);color:#cfc9e6;padding:44px 0 calc(110px + var(--safe-b));font-size:14px}
+footer .row{display:flex;flex-wrap:wrap;gap:24px;justify-content:space-between;align-items:center}
+footer .brand{color:#fff}
+footer .brand small{color:#a59fc2}
+footer a{color:#fff}
+
+/* orden */
+.fab{position:fixed;left:50%;bottom:calc(16px + var(--safe-b));transform:translate(-50%,140%);z-index:50;display:flex;align-items:center;gap:12px;background:var(--ink);color:#fff;border:0;border-radius:999px;padding:10px 12px 10px 20px;box-shadow:0 18px 40px -14px rgba(34,27,63,.7);transition:transform .35s cubic-bezier(.2,1.3,.4,1);font-weight:700}
+.fab.show{transform:translate(-50%,0)}
+.fab .n{background:var(--yel);color:var(--ink);border-radius:999px;min-width:28px;height:28px;display:grid;place-items:center;font-size:14px;padding:0 8px}
+.fab .s{background:var(--mag);border-radius:999px;padding:9px 16px}
+.fab.bump{animation:bump .4s}
+@keyframes bump{40%{transform:translate(-50%,0) scale(1.08)}}
+.scrim{position:fixed;inset:0;background:rgba(34,27,63,.5);z-index:60;opacity:0;visibility:hidden;transition:.25s}
+.scrim.on{opacity:1;visibility:visible}
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:61;background:#fff;border-radius:28px 28px 0 0;max-height:88vh;display:flex;flex-direction:column;transform:translateY(105%);visibility:hidden;transition:transform .35s cubic-bezier(.2,1,.3,1),visibility .35s;width:min(640px,100%);margin-inline:auto;box-shadow:0 -20px 50px -20px rgba(0,0,0,.35)}
+.sheet.on{transform:none;visibility:visible}
+.sheet .hd{padding:18px 22px 10px;display:flex;align-items:flex-start;gap:12px}
+.sheet .hd h3{margin:0;font:28px/1.05 var(--disp);flex:1}
+.sheet .x{width:40px;height:40px;border-radius:50%;border:0;background:var(--bg);font-size:22px;flex:none}
+.sheet .bd{padding:4px 22px 10px;overflow:auto}
+.sheet .ft{padding:14px 22px calc(16px + var(--safe-b));border-top:1px solid var(--line);display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.opt{display:flex;align-items:center;gap:12px;border:2px solid var(--line);border-radius:16px;padding:12px 14px;margin:8px 0;cursor:pointer;font-weight:600}
+.opt:has(input:checked){border-color:var(--mag);background:var(--pink2)}
+.opt input{accent-color:var(--mag);width:20px;height:20px}
+.opt .pp{margin-left:auto;font-weight:800}
+.fl{font:800 12px/1 var(--sans);letter-spacing:1.3px;text-transform:uppercase;color:var(--ora);margin:16px 0 4px}
+.qty{display:inline-flex;align-items:center;border:2px solid var(--line);border-radius:999px}
+.qty button{width:42px;height:42px;border:0;background:none;font-size:22px}
+.qty span{min-width:28px;text-align:center;font-weight:800}
+textarea{width:100%;border:2px solid var(--line);border-radius:14px;padding:10px 12px;font:inherit;resize:vertical;min-height:60px}
+.line{display:flex;gap:12px;align-items:center;padding:14px 0;border-bottom:1px dashed var(--line)}
+.line .nm{flex:1;min-width:0}
+.line .nm b{display:block}
+.line .nm small{color:var(--ink2)}
+.line .lp{font-weight:800;white-space:nowrap}
+.line .qty button{width:34px;height:34px}
+.hint{background:var(--yel2);border-radius:14px;padding:12px 14px;margin:12px 0;font-size:14px}
+.hint b{color:var(--mag)}
+.totrow{display:flex;justify-content:space-between;align-items:baseline;font:28px/1 var(--disp);padding:16px 0 6px}
+.seg{display:flex;background:var(--bg);border-radius:999px;padding:4px;gap:4px;margin:6px 0 4px}
+.seg button{flex:1;border:0;background:none;border-radius:999px;padding:10px;font-weight:700;color:var(--ink2)}
+.seg button[aria-pressed="true"]{background:#fff;color:var(--mag);box-shadow:var(--shadow)}
+.waiter{display:none;position:fixed;inset:0;z-index:80;background:var(--mag);color:#fff;padding:28px 22px calc(28px + var(--safe-b));overflow:auto}
+.waiter.on{display:block}
+.waiter h3{font:40px/1 var(--disp);margin:0 0 6px}
+.waiter .l{display:flex;justify-content:space-between;gap:12px;font-size:22px;font-weight:700;padding:12px 0;border-bottom:1px solid rgba(255,255,255,.25)}
+.waiter .l small{display:block;font-size:15px;font-weight:500;opacity:.85}
+.waiter .tt{font:44px/1 var(--disp);margin:18px 0 22px;color:var(--yel)}
+.toast{position:fixed;top:78px;left:50%;transform:translate(-50%,-30px);opacity:0;z-index:70;background:var(--ink);color:#fff;border-radius:18px;padding:14px 18px;box-shadow:0 18px 40px -14px rgba(34,27,63,.7);width:min(520px,calc(100% - 28px));display:flex;gap:12px;align-items:center;transition:.4s cubic-bezier(.2,1.3,.4,1);pointer-events:none}
+.toast.on{opacity:1;transform:translate(-50%,0);pointer-events:auto}
+.toast .em{font-size:30px;color:var(--yel);flex:none}
+.toast b{display:block;font:20px/1.1 var(--disp)}
+.toast p{margin:2px 0 0;color:#cfc9e6;font-size:14px}
+.toast button{margin-left:auto;background:none;border:0;color:#fff;font-size:20px;flex:none}
+</style>
+</head>
+<body>
+<div id="intro" aria-hidden="true"><div class="grid" id="introGrid"></div></div>
+
+<header class="top" id="top">
+  <div class="wrap bar">
+    <a class="brand" href="#inicio" id="brand"><span id="logoTop"></span><span><b>El Yuca</b><small>cocina yucateca</small></span></a>
+    <nav aria-label="Secciones">
+      <a href="#promos">Promos</a><a href="#carta">Carta</a><a href="#kilo">Por kilo</a><a href="#sucursales">Sucursales</a>
+    </nav>
+    <a class="btn pri sm call" href="#sucursales">Llamar</a>
+  </div>
+</header>
+
+<main id="inicio">
+  <section class="hero">
+    <div class="pattern" id="heroPattern" aria-hidden="true"></div>
+    <div class="wrap inner">
+      <div>
+        <span class="kicker"><i>★</i> 100 % Yuca · Aguascalientes</span>
+        <h1>Sabor de Yucatán <span>en pleno Ags.</span></h1>
+        <p class="lead">Cochinita, panuchos, salbutes y los yuca-quiles que no vas a encontrar en otro lado. Hechos aquí, con receta de allá.</p>
+        <div class="ctas">
+          <a class="btn yel" href="#carta">Ver la carta</a>
+          <a class="btn ghost" href="#promos" id="ctaPromo">Promo de hoy</a>
+        </div>
+        <div class="facts">
+          <div><b>2</b>sucursales</div>
+          <div><b>9</b>platillos</div>
+          <div><b>por kilo</b>para la fiesta</div>
+        </div>
+      </div>
+      <div class="photo">
+        <div class="frame"><img src="img/fachada.webp" alt="Fachada de El Yuca, cocina yucateca, con su letrero rosa" width="1200" height="1600" fetchpriority="high"></div>
+        <div class="stamp" aria-hidden="true">Receta<br>de allá</div>
+        <div class="sticker"><b>Yuca-quiles</b>chilaquiles con costra de queso y cochinita · hasta la 1:00 pm</div>
+      </div>
+    </div>
+  </section>
+  <div class="greca" aria-hidden="true"></div>
+
+  <section id="promos" class="sec" style="padding-top:0">
+    <div class="wrap">
+      <div class="today">
+        <div class="panel promo-now reveal" id="promoNow"></div>
+        <div class="panel clock reveal" id="clock"></div>
+      </div>
+      <div style="margin-top:64px">
+        <span class="eyebrow"><span id="eyePromo"></span>Toda la semana</span>
+        <h2 class="t">Cada día tiene <em>su antojo</em></h2>
+        <p class="sub">Las promos cambian solitas según el día. Martes a viernes, en cualquiera de las dos sucursales.</p>
+        <div class="week" id="week"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="carta" class="sec">
+    <div class="wrap">
+      <span class="eyebrow"><span id="eyeCarta"></span>La carta</span>
+      <h2 class="t">Todo lo que sale <em>de la cocina</em></h2>
+      <p class="sub">Toca <b>+</b> para armar tu orden. Al final se la enseñas al mesero o la dictas por teléfono, con el total ya hecho.</p>
+    </div>
+    <div class="tabs"><div class="wrap row" role="tablist" id="tabs" aria-label="Categorías">
+      <label class="search"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><span class="sr">Buscar en la carta</span><input id="q" type="search" placeholder="Buscar: cochinita, torta…" autocomplete="off"></label>
+    </div></div>
+    <div class="wrap" id="menu"></div>
+  </section>
+
+  <section id="kilo" class="sec">
+    <div class="wrap">
+      <div class="party reveal">
+        <span class="art" id="partyArt" aria-hidden="true"></span>
+        <div>
+          <span class="eyebrow" style="color:var(--yel)">Para la reunión</span>
+          <h2 class="t">¿Cuánta cochinita <em>pido?</em></h2>
+          <p class="sub">Dinos cuántos son y te armamos la combinación de kilos. Ya incluye frijoles, tortillas, cebolla y salsa de habanero.</p>
+          <div class="ppl">
+            <button type="button" id="pMinus" aria-label="Menos personas">−</button>
+            <output id="pOut" aria-live="polite">10</output>
+            <button type="button" id="pPlus" aria-label="Más personas">+</button>
+            <label for="pRange">personas</label>
+          </div>
+          <input type="range" id="pRange" min="2" max="60" value="10" aria-label="Número de personas">
+          <div class="seg" role="group" aria-label="Qué tanto comen">
+            <button type="button" data-g="125" aria-pressed="false">De antojo</button>
+            <button type="button" data-g="170" aria-pressed="true">Normal</button>
+            <button type="button" data-g="230" aria-pressed="false">Tragones</button>
+          </div>
+        </div>
+        <div class="result" id="partyRes"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="diccionario" class="sec" style="padding-top:10px">
+    <div class="wrap">
+      <span class="eyebrow"><span id="eyeDict"></span>Diccionario yucateco</span>
+      <h2 class="t">¿Panucho o <em>salbut?</em></h2>
+      <p class="sub">Si es tu primera vez, aquí va el acordeón. Spoiler: los dos llevan cochinita.</p>
+      <div class="dict" id="dict"></div>
+    </div>
+  </section>
+
+  <section id="lugar" class="sec" style="padding-top:10px">
+    <div class="wrap">
+      <span class="eyebrow"><span id="eyeGal"></span>El lugar</span>
+      <h2 class="t">Rosa, amarillo y <em>olor a cochinita</em></h2>
+      <p class="sub">Un rincón de la península: los cuadros con los íconos de la casa, la greca y la cocina a la vista.</p>
+      <div class="gal">
+        <figure class="reveal"><img src="img/salon.webp" alt="Salón de El Yuca con cuadros rosas de íconos, greca y sillas de colores" loading="lazy" width="1200" height="1600"><figcaption>El salón<span>Mesas, banca corrida y los cuadros de la casa</span></figcaption></figure>
+        <figure class="reveal"><img src="img/barra.webp" alt="Barra y cocina abierta de El Yuca" loading="lazy" width="1200" height="1600"><figcaption>La barra<span>Cocina a la vista</span></figcaption></figure>
+        <figure class="reveal"><img src="img/fachada.webp" alt="Entrada de El Yuca con su letrero" loading="lazy" width="1200" height="1600"><figcaption>La entrada<span>Busca el letrero rosa</span></figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <div class="greca y" aria-hidden="true"></div>
+  <section id="sucursales" class="sec">
+    <div class="wrap">
+      <span class="eyebrow" style="color:var(--mag2)">Sucursales</span>
+      <h2 class="t">Dos Yucas <em>en Ags.</em></h2>
+      <p class="sub">Llama para pedir por kilo o para llevar. También nos encuentras en Uber Eats.</p>
+      <div class="br" id="branches"></div>
+      <div class="chips" id="social"></div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap row">
+    <a class="brand" href="#inicio"><span id="logoFoot"></span><span><b>El Yuca</b><small>cocina yucateca · Aguascalientes</small></span></a>
+    <div>Espacio 100 % libre de humo de tabaco.<br>Precios en pesos mexicanos. Promos sujetas a las condiciones de cada día.</div>
+    <div>Sitio por <a href="https://lukoffmon.github.io/LKMLPR/">LKM’r</a></div>
+  </div>
+</footer>
+
+<button class="fab" id="fab" type="button" aria-label="Ver mi orden"><span class="n" id="fabN">0</span>Mi orden<span class="s" id="fabT">$0</span></button>
+<div class="scrim" id="scrim"></div>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="shT"><div class="hd"><h3 id="shT"></h3><button class="x" type="button" data-close aria-label="Cerrar">×</button></div><div class="bd" id="shB"></div><div class="ft" id="shF"></div></div>
+<div class="waiter" id="waiter" role="dialog" aria-modal="true" aria-label="Orden para el mesero"></div>
+<div class="toast" id="toast" role="status"></div>
+
+<script src="art.js"></script>
+<script src="data.js"></script>
+<script>
+(function () {
+  "use strict";
+  var A = window.YUCA_ART, D = window.YUCA;
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var esc = function (s) { return String(s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); };
+  var money = function (n) { return "$" + n.toLocaleString("es-MX"); };
+  var reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var params = new URLSearchParams(location.search);
+  /* códigos cortos de los QR impresos (entrega/src/qr.py) */
+  var TAG = { mc: ["mesa", "centro"], mn: ["mesa", "norte"], mo: ["mostrador"], ll: ["llevar"], st: ["sticker"], ig: ["ig"] }[params.get("t")];
+  if (TAG) { params.set("q", TAG[0]); if (TAG[1]) params.set("s", TAG[1]); }
+
+  /* ---------- hora de Aguascalientes (CDMX) ---------- */
+  function nowMx() {
+    var p = new Intl.DateTimeFormat("en-US", { timeZone: "America/Mexico_City", weekday: "short", hour: "numeric", minute: "numeric", hour12: false }).formatToParts(new Date());
+    var o = {}; p.forEach(function (x) { o[x.type] = x.value; });
+    var wd = { Sun: 0, Mon: 1, Tue: 2, Wed: 3, Thu: 4, Fri: 5, Sat: 6 }[o.weekday];
+    if (params.get("dia")) wd = +params.get("dia") % 7; // para revisar cada promo: ?dia=2
+    var h = +o.hour % 24, mi = +o.minute;
+    if (params.get("hora")) { h = +params.get("hora"); mi = 0; } // vista previa: ?hora=11
+    return { wd: wd, h: h, m: mi };
+  }
+  var T = nowMx();
+  var DAYS = ["domingo", "lunes", "martes", "miércoles", "jueves", "viernes", "sábado"];
+
+  /* ---------- arte ---------- */
+  $("#logoTop").innerHTML = A.logo("logo");
+  $("#logoFoot").innerHTML = A.logo("logo");
+  [["#eyePromo", "habanero"], ["#eyeCarta", "cochino"], ["#eyeDict", "piramide"], ["#eyeGal", "naranja"]].forEach(function (x) { $(x[0]).innerHTML = A.svg(x[1]); });
+  $("#partyArt").innerHTML = A.svg("cochino");
+  var hp = ""; for (var i = 0; i < 84; i++) hp += A.svg(A.order[i % A.order.length]);
+  $("#heroPattern").innerHTML = hp;
+
+  /* intro: una vez por visita */
+  var intro = $("#intro");
+  if (reduced || sessionStorage.getItem("yuca-intro")) { intro.remove(); }
+  else {
+    var g = $("#introGrid"), cells = ["piramide", "habanero", "naranja", "ajo", "LOGO", "cochino", "jitomate", "ojo", "piramide"];
+    cells.forEach(function (c, k) {
+      var s = document.createElement("span");
+      s.style.animationDelay = (k * 70) + "ms";
+      if (c === "LOGO") { s.className = "lg"; s.innerHTML = A.logo("logo"); } else s.innerHTML = A.svg(c);
+      g.appendChild(s);
+    });
+    sessionStorage.setItem("yuca-intro", "1");
+    setTimeout(function () { intro.classList.add("out"); setTimeout(function () { intro.remove(); }, 600); }, 1250);
+  }
+
+  /* ---------- índice de platillos ---------- */
+  var ITEMS = {};
+  D.cats.forEach(function (c) { c.items.forEach(function (it) { it.cat = c.id; ITEMS[it.id] = it; }); });
+  var promoToday = D.promos[T.wd] || null;
+  var before1 = T.h < 13;
+
+  /* ---------- promo de hoy + reloj de la 1 pm ---------- */
+  function nextPromo() {
+    for (var k = 1; k <= 7; k++) { var d = (T.wd + k) % 7; if (D.promos[d]) return { d: d, p: D.promos[d], k: k }; }
+  }
+  function renderToday() {
+    var el = $("#promoNow"), p = promoToday;
+    if (p) {
+      var late = p.until1 && !before1;
+      el.style.setProperty("--c", p.color);
+      el.innerHTML = '<div class="badge">' + A.svg(p.art) + '</div><div><div class="day">Hoy es ' + esc(p.day.toLowerCase()) + (late ? " · ya pasó la 1:00 pm" : "") + '</div><h3>' + esc(p.title) + '</h3><div class="price">' + esc(p.price) + '</div><p>' + esc(p.rule) + '</p></div>';
+    } else {
+      var n = nextPromo();
+      el.style.setProperty("--c", n.p.color);
+      el.innerHTML = '<div class="badge">' + A.svg(n.p.art) + '</div><div><div class="day">' + (n.k === 1 ? "Mañana" : "El " + esc(n.p.day.toLowerCase())) + ' hay promo</div><h3>' + esc(n.p.title) + '</h3><div class="price">' + esc(n.p.price) + '</div><p>Hoy ' + esc(DAYS[T.wd]) + ' disfruta la carta completa. ' + esc(n.p.rule) + '</p></div>';
+    }
+    var c = $("#clock"), mins = (13 * 60) - (T.h * 60 + T.m);
+    if (mins > 0) {
+      var hh = Math.floor(mins / 60), mm = mins % 60;
+      var pct = Math.max(4, Math.min(100, 100 - (mins / (6 * 60)) * 100));
+      c.classList.remove("off");
+      c.innerHTML = '<div class="h"><span class="dot"></span>Yuca-quiles y La Bomba</div><div class="big">Quedan ' + (hh ? hh + " h " : "") + mm + ' min</div><p>Se sirven hasta la 1:00 pm. ' + (T.wd === 4 ? "¡Y hoy jueves a $90!" : "El jueves bajan a $90.") + '</p><div class="meter"><i style="width:' + pct + '%"></i></div>';
+    } else {
+      c.classList.add("off");
+      c.innerHTML = '<div class="h"><span class="dot"></span>Yuca-quiles y La Bomba</div><div class="big">Vuelven mañana</div><p>Se sirven hasta la 1:00 pm. Mientras, la Yuca-Keka y la torta de cochinita te esperan.</p>';
+    }
+  }
+  function renderWeek() {
+    var h = "";
+    [2, 3, 4, 5].forEach(function (d) {
+      var p = D.promos[d];
+      h += '<article class="wk reveal' + (d === T.wd ? " is-today" : "") + '" style="--c:' + p.color + '"><span class="art" aria-hidden="true">' + A.svg(p.art) + '</span><div class="d">' + esc(p.day) + '</div><h3>' + esc(p.title) + '</h3><div class="p">' + esc(p.price) + '</div><small>' + esc(p.rule) + '</small></article>';
+    });
+    $("#week").innerHTML = h;
+  }
+
+  /* ---------- carta ---------- */
+  var tabsEl = $("#tabs"), menuEl = $("#menu");
+  D.cats.slice().reverse().forEach(function (c) {
+    var b = document.createElement("button");
+    b.className = "tab"; b.type = "button"; b.setAttribute("role", "tab"); b.dataset.cat = c.id;
+    b.setAttribute("aria-selected", "false");
+    b.innerHTML = A.svg(c.icon) + esc(c.name);
+    b.addEventListener("click", function () { var s = document.getElementById("cat-" + c.id); if (s) s.scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "start" }); });
+    tabsEl.insertBefore(b, tabsEl.firstChild);
+  });
+  function promoTag(it) {
+    if (!promoToday || promoToday.items.indexOf(it.id) < 0) return "";
+    if (promoToday.until1 && !before1) return "";
+    return '<span class="tag promo" style="--c:' + promoToday.color + '">Hoy: ' + esc(promoToday.price) + '</span>';
+  }
+  function itemHTML(it) {
+    var tags = "";
+    if (it.until1) tags += '<span class="tag t1">Hasta la 1:00 pm</span>';
+    if (it.house) tags += '<span class="tag house">Creación de la casa</span>';
+    if (it.star) tags += '<span class="tag star">Favorito</span>';
+    if (it.season) tags += '<span class="tag house">De temporada</span>';
+    if (it.pick && /pican/.test(it.pick.options.join())) tags += '<span class="tag">Verdes pican</span>';
+    tags += promoTag(it);
+    var closed = it.until1 && !before1;
+    if (closed) tags += '<span class="tag off">Mañana antes de la 1</span>';
+    var ex = it.extras ? '<div class="extras">' + it.extras.map(function (e) { return esc(e.name) + " <b>+" + money(e.price) + "</b>"; }).join(" · ") + '</div>' : "";
+    var side, sizes = "";
+    if (it.sizes) {
+      side = "";
+      sizes = '<div class="sizes">' + it.sizes.map(function (s) { return '<button type="button" class="size" data-add="' + it.id + '" data-size="' + s.id + '" aria-label="Agregar ' + esc(it.name) + ' ' + esc(s.name) + '">' + esc(s.name) + ' <span>' + money(s.price) + '</span><i>+</i></button>'; }).join("") + '</div>';
+    } else if (it.price == null) {
+      side = '<div class="side"><div class="pr na">Precio en sucursal</div></div>';
+    } else {
+      side = '<div class="side"><div class="pr">' + money(it.price) + '</div><button type="button" class="add" data-add="' + it.id + '" aria-label="Agregar ' + esc(it.name) + '"' + (closed ? " disabled" : "") + '>+</button></div>';
+    }
+    return '<article class="item" data-text="' + esc(norm(it.name + " " + (it.sub || "") + " " + it.desc)) + '"><div class="main"><h4>' + esc(it.name) + (it.sub ? ' <small>(' + esc(it.sub) + ')</small>' : "") + '</h4>' + (it.desc ? '<p>' + esc(it.desc) + '</p>' : "") + ex + (tags ? '<div class="tags">' + tags + '</div>' : "") + sizes + '</div>' + side + '</article>';
+  }
+  function norm(s) { return s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, ""); }
+  function renderMenu() {
+    var h = "";
+    D.cats.forEach(function (c) {
+      h += '<div class="cat" id="cat-' + c.id + '" data-cat="' + c.id + '"><h3>' + A.svg(c.icon) + esc(c.name) + '</h3>' + (c.note ? '<p class="note">' + esc(c.note) + '</p>' : "") + '<div class="items">' + c.items.map(itemHTML).join("") + '</div></div>';
+    });
+    h += '<div class="empty" id="empty" hidden>No encontramos eso en la carta. Prueba con “cochinita”.</div>';
+    menuEl.innerHTML = h;
+  }
+  $("#q").addEventListener("input", function () {
+    var q = norm(this.value.trim()), any = false;
+    menuEl.querySelectorAll(".cat").forEach(function (c) {
+      var vis = 0;
+      c.querySelectorAll(".item").forEach(function (it) { var ok = !q || it.dataset.text.indexOf(q) > -1; it.hidden = !ok; if (ok) vis++; });
+      c.hidden = !vis; if (vis) any = true;
+    });
+    $("#empty").hidden = any;
+  });
+  var spy = new IntersectionObserver(function (es) {
+    es.forEach(function (e) {
+      if (!e.isIntersecting) return;
+      tabsEl.querySelectorAll(".tab").forEach(function (t) {
+        var on = t.dataset.cat === e.target.dataset.cat;
+        t.setAttribute("aria-selected", on ? "true" : "false");
+        if (on && t.scrollIntoView && innerWidth < 760) t.parentNode.scrollTo({ left: t.offsetLeft - 20, behavior: "smooth" });
+      });
+    });
+  }, { rootMargin: "-140px 0px -60% 0px" });
+
+  /* ---------- orden ---------- */
+  var KEY = "yuca-orden-v1";
+  var order = [];
+  try { order = JSON.parse(localStorage.getItem(KEY)) || []; } catch (e) { order = []; }
+  order = order.filter(function (l) { return ITEMS[l.id]; });
+  var branch = params.get("s") || localStorage.getItem("yuca-suc") || "";
+  if (params.get("s")) localStorage.setItem("yuca-suc", params.get("s"));
+  function save() { localStorage.setItem(KEY, JSON.stringify(order)); updateFab(); }
+  function unit(l) {
+    var it = ITEMS[l.id], p = it.price || 0;
+    if (it.sizes) p = it.sizes.filter(function (s) { return s.id === l.size; })[0].price;
+    (l.extras || []).forEach(function (eid) { var e = it.extras.filter(function (x) { return x.id === eid; })[0]; if (e) p += e.price; });
+    return p;
+  }
+  function label(l) {
+    var it = ITEMS[l.id], bits = [];
+    if (l.size) bits.push(it.sizes.filter(function (s) { return s.id === l.size; })[0].name);
+    if (l.pick) bits.push(l.pick);
+    (l.extras || []).forEach(function (eid) { bits.push(it.extras.filter(function (x) { return x.id === eid; })[0].name.replace(/^Agrega /, "con ")); });
+    if (l.note) bits.push("“" + l.note + "”");
+    return { name: it.name, detail: bits.join(" · ") };
+  }
+  function total() { return order.reduce(function (s, l) { return s + unit(l) * l.q; }, 0); }
+  function count() { return order.reduce(function (s, l) { return s + l.q; }, 0); }
+  function updateFab(bump) {
+    var n = count(), f = $("#fab");
+    $("#fabN").textContent = n; $("#fabT").textContent = money(total());
+    f.classList.toggle("show", n > 0);
+    if (bump) { f.classList.remove("bump"); void f.offsetWidth; f.classList.add("bump"); }
+  }
+  function push(l) {
+    var same = order.filter(function (o) { return o.id === l.id && o.size === l.size && o.pick === l.pick && (o.extras || []).join() === (l.extras || []).join() && (o.note || "") === (l.note || ""); })[0];
+    if (same) same.q += l.q; else order.push(l);
+    save(); updateFab(true);
+  }
+
+  var sheet = $("#sheet"), scrim = $("#scrim"), lastFocus = null;
+  function openSheet(title, body, foot) {
+    lastFocus = document.activeElement;
+    $("#shT").textContent = title; $("#shB").innerHTML = body; $("#shF").innerHTML = foot;
+    sheet.classList.add("on"); scrim.classList.add("on");
+    setTimeout(function () { var f = sheet.querySelector("input,button:not(.x)"); if (f) f.focus(); }, 60);
+  }
+  function closeSheet() { sheet.classList.remove("on"); scrim.classList.remove("on"); if (lastFocus) lastFocus.focus(); }
+  scrim.addEventListener("click", closeSheet);
+  sheet.addEventListener("click", function (e) { if (e.target.closest("[data-close]")) closeSheet(); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") { if ($("#waiter").classList.contains("on")) closeWaiter(); else closeSheet(); } });
+
+  function customize(it, size) {
+    if (!it.pick && !it.extras && !size) { push({ id: it.id, q: 1 }); toast("piramide", it.name + " a tu orden", "Lleva " + count() + " en total. Toca “Mi orden” para verla."); return; }
+    if (size && !it.pick && !it.extras) { push({ id: it.id, q: 1, size: size }); toast("cochino", it.name + " " + it.sizes.filter(function (s) { return s.id === size; })[0].name, "Agregado a tu orden."); return; }
+    var b = '<p style="margin:0;color:var(--ink2)">' + esc(it.desc) + '</p>';
+    if (it.pick) b += '<div class="fl">' + esc(it.pick.label) + '</div>' + it.pick.options.map(function (o, k) { return '<label class="opt"><input type="radio" name="pk" value="' + esc(o) + '"' + (k ? "" : " checked") + '>' + esc(o) + '</label>'; }).join("");
+    if (it.extras) b += '<div class="fl">Agrégale</div>' + it.extras.map(function (e) { return '<label class="opt"><input type="checkbox" name="ex" value="' + e.id + '">' + esc(e.name) + '<span class="pp">+' + money(e.price) + '</span></label>'; }).join("");
+    b += '<div class="fl">Nota para la cocina</div><textarea id="nt" maxlength="80" placeholder="Ej. sin cebolla, salsa aparte"></textarea>';
+    var f = '<div class="qty"><button type="button" id="qm" aria-label="Menos">−</button><span id="qv">1</span><button type="button" id="qp" aria-label="Más">+</button></div><button type="button" class="btn pri" id="go" style="flex:1">Agregar · <span id="gp"></span></button>';
+    openSheet(it.name, b, f);
+    var q = 1;
+    function calc() {
+      var p = it.price;
+      sheet.querySelectorAll("input[name=ex]:checked").forEach(function (x) { p += it.extras.filter(function (e) { return e.id === x.value; })[0].price; });
+      $("#qv").textContent = q; $("#gp").textContent = money(p * q);
+    }
+    sheet.addEventListener("change", calc);
+    $("#qm").onclick = function () { q = Math.max(1, q - 1); calc(); };
+    $("#qp").onclick = function () { q = Math.min(30, q + 1); calc(); };
+    $("#go").onclick = function () {
+      var pk = sheet.querySelector("input[name=pk]:checked");
+      var ex = Array.prototype.map.call(sheet.querySelectorAll("input[name=ex]:checked"), function (x) { return x.value; });
+      push({ id: it.id, q: q, pick: pk ? pk.value : undefined, extras: ex.length ? ex : undefined, note: $("#nt").value.trim() || undefined });
+      closeSheet(); toast("habanero", it.name + " a tu orden", "Lleva " + count() + " en total.");
+    };
+    calc();
+  }
+  menuEl.addEventListener("click", function (e) {
+    var b = e.target.closest("[data-add]"); if (!b || b.disabled) return;
+    customize(ITEMS[b.dataset.add], b.dataset.size);
+  });
+
+  function promoHints() {
+    var p = promoToday, out = "";
+    if (!p) return "";
+    var has = order.some(function (l) { return p.items.indexOf(l.id) > -1; });
+    if (!has) return "";
+    if (p.until1 && !before1) return "";
+    var extra = T.wd === 4 ? " Los yuca-quiles quedan en $90 cada uno." : T.wd === 3 ? " Por cada 3 Yuca-Kekas pagas 2." : T.wd === 2 ? " 3 panuchos o salbutes por $99." : " 2 Corona o Victoria por $50.";
+    out = '<div class="hint"><b>Hoy ' + esc(p.day.toLowerCase()) + ':</b> ' + esc(p.title) + '.' + extra + ' Tu mesero aplica la promo. <small>' + esc(p.rule) + '</small></div>';
+    return out;
+  }
+  function openOrder() {
+    if (!order.length) return;
+    var b = order.map(function (l, k) {
+      var lb = label(l);
+      return '<div class="line"><div class="nm"><b>' + esc(lb.name) + '</b>' + (lb.detail ? '<small>' + esc(lb.detail) + '</small>' : "") + '</div><div class="qty"><button type="button" data-q="' + k + '" data-d="-1" aria-label="Quitar uno">−</button><span>' + l.q + '</span><button type="button" data-q="' + k + '" data-d="1" aria-label="Agregar uno">+</button></div><div class="lp">' + money(unit(l) * l.q) + '</div></div>';
+    }).join("");
+    b += promoHints();
+    b += '<div class="totrow"><span>Total</span><span>' + money(total()) + '</span></div><p style="margin:0 0 10px;color:var(--ink2);font-size:13px">Total estimado con precios de la carta. Las promos del día se descuentan en caja.</p>';
+    b += '<div class="fl">¿A qué sucursal?</div><div class="seg" id="sucSeg">' + D.branches.map(function (br) { return '<button type="button" data-b="' + br.id + '" aria-pressed="' + (branch === br.id) + '">' + esc(br.name) + ' · ' + esc(br.place) + '</button>'; }).join("") + '</div>';
+    var f = '<button type="button" class="btn line sm" id="clr">Vaciar</button><button type="button" class="btn line sm" id="cpy">Copiar</button><button type="button" class="btn yel sm" id="wtr">Enseñar al mesero</button><a class="btn pri sm" id="tel" href="#sucursales" style="flex:1">Llamar para pedir</a>';
+    openSheet("Mi orden · " + count() + (count() === 1 ? " cosa" : " cosas"), b, f);
+    function setTel() {
+      var br = D.branches.filter(function (x) { return x.id === branch; })[0];
+      var t = $("#tel");
+      if (br) { t.href = "tel:+52" + br.phone; t.textContent = "Llamar a " + br.name; } else { t.href = "#sucursales"; t.textContent = "Elige sucursal"; }
+    }
+    setTel();
+    $("#sucSeg").onclick = function (e) {
+      var x = e.target.closest("[data-b]"); if (!x) return;
+      branch = x.dataset.b; localStorage.setItem("yuca-suc", branch);
+      this.querySelectorAll("button").forEach(function (y) { y.setAttribute("aria-pressed", y === x); });
+      setTel();
+    };
+    $("#tel").onclick = function (e) { if (!branch) { e.preventDefault(); toast("ojo", "Elige tu sucursal", "Centro (Larreategui) o Norte (Cuatro Hojas)."); } else copyText(true); };
+    $("#shB").onclick = function (e) {
+      var x = e.target.closest("[data-q]"); if (!x) return;
+      var l = order[+x.dataset.q]; l.q += +x.dataset.d;
+      if (l.q <= 0) order.splice(+x.dataset.q, 1);
+      save(); if (order.length) openOrder(); else closeSheet();
+    };
+    $("#clr").onclick = function () { order = []; save(); closeSheet(); };
+    $("#cpy").onclick = function () { copyText(false); };
+    $("#wtr").onclick = openWaiter;
+  }
+  function orderText() {
+    var br = D.branches.filter(function (x) { return x.id === branch; })[0];
+    var t = "Pedido El Yuca" + (br ? " · " + br.name + " (" + br.place + ")" : "") + "\n";
+    order.forEach(function (l) { var lb = label(l); t += "• " + l.q + " × " + lb.name + (lb.detail ? " (" + lb.detail + ")" : "") + " — " + money(unit(l) * l.q) + "\n"; });
+    return t + "Total estimado: " + money(total());
+  }
+  function copyText(silent) {
+    var t = orderText();
+    if (navigator.clipboard) navigator.clipboard.writeText(t).then(function () { if (!silent) toast("naranja", "Orden copiada", "Pégala en un mensaje o léela por teléfono."); }, function () {});
+  }
+  $("#fab").addEventListener("click", openOrder);
+
+  var waiter = $("#waiter");
+  function openWaiter() {
+    closeSheet();
+    var br = D.branches.filter(function (x) { return x.id === branch; })[0];
+    waiter.innerHTML = '<div class="wrap" style="max-width:640px"><p style="margin:0 0 6px;font-weight:700;opacity:.9">' + A.logo("logo").replace('class="logo"', 'class="logo" style="width:46px;height:46px;vertical-align:middle;margin-right:8px"') + (br ? 'Sucursal ' + esc(br.name) : "El Yuca") + '</p><h3>Mi orden</h3>' +
+      order.map(function (l) { var lb = label(l); return '<div class="l"><div>' + l.q + ' × ' + esc(lb.name) + (lb.detail ? '<small>' + esc(lb.detail) + '</small>' : "") + '</div><div>' + money(unit(l) * l.q) + '</div></div>'; }).join("") +
+      '<div class="tt">Total ' + money(total()) + '</div>' + (promoHints() ? '<p style="font-size:17px">' + esc(promoToday.day) + ': ' + esc(promoToday.title) + ' · ' + esc(promoToday.price) + '</p>' : "") +
+      '<button type="button" class="btn yel" id="wClose">Listo, volver</button></div>';
+    waiter.classList.add("on"); document.body.style.overflow = "hidden";
+    $("#wClose").focus();
+    $("#wClose").onclick = closeWaiter;
+  }
+  function closeWaiter() { waiter.classList.remove("on"); document.body.style.overflow = ""; }
+
+  /* ---------- toast ---------- */
+  var tt;
+  function toast(icon, title, text, ms) {
+    var el = $("#toast");
+    el.innerHTML = '<span class="em">' + A.svg(icon) + '</span><div><b>' + esc(title) + '</b><p>' + esc(text) + '</p></div><button type="button" aria-label="Cerrar">×</button>';
+    el.classList.add("on");
+    el.querySelector("button").onclick = function () { el.classList.remove("on"); };
+    clearTimeout(tt); tt = setTimeout(function () { el.classList.remove("on"); }, ms || 2600);
+  }
+
+  /* ---------- calculadora de fiesta ---------- */
+  var ppl = 10, gpp = 170;
+  var KG = [{ n: "1 kg", g: 1000, p: 490 }, { n: "½ kg", g: 500, p: 245 }, { n: "¼ kg", g: 250, p: 140 }];
+  function party() {
+    var need = Math.ceil((ppl * gpp) / 250) * 250; // en cuartos de kilo
+    // kilos enteros, luego ½ y ¼ (¾ kg = ½ + ¼ = $385, más barato que 1 kg)
+    var rest = need, pick = [];
+    var ones = Math.floor(rest / 1000); rest -= ones * 1000;
+    var half = Math.floor(rest / 500); rest -= half * 500;
+    var qtr = Math.round(rest / 250);
+    if (ones) pick.push({ q: ones, k: KG[0] });
+    if (half) pick.push({ q: half, k: KG[1] });
+    if (qtr) pick.push({ q: qtr, k: KG[2] });
+    var tot = pick.reduce(function (s, x) { return s + x.q * x.k.p; }, 0);
+    var tacos = Math.round(need / 40);
+    $("#pOut").textContent = ppl; $("#pRange").value = ppl;
+    $("#partyRes").innerHTML = '<div class="k">Para ' + ppl + ' personas</div><div class="combo">' + pick.map(function (x) { return x.q + " × " + x.k.n; }).join(" + ") + '</div><div style="color:var(--ink2)">' + (need / 1000).toLocaleString("es-MX") + ' kg de cochinita · rinde unos ' + tacos + ' tacos</div><div class="tot">' + money(tot) + '</div><ul><li>Frijoles, tortillas y cebolla (con o sin chile) incluidos</li><li>Salsa de habanero aparte</li><li>¿Más frijoles? 1 kg a $89</li></ul><button type="button" class="btn pri" id="pAdd" style="width:100%">Agregar a mi orden</button><p class="fine">Cálculo aproximado de ' + gpp + ' g por persona. Pídelo con tiempo a tu sucursal.</p>';
+    $("#pAdd").onclick = function () {
+      var ids = { 1000: "1", 500: "12", 250: "14" };
+      pick.forEach(function (x) { push({ id: "cochinita-kg", q: x.q, size: ids[x.k.g] }); });
+      toast("cochino", "Cochinita para " + ppl, "Agregada a tu orden: " + pick.map(function (x) { return x.q + " × " + x.k.n; }).join(" + "));
+    };
+  }
+  $("#pMinus").onclick = function () { ppl = Math.max(2, ppl - 1); party(); };
+  $("#pPlus").onclick = function () { ppl = Math.min(60, ppl + 1); party(); };
+  $("#pRange").oninput = function () { ppl = +this.value; party(); };
+  document.querySelectorAll(".seg [data-g]").forEach(function (b) {
+    b.onclick = function () { gpp = +b.dataset.g; document.querySelectorAll(".seg [data-g]").forEach(function (y) { y.setAttribute("aria-pressed", y === b); }); party(); };
+  });
+
+  /* ---------- diccionario, sucursales, redes ---------- */
+  $("#dict").innerHTML = D.glossary.map(function (g, k) { return '<details class="reveal"' + (k ? "" : " open") + '><summary>' + esc(g[0]) + '</summary><p>' + esc(g[1]) + '</p></details>'; }).join("");
+  $("#branches").innerHTML = D.branches.map(function (b, k) {
+    return '<article class="bcard reveal"><span class="art" aria-hidden="true">' + A.svg(k ? "naranja" : "piramide") + '</span><div class="z">Sucursal ' + esc(b.name) + '</div><h3>' + esc(b.place) + '</h3><p class="pl">' + (k ? "Zona norte · Plaza Cuatro Hojas" : "Centro de Aguascalientes · calle Larreategui") + '</p><a class="tel" href="tel:+52' + b.phone + '">' + esc(b.phoneTxt) + '</a><div class="acts"><a class="btn pri sm" href="tel:+52' + b.phone + '">Llamar</a><a class="btn line sm" href="' + b.maps + '" target="_blank" rel="noopener">Cómo llegar</a></div></article>';
+  }).join("");
+  var IG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>';
+  var FB = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M14 8h3V4h-3c-2.8 0-5 2.2-5 5v2H7v4h2v7h4v-7h3l1-4h-4V9c0-.6.4-1 1-1z"/></svg>';
+  var UE = '<svg viewBox="0 0 24 24" fill="currentColor"><rect x="2" y="2" width="20" height="20" rx="6" fill="#06c167"/><path fill="#fff" d="M7 7h1.6v5.2c0 1.2.7 1.9 1.7 1.9s1.7-.7 1.7-1.9V7h1.6v9.8H12v-.9c-.5.7-1.2 1.1-2.1 1.1-1.8 0-2.9-1.3-2.9-3.3z"/></svg>';
+  $("#social").innerHTML = '<a class="chip" href="' + D.social.instagram + '" target="_blank" rel="noopener">' + IG + D.social.igHandle + '</a><a class="chip" href="' + D.social.facebook + '" target="_blank" rel="noopener">' + FB + 'El Yuca</a><a class="chip" href="' + D.social.ubereats + '" target="_blank" rel="noopener">' + UE + 'Pide en Uber Eats</a>';
+
+  /* ---------- bienvenida según el QR ---------- */
+  var QR = {
+    mesa: ["piramide", "¡Bienvenido a El Yuca!", "Arma tu orden con + y enséñasela a tu mesero. El total sale solito.", "#carta"],
+    mostrador: ["habanero", "La promo de hoy", "Mira qué toca hoy y qué viene en la semana.", "#promos"],
+    llevar: ["cochino", "¿Se te antojó otra vez?", "Pide cochinita por kilo o llama a tu sucursal.", "#kilo"],
+    sticker: ["ojo", "Encontraste un Yuca", "Esta es nuestra carta completa. Te esperamos.", "#carta"],
+    ig: ["naranja", "¡Hola desde Instagram!", "Aquí está la carta y la promo de cada día.", "#promos"]
+  };
+  var qv = QR[params.get("q")];
+  function welcome() { if (qv) { toast(qv[0], qv[1], qv[2], 5200); var t = document.querySelector(qv[3]); if (t && !location.hash) setTimeout(function () { t.scrollIntoView({ behavior: reduced ? "auto" : "smooth" }); }, 900); } }
+
+  /* ---------- arranque ---------- */
+  renderToday(); renderWeek(); renderMenu(); party(); updateFab();
+  menuEl.querySelectorAll(".cat").forEach(function (c) { spy.observe(c); });
+  if (promoToday && !(promoToday.until1 && !before1)) $("#ctaPromo").textContent = "Hoy: " + promoToday.title.split(" (")[0];
+  var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }); }, { rootMargin: "0px 0px -8% 0px" });
+  document.querySelectorAll(".reveal").forEach(function (el) { io.observe(el); });
+  var top = $("#top");
+  addEventListener("scroll", function () { top.classList.toggle("scrolled", scrollY > 8); }, { passive: true });
+  setTimeout(welcome, intro.isConnected ? 1500 : 300);
+  setInterval(function () { T = nowMx(); before1 = T.h < 13; renderToday(); }, 60000);
+  if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("sw.js").catch(function () {});
+})();
+</script>
+</body>
+</html>
