@@ -1,0 +1,18 @@
+<!doctype html><html lang="es-MX"><head><meta charset="utf-8"><title>El Yuca · historia de Instagram</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Outfit:wght@600;700;800&display=swap">
+<style>
+*{box-sizing:border-box}body{margin:0}
+.s{width:1080px;height:1920px;background:#c8175d;color:#fff;position:relative;overflow:hidden;font-family:Outfit,sans-serif;display:flex;flex-direction:column;align-items:center;text-align:center;padding:170px 90px 0}
+.pattern{position:absolute;inset:0;display:grid;grid-template-columns:repeat(6,1fr);gap:60px;padding:50px;opacity:.13;color:#fff}.pattern svg{width:100%;height:auto}
+.s>*{position:relative;z-index:2}.s>.pattern{position:absolute;z-index:0}
+.lg{width:200px;height:200px;color:#fff}
+.k{font:800 34px Outfit;letter-spacing:6px;text-transform:uppercase;color:#f6c445;margin-top:60px}
+h1{font:150px/.9 "Lilita One";margin:24px 0 30px}h1 span{color:#f6c445;display:block}
+p{font:600 44px/1.3 Outfit;color:#ffe3f0;margin:0 0 70px}
+.qr{width:520px;height:520px;background:#fff;border-radius:50px;padding:26px;box-shadow:0 30px 80px rgba(60,0,25,.45)}.qr img{width:100%;height:100%}
+.ft{position:absolute!important;left:0;right:0;bottom:0;background:#f6c445;color:#221b3f;padding:46px;font:800 40px Outfit}.ft b{font:52px "Lilita One";color:#c8175d}
+</style></head><body><div class="s" id="s"></div>
+<script src="../../art.js"></script><script>
+var A=YUCA_ART,h="";for(var i=0;i<48;i++)h+=A.svg(A.order[i%7]);
+document.getElementById("s").innerHTML='<div class="pattern">'+h+'</div><div class="lg">'+A.logo("lg")+'</div><div class="k">Nuevo · ya en línea</div><h1>Nuestra carta,<span>en tu celular.</span></h1><p>La promo de hoy, la carta completa<br>y la cochinita por kilo.</p><div class="qr"><img src="../qr/ig.svg"></div><div class="ft">Link en la bio · <b>@elyuca_ags</b></div>';
+</script></body></html>
