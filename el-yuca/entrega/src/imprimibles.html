@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<title>El Yuca · imprimibles QR</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Outfit:wght@400;600;700;800&display=swap">
+<style>
+@page{size:8.5in 11in;margin:0}
+:root{--mag:#c8175d;--mag2:#9e0f47;--pink:#f58cc0;--pink2:#ffe3f0;--yel:#f6c445;--ora:#e8823a;--ink:#221b3f;--bg:#fffaf3;--disp:"Lilita One","Arial Black",sans-serif;--sans:"Outfit",Arial,sans-serif}
+*{box-sizing:border-box;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{margin:0;font-family:var(--sans);color:var(--ink);background:#ddd}
+.page{width:8.5in;height:11in;background:#fff;position:relative;overflow:hidden;page-break-after:always;margin:0 auto 20px}
+@media print{body{background:none}.page{margin:0}}
+.ico{width:1em;height:1em}
+.qr img{width:100%;height:100%;display:block}
+.cut{position:absolute;font:600 8pt var(--sans);color:#999;letter-spacing:.5px}
+.pattern{position:absolute;inset:0;display:grid;gap:.18in;padding:.16in;color:#fff;opacity:.16;pointer-events:none}
+.pattern svg{width:100%;height:auto;aspect-ratio:1}
+.greca{height:.32in;background:var(--mag) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='30' viewBox='0 0 60 30'%3E%3Cpath d='M0 26h22V6H6v14h10v-6' fill='none' stroke='%23fff' stroke-width='3.4'/%3E%3Cpath d='M30 26h22V6H36v14h10v-6' fill='none' stroke='%23fff' stroke-width='3.4'/%3E%3Cpath d='M22 26h8M52 26h8' stroke='%23fff' stroke-width='3.4'/%3E%3C/svg%3E") repeat-x center/.64in .32in}
+.greca.y{background-color:var(--yel)}
+
+/* 1 · tarjetas de mesa 4 × 6 in */
+.p1{display:flex;gap:.25in;justify-content:center;align-items:center;padding-top:.6in;flex-wrap:wrap}
+.tent{width:4in;height:6in;border-radius:.18in;background:var(--mag);color:#fff;position:relative;overflow:hidden;display:flex;flex-direction:column;outline:1px dashed #bbb;outline-offset:.06in}
+.tent .pattern{grid-template-columns:repeat(5,1fr)}
+.tent .in{position:relative;z-index:2;padding:.3in .3in 0;flex:1;display:flex;flex-direction:column;align-items:center;text-align:center}
+.tent .lg{width:.78in;height:.78in;color:#fff}
+.tent .k{font:800 8.5pt var(--sans);letter-spacing:2px;text-transform:uppercase;color:var(--yel);margin-top:.12in}
+.tent h2{font:32pt/.92 var(--disp);margin:.06in 0 .08in}
+.tent h2 span{color:var(--yel)}
+.tent .qr{width:2.05in;height:2.05in;background:#fff;border-radius:.16in;padding:.08in;box-shadow:0 .06in .16in rgba(60,0,25,.35)}
+.tent .how{font:600 9.5pt/1.3 var(--sans);margin:.12in 0 0;color:#ffe3f0}
+.tent .foot{position:relative;z-index:2;background:var(--yel);color:var(--ink);padding:.12in .2in;display:flex;justify-content:space-between;align-items:center;font:700 9pt var(--sans)}
+.tent .foot b{font:14pt var(--disp);color:var(--mag)}
+.p1 .note{width:100%;text-align:center;font:600 9pt var(--sans);color:#888;margin-top:.15in}
+
+/* 2 · póster de mostrador */
+.p2{background:var(--bg);display:flex;flex-direction:column}
+.p2 .top{background:var(--mag);color:#fff;padding:.55in .6in .45in;position:relative;overflow:hidden}
+.p2 .top .pattern{grid-template-columns:repeat(11,1fr);align-content:start}
+.p2 .top .row{position:relative;z-index:2;display:flex;align-items:center;gap:.25in}
+.p2 .top .lg{width:1in;height:1in;color:#fff;flex:none}
+.p2 h1{font:50pt/.9 var(--disp);margin:0}
+.p2 h1 span{color:var(--yel)}
+.p2 .top p{position:relative;z-index:2;font:600 14pt/1.35 var(--sans);margin:.18in 0 0;color:#ffe3f0;max-width:5.6in}
+.p2 .wk{display:grid;grid-template-columns:1fr 1fr;gap:.18in;padding:.35in .6in .2in}
+.p2 .d{border-radius:.16in;background:#fff;border:2px solid #f0e4d6;padding:.16in .2in;position:relative;overflow:hidden;min-height:1.45in}
+.p2 .d .n{font:22pt/1 var(--disp)}
+.p2 .d .t{font:700 12pt/1.2 var(--sans);margin-top:.05in}
+.p2 .d .p{font:34pt/1 var(--disp);margin-top:.08in}
+.p2 .d small{display:block;font:600 8pt var(--sans);color:#6a6480;margin-top:.04in}
+.p2 .d .art{position:absolute;right:-.15in;bottom:-.15in;font-size:1.4in;opacity:.13}
+.p2 .bottom{margin-top:auto;display:flex;gap:.35in;align-items:center;padding:.25in .6in .45in}
+.p2 .qr{width:2.5in;height:2.5in;flex:none;background:#fff;border-radius:.2in;padding:.1in;border:3px solid var(--mag)}
+.p2 .cta{font:30pt/1 var(--disp);color:var(--mag)}
+.p2 .cta2{font:600 13pt/1.35 var(--sans);margin:.1in 0 .16in}
+.p2 .tel{font:700 11pt var(--sans)}
+.p2 .tel b{font:15pt var(--disp);color:var(--ink)}
+
+/* 3 · stickers 2.25 in */
+.p3{padding:.55in .5in}
+.p3 h3,.p4 h3{font:16pt var(--disp);margin:0 0 .08in;color:var(--mag)}
+.p3 .hint,.p4 .hint{font:600 9pt var(--sans);color:#888;margin:0 0 .22in}
+.stk{display:grid;grid-template-columns:repeat(3,2.3in);gap:.22in .25in;justify-content:center}
+.st{width:2.3in;height:2.3in;border-radius:50%;background:var(--mag);display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;position:relative;outline:1px dashed #bbb;outline-offset:.05in}
+.st:nth-child(3n+2){background:var(--yel);color:var(--ink)}
+.st:nth-child(3n){background:var(--ink)}
+.st .qr{width:1.22in;height:1.22in;background:#fff;border-radius:.1in;padding:.04in}
+.st b{font:14pt/1 var(--disp);margin-top:.07in}
+.st small{font:700 7pt var(--sans);letter-spacing:1.6px;text-transform:uppercase;margin-bottom:.06in}
+
+/* 4 · tarjetas para la bolsa 3.5 × 2 in */
+.p4{padding:.55in .6in}
+.bag{display:grid;grid-template-columns:repeat(2,3.5in);gap:.2in .3in;justify-content:center}
+.bc{width:3.5in;height:2in;border-radius:.12in;background:#fff;border:2px solid var(--mag);display:flex;overflow:hidden;outline:1px dashed #bbb;outline-offset:.05in}
+.bc .l{flex:1;padding:.13in .15in;display:flex;flex-direction:column}
+.bc .l .k{font:800 6.5pt var(--sans);letter-spacing:1.4px;text-transform:uppercase;color:var(--ora)}
+.bc .l h4{font:15pt/1 var(--disp);margin:.03in 0 .04in;color:var(--mag)}
+.bc .l p{font:600 7.5pt/1.3 var(--sans);margin:0;color:#4a4560}
+.bc .l .ph{margin-top:auto;font:700 7.5pt/1.45 var(--sans)}
+.bc .r{width:1.35in;background:var(--mag);display:grid;place-items:center}
+.bc .r .qr{width:1.12in;height:1.12in;background:#fff;border-radius:.08in;padding:.03in}
+</style>
+</head>
+<body>
+<script src="../../art.js"></script>
+<script>
+var A = window.YUCA_ART;
+function pat(n){var h="";for(var i=0;i<n;i++)h+=A.svg(A.order[i%A.order.length]);return '<div class="pattern" aria-hidden="true">'+h+'</div>';}
+function qr(name){return '<div class="qr"><img src="../qr/'+name+'.svg" alt="QR"></div>';}
+var PH='Centro · Larreategui <b>449 916 50 15</b><br>Norte · Cuatro Hojas <b>449 438 02 80</b>';
+var out="";
+/* 1 */
+function tent(name,suc,place){
+  return '<div class="tent">'+pat(40)+'<div class="in"><div class="lg">'+A.logo("lg")+'</div><div class="k">Sucursal '+suc+' · '+place+'</div><h2>La carta, <span>aquí.</span></h2>'+qr(name)+'<p class="how">Abre la cámara y apunta.<br>Arma tu orden y enséñasela al mesero.</p></div><div class="foot"><span>Promo de hoy en el QR</span><b>@elyuca_ags</b></div></div>';
+}
+out+='<section class="page p1">'+tent("mesa-centro","Centro","Larreategui")+tent("mesa-norte","Norte","Cuatro Hojas")+'<div class="note">Tarjetas de mesa 4 × 6 in · cada una abre el sitio con su sucursal ya elegida · recorta por la línea punteada</div></section>';
+/* 2 */
+var P=[["Martes","3 panuchos / salbutes","$99","Consumiendo en restaurante","#2fb35a","cochino"],["Miércoles","Yuca-Kekas","3x2","Consumiendo en restaurante","#e09a1c","piramide"],["Jueves","Yuca-quiles (hasta la 1 pm)","$90","Restaurante, para llevar y domicilio","#159fb0","habanero"],["Viernes","2 cervezas Corona / Victoria","$50","Consumiendo en restaurante","#e0337f","naranja"]];
+out+='<section class="page p2"><div class="top">'+pat(60)+'<div class="row"><div class="lg">'+A.logo("lg")+'</div><h1>Cada día,<br><span>su antojo.</span></h1></div><p>Las promos de la semana en El Yuca. Escanea y mira la de hoy, la carta completa y la cochinita por kilo.</p></div><div class="greca y"></div><div class="wk">'+
+ P.map(function(p){return '<div class="d" style="color:'+p[4]+'"><span class="art">'+A.svg(p[5])+'</span><div class="n">'+p[0]+'</div><div class="t" style="color:#221b3f">'+p[1]+'</div><div class="p">'+p[2]+'</div><small>'+p[3]+'</small></div>';}).join("")+
+ '</div><div class="bottom">'+qr("mostrador")+'<div><div class="cta">Escanea la promo de hoy</div><p class="cta2">Abre la cámara de tu celular y apunta al código. No hay que descargar nada.</p><div class="tel">'+PH+'</div></div></div></section>';
+/* 3 */
+var S=[["sticker","Encuentra","la carta"],["sticker","100 % Yuca","escanea"],["sticker","¿Hambre?","la carta"]];
+var st="";for(var i=0;i<9;i++){var s=S[i%3];st+='<div class="st"><small>'+s[2]+'</small>'+qr(s[0])+'<b>'+s[1]+'</b></div>';}
+out+='<section class="page p3"><h3>Stickers · 2.3 in</h3><p class="hint">Para la puerta, la caja, las bolsas y los vasos. Imprime en vinil o papel adhesivo y corta en círculo.</p><div class="stk">'+st+'</div></section>';
+/* 4 */
+var bc="";for(var j=0;j<8;j++){bc+='<div class="bc"><div class="l"><div class="k">¿Se te antojó otra vez?</div><h4>Pide tu cochinita</h4><p>Por kilo para la fiesta, con frijoles, tortillas, cebolla y habanero. Escanea y calcula cuánto pedir.</p><div class="ph">'+PH.replace(/<b>/g,'<b style="color:#c8175d">')+'</div></div><div class="r">'+qr("llevar")+'</div></div>';}
+out+='<section class="page p4"><h3>Tarjetas para la bolsa · 3.5 × 2 in</h3><p class="hint">Van dentro de cada pedido para llevar o de Uber Eats. Tamaño de tarjeta de presentación.</p><div class="bag">'+bc+'</div></section>';
+document.body.insertAdjacentHTML("beforeend",out);
+</script>
+</body>
+</html>
