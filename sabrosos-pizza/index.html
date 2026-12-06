@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Sabrosos Pizza · Menú, arma tu pizza y pide por WhatsApp · Aguascalientes</title>
+<meta name="description" content="Sabrosos Pizza en Aguascalientes: 16 especialidades, 5 tamaños de 20 a 45 cm, paquetes, rollos y antojos. Arma tu pizza mitad y mitad y manda tu pedido por WhatsApp al 449 960 2200.">
+<meta name="theme-color" content="#c8102e">
+<link rel="canonical" href="https://lukoffmon.github.io/WebDesignLKM/sabrosos-pizza/">
+<meta property="og:type" content="website"><meta property="og:locale" content="es_MX">
+<meta property="og:title" content="Sabrosos Pizza · Arma tu pizza y pide por WhatsApp">
+<meta property="og:description" content="16 especialidades, mitad y mitad, paquetes y antojos. Tu pedido llega listo por WhatsApp.">
+<meta property="og:image" content="https://lukoffmon.github.io/WebDesignLKM/sabrosos-pizza/img/og.jpg"><meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="img/icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="img/icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Sabrosos">
+<link rel="preload" href="fonts/rye-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/dm-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<script type="application/ld+json" id="ld"></script>
+<style>
+@font-face{font-family:"Rye";src:url(fonts/rye-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}@font-face{font-family:"Graduate";src:url(fonts/graduate-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}@font-face{font-family:"Bebas Neue";src:url(fonts/bebas-neue-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}@font-face{font-family:"DM Sans";src:url(fonts/dm-sans-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}@font-face{font-family:"DM Sans";src:url(fonts/dm-sans-latin-500-normal.woff2) format("woff2");font-weight:500;font-display:swap}@font-face{font-family:"DM Sans";src:url(fonts/dm-sans-latin-700-normal.woff2) format("woff2");font-weight:700;font-display:swap}@font-face{font-family:"DM Sans";src:url(fonts/dm-sans-latin-900-normal.woff2) format("woff2");font-weight:900;font-display:swap}
+/* VOICE: fiesta de barrio, cálida y directa, como el mostrador de acero con sus letreros tricolor.
+   IDEA: el menú de pared de Sabrosos convertido en mostrador digital: se arma, se ve y se manda por WhatsApp.
+   PICTURE: la pizza ilustrada en vivo, que crece con el tamaño y se llena con cada ingrediente.
+   COLOUR and TYPE: rojo salsa dominante, verde albahaca de apoyo, amarillo queso como acento; Rye (el letrero), Graduate, Bebas Neue para precios, DM Sans.
+   LAYOUT: héroe rojo a todo lo ancho, secciones en bandas, carrito fijo abajo en teléfono. */
+:root{color-scheme:light dark;--red:#c8102e;--red2:#8e0b20;--green:#0e6b3a;--green2:#0a4a29;--cheese:#ffc531;--bg:light-dark(#fff8ee,#170c0d);--card:light-dark(#ffffff,#241517);--ink:light-dark(#1c0f0a,#fbefe6);--mute:light-dark(#6d5a50,#c9b3a8);--line:light-dark(#f0dfca,#3a2427);--chip:light-dark(#fbeedd,#311d20)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}[hidden]{display:none!important}html{scroll-behavior:smooth;scroll-padding-top:112px;-webkit-text-size-adjust:100%}
+:root{--tab:calc(68px + env(safe-area-inset-bottom,0px))}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "DM Sans",system-ui,sans-serif;overflow-x:clip;padding-bottom:var(--tab)}body.lock{overflow:hidden}
+@media(min-width:861px){:root{--tab:0px}}
+.btn,.chip,.add,.x{touch-action:manipulation;transition:transform .12s ease,background-color .2s}.btn:active,.chip:active,.add:active{transform:scale(.96)}
+.band{padding:clamp(36px,5vw,72px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+h2{font:400 clamp(32px,5vw,48px)/1.05 Rye,serif;margin:0 0 6px;text-wrap:balance}h3{margin:0;font-size:19px;line-height:1.2}
+.lede{color:var(--mute);margin:0 0 28px;max-width:62ch}.price{font:400 30px/1 "Bebas Neue",sans-serif;letter-spacing:.5px;white-space:nowrap}
+button,select,input,textarea{font:inherit;color:inherit}button{cursor:pointer}
+.btn{min-height:46px;padding:10px 20px;border-radius:999px;border:0;background:var(--red);color:#fff;font-weight:700;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none}
+.btn.g{background:var(--green)}.btn.y{background:var(--cheese);color:#2a1606}.btn.o{background:transparent;border:2px solid currentColor;color:inherit}
+.btn:focus-visible,button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--cheese);outline-offset:2px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chip{min-height:44px;padding:8px 14px;border-radius:12px;border:2px solid var(--line);background:var(--card);font-weight:600;font-size:15px}
+.chip[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff}
+.save{display:inline-block;background:var(--green);color:#fff;font-weight:700;font-size:13px;padding:3px 10px;border-radius:999px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.top{position:sticky;top:0;z-index:30;background:var(--red);color:#fff;box-shadow:0 2px 0 var(--red2)}
+.top .wrap{display:flex;align-items:center;gap:12px;padding:8px max(4vw,14px)}
+.mark{font:400 26px/1 Rye,serif;color:#fff;text-decoration:none;text-shadow:2px 2px 0 var(--red2)}.mark small{font:400 13px Graduate,serif;color:var(--cheese);margin-left:6px;text-shadow:none}
+.top .sp{flex:1}.cartbtn{background:#fff;color:var(--red);min-height:44px;border-radius:999px;border:0;padding:6px 16px;font-weight:800;display:flex;gap:8px;align-items:center}
+@media(max-width:420px){.cartbtn .tp{display:none}}.cartbtn b{background:var(--red);color:#fff;border-radius:999px;padding:1px 8px;font-size:14px}
+.nav{background:var(--green);overflow-x:auto;scrollbar-width:none}.nav .wrap{display:flex;gap:4px;padding:6px max(4vw,14px);width:max-content;min-width:100%}
+.nav a{flex:none;color:#fff;text-decoration:none;font-weight:600;font-size:15px;padding:10px 12px;border-radius:10px;white-space:nowrap}.nav a:hover{background:var(--green2)}.nav a.on{background:#fff;color:var(--green)}
+.top .call{color:#fff;text-decoration:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--red2)}.top .call svg{width:22px;height:22px}
+@media(max-width:860px){.cartbtn{display:none}}
+</style>
+<header class="top"><div class="wrap"><a class="mark" href="#inicio">Sabrosos<small>PIZZA</small></a><span class="sp"></span><a class="call" href="tel:+524499602200" aria-label="Llamar a Sabrosos Pizza"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg></a><button class="cartbtn" id="openCart" aria-label="Ver pedido"><span class="tp">Tu pedido</span> <b id="cartCount">0</b><span id="cartTot">$0</span></button></div>
+<nav class="nav" aria-label="Secciones"><div class="wrap"><a href="#paquetes">Paquetes</a><a href="#arma">Arma tu pizza</a><a href="#especialidades">Especialidades</a><a href="#rollos">Rollos</a><a href="#antojos">Antojos</a><a href="#cuanta">¿Cuánta pizza?</a><a href="#ruleta">Ruleta</a><a href="#ubicacion">Ubicación</a></div></nav></header>
+
+<style>
+.hero{background:var(--red);color:#fff;position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0 auto 0 0;width:22px;background:linear-gradient(var(--green) 0 33%,#fff 33% 66%,var(--green) 66%)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:24px;align-items:center}
+.logo{font:400 clamp(58px,10vw,124px)/.9 Rye,serif;color:#fff;-webkit-text-stroke:3px var(--red2);paint-order:stroke fill;text-shadow:5px 5px 0 var(--red2),6px 6px 0 #000a;margin:0}
+.logo span{display:block;font:400 clamp(34px,5.4vw,66px)/1 Graduate,serif;color:var(--green);-webkit-text-stroke:0;text-shadow:3px 3px 0 #fff,-2px -2px 0 #fff,2px -2px 0 #fff,-2px 2px 0 #fff,5px 5px 0 var(--red2);margin-top:10px;letter-spacing:4px}
+.hero p{font-size:18px;max-width:44ch;margin:18px 0 22px;color:#ffe9e4}
+.hero .acts{display:flex;flex-wrap:wrap;gap:10px}.hero .btn{background:#fff;color:var(--red)}.hero .btn.y{background:var(--cheese);color:#2a1606}
+.facts{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:22px;font-size:14px;font-weight:600;color:#ffd9d2}.facts span::before{content:"●";color:var(--cheese);margin-right:6px}
+.heroart{position:relative;aspect-ratio:1;max-width:540px;width:100%;justify-self:center}
+.heroart svg{width:100%;height:auto;animation:spin 90s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
+.plate{position:absolute;right:-2%;bottom:4%;width:40%;aspect-ratio:1;display:grid;place-items:center;text-align:center;color:var(--red);transform:rotate(-8deg)}
+.plate svg{position:absolute;inset:0;animation:none}.plate div{position:relative;line-height:1}.plate b{font:400 clamp(40px,6vw,64px)/1 "Bebas Neue";display:block}.plate small{font:700 12px/1.2 "DM Sans";color:#3b1d12;display:block;max-width:12ch;margin:auto}
+.repeat{margin-top:14px;display:none}
+.quick{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:18px;max-width:440px}.quick a{display:grid;justify-items:center;gap:4px;padding:10px 4px;border-radius:16px;background:#ffffff1f;color:#fff;text-decoration:none;font-weight:700;font-size:13px;border:1px solid #ffffff33}.quick svg{width:24px;height:24px}
+.hi{display:none;background:var(--cheese);color:#2a1606;border-radius:14px;padding:10px 14px;font-weight:700;margin:0 0 14px;max-width:44ch}.hi.on{display:block}
+@media(max-width:760px){.hero{padding-top:22px;padding-bottom:28px}.hero p{font-size:16.5px;margin:12px 0 16px}.hero .acts .btn{flex:1}.facts{font-size:13px;margin-top:16px}}
+@media(max-width:760px){.hero .wrap{grid-template-columns:1fr}.heroart{max-width:360px;order:2}.hero::before{width:10px}}
+</style>
+<section class="band hero" id="inicio"><div class="wrap">
+<div><div class="hi" id="hi" role="status"></div><h1 class="logo">Sabrosos<span>PIZZA</span></h1>
+<p>Arma tu pedido aquí y mándalo por WhatsApp. Llega a la pizzería listo, con el total ya calculado.</p>
+<div class="acts"><a class="btn y" href="#arma">Arma tu pizza</a><a class="btn" href="#paquetes">Ver paquetes</a></div>
+<button class="btn o repeat" id="repeat">Repetir mi último pedido</button>
+<div class="quick"><a href="https://wa.me/524499602200?text=Hola%20Sabrosos%20Pizza" id="qWa"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.3-.8a11 11 0 0 1-4.3-3.9c-.3-.5-1-1.5-1-2.8s.7-2 1-2.3c.3-.3.6-.4.8-.4h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg>WhatsApp</a><a href="tel:+524499602200"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg>Llamar</a><a href="https://www.google.com/maps/dir/?api=1&amp;destination=21.966572,-102.342079"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>Cómo llegar</a></div>
+<div class="facts"><span>Envío a domicilio</span><span>Recoge en mostrador</span><span>5 tamaños, de 20 a 45 cm</span></div></div>
+<div class="heroart" id="heroArt"><div class="plate" aria-label="Promoción: pizza chica de pepperoni en 100 pesos, solo en mostrador"><svg viewBox="0 0 200 200" id="plateSvg"></svg><div><small>Chica pepperoni 30 cm</small><b>$100</b><small>solo en mostrador</small></div></div></div>
+</div></section>
+
+<style>
+.pk{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:18px}
+.pkc{background:var(--card);border-radius:22px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 1px 0 var(--line),0 12px 30px -18px #8e0b2055}
+.pkart{background:var(--red);height:190px;position:relative}.pkart i{position:absolute;display:block}.pkart svg{width:100%;height:100%}
+.pkart .num{position:absolute;left:14px;top:12px;font:400 22px/1 Rye;color:#fff;text-shadow:2px 2px 0 var(--red2)}
+.pkb{padding:16px 18px 18px;display:flex;flex-direction:column;gap:10px;flex:1}.pkb ul{margin:0;padding-left:18px;color:var(--mute);font-size:15px}
+.pkb .row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:auto;flex-wrap:wrap}
+select{min-height:44px;border-radius:12px;border:2px solid var(--line);background:var(--card);padding:6px 10px;font-size:16px}
+</style>
+<section class="band" id="paquetes"><div class="wrap">
+<h2>Paquetes</h2><p class="lede">Para la familia o la reunión. El ahorro está calculado contra los precios del menú por separado.</p>
+<div class="pk" id="pkList"></div></div></section>
+
+<style>
+#arma{background:var(--green);color:#fff}#arma .lede{color:#cfe9d8}
+.bld{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(20px,4vw,48px);align-items:start}
+.stage{position:sticky;top:130px;background:var(--green2);border-radius:28px;padding:18px;display:grid;place-items:center;min-height:420px}
+.stage .pz{width:100%;max-width:460px;aspect-ratio:1;display:grid;place-items:center}.stage .pz.pop svg{animation:pop .35s cubic-bezier(.3,1.6,.5,1)}@keyframes pop{from{transform:scale(.9) rotate(-6deg)}}.stage .pz svg{transition:width .35s ease,height .35s ease}
+.ruler{display:flex;justify-content:space-between;width:100%;max-width:460px;font:400 22px "Bebas Neue";color:var(--cheese);gap:8px}
+.panel{background:var(--card);color:var(--ink);border-radius:24px;padding:clamp(16px,3vw,26px);display:grid;gap:20px}
+.step h3{font-size:16px;margin-bottom:10px;display:flex;gap:8px;align-items:center}.step h3 em{font-style:normal;background:var(--red);color:#fff;border-radius:999px;width:26px;height:26px;display:grid;place-items:center;font-size:14px}
+.sz .chip{display:grid;line-height:1.15;text-align:center;padding:8px 10px;min-width:84px}.sz .chip small{font-weight:500;opacity:.8}
+.parts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:14px}.part{border:2px dashed var(--line);border-radius:16px;padding:12px}
+.part h4{margin:0 0 8px;font-size:15px}.part .chips .chip{min-height:40px;padding:6px 10px;font-size:14px}
+.sum{border-top:2px solid var(--line);padding-top:14px;display:grid;gap:4px;font-size:15px}.sum .tot{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:6px}
+.rule{font-size:13px;color:var(--mute)}
+@media(max-width:860px){.bld{grid-template-columns:1fr;gap:14px}.stage{position:sticky;top:58px;z-index:5;min-height:0;padding:10px;border-radius:0 0 24px 24px;margin:0 calc(-1*max(5vw,16px));box-shadow:0 10px 20px -14px #000a}.stage .pz{max-width:min(42vw,200px)}@media(max-height:700px){.stage .pz{max-width:150px}}.ruler{max-width:none;padding:0 6px;font-size:20px}
+.sum{position:sticky;bottom:calc(var(--tab) + 8px);background:var(--card);margin:0 -10px -10px;padding:12px 12px;border-radius:18px;box-shadow:0 -6px 24px -12px #0006;border-top:0}#bRule{display:none}}
+</style>
+<section class="band" id="arma"><div class="wrap">
+<h2>Arma tu pizza</h2><p class="lede">Escoge tamaño, entera o mitad y mitad, y ponle lo que quieras. La pizza de la izquierda cambia mientras eliges.</p>
+<div class="bld">
+<div class="stage"><div class="ruler"><span id="szLabel">Grande</span><span id="cmLabel">35 cm</span></div><div class="pz" id="bPizza"></div></div>
+<div class="panel">
+<div class="step"><h3><em>1</em>Tamaño</h3><div class="chips sz" id="bSize"></div></div>
+<div class="step"><h3><em>2</em>¿Entera o mitad y mitad?</h3><div class="chips" id="bMode"><button class="chip" data-m="W" aria-pressed="true">Entera</button><button class="chip" data-m="H" aria-pressed="false">Mitad y mitad</button></div></div>
+<div class="step"><h3><em>3</em>Sabor e ingredientes</h3><div class="parts" id="bParts"></div></div>
+<div class="step"><h3><em>4</em>Extras</h3><div class="chips" id="bExtras"></div></div>
+<div class="sum"><div id="bDesc"></div><div class="rule" id="bRule"></div><div class="tot"><span class="price" id="bPrice">$160</span><span style="display:flex;gap:8px;align-items:center"><select id="bQty" aria-label="Cantidad"></select><button class="btn" id="bAdd">Agregar al pedido</button></span></div></div>
+</div></div></div></section>
+
+<style>
+.sp-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:16px}
+.spc{background:var(--card);border-radius:20px;padding:14px;display:grid;grid-template-columns:96px minmax(0,1fr);gap:12px;align-items:center;box-shadow:0 1px 0 var(--line)}
+.spc .mini svg{width:96px;height:96px}.spc p{margin:2px 0 8px;font-size:14px;color:var(--mute);line-height:1.35}
+.spc .acts{display:flex;gap:6px;flex-wrap:wrap}.spc select{min-height:40px;font-size:15px;padding:4px 6px}.spc .btn{min-height:40px;padding:6px 14px;font-size:15px}
+.spc .lnk{background:none;border:0;color:var(--red);font-weight:700;font-size:14px;padding:4px 0;min-height:40px;text-decoration:underline}
+.find{display:grid;gap:10px;margin:0 0 18px}.find input{width:100%;min-height:50px;border-radius:999px;border:2px solid var(--line);background:var(--card);padding:10px 18px 10px 46px;font-size:16px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23c8102e' stroke-width='2.5'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M20 20l-4-4'/%3E%3C/svg%3E");background-repeat:no-repeat;background-size:22px;background-position:16px center}
+.find .chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 calc(-1*max(5vw,16px));padding:2px max(5vw,16px)}.find .chip{flex:none;min-height:40px;font-size:14px}.find .chip.no[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.nores{color:var(--mute);padding:20px 0}
+.tbl{display:flex;gap:8px;flex-wrap:wrap;margin:-10px 0 24px}.tbl span{background:var(--chip);border-radius:10px;padding:6px 12px;font-weight:600;font-size:15px;white-space:nowrap}
+</style>
+<section class="band" id="especialidades"><div class="wrap">
+<h2>Especialidades</h2><p class="lede">Todas cuestan lo mismo según el tamaño. Puedes personalizar cualquiera.</p>
+<div class="tbl" id="spTbl"></div>
+<div class="find"><input type="search" id="spQ" placeholder="Busca: piña, chorizo, Hawaiana…" aria-label="Buscar especialidad o ingrediente" enterkeyhint="search"><div class="chips" id="spF" aria-label="Filtros"></div></div>
+<div class="sp-grid" id="spList"></div><p class="nores" id="spNo" hidden>No hay especialidad así. Ármala a tu gusto en <a href="#arma">Arma tu pizza</a>.</p></div></section>
+
+<style>
+#rollos{background:var(--chip)}.list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:14px}
+.it{background:var(--card);border-radius:18px;padding:14px 16px;display:flex;gap:14px;align-items:center}.it .ic svg{width:72px;height:72px;flex:none}
+.it .tx{flex:1}.it p{margin:2px 0 0;font-size:14px;color:var(--mute)}.it .side{display:grid;justify-items:end;gap:6px}
+.it select{min-height:40px;font-size:14px;max-width:150px}.add{width:44px;height:44px;border-radius:50%;border:0;background:var(--red);color:#fff;font-size:26px;line-height:1;font-weight:700}
+</style>
+<section class="band" id="rollos"><div class="wrap"><h2>Rollos</h2><p class="lede">Masa de pizza enrollada, rellena y horneada.</p><div class="list" id="rlList"></div></div></section>
+<section class="band" id="antojos"><div class="wrap"><h2>Antojos</h2><p class="lede">Para acompañar o para el que no quiere pizza.</p><div class="list" id="atList"></div>
+<h3 style="margin:30px 0 12px">Extras</h3><div class="list" id="exList"></div></div></section>
+
+<style>
+#cuanta{background:var(--red);color:#fff}#cuanta .lede{color:#ffd9d2}
+.calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:24px}.cbox{background:var(--card);color:var(--ink);border-radius:24px;padding:22px;display:grid;gap:18px;align-content:start}
+.big{font:400 clamp(44px,7vw,72px)/1 "Bebas Neue"}input[type=range]{width:100%;accent-color:var(--red);height:32px}
+.res{display:grid;gap:10px}.res .r{display:flex;justify-content:space-between;gap:10px;align-items:center;background:var(--chip);border-radius:14px;padding:12px 14px;flex-wrap:wrap}
+.bars{display:grid;gap:8px}.bar{display:grid;grid-template-columns:7.5em minmax(0,1fr) 5.5em;gap:8px;align-items:center;font-size:14px}.bar i{display:block;height:22px;border-radius:6px;background:var(--cheese)}.bar.best i{background:var(--green)}.bar b{text-align:right;white-space:nowrap}
+@media(max-width:820px){.calc{grid-template-columns:1fr}}
+</style>
+<section class="band" id="cuanta"><div class="wrap">
+<h2>¿Cuánta pizza pido?</h2><p class="lede">Dinos cuántos son y qué tanta hambre traen. Te recomendamos la combinación de tamaños más barata que alcanza.</p>
+<div class="calc"><div class="cbox">
+<label for="cPeople"><b>Personas</b></label><div class="big" id="cPeopleV">6</div><input type="range" id="cPeople" min="1" max="40" value="6">
+<div><b>Hambre</b><div class="chips" id="cHunger" style="margin-top:8px"><button class="chip" data-h="2" aria-pressed="false">Poca</button><button class="chip" data-h="3" aria-pressed="true">Normal</button><button class="chip" data-h="4" aria-pressed="false">Mucha</button></div></div>
+<div class="rule">Calculado en rebanadas de pizza grande (8 por pizza): poca 2, normal 3, mucha 4 por persona.</div>
+</div><div class="cbox"><div class="res" id="cRes"></div>
+<div><b>¿Qué tamaño rinde más?</b><div class="rule" style="margin:4px 0 10px">Pesos por cada 100 cm² de pizza. Barra más corta, mejor precio.</div><div class="bars" id="cBars"></div></div></div></div>
+</div></section>
+
+<style>
+.rul{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:center}
+.wheel{position:relative;max-width:380px;width:100%;aspect-ratio:1;justify-self:center}.wheel svg{width:100%;height:100%;transition:transform 3.2s cubic-bezier(.17,.84,.2,1)}
+.wheel::after{content:"";position:absolute;top:-6px;left:50%;translate:-50% 0;border:16px solid transparent;border-top:28px solid var(--ink)}
+.rout{display:grid;gap:12px}.rout .big{color:var(--red)}
+@media(max-width:760px){.rul{grid-template-columns:1fr}}
+</style>
+<section class="band" id="ruleta"><div class="wrap rul">
+<div class="wheel"><svg viewBox="0 0 200 200" id="wheel"></svg></div>
+<div class="rout"><h2>¿No sabes cuál pedir?</h2><p class="lede" style="margin:0">Gira la ruleta y deja que decida por ti entre las 16 especialidades.</p><div class="big" id="rName">&nbsp;</div><p id="rIng" style="margin:0;color:var(--mute)"></p>
+<div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn" id="spin">Girar</button><button class="btn g" id="rAdd" hidden>La quiero, personalizar</button></div></div>
+</div></section>
+
+<style>
+#ubicacion{background:var(--chip)}.loc{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px;align-items:center}
+.map{border-radius:24px;overflow:hidden;background:light-dark(#efe6d6,#2b1d1f);aspect-ratio:16/11;position:relative}.map svg{width:100%;height:100%}
+.info{display:grid;gap:14px}.info .acts{display:flex;gap:10px;flex-wrap:wrap}.info dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:6px 14px}.info dt{font-weight:700}.info dd{margin:0}
+@media(max-width:760px){.loc{grid-template-columns:1fr}}
+</style>
+<section class="band" id="ubicacion"><div class="wrap loc">
+<div class="map" aria-label="Mapa ilustrativo de la ubicación"><svg viewBox="0 0 320 220" id="mapSvg"></svg></div>
+<div class="info"><h2>Visítanos</h2><p class="lede" style="margin:0">La promo de pizza chica de pepperoni en $100 es solo en mostrador.</p>
+<dl><dt>WhatsApp</dt><dd>449 960 2200</dd><dt>Pedidos</dt><dd>449 192 0273</dd><dt>Pago</dt><dd>Efectivo; tarjeta en mostrador</dd></dl>
+<div class="acts"><a class="btn" href="https://www.google.com/maps/dir/?api=1&amp;destination=21.966572,-102.342079">Cómo llegar</a><a class="btn o" href="https://maps.google.com/?q=21.966572,-102.342079">Ver en Google Maps</a></div></div>
+</div></section>
+
+<style>
+footer{background:var(--red2);color:#ffd9d2;text-align:center;padding:30px 16px 40px;font-size:14px}footer .btn{margin-top:14px;background:#fff;color:var(--red2)}footer b{font:400 28px Rye;color:#fff;display:block}
+</style>
+<footer><b>Sabrosos Pizza</b>Pedidos por WhatsApp 449 960 2200 · 449 192 0273<br>Precios en pesos mexicanos. El costo de envío, si aplica, se confirma por WhatsApp.<br><button class="btn" id="install" hidden>Instalar Sabrosos en mi celular</button></footer>
+
+<style>
+.tabs{position:fixed;left:0;right:0;bottom:0;z-index:45;height:var(--tab);padding:6px 6px env(safe-area-inset-bottom,0px);background:color-mix(in srgb,var(--card) 92%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid var(--line);display:grid;grid-template-columns:1fr 1fr 1.25fr 1fr 1fr;align-items:center}
+.tabs a,.tabs button{background:none;border:0;color:var(--mute);text-decoration:none;display:grid;justify-items:center;gap:2px;font:700 11.5px "DM Sans";padding:4px 0;min-height:52px;align-content:center}.tabs svg{width:24px;height:24px}.tabs .on{color:var(--red)}
+.tabs .ord{background:var(--red);color:#fff;border-radius:18px;margin:0 4px;min-height:54px;box-shadow:0 8px 18px -8px #c8102e;position:relative}.tabs .ord b{position:absolute;top:4px;right:12px;background:var(--cheese);color:#2a1606;border-radius:999px;min-width:20px;height:20px;font-size:12px;display:grid;place-items:center;padding:0 5px}.tabs .ord small{font:400 15px/1 "Bebas Neue";letter-spacing:.5px}
+.party{position:fixed;inset:0;pointer-events:none;z-index:80;overflow:hidden}.party i{position:absolute;top:-50px;font-style:normal;animation:fall linear forwards}@keyframes fall{to{transform:translateY(110vh) rotate(var(--r))}}
+.bump{animation:bump .4s}@keyframes bump{40%{transform:scale(1.15)}}
+@media(min-width:861px){.tabs{display:none}}
+.dock{position:fixed;left:0;right:0;bottom:0;z-index:40;padding:10px max(4vw,12px);display:none;pointer-events:none}@media(max-width:860px){.dock{display:none!important}}
+.dock .btn{pointer-events:auto;width:min(560px,100%);margin:auto;display:flex;justify-content:space-between;background:var(--green);box-shadow:0 10px 30px -8px #0008;min-height:56px;font-size:17px}
+.dlg{position:fixed;inset:0;z-index:50;background:#0008;display:none;justify-content:flex-end}.dlg.on{display:flex}
+.sheet{background:var(--bg);width:min(520px,100%);height:100%;overflow-y:auto;overscroll-behavior:contain;padding:18px 18px calc(40px + env(safe-area-inset-bottom,0px));display:grid;gap:16px;align-content:start}
+@media(max-width:860px){.dlg{align-items:flex-end}.sheet{height:auto;max-height:92dvh;border-radius:26px 26px 0 0;animation:up .28s cubic-bezier(.2,.9,.3,1)}.sheet::before{content:"";width:44px;height:5px;border-radius:9px;background:var(--line);justify-self:center;margin:-8px 0 -4px}}
+@keyframes up{from{transform:translateY(40%);opacity:.4}}
+.wap summary{cursor:pointer;font-weight:700;font-size:14px;color:var(--green);padding:6px 0;min-height:40px}.wachat{background:#e6ddd4 radial-gradient(#0000000d 1px,transparent 1px) 0 0/14px 14px;border-radius:16px;padding:14px 12px}.wab{background:#d9fdd3;color:#111b21;border-radius:12px 2px 12px 12px;padding:10px 12px;font:14px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;margin-left:8%;box-shadow:0 1px 1px #0002;white-space:pre-wrap;overflow-wrap:anywhere}.wab code{font:13px ui-monospace,Menlo,monospace;background:#0000000f;padding:1px 4px;border-radius:4px}.wab q{display:inline-block;border-left:4px solid #25d366;padding-left:8px;color:#3b4a54;quotes:none}
+.share{display:flex;gap:10px;align-items:center;background:var(--chip);border-radius:14px;padding:10px 12px;font-size:14px}.share .btn{min-height:40px;padding:6px 14px;font-size:14px;flex:none}
+.gift{position:fixed;left:12px;right:12px;bottom:calc(var(--tab) + 12px);z-index:46;background:var(--ink);color:var(--bg);border-radius:18px;padding:14px;display:flex;gap:10px;align-items:center;box-shadow:0 14px 30px -10px #000a;max-width:520px;margin:auto}.gift p{margin:0;flex:1;font-size:14px}.gift .btn{min-height:40px;font-size:14px;padding:6px 14px}
+.sheet header{display:flex;justify-content:space-between;align-items:center}.x{width:44px;height:44px;border-radius:50%;border:0;background:var(--chip);font-size:22px}
+.ci{background:var(--card);border-radius:14px;padding:12px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 10px}
+.ci small{color:var(--mute);display:block;line-height:1.35}.qty{display:flex;align-items:center;gap:6px}.qty button{width:44px;height:44px;font-size:18px;border-radius:50%;border:2px solid var(--line);background:var(--card);font-weight:800}
+.fld{display:grid;gap:6px}.fld label{font-weight:700;font-size:14px}.fld input,.fld textarea,.fld select{width:100%;min-height:46px;border-radius:12px;border:2px solid var(--line);background:var(--card);padding:10px 12px;font-size:16px}
+.warn{background:#fff1c2;color:#4a2c00;border-radius:12px;padding:10px 12px;font-size:14px}.ok{background:#d8f2e1;color:#0a4a29;border-radius:12px;padding:10px 12px;font-size:14px}
+.totbox{background:var(--red);color:#fff;border-radius:16px;padding:14px 16px;display:grid;gap:4px}.totbox .price{font-size:40px}
+#orderForm{display:grid;gap:16px}#domF{display:grid;gap:16px}.dlg.on~.toast{bottom:auto;top:calc(14px + env(safe-area-inset-top,0px))}
+.empty{text-align:center;color:var(--mute);padding:30px 10px}
+.toast{position:fixed;left:50%;bottom:86px;translate:-50% 20px;background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:999px;font-weight:700;opacity:0;transition:.25s;z-index:60;pointer-events:none}.toast.on{opacity:1;translate:-50% 0}
+</style>
+<nav class="tabs" aria-label="Accesos rápidos"><a href="#inicio" data-tab="inicio"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3 2 11h3v9h5v-6h4v6h5v-9h3z"/></svg>Inicio</a><a href="#especialidades" data-tab="especialidades"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C7 2 3 4 2 5l10 17L22 5c-1-1-5-3-10-3zm-3 6a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zm5 5a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3z"/></svg>Menú</a><button class="ord" id="tabOrd" aria-label="Ver mi pedido"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 18a2 2 0 1 0 0 4 2 2 0 0 0 0-4zm10 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4zM5.2 4l.9 2H21l-3.5 7H8.4l-1 1.8V15h12v2H5v-2.6L6.6 12 3.4 4H1V2h3.6z"/></svg><small id="tabT">Mi pedido</small><b id="tabN" hidden>0</b></button><a href="#arma" data-tab="arma"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm-3 5a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3zm6 2a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3zm-5 5a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3z"/></svg>Arma</a><a href="#ubicacion" data-tab="ubicacion"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>Llegar</a></nav>
+<div class="dock" id="dock"><button class="btn" id="dockBtn"><span>Ver pedido · <span id="dockN">0</span></span><span id="dockT">$0</span></button></div>
+<div class="dlg" id="dlg" role="dialog" aria-modal="true" aria-label="Tu pedido"><div class="sheet">
+<header><h2 style="font-size:32px;margin:0">Tu pedido</h2><button class="x" id="closeCart" aria-label="Cerrar">×</button></header>
+<div id="ciList"></div>
+<div id="orderForm">
+<div class="fld"><label>¿Cómo lo quieres?</label><div class="chips" id="fMode"><button class="chip" data-v="dom" aria-pressed="true">A domicilio</button><button class="chip" data-v="pick" aria-pressed="false">Paso por él</button><button class="chip" data-v="here" aria-pressed="false">Estoy en la pizzería</button></div></div>
+<div id="promoWarn"></div>
+<div class="fld"><label for="fName">Nombre</label><input id="fName" autocomplete="name"></div>
+<div id="domF"><div class="fld"><label for="fAddr">Calle y número</label><input id="fAddr" autocomplete="street-address"></div>
+<div class="fld"><label for="fCol">Colonia o fraccionamiento</label><input id="fCol"></div>
+<div class="fld"><label for="fRef">Referencias para el repartidor</label><input id="fRef" placeholder="Casa blanca, portón negro, frente a la tienda"></div>
+<p class="rule" style="margin:4px 0 0">Tip: después de enviar, comparte tu ubicación en el mismo chat de WhatsApp.</p></div>
+<div id="pickF" hidden><div class="fld"><label for="fTime">¿A qué hora pasas?</label><select id="fTime"></select></div></div>
+<div class="fld"><label>Pago</label><div class="chips" id="fPay"><button class="chip" data-v="Efectivo" aria-pressed="true">Efectivo</button><button class="chip" data-v="Tarjeta" aria-pressed="false">Tarjeta</button></div></div>
+<div class="fld" id="cashF"><label for="fCash">¿Con cuánto pagas?</label><select id="fCash"></select><div id="change" class="rule"></div></div>
+<div class="fld"><label for="fNote">Notas</label><textarea id="fNote" rows="2" placeholder="Bien dorada, sin cebolla en una mitad…"></textarea></div>
+<div class="fld"><label for="fSplit">Dividir la cuenta entre</label><select id="fSplit"></select></div>
+<div class="totbox"><span>Total del pedido · Folio <b id="folio"></b></span><span class="price" id="gTot">$0</span><span id="splitTx" style="font-size:14px"></span></div>
+<details class="wap"><summary>Así llega tu mensaje a la pizzería</summary><div class="wachat"><div class="wab" id="waPrev"></div></div></details>
+<a class="btn g" id="sendWa" href="#" style="min-height:56px;font-size:18px">Enviar pedido por WhatsApp</a>
+<button class="btn o" id="copyTx">Copiar texto del pedido</button>
+<div class="share"><span>¿Piden entre varios? Manda este pedido a tu familia o amigos para que agreguen lo suyo.</span><button class="btn g" id="shareOrd">Compartir</button></div>
+<p class="rule">Se abre WhatsApp con tu pedido escrito al 449 960 2200; solo presiona enviar. El pedido se confirma cuando la pizzería te contesta.</p>
+</div></div></div>
+<div class="toast" id="toast"></div>
+<div class="gift" id="gift" hidden><p id="giftTx"></p><button class="btn y" id="giftOk">Agregar</button><button class="x" id="giftNo" aria-label="Ignorar" style="background:#fff2;color:inherit">×</button></div>
+
+<script src="data.js"></script><script src="art.js"></script>
+<script>
+{
+const M = MENU, $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const mx = n => '$' + n.toLocaleString('es-MX');
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const INCLUIDOS = 3; // ingredientes incluidos en una pizza armada desde cero
+const KEY = {Pepperoni:'pep',Jamón:'ham',Salchicha:'sausage',Chorizo:'chorizo',Salami:'salami',Piña:'pine',Jalapeño:'jal',Champiñón:'mush','Aceitunas negras':'olive','Pimiento verde':'pepper',Cebolla:'onion'};
+const NAME = Object.fromEntries(Object.entries(KEY).map(([a,b])=>[b,a]));
+const SPEC = Object.fromEntries(M.pizzas.map(p => [p[0], p]));
+const sizeOf = id => M.sizes.find(s => s.id === id);
+let store = null; try { store = window.localStorage; store.getItem('x'); } catch (e) { store = null; }
+const save = (k, v) => { try { store && store.setItem(k, JSON.stringify(v)); } catch (e) {} };
+const load = (k, d) => { try { const v = store && store.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } };
+
+function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),1800)}
+function scallop(color, ring){const n=28,pt=(i,r)=>(100+Math.cos(i/n*Math.PI*2)*r).toFixed(1)+','+(100+Math.sin(i/n*Math.PI*2)*r).toFixed(1);let d='M'+pt(0,90);for(let i=0;i<n;i++)d+='Q'+pt(i+.5,104)+' '+pt(i+1,90);return `<path d="${d}Z" fill="${color}" stroke="#e8d9c4" stroke-width="1.5"/><circle cx="100" cy="100" r="76" fill="none" stroke="${ring}" stroke-width="2" stroke-dasharray="3 5"/>`}
+
+/* ---------- carrito ---------- */
+const F = { mode:'dom', pay:'Efectivo' };
+const YAY = ['¡Sale! ','¡Eso! ','Al horno: ','¡Buena elección! ','¡Marchando! ','Anotado: '];
+let cart = load('sab_cart', []);
+function addItem(it){const f=cart.find(c=>c.key===it.key);if(f)f.qty+=it.qty||1;else cart.push({...it,qty:it.qty||1});saveCart();toast(YAY[Math.floor(Math.random()*YAY.length)]+it.name+(it.qty>1?' ×'+it.qty:''));try{navigator.vibrate&&navigator.vibrate(12)}catch(e){}const o=$('#tabOrd');o.classList.remove('bump');void o.offsetWidth;o.classList.add('bump')}
+function saveCart(){save('sab_cart',cart);renderCart()}
+const unitOf = c => c.key==='promo' && F.mode==='dom' ? 140 : c.unit;
+const total = () => cart.reduce((a,c)=>a+unitOf(c)*c.qty,0);
+let folio = load('sab_folio', null) || ('SAB-' + Math.floor(1000 + Math.random()*9000)); save('sab_folio', folio);
+
+/* ---------- héroe ---------- */
+$('#heroArt').insertAdjacentHTML('afterbegin', ART.pizza({toppings:['pep'],seed:11,basil:true,size:540}).replace('<svg ','<svg style="width:100%;height:auto" '));
+$('#plateSvg').innerHTML = scallop('#fff','#c8102e');
+if (load('sab_last', null)) { $('#repeat').style.display='inline-flex'; }
+$('#repeat').onclick = () => { cart = load('sab_last', []).map(c=>({...c})); saveCart(); openCart(); };
+
+/* ---------- paquetes ---------- */
+const sep = {1:2*160+100+50, 2:2*180+100+50, 3:2*200+100+50+75, 4:2*160+120+100+75};
+const artF = {wings:ART.wings,fries:ART.fries,roll:ART.roll,burger:ART.burger};
+$('#pkList').innerHTML = M.paquetes.map(p => {
+  const others = p.art.filter(a=>a!=='pz');
+  const pos = [[54,8,46],[34,38,42],[70,44,40],[2,46,34],[86,56,30]];
+  let art = `<i style="left:2%;top:6%;width:52%;height:88%">${ART.pizza({toppings:['pep'],seed:p.n*5,size:'100%'})}</i><i style="left:26%;top:22%;width:46%;height:76%">${ART.pizza({toppings:['pep'],seed:p.n*7+1,size:'100%'})}</i>`;
+  others.forEach((a,i)=>{const L=[62,78,50][i]||70,T=[30,8,48][i]||30,W=[38,30,30][i]||30;art+=`<i style="left:${L}%;top:${T}%;width:${W}%;height:${W*1.6}%">${artF[a]('100%')}</i>`});
+  return `<article class="pkc"><div class="pkart">${art}<span class="num">Paquete #${p.n}</span></div><div class="pkb">
+  <ul>${p.items.map(i=>`<li>${i}</li>`).join('')}</ul>
+  <label class="rule">Salsa de las alitas <select data-sal="${p.n}">${M.salsas.map(s=>`<option>${s}</option>`).join('')}</select></label>
+  <div class="row"><span><span class="price">${mx(p.price)}</span> <span class="save">Ahorras ${mx(sep[p.n]-p.price)}</span></span><button class="btn" data-pk="${p.n}">Agregar</button></div></div></article>`}).join('');
+$('#pkList').addEventListener('click', e => { const b = e.target.closest('[data-pk]'); if(!b) return; const p = M.paquetes.find(x=>x.n==b.dataset.pk); const s = $(`[data-sal="${p.n}"]`).value; addItem({key:'pk'+p.n+s,name:'Paquete #'+p.n,detail:p.items.join(' · ')+' · Alitas '+s,unit:p.price}); });
+
+/* ---------- arma tu pizza ---------- */
+const B = { size:'G', mode:'W', parts:{ W:{base:'Tradicional',ing:['pep']}, L:{base:'Hawaiana',ing:['ham','pine']}, R:{base:'Mexicana',ing:['onion','jal','chorizo']} }, cheese:false, chimi:false, catsup:false };
+$('#bSize').innerHTML = M.sizes.map(s=>`<button class="chip" data-s="${s.id}" aria-pressed="${s.id===B.size}">${s.name}<small>${s.cm} cm · ${mx(s.price)}</small></button>`).join('');
+$('#bQty').innerHTML = [1,2,3,4,5,6,8,10].map(n=>`<option>${n}</option>`).join('');
+function partCost(p){ const spec = SPEC[p.base]; const inc = spec ? spec[2].length : INCLUIDOS; const add = spec ? p.ing.filter(k=>!spec[2].includes(k)).length : Math.max(0, p.ing.length - inc); return add * 20; }
+function partDesc(p){ const spec = SPEC[p.base]; if(!spec) return 'Personalizada: ' + (p.ing.length ? p.ing.map(k=>NAME[k]).join(', ') : 'solo queso');
+  const plus = p.ing.filter(k=>!spec[2].includes(k)).map(k=>'+'+NAME[k]), minus = spec[2].filter(k=>!p.ing.includes(k)).map(k=>'sin '+NAME[k].toLowerCase());
+  return p.base + (plus.length||minus.length ? ' (' + [...plus,...minus].join(', ') + ')' : ''); }
+function bParts(){ return B.mode==='W' ? [['W','Toda la pizza']] : [['L','Mitad izquierda'],['R','Mitad derecha']]; }
+function bPrice(){ const s=sizeOf(B.size); let t=s.price; for(const [k] of bParts()) t+=partCost(B.parts[k]); if(B.cheese&&M.queso[B.size]) t+=M.queso[B.size]; if(B.chimi) t+=10; if(B.catsup) t+=10; return t; }
+function renderParts(){
+  $('#bParts').innerHTML = bParts().map(([k,lab]) => { const p=B.parts[k]; return `<div class="part"><h4>${lab}</h4>
+  <select data-base="${k}" aria-label="Sabor de ${lab}" style="width:100%;margin-bottom:10px"><option value="">Personalizada (desde cero)</option>${M.pizzas.map(z=>`<option ${z[0]===p.base?'selected':''}>${z[0]}</option>`).join('')}</select>
+  <div class="chips">${M.ingredientes.map(n=>`<button class="chip" data-ing="${k}|${KEY[n]}" aria-pressed="${p.ing.includes(KEY[n])}">${n}</button>`).join('')}</div></div>`}).join('');
+}
+function renderExtras(){ const q=M.queso[B.size]; $('#bExtras').innerHTML = (q?`<button class="chip" data-x="cheese" aria-pressed="${B.cheese}">Queso extra +${mx(q)}</button>`:'') + `<button class="chip" data-x="chimi" aria-pressed="${B.chimi}">Chimichurri +$10</button><button class="chip" data-x="catsup" aria-pressed="${B.catsup}">Catsup +$10</button>`; if(!q) B.cheese=false; }
+function renderPizza(){
+  const s=sizeOf(B.size), parts=bParts().map(([k])=>B.parts[k]);
+  let tops=[], sides={};
+  if(B.mode==='W'){ tops=[...parts[0].ing]; } else { const L=B.parts.L.ing,R=B.parts.R.ing; tops=[...new Set([...L,...R])]; tops.forEach(t=>sides[t]=L.includes(t)&&R.includes(t)?'W':L.includes(t)?'L':'R'); }
+  const ny = parts.some(p=>p.base==='New York');
+  const px = Math.round(100 * s.cm / 45);
+  const bp=$('#bPizza'); bp.classList.remove('pop'); void bp.offsetWidth; bp.classList.add('pop');
+  $('#bPizza').innerHTML = ART.pizza({toppings:tops,sides,half:B.mode==='H',extraCheese:B.cheese||ny,seed:21,size:'100%'}).replace('<svg ',`<svg style="width:${px}%;height:${px}%" `);
+  $('#szLabel').textContent = s.name; $('#cmLabel').textContent = s.cm + ' cm';
+}
+function renderB(){
+  $$('#bSize .chip').forEach(c=>c.setAttribute('aria-pressed',c.dataset.s===B.size));
+  $$('#bMode .chip').forEach(c=>c.setAttribute('aria-pressed',c.dataset.m===B.mode));
+  renderParts(); renderExtras(); renderPizza();
+  const s=sizeOf(B.size); const d=bParts().map(([k,l])=>(B.mode==='H'?(k==='L'?'½ ':'½ '):'')+partDesc(B.parts[k])).join(' / ');
+  $('#bDesc').innerHTML = `<b>Pizza ${s.name} ${s.cm} cm</b> · ${esc(d)}`;
+  $('#bRule').textContent = `Una especialidad lleva sus ingredientes; cada ingrediente que le agregues cuesta $20. Desde cero incluye hasta ${INCLUIDOS} ingredientes y cada uno más cuesta $20.` + (M.queso[B.size]?'':' El queso extra aplica en grande, familiar y jumbo.');
+  $('#bPrice').textContent = mx(bPrice());
+}
+$('#bSize').onclick = e => { const c=e.target.closest('[data-s]'); if(c){B.size=c.dataset.s;renderB();} };
+$('#bMode').onclick = e => { const c=e.target.closest('[data-m]'); if(c){B.mode=c.dataset.m; if(B.mode==='H'&&B.parts.L.base===B.parts.W.base&&0){} renderB();} };
+$('#bParts').addEventListener('change', e => { const s=e.target.closest('[data-base]'); if(!s) return; const p=B.parts[s.dataset.base]; p.base=s.value; p.ing = s.value ? [...SPEC[s.value][2]] : []; renderB(); });
+$('#bParts').addEventListener('click', e => { const c=e.target.closest('[data-ing]'); if(!c) return; const [k,t]=c.dataset.ing.split('|'); const p=B.parts[k]; p.ing = p.ing.includes(t) ? p.ing.filter(x=>x!==t) : [...p.ing,t]; renderB(); });
+$('#bExtras').onclick = e => { const c=e.target.closest('[data-x]'); if(c){B[c.dataset.x]=!B[c.dataset.x];renderB();} };
+$('#bAdd').onclick = () => { const s=sizeOf(B.size); const parts=bParts().map(([k])=>(B.mode==='H'?'½ ':'')+partDesc(B.parts[k])); const ex=[B.cheese&&M.queso[B.size]?'queso extra':'',B.chimi?'chimichurri':'',B.catsup?'catsup':''].filter(Boolean);
+  const detail = parts.join(' / ') + (ex.length?' + '+ex.join(', '):''); addItem({key:'b'+B.size+detail,name:`Pizza ${s.name} ${s.cm} cm`,detail,unit:bPrice(),qty:+$('#bQty').value}); };
+function customize(name, size){ B.mode='W'; B.parts.W={base:name,ing:[...SPEC[name][2]]}; if(size) B.size=size; renderB(); if(location.hash) history.replaceState(null,'',location.pathname+location.search); const r=matchMedia('(prefers-reduced-motion: reduce)').matches; scrollTo({top:document.getElementById('arma').getBoundingClientRect().top+scrollY-100,behavior:r?'auto':'smooth'}); toast('Tu '+name+' está en la mesa: ponle o quítale lo que quieras'); }
+
+/* ---------- especialidades ---------- */
+$('#spTbl').innerHTML = M.sizes.map(s=>`<span>${s.name} ${s.cm} cm · ${mx(s.price)}</span>`).join('');
+$('#spList').innerHTML = M.pizzas.map((p,i)=>`<article class="spc" data-i="${i}"><div class="mini">${ART.pizza({toppings:p[2],extraCheese:p[0]==='New York',seed:i*13+3,size:96,shadow:.18})}</div><div><h3>${p[0]}</h3><p>${p[1]}</p>
+<div class="acts"><select data-ssz="${i}" aria-label="Tamaño de ${p[0]}">${M.sizes.map(s=>`<option value="${s.id}" ${s.id==='G'?'selected':''}>${s.name} ${mx(s.price)}</option>`).join('')}</select><button class="btn" data-sp="${i}">Agregar</button></div>
+<button class="lnk" data-cz="${i}">Personalizar o hacer mitad y mitad</button></div></article>`).join('');
+$('#spList').addEventListener('click', e => { const a=e.target.closest('[data-sp]'), c=e.target.closest('[data-cz]');
+  if(a){ const p=M.pizzas[a.dataset.sp], s=sizeOf($(`[data-ssz="${a.dataset.sp}"]`).value); addItem({key:'sp'+p[0]+s.id,name:`Pizza ${s.name} ${s.cm} cm`,detail:p[0],unit:s.price}); }
+  if(c){ customize(M.pizzas[c.dataset.cz][0], $(`[data-ssz="${c.dataset.cz}"]`).value); } });
+
+/* ---------- rollos, antojos, extras ---------- */
+const itemRow = (k,n,d,p,ic,sal) => `<div class="it"><span class="ic">${ic}</span><div class="tx"><h3 style="font-size:17px">${n}</h3>${d?`<p>${d}</p>`:''}</div><div class="side"><span class="price" style="font-size:26px">${mx(p)}</span>${sal?`<select data-sel="${k}" aria-label="Salsa">${M.salsas.map(s=>`<option>${s}</option>`).join('')}</select>`:''}<button class="add" data-it="${k}" aria-label="Agregar ${n}">+</button></div></div>`;
+const ITEMS = {};
+M.rollos.forEach((r,i)=>ITEMS['r'+i]={n:r[0],d:r[1],p:r[2]});
+M.antojos.forEach((r,i)=>ITEMS['a'+i]={n:r[0],d:r[1],p:r[2],sal:r[3]});
+M.extras.forEach((r,i)=>ITEMS['e'+i]={n:r[0],d:'',p:r[1]});
+const icon = n => /Alitas|Boneless|Kentucky|Pollo emp|nuggets/i.test(n)?ART.wings(72):/Hamburguesa/.test(n)?ART.burger(72):/papas|Aros|Dedos/i.test(n)?ART.fries(72):/Rollo/.test(n)?ART.roll(72):`<svg viewBox="0 0 72 72" width="72" height="72"><circle cx="36" cy="36" r="26" fill="#ffc531"/><path d="M26,36h20M36,26v20" stroke="#8e0b20" stroke-width="6" stroke-linecap="round"/></svg>`;
+$('#rlList').innerHTML = Object.entries(ITEMS).filter(([k])=>k[0]==='r').map(([k,v])=>itemRow(k,v.n,v.d,v.p,ART.roll(72))).join('');
+$('#atList').innerHTML = Object.entries(ITEMS).filter(([k])=>k[0]==='a').map(([k,v])=>itemRow(k,v.n,v.d,v.p,icon(v.n),v.sal)).join('');
+$('#exList').innerHTML = Object.entries(ITEMS).filter(([k])=>k[0]==='e').map(([k,v])=>itemRow(k,v.n,k==='e0'?'Para cualquier pizza':v.d,v.p,icon(v.n))).join('');
+document.addEventListener('click', e => { const b=e.target.closest('[data-it]'); if(!b) return; const v=ITEMS[b.dataset.it]; const sel=$(`[data-sel="${b.dataset.it}"]`); const s=sel?sel.value:''; addItem({key:b.dataset.it+s,name:v.n,detail:s?'Salsa '+s:v.d,unit:v.p}); });
+
+/* ---------- ¿cuánta pizza? ---------- */
+let H=3;
+const area = cm => Math.PI*(cm/2)**2;
+function calc(){
+  const ppl=+$('#cPeople').value; $('#cPeopleV').textContent = ppl + (ppl===1?' persona':' personas');
+  const need = ppl*H*area(35)/8;
+  const opts = M.sizes.filter(s=>s.id!=='I'); let best=null;
+  const rec=(i,cnt,a,c)=>{ if(c>(best?best.c:1e9)) return; if(a>=need){ if(!best||c<best.c||(c===best.c&&a>best.a)) best={cnt:[...cnt],c,a}; return; } if(i>=opts.length) return; for(let n=0;n<=12;n++){ cnt[i]=n; rec(i+1,cnt,a+n*area(opts[i].cm),c+n*opts[i].price); } cnt[i]=0; };
+  rec(0,[0,0,0,0],0,0);
+  const txt = best.cnt.map((n,i)=>n?`${n} ${n>1?{Chica:'chicas',Grande:'grandes',Familiar:'familiares',Jumbo:'jumbos'}[opts[i].name]:opts[i].name.toLowerCase()}`:'').filter(Boolean).join(' + ');
+  const sl = Math.round(best.a/(area(35)/8));
+  let pk=''; for(const p of M.paquetes.slice(0,3)){ const cm=[35,40,45][p.n-1]; const a=2*area(cm); if(a>=need*0.85 && p.price<=best.c+60) { pk=`<div class="r"><span>O el <b>Paquete #${p.n}</b>: 2 pizzas + alitas y papas</span><span class="price">${mx(p.price)}</span></div>`; break; } }
+  $('#cRes').innerHTML = `<div class="rule">Recomendación para ${ppl} ${ppl===1?'persona':'personas'}</div><div class="r"><b style="font-size:20px">${txt}</b><span class="price">${mx(best.c)}</span></div><div class="rule">Rinde unas ${sl} rebanadas de tamaño grande · ${mx(Math.ceil(best.c/ppl))} por persona</div>${pk}<button class="btn g" id="cAdd">Agregar al pedido</button>`;
+  $('#cAdd').onclick = () => best.cnt.forEach((n,i)=>{ if(n) addItem({key:'sp'+'Tradicional'+opts[i].id,name:`Pizza ${opts[i].name} ${opts[i].cm} cm`,detail:'Tradicional (cámbiala en el pedido o en notas)',unit:opts[i].price,qty:n}); });
+}
+const vals = M.sizes.map(s=>({s,v:s.price/area(s.cm)*100})).concat([{s:{name:'Promo chica',cm:30},v:100/area(30)*100}]);
+const mxv = Math.max(...vals.map(x=>x.v)), mnv=Math.min(...vals.map(x=>x.v));
+$('#cBars').innerHTML = vals.map(x=>`<div class="bar ${x.v===mnv?'best':''}"><span>${x.s.name} ${x.s.cm}</span><i style="width:${(x.v/mxv*100).toFixed(0)}%"></i><b>${mx(+x.v.toFixed(1))}</b></div>`).join('');
+$('#cPeople').oninput = calc;
+$('#cHunger').onclick = e => { const c=e.target.closest('[data-h]'); if(!c) return; H=+c.dataset.h; $$('#cHunger .chip').forEach(x=>x.setAttribute('aria-pressed',x===c)); calc(); };
+calc();
+
+/* ---------- ruleta ---------- */
+const cols=['#c8102e','#ffffff','#0e6b3a','#ffc531'];
+let wsvg=''; const N=M.pizzas.length;
+M.pizzas.forEach((p,i)=>{ const a0=i/N*Math.PI*2-Math.PI/2, a1=(i+1)/N*Math.PI*2-Math.PI/2, c=cols[i%4]; const x0=100+95*Math.cos(a0),y0=100+95*Math.sin(a0),x1=100+95*Math.cos(a1),y1=100+95*Math.sin(a1); const am=(a0+a1)/2*180/Math.PI;
+  wsvg+=`<path d="M100,100L${x0.toFixed(1)},${y0.toFixed(1)}A95,95 0 0 1 ${x1.toFixed(1)},${y1.toFixed(1)}Z" fill="${c}" stroke="#8e0b20" stroke-width="1"/><text transform="translate(100 100) rotate(${am.toFixed(1)}) translate(88 0)" text-anchor="end" dominant-baseline="middle" font-size="8.5" font-weight="700" font-family="DM Sans" fill="${c==='#ffffff'||c==='#ffc531'?'#8e0b20':'#fff'}">${p[0]}</text>`; });
+$('#wheel').innerHTML = `<circle cx="100" cy="100" r="99" fill="#8e0b20"/>${wsvg}<circle cx="100" cy="100" r="16" fill="#fff" stroke="#8e0b20" stroke-width="3"/><text x="100" y="104" text-anchor="middle" font-family="Rye" font-size="10" fill="#c8102e">S</text>`;
+let rot=0, pick=null;
+$('#spin').onclick = () => { const i=Math.floor(Math.random()*N); pick=i; const center=(i+.5)/N*360; rot += 360*5 + ((360-center) - (rot%360) + 360)%360; $('#wheel').style.transform=`rotate(${rot}deg)`; $('#rName').innerHTML='&nbsp;'; $('#rIng').textContent=''; $('#rAdd').hidden=true;
+  const done=()=>{ $('#rName').textContent=M.pizzas[i][0]; $('#rIng').textContent=M.pizzas[i][1]; $('#rAdd').hidden=false; };
+  matchMedia('(prefers-reduced-motion: reduce)').matches ? done() : setTimeout(done,3250); };
+$('#rAdd').onclick = () => customize(M.pizzas[pick][0]);
+
+/* ---------- mapa ilustrado ---------- */
+$('#mapSvg').innerHTML = `<rect width="320" height="220" fill="currentColor" opacity="0"/>
+<g style="stroke:light-dark(#fff,#3d2a2d)" stroke-linecap="round" fill="none"><path d="M-10,150L330,118" stroke-width="18"/><path d="M90,-10L120,230" stroke-width="12"/><path d="M230,-10L250,230" stroke-width="10"/><path d="M-10,60L330,40" stroke-width="8"/><path d="M-10,200L330,184" stroke-width="7"/></g>
+<g fill="#cfe2c6" opacity=".7"><rect x="20" y="78" width="54" height="54" rx="8"/><rect x="262" y="140" width="46" height="36" rx="8"/></g>
+<g style="fill:light-dark(#e3d4bd,#3a282b)"><rect x="132" y="66" width="38" height="46" rx="4"/><rect x="178" y="70" width="40" height="40" rx="4"/><rect x="134" y="160" width="40" height="22" rx="4"/><rect x="186" y="156" width="36" height="24" rx="4"/><rect x="20" y="164" width="56" height="26" rx="4"/></g>
+<g transform="translate(176 118)"><ellipse cx="0" cy="6" rx="16" ry="5" fill="#000" opacity=".25"/><path d="M0,4C-14,-14 -20,-24 -20,-34A20,20 0 1 1 20,-34C20,-24 14,-14 0,4Z" fill="#c8102e" stroke="#fff" stroke-width="3"/><circle cx="0" cy="-34" r="9" fill="#ffc531"/><circle cx="-3" cy="-36" r="2.2" fill="#c8102e"/><circle cx="3" cy="-31" r="2" fill="#c8102e"/></g>
+<rect x="196" y="76" rx="10" width="108" height="30" fill="#fff"/><text x="250" y="96" text-anchor="middle" font-family="Rye" font-size="13" fill="#c8102e">Sabrosos</text>`;
+
+/* ---------- pedido ---------- */
+const f0 = load('sab_form', {}); ['fName','fAddr','fCol','fRef'].forEach(id=>{ if(f0[id]) $('#'+id).value=f0[id]; });
+function times(){ const o=['Lo antes posible']; const d=new Date(); d.setMinutes(Math.ceil((d.getMinutes()+30)/15)*15,0,0); for(let i=0;i<12;i++){ o.push(d.toLocaleTimeString('es-MX',{hour:'numeric',minute:'2-digit'})); d.setMinutes(d.getMinutes()+15);} $('#fTime').innerHTML=o.map(x=>`<option>${x}</option>`).join(''); }
+$('#fSplit').innerHTML = [1,2,3,4,5,6,8,10].map(n=>`<option value="${n}">${n===1?'No dividir':n+' personas'}</option>`).join('');
+function cashOpts(){ const t=total(); const opts=['Pago exacto']; [100,200,500,1000].forEach(b=>{ const v=Math.ceil(t/b)*b; if(v>t && !opts.includes(v)) opts.push(v); }); const cur=$('#fCash').value; $('#fCash').innerHTML = opts.map(v=>`<option value="${v}">${typeof v==='number'?'Con '+mx(v):v}</option>`).join(''); if([...$('#fCash').options].some(o=>o.value===cur)) $('#fCash').value=cur; }
+const ICO = c => /Promo/.test(c.name)?'🔥':/^Paquete/.test(c.name)?'🎁':/^Pizza/.test(c.name)?'🍕':/Rollo/.test(c.name)?'🌯':/Alitas|Boneless|Kentucky|Pollo|nuggets/i.test(c.name)?'🍗':/Hamburguesa/.test(c.name)?'🍔':/papas|Aros|Dedos/i.test(c.name)?'🍟':'➕';
+const LINE = '━━━━━━━━━━━━━━━';
+function msg(){
+  const v=id=>$('#'+id).value.trim(), t=total(), n=cart.reduce((a,c)=>a+c.qty,0);
+  const now=new Date(), when=now.toLocaleDateString('es-MX',{weekday:'short',day:'numeric',month:'short'})+' · '+now.toLocaleTimeString('es-MX',{hour:'numeric',minute:'2-digit'});
+  const L=[];
+  L.push('🍕 *S A B R O S O S   P I Z Z A* 🍕', LINE, `🧾 *NUEVO PEDIDO*  ·  \`${folio}\``, `🗓️ _${when}_`, '');
+  L.push('*🛒  LO QUE VOY A PEDIR*', '');
+  cart.forEach((c,i)=>{
+    L.push(`${ICO(c)} *${c.qty} × ${c.name}*`);
+    const parts=(c.detail||'').split(' / ').filter(Boolean);
+    if(parts.length>1){ L.push('   ⬅️ ½ '+parts[0].replace(/^½ /,''), '   ➡️ ½ '+parts[1].replace(/^½ /,'').replace(/ \+ .*/,'')); const ex=(c.detail.match(/ \+ (.*)$/)||[])[1]; if(ex) L.push('   ✚ '+ex); }
+    else if(parts.length) parts[0].split(' · ').forEach(d=>L.push('   ▸ '+d));
+    L.push(`   💲 ${mx(unitOf(c)*c.qty)}${c.qty>1?`  _(${mx(unitOf(c))} c/u)_`:''}`);
+    if(i<cart.length-1) L.push('');
+  });
+  L.push('', LINE, `💰 *TOTAL:  ${mx(t)}*`, `_${n} ${n===1?'producto':'productos'}${F.mode==='dom'?' · envío por confirmar':''}_`);
+  const sp=+$('#fSplit').value; if(sp>1) L.push(`👥 _Entre ${sp}: ${mx(Math.ceil(t/sp))} c/u_`);
+  L.push(LINE, '');
+  L.push(F.mode==='dom'?'*🛵  A DOMICILIO*':F.mode==='here'?'*🍕  ESTOY EN LA PIZZERÍA*':'*🏪  PASO POR ÉL*');
+  if(v('fName')) L.push('👤 '+v('fName'));
+  if(F.mode==='dom'){ if(v('fAddr')) L.push('🏠 '+v('fAddr')); if(v('fCol')) L.push('🏘️ '+v('fCol')); if(v('fRef')) L.push('📌 _'+v('fRef')+'_'); }
+  if(F.mode==='pick') L.push('⏰ '+$('#fTime').value);
+  if(F.mode==='here') L.push('🧾 _Lo pago en mostrador_');
+  L.push('', '*💳  PAGO*');
+  if(F.pay==='Efectivo'){ const c=$('#fCash').value; L.push(c&&c!=='Pago exacto' ? `💵 Efectivo · pago con ${mx(+c)}  →  cambio *${mx(+c-t)}*` : '💵 Efectivo · pago exacto'); } else L.push('💳 Tarjeta');
+  if(v('fNote')) L.push('', '*✍️  NOTAS*', '> '+v('fNote').replace(/\n+/g,'\n> '));
+  L.push('', LINE, '_Pedido armado en el menú digital de Sabrosos_'+(SRC?` · ${SRC}`:''), '¡Gracias! 🙌');
+  return L.join('\n');
+}
+/* vista previa estilo WhatsApp */
+function waHtml(t){ return esc(t).replace(/```([\s\S]*?)```/g,'<code>$1</code>').replace(/`([^`\n]+)`/g,'<code>$1</code>').replace(/\*([^*\n]+)\*/g,'<b>$1</b>').replace(/(^|[\s(])_([^_\n]+)_/g,'$1<i>$2</i>').replace(/^&gt; (.*)$/gm,'<q>$1</q>'); }
+function renderCart(){
+  const n=cart.reduce((a,c)=>a+c.qty,0), t=total();
+  $('#tabN').textContent=n; $('#tabN').hidden=!n; $('#tabT').textContent=n?mx(t):'Mi pedido';
+  $('#cartCount').textContent=n; $('#cartTot').textContent=mx(t); $('#dockN').textContent=n+(n===1?' producto':' productos'); $('#dockT').textContent=mx(t);
+  $('#dock').style.display = n && !$('#dlg').classList.contains('on') ? 'block' : 'none';
+  $('#ciList').innerHTML = n ? cart.map((c,i)=>`<div class="ci"><div><b>${esc(c.name)}</b><small>${esc(c.detail||'')}</small></div><b>${mx(unitOf(c)*c.qty)}</b><div class="qty"><button data-q="${i}|-1" aria-label="Quitar uno">−</button><span>${c.qty}</span><button data-q="${i}|1" aria-label="Agregar uno">+</button></div><small style="align-self:center;text-align:right">${mx(unitOf(c))} c/u</small></div>`).join('') : `<div class="empty">Tu pedido está vacío.<br>Agrega un paquete o arma tu pizza.</div>`;
+  $('#orderForm').hidden = !n;
+  $('#folio').textContent=folio; $('#gTot').textContent=mx(t);
+  const sp=+$('#fSplit').value; $('#splitTx').textContent = sp>1 ? `${mx(Math.ceil(t/sp))} por persona (${sp})` : '';
+  cashOpts(); const c=$('#fCash').value; $('#change').textContent = c&&c!=='Pago exacto' ? 'Tu cambio: '+mx(+c-t) : '';
+  $('#cashF').hidden = F.pay!=='Efectivo'; $('#domF').hidden = F.mode!=='dom'; $('#pickF').hidden = F.mode!=='pick';
+  const promo = cart.some(c=>/Promo/.test(c.name));
+  $('#promoWarn').innerHTML = promo && F.mode==='dom' ? '<div class="warn">La pizza chica de $100 es solo en mostrador. Cambia a "Paso por él" o "Estoy en la pizzería"; si no, se cobra a precio normal ($140), ya reflejado en el total.</div>' : promo ? '<div class="ok">Promo de mostrador aplicada.</div>' : '';
+  const mm=msg(); $('#sendWa').href = 'https://wa.me/'+M.wa+'?text='+encodeURIComponent(mm); $('#waPrev').innerHTML = waHtml(mm);
+}
+function openCart(){ $('#dlg').classList.add('on'); document.body.classList.add('lock'); times(); renderCart(); $('#closeCart').focus(); }
+function closeCart(){ $('#dlg').classList.remove('on'); document.body.classList.remove('lock'); renderCart(); }
+$('#openCart').onclick=openCart; $('#dockBtn').onclick=openCart; $('#tabOrd').onclick=openCart; $('#closeCart').onclick=closeCart;
+$('#dlg').addEventListener('click', e => { if(e.target.id==='dlg') closeCart(); const q=e.target.closest('[data-q]'); if(q){ const [i,d]=q.dataset.q.split('|').map(Number); cart[i].qty+=d; if(cart[i].qty<1) cart.splice(i,1); saveCart(); } });
+document.addEventListener('keydown', e => { if(e.key==='Escape' && $('#dlg').classList.contains('on')) closeCart(); });
+$('#fMode').onclick = e => { const c=e.target.closest('[data-v]'); if(!c) return; F.mode=c.dataset.v; $$('#fMode .chip').forEach(x=>x.setAttribute('aria-pressed',x===c)); renderCart(); };
+$('#fPay').onclick = e => { const c=e.target.closest('[data-v]'); if(!c) return; F.pay=c.dataset.v; $$('#fPay .chip').forEach(x=>x.setAttribute('aria-pressed',x===c)); renderCart(); };
+$('#orderForm').addEventListener('input', () => { save('sab_form', Object.fromEntries(['fName','fAddr','fCol','fRef'].map(id=>[id,$('#'+id).value]))); renderCart(); });
+$('#orderForm').addEventListener('change', renderCart);
+$('#sendWa').addEventListener('click', () => { party(); toast('¡Tu pedido va directo a la pizzería! Solo presiona enviar en WhatsApp'); save('sab_last', cart); setTimeout(()=>{ folio='SAB-'+Math.floor(1000+Math.random()*9000); save('sab_folio',folio); },500); });
+$('#copyTx').onclick = async () => { try { await navigator.clipboard.writeText(msg()); toast('Pedido copiado'); } catch(e) { toast('No se pudo copiar'); } };
+
+/* promo de mostrador como producto */
+ITEMS.promo = {n:'Promo pizza chica pepperoni', d:'30 cm · solo en mostrador', p:100};
+$('#heroArt').addEventListener('click', e => { if(e.target.closest('.plate')) addItem({key:'promo',name:'Promo pizza chica pepperoni',detail:'30 cm · solo en mostrador',unit:100}); });
+$('#heroArt .plate').style.cursor='pointer'; $('#heroArt .plate').setAttribute('role','button'); $('#heroArt .plate').tabIndex=0;
+$('#heroArt .plate').addEventListener('keydown', e => { if(e.key==='Enter'||e.key===' '){ e.preventDefault(); addItem({key:'promo',name:'Promo pizza chica pepperoni',detail:'30 cm · solo en mostrador',unit:100}); } });
+
+/* ---------- fiesta al mandar el pedido ---------- */
+function party(){ if(matchMedia('(prefers-reduced-motion: reduce)').matches) return; const box=document.createElement('div'); box.className='party'; box.setAttribute('aria-hidden','true');
+  const E=['🍕','🍕','🍕','🧀','🍅','🌶️','🍄','🫒','🎉'];
+  for(let i=0;i<34;i++){ const s=document.createElement('i'); s.textContent=E[i%E.length]; s.style.left=Math.random()*100+'vw'; s.style.animationDelay=(Math.random()*.5)+'s'; s.style.animationDuration=(1.6+Math.random()*1.2)+'s'; s.style.fontSize=(18+Math.random()*22)+'px'; s.style.setProperty('--r',(Math.random()*720-360)+'deg'); box.appendChild(s); }
+  document.body.appendChild(box); setTimeout(()=>box.remove(),3200); }
+
+/* ---------- buscador y filtros de especialidades ---------- */
+const norm = t => String(t).normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
+const MEAT = ['pep','ham','sausage','chorizo','salami'];
+const FIL = [['Sin carne',p=>!p[2].some(k=>MEAT.includes(k))&&p[0]!=='New York'],['Con piña',p=>p[2].includes('pine')],['Picositas',p=>p[2].includes('jal')],['Con chorizo',p=>p[2].includes('chorizo')],['Bien cargadas',p=>p[2].length>=4],['Sin cebolla',p=>!p[2].includes('onion')]];
+let fOn = -1;
+$('#spF').innerHTML = FIL.map((f,i)=>`<button class="chip" data-f="${i}" aria-pressed="false">${f[0]}</button>`).join('');
+function filt(){ const q=norm($('#spQ').value.trim()); let n=0;
+  $$('#spList .spc').forEach(a=>{ const p=M.pizzas[a.dataset.i]; const ok=(!q||norm(p[0]+' '+p[1]).includes(q))&&(fOn<0||FIL[fOn][1](p)); a.hidden=!ok; n+=ok; });
+  $('#spNo').hidden = !!n; }
+$('#spQ').addEventListener('input', filt);
+$('#spF').onclick = e => { const c=e.target.closest('[data-f]'); if(!c) return; fOn = fOn==+c.dataset.f ? -1 : +c.dataset.f; $$('#spF .chip').forEach(x=>x.setAttribute('aria-pressed',+x.dataset.f===fOn)); filt(); };
+
+/* ---------- de dónde llega (QR) ---------- */
+const QS = new URLSearchParams(location.search).get('q') || '';
+const SRCS = {c:['QR del mostrador','¡Bienvenido a Sabrosos! Arma tu pedido aquí y lo mandas por WhatsApp: te avisamos cuando esté listo.','here'], m:['QR del menú impreso','¡Hola! Aquí está todo el menú: arma tu pizza y mándala por WhatsApp.','here'], s:['QR de sticker','¡Hola! Arma tu pedido y mándalo por WhatsApp.',''], t:['QR de la mesa','¡Hola! Pide desde tu mesa: arma tu pedido y mándalo por WhatsApp, te lo llevamos.','here'], ig:['Instagram','¡Hola desde Instagram! Arma tu pizza y te llega a casa.','dom'], v:['Volante','¡Gracias por tomar nuestro volante! Arma tu pedido y te lo llevamos.','dom']};
+const SRC = SRCS[QS] ? SRCS[QS][0] : '';
+if (SRCS[QS]) { $('#hi').textContent = SRCS[QS][1]; $('#hi').classList.add('on'); const m=SRCS[QS][2]; if(m){ F.mode=m; $$('#fMode .chip').forEach(x=>x.setAttribute('aria-pressed',x.dataset.v===m)); } }
+
+/* ---------- pedido en grupo: compartir y recibir ---------- */
+const enc = o => btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+const dec = t => JSON.parse(decodeURIComponent(escape(atob(t.replace(/-/g,'+').replace(/_/g,'/')))));
+$('#shareOrd').onclick = async () => {
+  const nm = $('#fName').value.trim();
+  const url = location.origin + location.pathname + '#p=' + enc({n:nm, c:cart.map(c=>[c.key,c.name,c.detail||'',c.unit,c.qty])});
+  const text = (nm?nm+' está':'Estoy')+' armando un pedido de Sabrosos Pizza. Agrega lo tuyo aquí:';
+  try { if (navigator.share) { await navigator.share({title:'Pedido Sabrosos Pizza',text,url}); return; } } catch(e) { if (e.name==='AbortError') return; }
+  location.href = 'https://wa.me/?text=' + encodeURIComponent(text+' '+url);
+};
+let gift = null;
+try { const h = location.hash.match(/^#p=(.+)$/); if (h) { gift = dec(h[1]); history.replaceState(null,'',location.pathname+location.search); } } catch(e) { gift = null; }
+if (gift && Array.isArray(gift.c) && gift.c.length) {
+  const n = gift.c.reduce((a,c)=>a+(+c[4]||1),0);
+  $('#giftTx').textContent = (gift.n ? String(gift.n).slice(0,40)+' te compartió' : 'Te compartieron')+' un pedido de '+n+(n===1?' producto':' productos')+'. ¿Lo sumamos al tuyo?';
+  $('#gift').hidden = false;
+  $('#giftOk').onclick = () => { gift.c.forEach(c=>{ if(typeof c[3]==='number') addItem({key:String(c[0]),name:String(c[1]).slice(0,80),detail:String(c[2]).slice(0,300),unit:c[3],qty:Math.max(1,Math.min(50,+c[4]||1))}); }); $('#gift').hidden=true; openCart(); };
+  $('#giftNo').onclick = () => { $('#gift').hidden = true; };
+}
+
+/* ---------- sección activa (menú verde y barra de abajo) ---------- */
+const secs = $$('body > section[id]');
+const spy = new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) return; const id=e.target.id;
+  $$('.nav a').forEach(a=>{ const on=a.getAttribute('href')==='#'+id; a.classList.toggle('on',on); if(on){ const n=$('.nav'); n.scrollTo({left:a.offsetLeft-n.clientWidth/2+a.clientWidth/2,behavior:'smooth'}); } });
+  const tab = {inicio:'inicio',paquetes:'especialidades',especialidades:'especialidades',rollos:'especialidades',antojos:'especialidades',arma:'arma',cuanta:'arma',ruleta:'arma',ubicacion:'ubicacion'}[id];
+  $$('.tabs [data-tab]').forEach(a=>a.classList.toggle('on',a.dataset.tab===tab)); }), {rootMargin:'-45% 0px -50% 0px'});
+secs.forEach(x=>spy.observe(x));
+
+/* ---------- app instalable y sin señal ---------- */
+let bip = null;
+addEventListener('beforeinstallprompt', e => { e.preventDefault(); bip = e; $('#install').hidden = false; });
+$('#install').onclick = async () => { if (!bip) return; bip.prompt(); await bip.userChoice; bip = null; $('#install').hidden = true; };
+if ('serviceWorker' in navigator && location.protocol === 'https:') addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(()=>{}));
+
+/* ---------- datos para Google y asistentes de IA ---------- */
+const URL0 = 'https://lukoffmon.github.io/WebDesignLKM/sabrosos-pizza/';
+const offer = (n,d,price) => ({'@type':'MenuItem',name:n,description:d||undefined,offers:{'@type':'Offer',price:String(price),priceCurrency:'MXN'}});
+$('#ld').textContent = JSON.stringify({'@context':'https://schema.org','@type':'Restaurant',name:'Sabrosos Pizza',url:URL0,image:URL0+'img/og.jpg',servesCuisine:['Pizza','Alitas','Antojitos'],priceRange:'$',telephone:'+52 449 960 2200',acceptsReservations:false,
+  address:{'@type':'PostalAddress',addressLocality:'Aguascalientes',addressRegion:'Ags.',addressCountry:'MX'},geo:{'@type':'GeoCoordinates',latitude:21.966572,longitude:-102.342079},
+  hasMenu:{'@type':'Menu',name:'Menú Sabrosos Pizza',hasMenuSection:[
+    {'@type':'MenuSection',name:'Especialidades',hasMenuItem:M.pizzas.map(p=>({'@type':'MenuItem',name:'Pizza '+p[0],description:p[1],offers:M.sizes.map(z=>({'@type':'Offer',name:z.name+' '+z.cm+' cm',price:String(z.price),priceCurrency:'MXN'}))}))},
+    {'@type':'MenuSection',name:'Paquetes',hasMenuItem:M.paquetes.map(p=>offer('Paquete #'+p.n,p.items.join(', '),p.price))},
+    {'@type':'MenuSection',name:'Rollos',hasMenuItem:M.rollos.map(r=>offer(r[0],r[1],r[2]))},
+    {'@type':'MenuSection',name:'Antojos',hasMenuItem:M.antojos.map(r=>offer(r[0],r[1],r[2]))}]}});
+
+renderB(); renderCart();
+}
+</script>
+</body>
+</html>
