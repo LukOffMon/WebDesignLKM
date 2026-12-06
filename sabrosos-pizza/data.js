@@ -1,5 +1,8 @@
 const MENU = {
   wa: '524499602200', waShow: '449 960 2200', tel2: '449 192 0273',
+  // Horario oficial: jueves a lunes, 12 pm a 10 pm. dias: 0 = domingo … 6 = sábado. abre/cierra en minutos desde medianoche.
+  horario: { dias: [4, 5, 6, 0, 1], abre: 12 * 60, cierra: 22 * 60 },
+  envioGratis: 300, // envío gratis en compras MAYORES de esta cantidad; si es menos, se cobra según la distancia
   sizes: [
     { id: 'I', name: 'Individual', cm: 20, price: 50 },
     { id: 'C', name: 'Chica', cm: 30, price: 140 },
