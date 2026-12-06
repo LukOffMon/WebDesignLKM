@@ -54,10 +54,11 @@ button,select,input,textarea{font:inherit;color:inherit}button{cursor:pointer}
 @media(max-width:420px){.cartbtn .tp{display:none}}.cartbtn b{background:var(--red);color:#fff;border-radius:999px;padding:1px 8px;font-size:14px}
 .nav{background:var(--green);overflow-x:auto;scrollbar-width:none}.nav .wrap{display:flex;gap:4px;padding:6px max(4vw,14px);width:max-content;min-width:100%}
 .nav a{flex:none;color:#fff;text-decoration:none;font-weight:600;font-size:15px;padding:10px 12px;border-radius:10px;white-space:nowrap}.nav a:hover{background:var(--green2)}.nav a.on{background:#fff;color:var(--green)}
+.open{display:inline-flex;align-items:center;gap:6px;background:#0003;color:#fff;border-radius:999px;padding:0 12px;min-height:40px;font:700 12.5px "DM Sans";white-space:nowrap;border:0}.open i{width:8px;height:8px;border-radius:50%;background:#bbb}.open.on i{background:#4ade80;box-shadow:0 0 0 3px #4ade8044;animation:blink 2s infinite}@keyframes blink{50%{box-shadow:0 0 0 6px #4ade8000}}
 .top .call{color:#fff;text-decoration:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--red2)}.top .call svg{width:22px;height:22px}
 @media(max-width:860px){.cartbtn{display:none}}
 </style>
-<header class="top"><div class="wrap"><a class="mark" href="#inicio">Sabrosos<small>PIZZA</small></a><span class="sp"></span><a class="call" href="tel:+524499602200" aria-label="Llamar a Sabrosos Pizza"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg></a><button class="cartbtn" id="openCart" aria-label="Ver pedido"><span class="tp">Tu pedido</span> <b id="cartCount">0</b><span id="cartTot">$0</span></button></div>
+<header class="top"><div class="wrap"><a class="mark" href="#inicio">Sabrosos<small>PIZZA</small></a><span class="sp"></span><button class="open" id="openPill" aria-live="polite"><i></i><span id="openTx">Horario</span></button><a class="call" href="tel:+524499602200" aria-label="Llamar a Sabrosos Pizza"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg></a><button class="cartbtn" id="openCart" aria-label="Ver pedido"><span class="tp">Tu pedido</span> <b id="cartCount">0</b><span id="cartTot">$0</span></button></div>
 <nav class="nav" aria-label="Secciones"><div class="wrap"><a href="#paquetes">Paquetes</a><a href="#arma">Arma tu pizza</a><a href="#especialidades">Especialidades</a><a href="#rollos">Rollos</a><a href="#antojos">Antojos</a><a href="#cuanta">¿Cuánta pizza?</a><a href="#ruleta">Ruleta</a><a href="#ubicacion">Ubicación</a></div></nav></header>
 
 <style>
@@ -85,7 +86,7 @@ button,select,input,textarea{font:inherit;color:inherit}button{cursor:pointer}
 <div class="acts"><a class="btn y" href="#arma">Arma tu pizza</a><a class="btn" href="#paquetes">Ver paquetes</a></div>
 <button class="btn o repeat" id="repeat">Repetir mi último pedido</button>
 <div class="quick"><a href="https://wa.me/524499602200?text=Hola%20Sabrosos%20Pizza" id="qWa"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.3-.8a11 11 0 0 1-4.3-3.9c-.3-.5-1-1.5-1-2.8s.7-2 1-2.3c.3-.3.6-.4.8-.4h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg>WhatsApp</a><a href="tel:+524499602200"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg>Llamar</a><a href="https://www.google.com/maps/dir/?api=1&amp;destination=21.966572,-102.342079"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>Cómo llegar</a></div>
-<div class="facts"><span>Envío a domicilio</span><span>Recoge en mostrador</span><span>5 tamaños, de 20 a 45 cm</span></div></div>
+<div class="facts"><span id="heroOpen">Jueves a lunes · 12 pm a 10 pm</span><span>Envío GRATIS en compras mayores de $300</span><span>Recoge en mostrador</span><span>5 tamaños, de 20 a 45 cm</span></div></div>
 <div class="heroart" id="heroArt"><div class="plate" aria-label="Promoción: pizza chica de pepperoni en 100 pesos, solo en mostrador"><svg viewBox="0 0 200 200" id="plateSvg"></svg><div><small>Chica pepperoni 30 cm</small><b>$100</b><small>solo en mostrador</small></div></div></div>
 </div></section>
 
@@ -197,14 +198,14 @@ select{min-height:44px;border-radius:12px;border:2px solid var(--line);backgroun
 <section class="band" id="ubicacion"><div class="wrap loc">
 <div class="map" aria-label="Mapa ilustrativo de la ubicación"><svg viewBox="0 0 320 220" id="mapSvg"></svg></div>
 <div class="info"><h2>Visítanos</h2><p class="lede" style="margin:0">La promo de pizza chica de pepperoni en $100 es solo en mostrador.</p>
-<dl><dt>WhatsApp</dt><dd>449 960 2200</dd><dt>Pedidos</dt><dd>449 192 0273</dd><dt>Pago</dt><dd>Efectivo; tarjeta en mostrador</dd></dl>
+<dl><dt>Horario</dt><dd>12 pm a 10 pm</dd><dt>Abrimos</dt><dd>Jueves, viernes, sábado, domingo y lunes</dd><dt>Descansamos</dt><dd>Martes y miércoles</dd><dt>Envío</dt><dd>GRATIS en compras mayores de $300; si es menos, se cobra según la distancia</dd><dt>WhatsApp</dt><dd>449 960 2200</dd><dt>Pedidos</dt><dd>449 192 0273</dd><dt>Pago</dt><dd>Efectivo; tarjeta en mostrador</dd></dl>
 <div class="acts"><a class="btn" href="https://www.google.com/maps/dir/?api=1&amp;destination=21.966572,-102.342079">Cómo llegar</a><a class="btn o" href="https://maps.google.com/?q=21.966572,-102.342079">Ver en Google Maps</a></div></div>
 </div></section>
 
 <style>
 footer{background:var(--red2);color:#ffd9d2;text-align:center;padding:30px 16px 40px;font-size:14px}footer .btn{margin-top:14px;background:#fff;color:var(--red2)}footer b{font:400 28px Rye;color:#fff;display:block}
 </style>
-<footer><b>Sabrosos Pizza</b>Pedidos por WhatsApp 449 960 2200 · 449 192 0273<br>Precios en pesos mexicanos. El costo de envío, si aplica, se confirma por WhatsApp.<br><button class="btn" id="install" hidden>Instalar Sabrosos en mi celular</button></footer>
+<footer><b>Sabrosos Pizza</b>Jueves a lunes · 12 pm a 10 pm<br>Pedidos por WhatsApp 449 960 2200 · 449 192 0273<br>Precios en pesos mexicanos. Envío GRATIS en compras mayores de $300; si es menos, se cobra según la distancia.<br><button class="btn" id="install" hidden>Instalar Sabrosos en mi celular</button></footer>
 
 <style>
 .tabs{position:fixed;left:0;right:0;bottom:0;z-index:45;height:var(--tab);padding:6px 6px env(safe-area-inset-bottom,0px);background:color-mix(in srgb,var(--card) 92%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid var(--line);display:grid;grid-template-columns:1fr 1fr 1.25fr 1fr 1fr;align-items:center}
@@ -229,6 +230,8 @@ footer{background:var(--red2);color:#ffd9d2;text-align:center;padding:30px 16px 
 .warn{background:#fff1c2;color:#4a2c00;border-radius:12px;padding:10px 12px;font-size:14px}.ok{background:#d8f2e1;color:#0a4a29;border-radius:12px;padding:10px 12px;font-size:14px}
 .totbox{background:var(--red);color:#fff;border-radius:16px;padding:14px 16px;display:grid;gap:4px}.totbox .price{font-size:40px}
 #orderForm{display:grid;gap:16px}#domF{display:grid;gap:16px}.dlg.on~.toast{bottom:auto;top:calc(14px + env(safe-area-inset-top,0px))}
+.ship{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:10px 12px;font-size:14px;display:grid;gap:8px}.ship .m{height:10px;border-radius:9px;background:var(--chip);overflow:hidden}.ship .m i{display:block;height:100%;background:linear-gradient(90deg,var(--cheese),var(--green));border-radius:9px;transition:width .4s}.ship.free{border-color:var(--green);background:#d8f2e1;color:#0a4a29}
+.alert{position:fixed;left:12px;right:12px;top:calc(70px + env(safe-area-inset-top,0px));z-index:47;max-width:460px;margin:auto;background:var(--card);color:var(--ink);border-radius:22px;padding:16px 16px 14px;box-shadow:0 22px 50px -14px #000a;border:3px solid var(--cheese);display:grid;grid-template-columns:auto 1fr;gap:4px 12px;animation:drop .45s cubic-bezier(.2,1.4,.4,1)}.alert .em{font-size:38px;line-height:1;grid-row:span 2}.alert b{font-size:17px;line-height:1.2}.alert p{margin:0;font-size:14.5px;color:var(--mute)}.alert .acts{grid-column:1/-1;display:flex;gap:8px;margin-top:10px}.alert .acts .btn{flex:1;min-height:44px;font-size:15px}@keyframes drop{from{transform:translateY(-30px) scale(.9);opacity:0}}
 .empty{text-align:center;color:var(--mute);padding:30px 10px}
 .toast{position:fixed;left:50%;bottom:86px;translate:-50% 20px;background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:999px;font-weight:700;opacity:0;transition:.25s;z-index:60;pointer-events:none}.toast.on{opacity:1;translate:-50% 0}
 </style>
@@ -239,7 +242,7 @@ footer{background:var(--red2);color:#ffd9d2;text-align:center;padding:30px 16px 
 <div id="ciList"></div>
 <div id="orderForm">
 <div class="fld"><label>¿Cómo lo quieres?</label><div class="chips" id="fMode"><button class="chip" data-v="dom" aria-pressed="true">A domicilio</button><button class="chip" data-v="pick" aria-pressed="false">Paso por él</button><button class="chip" data-v="here" aria-pressed="false">Estoy en la pizzería</button></div></div>
-<div id="promoWarn"></div>
+<div id="openWarn"></div><div id="shipBar"></div><div id="promoWarn"></div>
 <div class="fld"><label for="fName">Nombre</label><input id="fName" autocomplete="name"></div>
 <div id="domF"><div class="fld"><label for="fAddr">Calle y número</label><input id="fAddr" autocomplete="street-address"></div>
 <div class="fld"><label for="fCol">Colonia o fraccionamiento</label><input id="fCol"></div>
@@ -258,6 +261,7 @@ footer{background:var(--red2);color:#ffd9d2;text-align:center;padding:30px 16px 
 <p class="rule">Se abre WhatsApp con tu pedido escrito al 449 960 2200; solo presiona enviar. El pedido se confirma cuando la pizzería te contesta.</p>
 </div></div></div>
 <div class="toast" id="toast"></div>
+<div class="alert" id="alert" role="dialog" aria-live="polite" aria-labelledby="alertT" hidden><span class="em" id="alertE"></span><b id="alertT"></b><p id="alertP"></p><div class="acts"><a class="btn" id="alertGo" href="#"></a><button class="btn o" id="alertX">Entendido</button></div></div>
 <div class="gift" id="gift" hidden><p id="giftTx"></p><button class="btn y" id="giftOk">Agregar</button><button class="x" id="giftNo" aria-label="Ignorar" style="background:#fff2;color:inherit">×</button></div>
 
 <script src="data.js"></script><script src="art.js"></script>
@@ -280,6 +284,37 @@ function scallop(color, ring){const n=28,pt=(i,r)=>(100+Math.cos(i/n*Math.PI*2)*
 
 /* ---------- carrito ---------- */
 const F = { mode:'dom', pay:'Efectivo' };
+/* ---------- horario: jueves a lunes, 12 pm a 10 pm (hora de Aguascalientes) ---------- */
+const HRS = M.horario, DN = ['domingo','lunes','martes','miércoles','jueves','viernes','sábado'];
+const hh = m => { const h=Math.floor(m/60), mi=m%60, h12=h%12||12; return h12+(mi?':'+String(mi).padStart(2,'0'):'')+(h<12?' am':' pm'); };
+function clock(){ // ?ahora=5-21:30 (día 0-6, hora) sirve para probar
+  const t=new URLSearchParams(location.search).get('ahora'); if(t&&/^\d-\d{1,2}:\d{2}$/.test(t)){ const [d,h,mi]=t.split(/[-:]/).map(Number); return {d,m:h*60+mi}; }
+  const P=Object.fromEntries(new Intl.DateTimeFormat('en-US',{timeZone:'America/Mexico_City',weekday:'short',hour:'numeric',minute:'numeric',hourCycle:'h23'}).formatToParts(new Date()).map(x=>[x.type,x.value]));
+  return {d:['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].indexOf(P.weekday), m:(+P.hour%24)*60+(+P.minute)}; }
+function status(){ const {d,m}=clock(); const open=HRS.dias.includes(d)&&m>=HRS.abre&&m<HRS.cierra;
+  let k=0; for(;k<8;k++){ const dd=(d+k)%7; if(HRS.dias.includes(dd)&&(k>0||m<HRS.abre)) break; }
+  const nd=(d+k)%7, when=(k===0?'hoy':k===1?'mañana':'el '+DN[nd])+' a las '+hh(HRS.abre);
+  return {d,m,open,left:HRS.cierra-m,toOpen:k===0?HRS.abre-m:null,next:when,nd,k,dayOff:!HRS.dias.includes(d)}; }
+function paintOpen(){ const s=status(); $('#openPill').classList.toggle('on',s.open);
+  $('#openTx').textContent = s.open ? (s.left<=60?'Cierra en '+s.left+' min':'Abierto') : 'Cerrado';
+  $('#heroOpen').textContent = s.open ? 'Abierto ahora · hasta las '+hh(HRS.cierra) : 'Cerrado · abrimos '+s.next; return s; }
+function pickAlert(s){
+  if(!s.open){
+    if(s.dayOff) return ['dayoff','😴','Hoy descansamos','Abrimos '+s.next+'. Puedes armar tu pedido desde ahora y mandarlo cuando abramos.','Armar mi pedido','#arma'];
+    if(s.toOpen!==null&&s.toOpen<=60) return ['soon','⏰','¡Abrimos en '+s.toOpen+' min!','Ve armando tu pedido: a las '+hh(HRS.abre)+' lo mandas y entra de los primeros.','Armar mi pedido','#arma'];
+    if(s.toOpen!==null) return ['morning','☀️','Abrimos hoy a las '+hh(HRS.abre),'Arma tu pedido con calma y mándalo por WhatsApp a partir de las '+hh(HRS.abre)+'.','Ver el menú','#especialidades'];
+    return ['night','🌙','Ya cerramos por hoy','Abrimos '+s.next+'. Deja tu pedido armado: se guarda en tu celular.','Armar mi pedido','#arma'];
+  }
+  if(s.left<=45) return ['closing','⏰','Cerramos a las '+hh(HRS.cierra),'Te quedan '+s.left+' minutos para pedir. ¡Manda tu pedido ya!','Ver mi pedido','#pedido'];
+  if((s.d===5||s.d===6)&&s.m>=18*60) return ['peak','🔥','¡Noche de pizza!','Es hora pico: manda tu pedido con tiempo. Envío GRATIS en compras mayores de $'+M.envioGratis+'.','Ver paquetes','#paquetes'];
+  if(s.d===0) return ['sunday','👨‍👩‍👧','Domingo en familia','Los paquetes traen 2 pizzas, alitas y papas. Envío GRATIS arriba de $'+M.envioGratis+'.','Ver paquetes','#paquetes'];
+  if(s.d===4&&s.m<15*60) return ['back','🎉','¡Volvimos!','Ya abrimos: de jueves a lunes, de '+hh(HRS.abre)+' a '+hh(HRS.cierra)+'.','Ver el menú','#especialidades'];
+  if(s.m<16*60) return ['lunch','🍕','¡Hora de la comida!','La pizza chica de pepperoni de $100 es en mostrador. ¿Pasas por ella?','Cómo llegar','#ubicacion'];
+  return ['ship','🛵','Envío GRATIS','En compras mayores de $'+M.envioGratis+'. Si es menos, se cobra según la distancia.','Ver paquetes','#paquetes'];
+}
+function showAlert(){ const s=paintOpen(); const a=pickAlert(s); if(!a) return; const key='sab_alert_'+a[0]+'_'+s.d;
+  try{ if(sessionStorage.getItem(key)) return; sessionStorage.setItem(key,'1'); }catch(e){}
+  $('#alertE').textContent=a[1]; $('#alertT').textContent=a[2]; $('#alertP').textContent=a[3]; $('#alertGo').textContent=a[4]; $('#alertGo').href=a[5]; $('#alert').hidden=false; }
 const YAY = ['¡Sale! ','¡Eso! ','Al horno: ','¡Buena elección! ','¡Marchando! ','Anotado: '];
 let cart = load('sab_cart', []);
 function addItem(it){const f=cart.find(c=>c.key===it.key);if(f)f.qty+=it.qty||1;else cart.push({...it,qty:it.qty||1});saveCart();toast(YAY[Math.floor(Math.random()*YAY.length)]+it.name+(it.qty>1?' ×'+it.qty:''));try{navigator.vibrate&&navigator.vibrate(12)}catch(e){}const o=$('#tabOrd');o.classList.remove('bump');void o.offsetWidth;o.classList.add('bump')}
@@ -417,7 +452,12 @@ $('#mapSvg').innerHTML = `<rect width="320" height="220" fill="currentColor" opa
 
 /* ---------- pedido ---------- */
 const f0 = load('sab_form', {}); ['fName','fAddr','fCol','fRef'].forEach(id=>{ if(f0[id]) $('#'+id).value=f0[id]; });
-function times(){ const o=['Lo antes posible']; const d=new Date(); d.setMinutes(Math.ceil((d.getMinutes()+30)/15)*15,0,0); for(let i=0;i<12;i++){ o.push(d.toLocaleTimeString('es-MX',{hour:'numeric',minute:'2-digit'})); d.setMinutes(d.getMinutes()+15);} $('#fTime').innerHTML=o.map(x=>`<option>${x}</option>`).join(''); }
+function times(){ const st=status(); const o=[]; let start, label='';
+  if(st.open){ o.push('Lo antes posible'); start=Math.ceil((st.m+30)/15)*15; }
+  else { start=HRS.abre+30; label=st.k===0?'':(st.k===1?'Mañana ':DN[st.nd][0].toUpperCase()+DN[st.nd].slice(1)+' '); }
+  for(let m=start;m<=HRS.cierra-15&&o.length<40;m+=15) o.push(label+hh(m));
+  if(!o.length) o.push('Mañana '+hh(HRS.abre+30));
+  $('#fTime').innerHTML=o.map(x=>`<option>${x}</option>`).join(''); }
 $('#fSplit').innerHTML = [1,2,3,4,5,6,8,10].map(n=>`<option value="${n}">${n===1?'No dividir':n+' personas'}</option>`).join('');
 function cashOpts(){ const t=total(); const opts=['Pago exacto']; [100,200,500,1000].forEach(b=>{ const v=Math.ceil(t/b)*b; if(v>t && !opts.includes(v)) opts.push(v); }); const cur=$('#fCash').value; $('#fCash').innerHTML = opts.map(v=>`<option value="${v}">${typeof v==='number'?'Con '+mx(v):v}</option>`).join(''); if([...$('#fCash').options].some(o=>o.value===cur)) $('#fCash').value=cur; }
 const ICO = c => /Promo/.test(c.name)?'🔥':/^Paquete/.test(c.name)?'🎁':/^Pizza/.test(c.name)?'🍕':/Rollo/.test(c.name)?'🌯':/Alitas|Boneless|Kentucky|Pollo|nuggets/i.test(c.name)?'🍗':/Hamburguesa/.test(c.name)?'🍔':/papas|Aros|Dedos/i.test(c.name)?'🍟':'➕';
@@ -436,7 +476,7 @@ function msg(){
     L.push(`   💲 ${mx(unitOf(c)*c.qty)}${c.qty>1?`  _(${mx(unitOf(c))} c/u)_`:''}`);
     if(i<cart.length-1) L.push('');
   });
-  L.push('', LINE, `💰 *TOTAL:  ${mx(t)}*`, `_${n} ${n===1?'producto':'productos'}${F.mode==='dom'?' · envío por confirmar':''}_`);
+  L.push('', LINE, `💰 *TOTAL:  ${mx(t)}*`, `_${n} ${n===1?'producto':'productos'}_`, ...(F.mode==='dom'?[t>M.envioGratis?'🛵 *Envío GRATIS* _(compra mayor de $'+M.envioGratis+')_':'🛵 _Envío según la distancia (me confirman el costo)_']:[]));
   const sp=+$('#fSplit').value; if(sp>1) L.push(`👥 _Entre ${sp}: ${mx(Math.ceil(t/sp))} c/u_`);
   L.push(LINE, '');
   L.push(F.mode==='dom'?'*🛵  A DOMICILIO*':F.mode==='here'?'*🍕  ESTOY EN LA PIZZERÍA*':'*🏪  PASO POR ÉL*');
@@ -447,6 +487,7 @@ function msg(){
   L.push('', '*💳  PAGO*');
   if(F.pay==='Efectivo'){ const c=$('#fCash').value; L.push(c&&c!=='Pago exacto' ? `💵 Efectivo · pago con ${mx(+c)}  →  cambio *${mx(+c-t)}*` : '💵 Efectivo · pago exacto'); } else L.push('💳 Tarjeta');
   if(v('fNote')) L.push('', '*✍️  NOTAS*', '> '+v('fNote').replace(/\n+/g,'\n> '));
+  if(!status().open) L.push('', '🕛 _Lo mandé con la pizzería cerrada: atiéndanlo al abrir, ' + status().next + '._');
   L.push('', LINE, '_Pedido armado en el menú digital de Sabrosos_'+(SRC?` · ${SRC}`:''), '¡Gracias! 🙌');
   return L.join('\n');
 }
@@ -463,6 +504,8 @@ function renderCart(){
   const sp=+$('#fSplit').value; $('#splitTx').textContent = sp>1 ? `${mx(Math.ceil(t/sp))} por persona (${sp})` : '';
   cashOpts(); const c=$('#fCash').value; $('#change').textContent = c&&c!=='Pago exacto' ? 'Tu cambio: '+mx(+c-t) : '';
   $('#cashF').hidden = F.pay!=='Efectivo'; $('#domF').hidden = F.mode!=='dom'; $('#pickF').hidden = F.mode!=='pick';
+  const st=status(); $('#openWarn').innerHTML = st.open ? (st.left<=30?`<div class="warn">⏰ Cerramos en ${st.left} min: manda tu pedido ya.</div>`:'') : `<div class="warn">🌙 Ahorita estamos cerrados. Puedes mandarlo y lo atendemos ${st.next}.</div>`;
+  if(F.mode==='dom'&&t){ const g=M.envioGratis, free=t>g; $('#shipBar').innerHTML=`<div class="ship ${free?'free':''}"><span>${free?'🎉 <b>¡Tu envío es GRATIS!</b>':(t===g?'🛵 ¡Agrega lo que sea y tu envío sale <b>GRATIS</b>!':`🛵 Te faltan <b>${mx(g-t)}</b> para pasar de $${g} y tu envío sale <b>GRATIS</b>`)}</span><div class="m"><i style="width:${Math.min(100,t/(g+1)*100).toFixed(0)}%"></i></div>${free?'':'<small class="rule">Compras mayores de $'+g+' llevan envío gratis; si es menos, se cobra según la distancia.</small>'}</div>`; } else $('#shipBar').innerHTML='';
   const promo = cart.some(c=>/Promo/.test(c.name));
   $('#promoWarn').innerHTML = promo && F.mode==='dom' ? '<div class="warn">La pizza chica de $100 es solo en mostrador. Cambia a "Paso por él" o "Estoy en la pizzería"; si no, se cobra a precio normal ($140), ya reflejado en el total.</div>' : promo ? '<div class="ok">Promo de mostrador aplicada.</div>' : '';
   const mm=msg(); $('#sendWa').href = 'https://wa.me/'+M.wa+'?text='+encodeURIComponent(mm); $('#waPrev').innerHTML = waHtml(mm);
@@ -553,6 +596,14 @@ $('#ld').textContent = JSON.stringify({'@context':'https://schema.org','@type':'
     {'@type':'MenuSection',name:'Paquetes',hasMenuItem:M.paquetes.map(p=>offer('Paquete #'+p.n,p.items.join(', '),p.price))},
     {'@type':'MenuSection',name:'Rollos',hasMenuItem:M.rollos.map(r=>offer(r[0],r[1],r[2]))},
     {'@type':'MenuSection',name:'Antojos',hasMenuItem:M.antojos.map(r=>offer(r[0],r[1],r[2]))}]}});
+
+paintOpen(); setInterval(()=>{ paintOpen(); if($('#dlg').classList.contains('on')) renderCart(); }, 60000);
+$('#openPill').onclick = () => { try{ Object.keys(sessionStorage).filter(k=>k.startsWith('sab_alert_')).forEach(k=>sessionStorage.removeItem(k)); }catch(e){} showAlert(); };
+$('#alertX').onclick = () => { $('#alert').hidden = true; };
+$('#alertGo').onclick = e => { $('#alert').hidden = true; if($('#alertGo').getAttribute('href')==='#pedido'){ e.preventDefault(); openCart(); } };
+if (!gift) setTimeout(showAlert, 1400);
+{ const ld=JSON.parse($('#ld').textContent); const DS=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+  ld.openingHoursSpecification=[{'@type':'OpeningHoursSpecification',dayOfWeek:HRS.dias.map(d=>'https://schema.org/'+DS[d]),opens:'12:00',closes:'22:00'}]; $('#ld').textContent=JSON.stringify(ld); }
 
 renderB(); renderCart();
 }
