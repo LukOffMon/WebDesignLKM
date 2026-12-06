@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sabrosos Pizza · Kit de promocionales</title>
+<style>
+@font-face{font-family:Rye;src:url(../fonts/rye-latin-400-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Graduate;src:url(../fonts/graduate-latin-400-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Bebas Neue";src:url(../fonts/bebas-neue-latin-400-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"DM Sans";src:url(../fonts/dm-sans-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"DM Sans";src:url(../fonts/dm-sans-latin-700-normal.woff2) format("woff2");font-weight:700;font-display:swap}
+/* VOICE: estudio de marca entregando la caja de materiales al dueño: claro, orgulloso, práctico.
+   IDEA: la mesa de trabajo de la imprenta: cada pieza lista, con su tamaño, su uso y su botón de descarga.
+   PICTURE: el abanico de piezas reales (post, historia, volante) sobre el rojo de la marca.
+   COLOUR and TYPE: rojo salsa, verde albahaca, amarillo queso; Rye, Graduate, Bebas Neue, DM Sans.
+   LAYOUT: héroe rojo, secciones por formato en cuadrícula, textos y guía al final. */
+:root{color-scheme:light dark;--red:#c8102e;--red2:#8e0b20;--green:#0e6b3a;--cheese:#ffc531;--bg:light-dark(#fff8ee,#170c0d);--card:light-dark(#fff,#241517);--ink:light-dark(#1c0f0a,#fbefe6);--mute:light-dark(#6d5a50,#c9b3a8);--line:light-dark(#f0dfca,#3a2427);--chip:light-dark(#fbeedd,#311d20)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "DM Sans",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(36px,5vw,72px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+h2{font:400 clamp(32px,5vw,46px)/1.05 Rye,serif;margin:0 0 6px;text-wrap:balance}h3{margin:0;font-size:17px;line-height:1.25}
+.lede{color:var(--mute);margin:0 0 26px;max-width:64ch}
+.btn{min-height:46px;padding:10px 20px;border-radius:999px;border:0;background:var(--red);color:#fff;font:700 16px "DM Sans";display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;cursor:pointer}
+.btn.g{background:var(--green)}.btn.y{background:var(--cheese);color:#2a1606}.btn.w{background:#fff;color:var(--red)}.btn.sm{min-height:40px;padding:6px 14px;font-size:14px}
+.btn:focus-visible,a:focus-visible,button:focus-visible{outline:3px solid var(--cheese);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.nav{position:sticky;top:0;z-index:20;background:var(--green);overflow-x:auto;scrollbar-width:none}.nav .wrap{display:flex;gap:4px;padding:6px max(4vw,14px);width:max-content;min-width:100%}
+.nav a{flex:none;color:#fff;text-decoration:none;font-weight:700;font-size:15px;padding:10px 12px;border-radius:10px;white-space:nowrap}.nav a:hover{background:#0a4a29}
+.hero{background:var(--red);color:#fff;position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:-50%;background:repeating-conic-gradient(#0000 0 6deg,#ffffff0b 6deg 12deg)}
+.hero .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:30px;align-items:center}
+.logo{font:400 clamp(54px,9vw,108px)/.9 Rye,serif;color:#fff;-webkit-text-stroke:3px var(--red2);paint-order:stroke fill;text-shadow:5px 5px 0 var(--red2);margin:0}
+.logo span{display:block;font:400 clamp(30px,4.6vw,56px)/1 Graduate,serif;color:var(--green);-webkit-text-stroke:0;letter-spacing:4px;margin-top:10px;text-shadow:3px 3px 0 #fff,-2px -2px 0 #fff,2px -2px 0 #fff,-2px 2px 0 #fff,5px 5px 0 var(--red2)}
+.hero p{font-size:18px;color:#ffe6e0;max-width:46ch;margin:18px 0 22px}.acts{display:flex;flex-wrap:wrap;gap:10px}
+.fan{position:relative;aspect-ratio:1.15;max-width:600px;width:100%;justify-self:center}
+.fan img{position:absolute;border-radius:14px;box-shadow:0 20px 40px -12px #000a;border:4px solid #fff;background:#fff}
+.fan img:nth-child(1){width:42%;left:2%;top:14%;transform:rotate(-9deg)}.fan img:nth-child(2){width:38%;left:31%;top:0;transform:rotate(2deg);z-index:2}.fan img:nth-child(3){width:42%;right:0;top:16%;transform:rotate(9deg)}
+.prog{font-size:14px;color:#ffd9d2;margin-top:10px;min-height:22px}
+@media(max-width:780px){.hero .wrap{grid-template-columns:1fr}}
+</style>
+<section class="band hero"><div class="wrap">
+<div><h1 class="logo">Sabrosos<span>PIZZA</span></h1>
+<p>Kit de promocionales: 21 piezas listas para redes, WhatsApp e imprenta, más los textos para publicar y la guía de marca.</p>
+<div class="acts"><button class="btn y" id="zipAll">Descargar todo (.zip)</button><a class="btn w" href="../promocionales/imprimir.pdf" download>PDF para imprimir</a><a class="btn w" href="https://lukoffmon.github.io/WebDesignLKM/sabrosos-pizza/">Abrir el menú digital</a></div>
+<div class="prog" id="prog"></div></div>
+<div class="fan" aria-hidden="true"><img src="prev/post-paquete-1.jpg" alt=""><img src="prev/historia-pide-whatsapp.jpg" alt=""><img src="prev/post-promo-chica-100.jpg" alt=""></div>
+</div></section>
+<nav class="nav" aria-label="Secciones"><div class="wrap"><a href="#g0">Publicaciones</a><a href="#g1">Historias</a><a href="#g2">Perfil y logo</a><a href="#g3">Impresos</a><a href="#textos">Textos</a><a href="#calendario">Calendario</a><a href="#marca">Guía de marca</a><a href="#usar">Cómo usarlo</a></div></nav>
+
+<style>
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:18px}
+.grid.wide{grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr))}
+.pc{background:var(--card);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 1px 0 var(--line),0 14px 30px -20px #8e0b2066}
+.pc .im{background:var(--chip);display:grid;place-items:center;padding:14px;aspect-ratio:4/5}.wide .pc .im{aspect-ratio:16/10}
+.pc .im img{max-width:100%;max-height:100%;border-radius:6px;box-shadow:0 6px 16px -8px #0007}
+.pc .im.chk{background:repeating-conic-gradient(light-dark(#eee,#333) 0 25%,light-dark(#fff,#2a2a2a) 0 50%) 50%/20px 20px}
+.pc .bd{padding:12px 14px 14px;display:grid;gap:8px;flex:1;align-content:start}.pc .meta{font-size:13px;color:var(--mute)}
+.pc .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto}
+.sec{margin-bottom:46px}
+</style>
+<section class="band"><div class="wrap" id="gal"></div></section>
+
+<style>
+#textos{background:var(--chip)}.caps{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr));gap:16px}
+.cap{background:var(--card);border-radius:18px;padding:16px;display:grid;gap:10px;align-content:start}.cap pre{white-space:pre-wrap;overflow-wrap:anywhere;font:15px/1.5 "DM Sans";margin:0}
+</style>
+<section class="band" id="textos"><div class="wrap"><h2>Textos listos para publicar</h2><p class="lede">Un texto para cada pieza. Cópialo y pégalo en Facebook, Instagram o el estado de WhatsApp.</p><div class="caps" id="caps"></div></div></section>
+
+<style>
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:10px}.day{background:var(--card);border-radius:16px;overflow:hidden;display:grid;align-content:start}
+.day b{display:block;background:var(--red);color:#fff;padding:8px 10px;font:400 22px "Bebas Neue"}.day:nth-child(even) b{background:var(--green)}
+.day img{width:100%;aspect-ratio:4/5;object-fit:cover;display:block}.day p{margin:0;padding:8px 10px 12px;font-size:14px;line-height:1.35}
+@media(max-width:900px){.cal{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}}
+</style>
+<section class="band" id="calendario"><div class="wrap"><h2>Calendario sugerido</h2><p class="lede">Una semana tipo para no quedarse sin qué publicar. Se repite cada semana alternando los paquetes.</p><div class="cal" id="cal"></div></div></section>
+
+<style>
+#marca{background:var(--red);color:#fff}#marca .lede{color:#ffd9d2}
+.sw{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,180px),1fr));gap:14px}.sw button{border:0;border-radius:18px;padding:0;overflow:hidden;text-align:left;background:#fff;color:#1c0f0a;cursor:pointer;font:inherit}
+.sw i{display:block;height:96px}.sw span{display:block;padding:10px 12px;font-size:14px}.sw b{display:block;font-size:16px}
+.ty{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:14px;margin-top:24px}.ty div{background:#ffffff14;border-radius:18px;padding:16px}.ty .s{font-size:40px;line-height:1.1;display:block;margin-bottom:6px}
+.rules{margin-top:24px;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:10px 24px}.rules p{margin:0;padding-left:18px;position:relative}.rules p::before{content:"";position:absolute;left:0;top:.55em;width:8px;height:8px;border-radius:50%;background:var(--cheese)}
+</style>
+<section class="band" id="marca"><div class="wrap"><h2>Guía de marca</h2><p class="lede">Los colores, letras y reglas que se usaron en todo el kit. Toca un color para copiar su código.</p>
+<div class="sw" id="sw"></div>
+<div class="ty"><div><span class="s" style="font-family:Rye">Sabrosos</span><b>Rye</b> · nombre y títulos</div><div><span class="s" style="font-family:Graduate;letter-spacing:3px">PIZZA</span><b>Graduate</b> · palabra PIZZA del logo</div><div><span class="s" style="font-family:'Bebas Neue'">$399 · 45 CM</span><b>Bebas Neue</b> · precios y listas</div><div><span class="s" style="font-size:26px">Arma tu pizza</span><b>DM Sans</b> · textos y botones</div></div>
+<p style="font-size:14px;color:#ffd9d2;margin:14px 0 0">Las cuatro son gratuitas en Google Fonts.</p>
+<div class="rules"><p>El logo va en blanco con contorno rojo oscuro; sobre fondo blanco usa la versión "logo sobre blanco".</p><p>Deja aire alrededor del logo: al menos la altura de la letra S.</p><p>El rojo manda; el verde es para WhatsApp y apoyo; el amarillo queso solo para precios y ahorros.</p><p>Los precios siempre en Bebas Neue, grandes y con signo de pesos.</p><p>El plato ondulado es el sello de las promos: úsalo para precios especiales.</p><p>El número de WhatsApp va en todas las piezas: 449 960 2200.</p></div>
+</div></section>
+
+<style>
+.steps{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:16px;counter-reset:s}
+.steps div{background:var(--card);border-radius:18px;padding:18px;counter-increment:s}.steps div::before{content:counter(s);display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--red);color:#fff;font-weight:700;margin-bottom:10px}
+.steps p{margin:6px 0 0;color:var(--mute);font-size:15px}
+.copyline{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:22px;background:var(--chip);border-radius:16px;padding:12px 14px}.copyline code{flex:1;font-size:14px;overflow-wrap:anywhere}
+footer{background:var(--red2);color:#ffd9d2;text-align:center;padding:30px 16px;font-size:14px}footer b{font:400 26px Rye;color:#fff;display:block}
+.toast{position:fixed;left:50%;bottom:24px;translate:-50% 20px;background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:999px;font-weight:700;opacity:0;transition:.25s;z-index:60;pointer-events:none}.toast.on{opacity:1;translate:-50% 0}
+</style>
+<section class="band" id="usar"><div class="wrap"><h2>Cómo sacarle provecho</h2><p class="lede">Lo que hace la diferencia es que el cliente encuentre el menú en todos lados.</p>
+<div class="steps">
+<div><h3>Pon el menú en la bio</h3><p>Pega el enlace del menú digital en Instagram, Facebook y en la descripción de WhatsApp Business.</p></div>
+<div><h3>Respuesta rápida en WhatsApp</h3><p>Crea una respuesta rápida "/menu" con el enlace. Cuando pregunten precios, la mandas en un toque.</p></div>
+<div><h3>Imprime el cartel de QR</h3><p>Pégalo en el mostrador y en la entrada. Quien espera puede armar su siguiente pedido.</p></div>
+<div><h3>Volante en cada caja</h3><p>Mete un volante media carta en cada pedido a domicilio: el reverso lleva el QR de WhatsApp.</p></div>
+<div><h3>Foto de perfil y portada</h3><p>Usa la misma foto de perfil en WhatsApp, Facebook e Instagram para que te reconozcan.</p></div>
+<div><h3>Publica en la tarde</h3><p>Sube la historia del día antes de la hora de la cena, cuando la gente decide qué pedir.</p></div>
+</div>
+<div class="copyline"><code id="menuUrl">https://lukoffmon.github.io/WebDesignLKM/sabrosos-pizza/</code><button class="btn sm" data-copy="https://lukoffmon.github.io/WebDesignLKM/sabrosos-pizza/">Copiar enlace del menú</button></div>
+<div class="copyline"><code>https://maps.google.com/?q=21.966572,-102.342079</code><button class="btn sm g" data-copy="https://maps.google.com/?q=21.966572,-102.342079">Copiar ubicación</button></div>
+</div></section>
+<footer><b>Sabrosos Pizza</b>WhatsApp 449 960 2200 · Pedidos 449 192 0273</footer>
+<div class="toast" id="toast"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s);
+const G=[
+ ['Publicaciones para Facebook e Instagram','1080 × 1350 px, formato vertical que ocupa más pantalla en el celular.','',[
+  ['post-promo-chica-100','Promo pizza chica $100','Solo en mostrador'],['post-paquete-1','Paquete #1 · $399',''],['post-paquete-2','Paquete #2 · $439',''],['post-paquete-3','Paquete #3 · $499',''],['post-paquete-4','Paquete #4 · $499',''],['post-tamanos','Tamaños y precios','Las 5 pizzas a escala'],['post-especialidades','16 especialidades',''],['post-antojos','Antojos y rollos','']]],
+ ['Historias y estados de WhatsApp','1080 × 1920 px para historias de Instagram y Facebook y estados de WhatsApp.','',[
+  ['historia-pide-whatsapp','Pide por WhatsApp','Con QR que abre el chat'],['historia-promo-chica-100','Promo chica $100',''],['historia-paquetes','Los 4 paquetes',''],['historia-arma-tu-pizza','Arma tu pizza','Con QR al menú digital']]],
+ ['Perfil, portada y logotipo','Para redes, el letrero, playeras, cajas y sellos.','wide',[
+  ['portada-facebook','Portada de Facebook','1640 × 624 px'],['foto-perfil','Foto de perfil','1080 × 1080 px · WhatsApp, Facebook, Instagram'],['logo-transparente','Logotipo sin fondo','PNG transparente 1800 × 820'],['logo-sobre-blanco','Logotipo sobre blanco','1800 × 820 px']]],
+ ['Impresos','PNG a 300 dpi, listos para llevar a la imprenta o imprimir en casa.','',[
+  ['cartel-mostrador-carta','Cartel de mostrador','Carta · QR de WhatsApp y del menú'],['volante-media-carta-frente','Volante · frente','Media carta · paquetes'],['volante-media-carta-reverso','Volante · reverso','Media carta · precios y QR'],['menu-impreso-carta-pagina-1','Menú impreso · página 1','Carta · tamaños y especialidades'],['menu-impreso-carta-pagina-2','Menú impreso · página 2','Carta · paquetes, antojos y rollos']]]];
+$('#gal').innerHTML=G.map((g,gi)=>`<div class="sec" id="g${gi}"><h2>${g[0]}</h2><p class="lede">${g[1]}</p><div class="grid ${g[2]}">${g[3].map(([f,t,m])=>`<article class="pc"><div class="im ${f==='logo-transparente'?'chk':''}"><img loading="lazy" src="prev/${f}.jpg" alt="${t}"></div><div class="bd"><h3>${t}</h3>${m?`<div class="meta">${m}</div>`:''}<div class="row"><button class="btn sm" data-dl="${f}">Descargar PNG</button></div></div></article>`).join('')}</div></div>`).join('');
+const ALL=G.flatMap(g=>g[3].map(x=>x[0]));
+$('#gal').querySelectorAll('.pc img').forEach(i=>{ if(i.getAttribute('src').includes('logo-transparente')) i.src='assets/logo-transparente.png'; });
+
+const tag='\n\n#SabrososPizza #Pizza #Aguascalientes #PizzaAgs';
+const CAP=[
+ ['post-promo-chica-100','Promo pizza chica',`🍕 Pizza chica de pepperoni de 30 cm por solo $100.\nPromoción exclusiva en mostrador: ven por ella recién salida del horno.\n\n📍 Cómo llegar: https://maps.google.com/?q=21.966572,-102.342079${tag}`],
+ ['post-paquete-1','Paquete #1',`Paquete #1 por $399 🍕🍗🍟\n• 2 pizzas grandes de pepperoni (35 cm)\n• 1 orden de alitas\n• 1 orden de papas\n\nPide por WhatsApp al 449 960 2200 o arma tu pedido aquí: https://lukoffmon.github.io/WebDesignLKM/sabrosos-pizza/${tag}`],
+ ['post-paquete-2','Paquete #2',`Para toda la familia: Paquete #2 por $439\n• 2 pizzas familiares de pepperoni (40 cm)\n• 1 orden de alitas\n• 1 orden de papas\n\nWhatsApp 449 960 2200${tag}`],
+ ['post-paquete-3','Paquete #3',`El más grande: Paquete #3 por $499 🔥\n• 2 pizzas jumbo de 45 cm\n• 1 orden de alitas\n• 1 orden de papas\n• 1 rollo de pepperoni\n\nPide por WhatsApp al 449 960 2200${tag}`],
+ ['post-paquete-4','Paquete #4',`Paquete #4 por $499 🍔🍕\n• 2 pizzas grandes de pepperoni\n• 1 hamburguesa de pollo empanizado con papas\n• 1 orden de alitas de 8 piezas\n• 1 rollo de pepperoni\n\nWhatsApp 449 960 2200${tag}`],
+ ['post-tamanos','Tamaños',`¿De qué tamaño la quieres?\nIndividual 20 cm $50 · Chica 30 cm $140 · Grande 35 cm $160 · Familiar 40 cm $180 · Jumbo 45 cm $200\n\nLa jumbo es la que más rinde por cada peso 😉${tag}`],
+ ['post-especialidades','Especialidades',`16 especialidades, mismo precio por tamaño: Tradicional, Hawaiana, Mexicana, Italiana, Suprema, Carnes Frías, Combo, Mixta y más.\n¿No te decides? Pídela mitad y mitad.\n\nArma la tuya: https://lukoffmon.github.io/WebDesignLKM/sabrosos-pizza/${tag}`],
+ ['post-antojos','Antojos',`Alitas y boneless en Buffalo, mango habanero o BBQ, papas gajo, aros de cebolla, dedos de queso, rollos y más.\nPara acompañar tu pizza o para el que no quiere pizza.\n\nWhatsApp 449 960 2200${tag}`],
+ ['historia-arma-tu-pizza','Historia: arma tu pizza',`Ya puedes armar tu pizza desde el celular: escoge tamaño, mitad y mitad e ingredientes, y nos llega tu pedido por WhatsApp con el total.\n👉 https://lukoffmon.github.io/WebDesignLKM/sabrosos-pizza/`],
+ ['respuesta-rapida','Respuesta rápida de WhatsApp (/menu)',`¡Hola! Gracias por escribir a Sabrosos Pizza 🍕\nAquí está nuestro menú; puedes armar tu pedido y mandárnoslo listo:\nhttps://lukoffmon.github.io/WebDesignLKM/sabrosos-pizza/\n\nPromo: pizza chica de pepperoni $100, solo en mostrador.`]];
+$('#caps').innerHTML=CAP.map((c,i)=>`<div class="cap"><h3>${c[1]}</h3><pre id="cp${i}"></pre><button class="btn sm g" data-cap="${i}">Copiar texto</button></div>`).join('');
+CAP.forEach((c,i)=>{$('#cp'+i).textContent=c[2]});
+
+const D=[['Lunes','post-paquete-1','Paquete #1 para arrancar la semana'],['Martes','post-promo-chica-100','Promo de mostrador $100'],['Miércoles','post-especialidades','Especialidades y mitad y mitad'],['Jueves','historia-arma-tu-pizza','Historia: arma tu pizza'],['Viernes','post-paquete-3','Paquete #3 para el fin de semana'],['Sábado','post-antojos','Antojos y alitas'],['Domingo','post-paquete-2','Paquete familiar #2']];
+$('#cal').innerHTML=D.map(d=>`<div class="day"><b>${d[0]}</b><img loading="lazy" src="prev/${d[1]}.jpg" alt=""><p>${d[2]}</p></div>`).join('');
+
+const SW=[['Rojo salsa','#C8102E','Fondo principal'],['Rojo vino','#8E0B20','Contornos y sombras'],['Verde albahaca','#0E6B3A','WhatsApp y apoyo'],['Amarillo queso','#FFC531','Precios y ahorros'],['Crema masa','#FFF4E2','Fondos claros'],['Tinta','#1C0F0A','Texto oscuro']];
+$('#sw').innerHTML=SW.map(s=>`<button data-copy="${s[1]}"><i style="background:${s[1]}"></i><span><b>${s[0]}</b>${s[1]} · ${s[2]}</span></button>`).join('');
+
+function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),2000)}
+async function copy(t){try{await navigator.clipboard.writeText(t);toast('Copiado')}catch(e){toast('No se pudo copiar; selecciona el texto')}}
+let dl=null,dlP=null; const getDl=()=>{ if(dl) return Promise.resolve(dl); if(!dlP && window.claude && window.claude.use) dlP=window.claude.use('downloads').then(d=>dl=d).catch(()=>null); return dlP||Promise.resolve(null); };
+const msg={declined:'Descarga cancelada',rate_limited:'Espera un momento e intenta de nuevo',host_unavailable:'Abre esta página en un navegador o computadora para descargar'};
+async function saveBlob(name,blob){
+  await getDl();
+  if(!dl){ toast('Descarga no disponible aquí: mantén presionada la imagen para guardarla'); return; }
+  try{ await dl.save({filename:name,data:blob}); toast('Listo: '+name); }catch(e){ toast(msg[e&&e.code]||'No se pudo descargar aquí'); }
+}
+document.addEventListener('click',async e=>{
+  const c=e.target.closest('[data-copy]'); if(c) return copy(c.dataset.copy);
+  const k=e.target.closest('[data-cap]'); if(k) return copy(CAP[+k.dataset.cap][2]);
+  const d=e.target.closest('[data-dl]'); if(d){ const f=d.dataset.dl; d.disabled=true; try{ const r=await fetch('assets/'+f+'.png'); await saveBlob('sabrosos-'+f+'.png', await r.blob()); }catch(err){ toast('No se pudo cargar el archivo'); } d.disabled=false; }
+});
+$('#zipAll').onclick=async()=>{
+  if(!window.JSZip){ toast('No se pudo preparar el zip; descarga pieza por pieza'); return; }
+  const b=$('#zipAll'); b.disabled=true; const z=new JSZip(); let n=0;
+  const fold=f=>f.startsWith('post')?'1 Publicaciones/':f.startsWith('historia')?'2 Historias/':/logo|perfil|portada/.test(f)?'3 Perfil y logo/':'4 Impresos 300dpi/';
+  for(const f of ALL){ $('#prog').textContent=`Preparando ${++n} de ${ALL.length}…`; const r=await fetch('assets/'+f+'.png'); z.file(fold(f)+'sabrosos-'+f+'.png', await r.blob()); }
+  z.file('Textos para publicar.txt', CAP.map(c=>'== '+c[1]+' ==\n'+c[2]).join('\n\n'));
+  $('#prog').textContent='Comprimiendo…';
+  const blob=await z.generateAsync({type:'blob'},m=>{$('#prog').textContent=`Comprimiendo ${Math.round(m.percent)}%`});
+  $('#prog').textContent=`Zip listo (${(blob.size/1048576).toFixed(1)} MB)`;
+  await saveBlob('Sabrosos Pizza - Kit de promocionales.zip', blob); b.disabled=false;
+};
+}
+</script>
+</body>
+</html>
