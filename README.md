@@ -4,18 +4,15 @@
 |---|---|---|
 | Cantina Real Ags | `cantina-real/` | Cantina y bar en Jesús María. Menú con comanda, reservaciones y posadas (WhatsApp 449 415 9466). |
 | MK Firma de Abogados | `mk-abogados/` | Bufete penal (MK Nacional · Bogacia). Áreas de práctica, urgencias 24/7 y consultas confidenciales. |
-| Mr Key | `mrkey/` | Plataforma de tarjetas de lealtad (SaaS): panel del negocio, sellado por QR, tarjeta del cliente y API en Supabase. Ver `mrkey/README.md`. |
 | JkJ Stock | `jkj-stock/` | Perfumería (diseñador y árabes) con carrito, 5 % de descuento desde $2,000 y pedidos por WhatsApp (449 209 4034). |
 | MiCarpintero | `micarpintero/` | Taller digital de muebles a medida (Next.js + Three.js): diseño paramétrico en 3D, despiece, plano de corte optimizado, presupuesto, PDF de fabricación y guía de armado desde manuales PDF. Todo en el navegador. |
 | Ki'jaw Cochinita Pibil | `kijaw/` | Cochinita pibil yucateca a domicilio (zona norte). Noche yucateca con GSAP + Lenis: vapor en canvas, escena fija de la tradición del pib, calculadora por personas, armador de pedido que abre WhatsApp (449 439 0199), medidor de habanero, ideas para servir y QR para compartir. |
 | The Crunchy Corner · Cuatro Hojas | `crunchy-corner/` | Menú QR de la sucursal Plaza Cuatro Hojas: carta completa con precios, 18 salsas con ruleta, promo de cada día y pedidos por WhatsApp (449 446 4730). Sin frameworks. Kit de venta en `crunchy-corner/entrega/`. |
-| Nozomi Sushi · Cuatro Hojas | `nozomi-sushi/` | Carta digital completa (257 platillos y bebidas), intro de cerezo, buscador, filtros, media orden, "Mi orden" para el mesero y aviso del jueves 2x1. Funciona sin señal. |
 | El Yuca · cocina yucateca | `el-yuca/` | Sitio de sus dos sucursales (Centro · Larreategui y Norte · Cuatro Hojas): carta completa con extras, promo de cada día, reloj de los yuca-quiles de la 1 pm, "Mi orden" para el mesero, calculadora de cochinita por kilo y diccionario yucateco. Kit de 6 QR personalizados (mesa por sucursal, mostrador, bolsa, sticker, IG) con imprimibles y propuesta en `el-yuca/entrega/` (ver su `LEEME.md`). Funciona sin señal. Sin frameworks. |
 | Sabrosos Pizza | `sabrosos-pizza/` | Menú y pedidos por WhatsApp (449 960 2200), mobile first: arma tu pizza mitad y mitad con la pizza dibujada en vivo, 16 especialidades con buscador y filtros, paquetes, rollos, antojos, "¿cuánta pizza pido?", ruleta, pedido en grupo por enlace y ticket de WhatsApp maquetado (con vista previa). QR con código de origen (`?q=c` mostrador, `m` menú, `t` mesa, `s` sticker, `ig`, `v`). Instalable y sin señal. Kit de 21 piezas en `sabrosos-pizza/kit/` y PDF de impresión en `sabrosos-pizza/promocionales/imprimir.pdf` (ver su `LEEME.md`). Sin frameworks. |
 
 `index.html` en la raíz es el portafolio de LKM'r: enlaza todos los proyectos públicos de los cuatro repos (WebDesignLKM, LKMLPR, CuauhtemocUca y HighPerformanceClaude). Para agregar o quitar uno, edita la lista `GROUPS` del script.
 
-`mrkey/` ya no se muestra: Mr Key ahora es la lealtad de Rojo 87 (`LKMLPR/rojo87/lealtad/`). Solo quedan sus redirecciones para que las tarjetas y los QR viejos sigan llegando a la página nueva. Para verlos localmente: `python3 -m http.server` y abre http://localhost:8000.
 
 ## Notas
 
