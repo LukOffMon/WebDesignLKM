@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="UTF-8" />
+<title>AutosDeluxe · Promocionales para imprimir</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap" rel="stylesheet" />
+<style>
+@page{size:8.5in 11in;margin:0}
+:root{--ink:#0b0c0e;--gold:#e9a92e;--gray:#5d6168;--line:#d9d6ce}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:#888;font-family:Archivo,Arial,sans-serif;color:var(--ink);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.page{position:relative;width:8.5in;height:11in;margin:0 auto 20px;background:#fff;overflow:hidden;page-break-after:always;break-after:page}
+@media print{html,body{background:#fff}.page{margin:0}}
+.wide{font-stretch:125%;font-weight:900;text-transform:uppercase;line-height:.9;letter-spacing:-.01em}
+.gold{color:var(--gold)}
+.mark{display:inline-grid;place-items:center;width:.55in;height:.55in;border-radius:.13in;background:var(--gold);color:var(--ink);font-weight:900;font-stretch:125%;font-size:20pt}
+.brand{display:flex;align-items:center;gap:.14in}
+.brand b{display:block;font-stretch:125%;font-weight:900;font-size:17pt;letter-spacing:.02em;line-height:1}
+.brand small{display:block;font-size:8.5pt;letter-spacing:.18em;text-transform:uppercase;color:var(--gray);margin-top:3px}
+.qr{background:#fff;padding:.06in;border-radius:.08in}
+.qr img{display:block;width:100%;height:auto}
+.cut{position:absolute;border:0 dashed #b9b5ab}
+.tip{font-size:9pt;color:var(--gray)}
+.car svg{width:100%;height:auto;overflow:visible}
+
+/* 1 · índice */
+.idx{padding:.7in}
+.idx h1{font-size:40pt;margin:.35in 0 .15in}
+.idx table{width:100%;border-collapse:collapse;margin-top:.25in;font-size:11pt}
+.idx td,.idx th{text-align:left;padding:.1in .08in;border-bottom:1px solid var(--line);vertical-align:top}
+.idx th{font-size:9pt;text-transform:uppercase;letter-spacing:.08em;color:var(--gray)}
+.idx .box{margin-top:.3in;padding:.2in .25in;border:2px solid var(--ink);border-radius:.12in;font-size:10.5pt;line-height:1.5}
+
+/* 2 · cartel compra */
+.poster{padding:.55in .6in}
+.poster .band{position:absolute;left:0;right:0;bottom:0;height:3.1in;background:var(--ink);color:#fff;padding:.4in .6in;display:grid;grid-template-columns:1fr 2.3in;gap:.35in;align-items:center}
+.poster h1{font-size:60pt;margin:.32in 0 .12in}
+.poster .lead{font-size:15pt;line-height:1.35;max-width:6.3in;color:#2a2c30}
+.poster .car{margin:.05in auto .1in;width:5.4in}
+.poster .feat{display:grid;grid-template-columns:repeat(3,1fr);gap:.14in;margin-top:.05in}
+.poster .feat div{border:2px solid var(--ink);border-radius:.12in;padding:.12in .14in;font-size:10.5pt;line-height:1.25}
+.poster .feat b{display:block;font-size:12.5pt;font-stretch:115%;font-weight:900;margin-bottom:2px}
+.band h2{font-size:30pt;line-height:.95}
+.band p{font-size:11pt;color:#cfcfca;margin-top:.12in;line-height:1.45}
+.band .wa{display:inline-block;margin-top:.14in;background:#25d366;color:#04210f;font-weight:900;font-size:17pt;padding:.07in .2in;border-radius:99px;font-stretch:110%}
+.band .qr{width:2.3in}
+.band .qrl{text-align:center;font-size:9pt;font-weight:800;margin-top:.06in;letter-spacing:.06em;text-transform:uppercase}
+
+/* 4 · parabrisas (2 por hoja) */
+.pb{position:absolute;left:0;right:0;height:5.5in;padding:.35in .45in;display:grid;grid-template-columns:1fr 2.15in;gap:.3in}
+.pb:nth-of-type(2){top:5.5in;border-top:1.5px dashed #aaa}
+.pb h2{font-size:66pt;line-height:.82}
+.pb .fields{margin-top:.18in;display:grid;gap:.09in}
+.pb .fields div{display:flex;align-items:flex-end;gap:.1in;font-weight:800;font-size:13pt}
+.pb .fields i{flex:1;border-bottom:2px solid var(--ink);height:.32in}
+.pb .side{display:flex;flex-direction:column;justify-content:space-between;align-items:stretch}
+.pb .scan{background:var(--gold);border-radius:.14in;padding:.12in;text-align:center}
+.pb .scan p{font-weight:900;font-size:10.5pt;line-height:1.15;margin-top:.06in}
+.pb .id{border:2.5px solid var(--ink);border-radius:.12in;text-align:center;padding:.06in}
+.pb .id small{display:block;font-size:8pt;font-weight:800;letter-spacing:.1em;text-transform:uppercase}
+.pb .id b{font-size:24pt;font-stretch:125%;font-weight:900}
+.pb .foot{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;border-top:2px solid var(--ink);padding-top:.1in;font-weight:800;font-size:11pt}
+
+/* 5-6 · volantes media carta */
+.fly{position:absolute;left:0;right:0;height:5.5in;padding:.35in .45in;overflow:hidden}
+.fly:nth-of-type(2){top:5.5in;border-top:1.5px dashed #aaa}
+.fly.front{background:var(--ink);color:#fff}
+.fly.front h2{font-size:44pt;margin-top:.22in}
+.fly.front p{font-size:12pt;color:#d5d3ce;max-width:4.6in;margin-top:.1in;line-height:1.35}
+.fly.front .car{position:absolute;right:-.5in;bottom:.15in;width:5.4in}
+.fly.front .chips{position:absolute;left:.45in;bottom:.4in;display:flex;flex-direction:column;gap:.06in;font-size:10pt;font-weight:800}
+.fly.front .chips span{display:inline-block;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.25);border-radius:99px;padding:.04in .14in;width:max-content}
+.fly.back{display:grid;grid-template-columns:1fr 2in;gap:.3in}
+.fly.back h3{font-size:24pt;line-height:.95;margin:.16in 0 .12in}
+.fly.back ol{list-style:none;display:grid;gap:.09in;font-size:10.5pt;line-height:1.3}
+.fly.back ol b{display:block;font-size:11.5pt}
+.fly.back .qr{width:2in;border:2px solid var(--ink)}
+.fly.back .info{font-size:9.5pt;line-height:1.45;margin-top:.12in}
+
+/* 7 · stickers */
+.stk{display:grid;grid-template-columns:repeat(3,2.5in);grid-auto-rows:3.2in;gap:.25in .25in;padding:.6in .5in;justify-content:center}
+.stk div{border:1.5px dashed #aaa;border-radius:.2in;padding:.16in;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:space-between}
+.stk .qr{width:1.9in}
+.stk b{font-stretch:125%;font-weight:900;font-size:13pt;line-height:1}
+.stk small{font-size:8pt;color:var(--gray);font-weight:700}
+
+/* 8-9 · tarjetas de presentación 3.5 x 2 in */
+.bc{display:grid;grid-template-columns:repeat(2,3.5in);grid-auto-rows:2in;gap:0;justify-content:center;padding-top:.5in}
+.bc>div{border:.5px dashed #bbb;padding:.2in .24in;position:relative;overflow:hidden}
+.bc .f{background:var(--ink);color:#fff;display:flex;flex-direction:column;justify-content:space-between}
+.bc .f .mark{width:.36in;height:.36in;font-size:11pt;border-radius:.08in}
+.bc .f h4{font-size:19pt;line-height:.92}
+.bc .f p{font-size:7pt;color:#bdbbb5;letter-spacing:.05em;margin-top:.03in}
+.bc .f .tel{font-weight:900;font-size:11pt;font-stretch:110%}
+.bc .f .st{position:absolute;right:-.2in;bottom:.62in;width:1.7in;height:2px;background:linear-gradient(90deg,transparent,var(--gold))}
+.bc .b{display:grid;grid-template-columns:1.3in 1fr;gap:.14in;align-items:center}
+.bc .b .qr{width:1.3in;padding:0}
+.bc .b p{font-size:7.5pt;line-height:1.35}
+.bc .b p b{display:block;font-size:9.5pt;font-stretch:115%;font-weight:900;line-height:1.05;margin-bottom:.04in}
+</style>
+</head>
+<body>
+
+<!-- 1 · Índice -->
+<section class="page idx">
+  <div class="brand"><span class="mark">AD</span><span><b>AUTOSDELUXE</b><small>con Alan Kibsaim · Aguascalientes</small></span></div>
+  <h1 class="wide">Kit para<br><span class="gold">imprimir</span></h1>
+  <p class="tip" style="font-size:11pt">Todos los QR llevan al sitio público o al WhatsApp de Alan (449 203 5530). Cada QR lleva una marca de dónde vino el cliente: así Alan sabe qué pieza le está trayendo gente.</p>
+  <table>
+    <thead><tr><th>Pág.</th><th>Pieza</th><th>Dónde va</th><th>QR</th></tr></thead>
+    <tbody>
+      <tr><td>2</td><td><b>Cartel “¿Buscas auto?”</b> (carta)</td><td>Entrada del lote, oficina, negocios aliados (taller, llantera, autolavado)</td><td>Sitio + WhatsApp</td></tr>
+      <tr><td>3</td><td><b>Cartel “Vende tu auto”</b> (carta)</td><td>Junto al de compra; talleres y estacionamientos</td><td>WhatsApp (vender o consignar)</td></tr>
+      <tr><td>4</td><td><b>Tarjeta de parabrisas</b> (2 por hoja)</td><td>Dentro del parabrisas de cada auto del lote. Escribe el año, km, precio y número de auto</td><td>Sitio (abre el buscador)</td></tr>
+      <tr><td>5–6</td><td><b>Volante</b> media carta, frente y reverso (2 por hoja)</td><td>Se entrega en el lote, en semáforos o se deja en negocios</td><td>Sitio</td></tr>
+      <tr><td>7</td><td><b>9 stickers QR</b></td><td>Ventanas de los autos, mostrador, puerta, autos entregados (con permiso)</td><td>Sitio</td></tr>
+      <tr><td>8–9</td><td><b>10 tarjetas de presentación</b> (frente y reverso)</td><td>Para Alan; el QR abre su tarjeta digital</td><td>Tarjeta digital</td></tr>
+    </tbody>
+  </table>
+  <div class="box"><b>Cómo imprimir:</b> tamaño carta, al 100 % (“tamaño real”, sin ajustar a la página). Volantes y tarjetas: doble cara, volteo por el lado largo, y corta por las líneas punteadas. Para los parabrisas y stickers conviene papel adhesivo o enmicarlos, porque les da el sol.<br><b>Tip:</b> el número de auto (A-123) que escribas en el parabrisas es el mismo de la página: quien escanea lo teclea y ve la ficha completa.</div>
+</section>
+
+<!-- 2 · Cartel compra -->
+<section class="page poster">
+  <div class="brand"><span class="mark">AD</span><span><b>AUTOSDELUXE</b><small>Santa Anita IV Sección · Aguascalientes</small></span></div>
+  <h1 class="wide">¿Buscas<br>auto? <span class="gold">Escanéame.</span></h1>
+  <p class="lead">Más de 200 seminuevos con precio, kilómetros, dueños y factura a la vista. Búscalos por lo que puedes pagar al mes.</p>
+  <div class="car" data-car="suv:#e9a92e"></div>
+  <div class="feat">
+    <div><b>Por mensualidad</b>Dinos cuánto puedes pagar y te enseñamos los que te alcanzan.</div>
+    <div><b>Video del auto</b>¿No puedes venir? Alan te manda video o videollamada.</div>
+    <div><b>Tu auto a cuenta</b>Te compramos el tuyo o lo vendemos por ti.</div>
+  </div>
+  <div class="band">
+    <div>
+      <h2 class="wide">Autos con la verdad <span class="gold">por delante.</span></h2>
+      <p>Lunes a sábado 9:00 am – 9:00 pm · Domingo 9:00 am – 6:00 pm<br>Compra · venta · consignación · detallado automotriz</p>
+      <span class="wa">WhatsApp 449 203 5530</span>
+    </div>
+    <div><div class="qr"><img src="../qr/sitio-cartel.svg" alt="QR al catálogo" /></div><p class="qrl">Catálogo completo</p></div>
+  </div>
+</section>
+
+<!-- 3 · Cartel vende -->
+<section class="page poster">
+  <div class="brand"><span class="mark">AD</span><span><b>AUTOSDELUXE</b><small>Santa Anita IV Sección · Aguascalientes</small></span></div>
+  <h1 class="wide">¿Quieres<br>vender <span class="gold">tu auto?</span></h1>
+  <p class="lead">Escanea, mándale a Alan los datos y 4 fotos, y elige cómo:</p>
+  <div class="feat" style="margin-top:.25in">
+    <div><b>Te lo compramos</b>Oferta rápida, pago y papeleo sin vueltas.</div>
+    <div><b>A cuenta</b>Lo dejas como enganche de uno del lote.</div>
+    <div><b>A consignación</b>Lo vendemos por ti: fotos, citas y trato. Tú no contestas a nadie.</div>
+  </div>
+  <div class="car" data-car="pickup:#2f6fd6" style="margin-top:.25in"></div>
+  <div class="band">
+    <div>
+      <h2 class="wide">Y antes de entregarlo, <span class="gold">detallado.</span></h2>
+      <p>Lavado a detalle, interiores, pulido y encerado. Pregunta por el detallado aunque no vendas.<br>Lunes a sábado 9:00 am – 9:00 pm · Domingo 9:00 am – 6:00 pm</p>
+      <span class="wa">WhatsApp 449 203 5530</span>
+    </div>
+    <div><div class="qr"><img src="../qr/whatsapp-vende.svg" alt="QR a WhatsApp para vender tu auto" /></div><p class="qrl">Cotiza tu auto</p></div>
+  </div>
+</section>
+
+<!-- 4 · Parabrisas -->
+<section class="page">
+  <div class="pb">
+    <div>
+      <div class="brand"><span class="mark">AD</span><span><b>AUTOSDELUXE</b><small>con Alan Kibsaim</small></span></div>
+      <h2 class="wide" style="margin-top:.2in">Se<br><span class="gold">vende</span></h2>
+      <div class="fields"><div>Año<i></i>Km<i></i></div><div>Precio $<i></i></div><div>Desde $<i></i>/mes</div></div>
+    </div>
+    <div class="side"><div class="id"><small>Auto número</small><b>A-____</b></div><div class="scan"><div class="qr"><img src="../qr/parabrisas.svg" alt="QR" /></div><p>Escanea y teclea el número: ficha, factura, km y video</p></div></div>
+    <div class="foot"><span>WhatsApp 449 203 5530</span><span>Factura, dueños y km a la vista</span></div>
+  </div>
+  <div class="pb">
+    <div>
+      <div class="brand"><span class="mark">AD</span><span><b>AUTOSDELUXE</b><small>con Alan Kibsaim</small></span></div>
+      <h2 class="wide" style="margin-top:.2in">Se<br><span class="gold">vende</span></h2>
+      <div class="fields"><div>Año<i></i>Km<i></i></div><div>Precio $<i></i></div><div>Desde $<i></i>/mes</div></div>
+    </div>
+    <div class="side"><div class="id"><small>Auto número</small><b>A-____</b></div><div class="scan"><div class="qr"><img src="../qr/parabrisas.svg" alt="QR" /></div><p>Escanea y teclea el número: ficha, factura, km y video</p></div></div>
+    <div class="foot"><span>WhatsApp 449 203 5530</span><span>Factura, dueños y km a la vista</span></div>
+  </div>
+</section>
+
+<!-- 5 · Volantes frente -->
+<section class="page">
+  <div class="fly front"><div class="brand"><span class="mark">AD</span><span><b>AUTOSDELUXE</b><small style="color:#a4a8b0">Aguascalientes</small></span></div><h2 class="wide">Autos con<br>la verdad<br><span class="gold">por delante.</span></h2><p>Seminuevos con precio, km, dueños y factura a la vista. Y en el WhatsApp te contesta Alan, no un bot.</p><div class="chips"><span>+200 autos</span><span>Busca por mensualidad</span><span>Tu auto a cuenta</span></div><div class="car" data-car="sedan:#b3202a:glow"></div></div>
+  <div class="fly front"><div class="brand"><span class="mark">AD</span><span><b>AUTOSDELUXE</b><small style="color:#a4a8b0">Aguascalientes</small></span></div><h2 class="wide">Autos con<br>la verdad<br><span class="gold">por delante.</span></h2><p>Seminuevos con precio, km, dueños y factura a la vista. Y en el WhatsApp te contesta Alan, no un bot.</p><div class="chips"><span>+200 autos</span><span>Busca por mensualidad</span><span>Tu auto a cuenta</span></div><div class="car" data-car="sedan:#b3202a:glow"></div></div>
+</section>
+
+<!-- 6 · Volantes reverso -->
+<section class="page">
+  <div class="fly back"><div><div class="brand"><span class="mark">AD</span><span><b>AUTOSDELUXE</b><small>con Alan Kibsaim</small></span></div><h3 class="wide">Así compras <span class="gold">con Alan</span></h3><ol><li><b>1 · Elige</b>Escanea y busca por modelo o por lo que puedes pagar al mes.</li><li><b>2 · Pregunta</b>Un toque y le escribes a Alan con el auto ya puesto. Pídele video.</li><li><b>3 · Pruébalo</b>Agenda tu prueba de manejo y revisa factura y REPUVE con calma.</li><li><b>4 · Estrénalo</b>Apártalo, arma tu crédito o deja tu auto a cuenta.</li></ol></div><div><div class="qr"><img src="../qr/sitio-volante.svg" alt="QR al catálogo" /></div><p class="info"><b>WhatsApp 449 203 5530</b><br>Santa Anita IV Sección, Ags.<br>Lun–sáb 9 am – 9 pm<br>Dom 9 am – 6 pm</p></div></div>
+  <div class="fly back"><div><div class="brand"><span class="mark">AD</span><span><b>AUTOSDELUXE</b><small>con Alan Kibsaim</small></span></div><h3 class="wide">Así compras <span class="gold">con Alan</span></h3><ol><li><b>1 · Elige</b>Escanea y busca por modelo o por lo que puedes pagar al mes.</li><li><b>2 · Pregunta</b>Un toque y le escribes a Alan con el auto ya puesto. Pídele video.</li><li><b>3 · Pruébalo</b>Agenda tu prueba de manejo y revisa factura y REPUVE con calma.</li><li><b>4 · Estrénalo</b>Apártalo, arma tu crédito o deja tu auto a cuenta.</li></ol></div><div><div class="qr"><img src="../qr/sitio-volante.svg" alt="QR al catálogo" /></div><p class="info"><b>WhatsApp 449 203 5530</b><br>Santa Anita IV Sección, Ags.<br>Lun–sáb 9 am – 9 pm<br>Dom 9 am – 6 pm</p></div></div>
+</section>
+
+<!-- 7 · Stickers -->
+<section class="page"><div class="stk" id="stk"></div></section>
+
+<!-- 8 · Tarjetas frente -->
+<section class="page"><div class="bc" id="bcF"></div></section>
+<!-- 9 · Tarjetas reverso (espejo para doble cara por el lado largo) -->
+<section class="page"><div class="bc" id="bcB"></div></section>
+
+<script src="../../art.js"></script>
+<script>
+document.querySelectorAll("[data-car]").forEach(function (el) { var a = el.getAttribute("data-car").split(":"); el.innerHTML = ART.car(a[0], a[1], { glow: a[2] === "glow" }); });
+var stk = "", i;
+for (i = 0; i < 9; i++) stk += '<div><b>' + (i % 3 === 1 ? "¿Te gusta?<br>Escanéame" : "Ve todos<br>los autos") + '</b><span class="qr"><img src="../qr/sitio-sticker.svg" alt="QR" /></span><small>AUTOSDELUXE · WA 449 203 5530</small></div>';
+document.getElementById("stk").innerHTML = stk;
+var f = "", b = "";
+for (i = 0; i < 10; i++) {
+  f += '<div class="f"><span class="mark">AD</span><div><h4 class="wide">Alan<br><span class="gold">Kibsaim</span></h4><p>AUTOSDELUXE · COMPRA · VENTA · CONSIGNACIÓN</p></div><span class="tel">WA 449 203 5530</span><span class="st"></span></div>';
+  b += '<div class="b"><span class="qr"><img src="../qr/tarjeta.svg" alt="QR a la tarjeta digital" /></span><p><b>Escanea y guarda mi contacto</b>Autos seminuevos con precio, km y factura a la vista.<br>Santa Anita IV Sección, Ags.<br>Lun–sáb 9–21 h · Dom 9–18 h</p></div>';
+}
+document.getElementById("bcF").innerHTML = f;
+document.getElementById("bcB").innerHTML = b;
+</script>
+</body>
+</html>
