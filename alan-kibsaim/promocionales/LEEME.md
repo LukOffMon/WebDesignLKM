@@ -1,4 +1,4 @@
-# AutosDeluxe · promocionales
+# Car Kings · promocionales
 
 - **Sitio público:** https://lukoffmon.github.io/WebDesignLKM/alan-kibsaim/
 - **Tarjeta digital de Alan:** https://lukoffmon.github.io/WebDesignLKM/alan-kibsaim/tarjeta/
@@ -9,8 +9,8 @@
 |---|---|---|
 | 1 | Índice y cómo imprimir | — |
 | 2 | Cartel “¿Buscas auto? Escanéame” | Entrada del lote, oficina, negocios aliados |
-| 3 | Cartel “¿Quieres vender tu auto?” (compra, a cuenta, consignación, detallado) | Junto al anterior, talleres |
-| 4 | 2 tarjetas de parabrisas “Se vende” con espacio para año, km, precio, mensualidad y número de auto | Dentro del parabrisas de cada auto |
+| 3 | Cartel “¿Quieres vender tu auto?” (te lo compramos, a cuenta, detallado) | Junto al anterior, talleres |
+| 4 | 2 tarjetas de parabrisas “Se vende” con espacio para año, km, precio, papeles y número de auto (CK-__) | Dentro del parabrisas de cada auto |
 | 5–6 | Volantes media carta, frente y reverso (2 por hoja) | Lote, semáforos, negocios |
 | 7 | 9 stickers QR | Ventanas, mostrador, puerta |
 | 8–9 | 10 tarjetas de presentación 3.5 × 2 in, frente y reverso | Para Alan |
@@ -24,9 +24,9 @@ Imprime al 100 % (tamaño real). Volantes y tarjetas: doble cara, volteo por el 
 | Cartel de compra | Sitio | `?o=p` |
 | Volante | Sitio | `?o=v` |
 | Sticker | Sitio | `?o=s` |
-| Parabrisas | Sitio, con el buscador abierto para teclear el número de auto (A-123) | `?o=pb` |
+| Parabrisas | Sitio, con el buscador abierto para teclear el número de auto (CK-07) | `?o=pb` |
 | Tarjeta de presentación | Tarjeta digital | `tarjeta/?o=t` |
-| Cartel de venta | WhatsApp de Alan con mensaje de vender o consignar | — |
+| Cartel de venta | WhatsApp de Alan con mensaje de vender o dejar a cuenta | — |
 
 Con el código, los mensajes de WhatsApp que manda el sitio terminan con “(Te encontré por el cartel / un volante / …)”, así Alan sabe qué pieza funciona.
 

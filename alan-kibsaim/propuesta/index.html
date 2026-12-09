@@ -3,20 +3,20 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Propuesta · Sitio para AutosDeluxe (Alan Kibsaim)</title>
+<title>Propuesta · Sitio para Car Kings (Alan Kibsaim)</title>
 <meta name="robots" content="noindex" />
-<meta name="theme-color" content="#0b0c0e" />
+<meta name="theme-color" content="#09090b" />
 <link rel="icon" href="../img/icon.svg" type="image/svg+xml" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap" rel="stylesheet" />
 <style>
-:root{--bg:#0b0c0e;--card:#16191e;--line:rgba(255,255,255,.09);--text:#f5f3ee;--mute:#a4a8b0;--gold:#f2b544;--ok:#34d47e}
+:root{--bg:#09090b;--card:#141417;--line:rgba(255,255,255,.09);--text:#f5f3ee;--mute:#a4a8b0;--gold:#ffc21a;--red:#e3161b;--ok:#34d47e}
 *{box-sizing:border-box;margin:0;padding:0}
 body{background:var(--bg);color:var(--text);font-family:Archivo,system-ui,sans-serif;line-height:1.55;-webkit-font-smoothing:antialiased}
 a{color:var(--gold)}
 main{max-width:860px;margin:0 auto;padding:40px 18px 80px}
-.wide{font-stretch:125%;font-weight:900;text-transform:uppercase;line-height:.92}
+.wide{font-stretch:125%;font-weight:900;font-style:italic;text-transform:uppercase;line-height:.92}
 .eyebrow{font-size:.72rem;font-weight:800;letter-spacing:.24em;text-transform:uppercase;color:var(--gold)}
 h1{font-size:clamp(2rem,8.4vw,4.6rem);margin:12px 0 16px}
 h2{font-size:clamp(1.6rem,6.5vw,2.6rem);margin:64px 0 14px;padding-top:18px;border-top:1px solid var(--line)}
@@ -36,13 +36,13 @@ ul,ol{padding-left:20px;display:grid;gap:6px}
 .hl{display:grid;gap:10px;margin-top:12px}
 .hl div{padding:16px 18px;border-radius:14px;border:1px solid var(--line);font-stretch:118%;font-weight:900;font-size:1.25rem;line-height:1.1}
 .hl div span{display:block;font-stretch:100%;font-weight:500;font-size:.85rem;color:var(--mute);margin-top:6px}
-.hl .rec{border-color:var(--gold);background:rgba(242,181,68,.08)}
+.hl .rec{border-color:var(--gold);background:rgba(255,194,26,.08)}
 table{width:100%;border-collapse:collapse;margin-top:12px;font-size:.93rem}
 th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
 th{font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}
 td:first-child{font-weight:800;color:var(--text);width:34%}
 .tag{display:inline-block;font-size:.68rem;font-weight:800;padding:2px 8px;border-radius:999px;text-transform:uppercase}
-.t1{background:rgba(255,255,255,.1)}.t2{background:rgba(242,181,68,.18);color:var(--gold)}.t3{background:rgba(52,212,126,.15);color:var(--ok)}
+.t1{background:rgba(255,255,255,.1)}.t2{background:rgba(255,194,26,.18);color:var(--gold)}.t3{background:rgba(52,212,126,.15);color:var(--ok)}
 .flow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:8px 0 4px;font-size:.92rem}
 .flow span{padding:6px 12px;border-radius:999px;background:var(--card);border:1px solid var(--line);color:var(--text)}
 .flow i{color:var(--gold);font-style:normal}
@@ -53,123 +53,98 @@ td:first-child{font-weight:800;color:var(--text);width:34%}
 .pal .c div{padding:14px 16px}
 .pal .rec{outline:2px solid var(--gold)}
 .msg{white-space:pre-wrap;overflow-wrap:anywhere;padding:18px;border-radius:16px;background:#0f1a13;border:1px solid rgba(37,211,102,.35);color:#dff5e6;font-size:.95rem}
+.chk{height:10px;margin:0 0 26px;background:repeating-conic-gradient(#fff 0 25%,#09090b 0 50%) 0 0/10px 10px;border-radius:3px;opacity:.85}
+.ph{width:100%;border-radius:16px;aspect-ratio:16/9;object-fit:cover;margin-top:14px;border:1px solid var(--line)}
 .note{font-size:.82rem;color:var(--mute)}
 </style>
 </head>
 <body>
 <main>
-  <p class="eyebrow">Propuesta LKM’r · diciembre 2026</p>
-  <h1 class="wide">AutosDeluxe<br><span style="color:var(--gold)">vende más</span><br>desde el celular</h1>
-  <p class="lead">Un sitio para que la gente de Aguascalientes encuentre su auto en el celular, confíe en lo que ve y le escriba a Alan en dos toques. Con tarjeta digital de Alan y kit impreso con QR para el lote.</p>
-  <div class="cta"><a class="btn g" href="../">Abrir el sitio demo</a><a class="btn o" href="../tarjeta/">Tarjeta digital de Alan</a><a class="btn o" href="../promocionales/imprimir.pdf">PDF para imprimir</a></div>
+  <div class="chk"></div>
+  <p class="eyebrow">Propuesta LKM’r · versión 2 · diciembre 2026</p>
+  <h1 class="wide">Car Kings,<br><span style="color:var(--gold)">tu mejor</span><br>opción.</h1>
+  <p class="lead">Ajustada a lo que nos dijiste en los audios: nuevo nombre, los colores de tus lonas, los autos y precios de tus videos y solo las formas de pago que sí manejas: de contado, tu auto a cuenta y compra de autos. Sin crédito.</p>
+  <div class="cta"><a class="btn g" href="../">Abrir el sitio</a><a class="btn o" href="../tarjeta/">Tarjeta digital de Alan</a><a class="btn o" href="../promocionales/src/imprimir.html">Kit para imprimir</a></div>
 
-  <h2 class="wide"><small>01 · Estrategia</small>Por qué Alan y no otro</h2>
-  <p>En seminuevos, el comprador tiene miedo: a que el auto tenga algo escondido, a que la factura no esté en regla, a que le contesten tarde o nunca. Los lotes de Aguascalientes publican en Marketplace con 3 fotos y “precio inbox”. La propuesta de valor de AutosDeluxe es lo contrario:</p>
-  <div class="cards">
-    <div class="c"><b>1 · Sin letras chiquitas</b><p>Precio, km, dueños, tipo de factura, servicios y REPUVE en cada auto, antes de que pregunten. Si es refacturado, se dice de frente.</p></div>
-    <div class="c"><b>2 · Una persona real</b><p>Alan contesta su WhatsApp, manda video del auto o hace videollamada. El sitio lo presenta como lo que es: un vendedor con nombre y apellido.</p></div>
-    <div class="c"><b>3 · Rapidez</b><p>Del “me interesa” al test drive en horas: el mensaje ya llega con el auto, la hora y el lugar.</p></div>
-    <div class="c"><b>4 · Todo en un lugar</b><p>Compra, te compro el tuyo, a cuenta, consignación y detallado. Más razones para escribirle a Alan y no a otro.</p></div>
-  </div>
-  <h3>A quién le habla</h3>
-  <ul><li><b>Familia de Ags.</b> que busca su primer o segundo auto y compra por mensualidad, no por precio total.</li><li><b>Trabajador o negocio</b> que necesita pickup (también de Calvillo, Jesús María, Rincón de Romos, Pabellón).</li><li><b>Quien quiere vender el suyo</b> sin lidiar con curiosos de Marketplace: consignación.</li><li>Llegan casi siempre desde <b>Facebook, Marketplace, Instagram, TikTok o un QR</b>, en el celular.</li></ul>
-  <h3>Frase principal (3 opciones)</h3>
-  <div class="hl"><div class="rec">Autos con la verdad por delante.<span>Recomendada: resume transparencia y se usa en todo (sitio, carteles, volantes, parabrisas).</span></div><div>Tu próximo auto, con nombre y apellido.<span>Pone a Alan al centro; buena para la tarjeta y redes.</span></div><div>Pregúntale a Alan.<span>Corta y directa, ideal como llamado a la acción y en stickers.</span></div></div>
-
-  <h2 class="wide"><small>02 · Mapa y flujos</small>Cómo se mueve la gente</h2>
-  <p><b>Inicio:</b> hero con auto animado y buscador → buscar por mensualidad → recién llegados → por qué Alan → cómo funciona → reels y quiz → servicios → vende tu auto / avísame → ya se fueron → muro de entregas → ubicación y horario. <b>Vistas:</b> catálogo con filtros, ficha del auto, reels, comparador, quiz y favoritos. <b>Aparte:</b> tarjeta digital y kit impreso.</p>
-  <h3>“Veo un auto → le pregunto a Alan” (1 o 2 toques)</h3>
-  <div class="flow"><span>Tarjeta del auto</span><i>→</i><span>Botón verde</span><i>→</i><span>WhatsApp con modelo, año, precio e ID</span></div>
-  <h3>“Tengo $X al mes → encuentro mi auto”</h3>
-  <div class="flow"><span>Slider de mensualidad</span><i>→</i><span>“Te alcanzan 95 autos”</span><i>→</i><span>Catálogo ordenado por mensualidad</span><i>→</i><span>Calculadora en la ficha</span><i>→</i><span>Cotización a WhatsApp</span></div>
-  <h3>“Quiero vender el mío”</h3>
-  <div class="flow"><span>Vende / a cuenta / consignación</span><i>→</i><span>Marca, modelo, año, km, factura</span><i>→</i><span>WhatsApp + 4 fotos</span></div>
-  <h3>Del papel al celular</h3>
-  <div class="flow"><span>QR en parabrisas</span><i>→</i><span>Buscador abierto</span><i>→</i><span>Teclea A-123</span><i>→</i><span>Ficha completa</span></div>
-
-  <h2 class="wide"><small>03 · Funciones</small>Qué tiene y por qué vende</h2>
+  <h2 class="wide"><small>01 · Qué cambió</small>Lo que nos pediste</h2>
   <table>
-    <thead><tr><th>Función</th><th>Nivel</th><th>Por qué vende más</th></tr></thead>
+    <thead><tr><th>Pediste</th><th>Quedó así</th></tr></thead>
     <tbody>
-      <tr><td>Catálogo +200 con filtros</td><td><span class="tag t1">Esencial</span></td><td>Búsqueda instantánea, chips por carrocería, marca, año, precio, mensualidad, km, transmisión, combustible, pasajeros y color.</td></tr>
-      <tr><td>“¿Sigue disponible?”</td><td><span class="tag t1">Esencial</span></td><td>El mensaje llega con modelo, año, precio e ID: Alan responde en segundos, sin preguntar “¿cuál?”.</td></tr>
-      <tr><td>Estado del auto</td><td><span class="tag t1">Esencial</span></td><td>Disponible / apartado / vendido: nadie pregunta por un auto que ya se fue.</td></tr>
-      <tr><td>Horario en vivo</td><td><span class="tag t1">Esencial</span></td><td>“Abierto ahora · hasta las 9 pm” con la hora de Aguascalientes.</td></tr>
-      <tr><td>Compra por mensualidad</td><td><span class="tag t2">Diferenciador</span></td><td>La gente piensa en lo que paga al mes; ningún lote local busca así.</td></tr>
-      <tr><td>Calculadora de crédito</td><td><span class="tag t2">Diferenciador</span></td><td>Enganche, plazo y tasa en cada ficha; la cotización se manda a Alan.</td></tr>
-      <tr><td>Sello de transparencia</td><td><span class="tag t2">Diferenciador</span></td><td>Factura, dueños, REPUVE, servicios, km y adeudos en un checklist animado.</td></tr>
-      <tr><td>Lo que cuesta tenerlo</td><td><span class="tag t2">Diferenciador</span></td><td>Gasolina, seguro, mantenimiento y refrendo al mes. Genera confianza: “no te esconden nada”.</td></tr>
-      <tr><td>Video del auto</td><td><span class="tag t2">Diferenciador</span></td><td>Motor encendido, recorrido o videollamada en vivo: vende a quien no puede venir.</td></tr>
-      <tr><td>Prueba de manejo</td><td><span class="tag t2">Diferenciador</span></td><td>Día, hora y lugar (lote o a domicilio) en el mensaje.</td></tr>
-      <tr><td>Apartado</td><td><span class="tag t2">Diferenciador</span></td><td>Cierra al indeciso antes de que se vaya con otro.</td></tr>
-      <tr><td>Reels</td><td><span class="tag t2">Diferenciador</span></td><td>Para quien llega de TikTok o Instagram: un auto por pantalla.</td></tr>
-      <tr><td>Quiz de 5 preguntas</td><td><span class="tag t2">Diferenciador</span></td><td>Recomienda 3 autos y manda las respuestas a Alan: un cliente que ya llega calificado.</td></tr>
-      <tr><td>Comparador (3)</td><td><span class="tag t2">Diferenciador</span></td><td>Marca en verde el mejor en cada dato y pregunta a Alan “¿cuál me recomiendas?”.</td></tr>
-      <tr><td>Favoritos y compartir</td><td><span class="tag t2">Diferenciador</span></td><td>Sin registro. Compartir manda el auto a la pareja o al familiar que decide.</td></tr>
-      <tr><td>Avísame cuando llegue</td><td><span class="tag t2">Diferenciador</span></td><td>Convierte un “no hay” en una lista de clientes esperando.</td></tr>
-      <tr><td>Ya se fueron</td><td><span class="tag t2">Diferenciador</span></td><td>Prueba social: aquí sí se vende, y rápido.</td></tr>
-      <tr><td>Vende / a cuenta / consignación</td><td><span class="tag t2">Diferenciador</span></td><td>Le trae a Alan inventario además de compradores.</td></tr>
-      <tr><td>Muro de entregas</td><td><span class="tag t2">Diferenciador</span></td><td>Fotos reales de clientes (con permiso): confianza que ninguna foto de banco da.</td></tr>
-      <tr><td>Panel para Alan</td><td><span class="tag t3">Fase 2</span></td><td>Subir un auto desde el celular en menos de 1 minuto: fotos, precio y estado.</td></tr>
-      <tr><td>Estadísticas</td><td><span class="tag t3">Fase 2</span></td><td>Qué autos se ven más y cuáles generan mensajes; qué QR trae más gente.</td></tr>
-      <tr><td>Catálogo de WhatsApp / Marketplace</td><td><span class="tag t3">Fase 2</span></td><td>Publicar el inventario en un solo lugar y que salga en todos.</td></tr>
-      <tr><td>Pago del apartado en línea</td><td><span class="tag t3">Fase 2</span></td><td>Cobrar el anticipo con tarjeta o transferencia desde la ficha.</td></tr>
-      <tr><td>Página por auto</td><td><span class="tag t3">Fase 2</span></td><td>Una página con su propia vista previa (foto y precio) al compartir en WhatsApp y Facebook.</td></tr>
+      <tr><td>Cambiar el nombre (AutosDeluxe ya estaba registrado)</td><td><b>Car Kings</b> en el sitio, la tarjeta, el contacto para guardar y todo el material impreso, con una corona como logo.</td></tr>
+      <tr><td>Frase tipo “tu mejor opción”</td><td><b>“Car Kings, tu mejor opción.”</b> Es el titular del sitio, del cartel y del volante. Quitamos “la verdad por delante”.</td></tr>
+      <tr><td>Los colores de las lonas</td><td>Negro, amarillo dorado y rojo, con la bandera de cuadros de carreras.</td></tr>
+      <tr><td>No son muchos autos</td><td>El sitio ya no presume cientos de autos: muestra <b>tus 10 autos reales</b> con sus fotos y precios de los videos. Se ve lleno igual, porque cada auto tiene su galería y su ficha.</td></tr>
+      <tr><td>No das crédito</td><td>Quitamos mensualidades, enganche y calculadora. Ahora hay <b>tres formas de estrenar</b>: de contado, tu auto a cuenta (pagas la diferencia) y te lo compramos.</td></tr>
+      <tr><td>Dos teléfonos</td><td>WhatsApp 449 203 5530 y llamada al 449 511 4028, en el sitio y en la tarjeta.</td></tr>
     </tbody>
   </table>
 
-  <h2 class="wide"><small>04 · Identidad y movimiento</small>Cómo se ve y se siente</h2>
-  <div class="pal">
-    <div class="c rec"><div class="sw"><i style="background:#0b0c0e"></i><i style="background:#16191e"></i><i style="background:#f2b544"></i><i style="background:#f5f3ee"></i></div><div><b>Pista nocturna · recomendada</b><p>Negro con acento dorado: “Deluxe” sin verse caro. Los autos resaltan sobre fondo oscuro.</p></div></div>
-    <div class="c"><div class="sw"><i style="background:#f6f4ef"></i><i style="background:#10202b"></i><i style="background:#e8a33d"></i><i style="background:#ffffff"></i></div><div><b>Agencia clara</b><p>Claro y confiable, azul petróleo con acento cálido. Más “agencia”, menos emoción.</p></div></div>
-    <div class="c"><div class="sw"><i style="background:#15181c"></i><i style="background:#c9ced6"></i><i style="background:#3ddc97"></i><i style="background:#f5f3ee"></i></div><div><b>Plata Ags</b><p>Grafito y plata con verde: técnico y moderno, se parece más a un taller.</p></div></div>
-  </div>
-  <p style="margin-top:14px"><b>Tipografía:</b> Archivo, en ancho expandido y extra negrita para titulares (se siente velocidad) y normal para datos y precios, con números tabulares. Una sola familia de letra carga rápido con datos móviles.</p>
-  <h3>5 animaciones estrella</h3>
+  <h2 class="wide"><small>02 · Cómo funciona</small>La página, explicada fácil</h2>
+  <p>Piensa en la página como <b>tu lote abierto las 24 horas en el celular de la gente</b>. Alguien ve tu publicación en Facebook, escanea un QR del parabrisas o le pasan el enlace; abre la página, ve tus autos con fotos y precio, y con un toque te escribe a tu WhatsApp con el auto ya escrito. Tú solo contestas y cierras.</p>
+  <img class="ph" src="../img/autos/lote-1.webp" alt="El lote de Car Kings" loading="lazy" />
+  <h3>Lo que ve el cliente, de arriba a abajo</h3>
   <ol>
-    <li><b>Auto que entra a cuadro:</b> en el inicio, cada 5 s un auto del lote sale por la derecha y entra otro con las llantas girando y los faros encendidos.</li>
-    <li><b>Arranque de tacómetro:</b> la aguja barre hasta el tope y baja al número de autos disponibles, como al dar marcha.</li>
-    <li><b>Carretera y estelas:</b> líneas de carril y estelas de velocidad corren detrás del titular.</li>
-    <li><b>Tarjetas que se apilan:</b> los 5 “por qué Alan” se van encimando al hacer scroll.</li>
-    <li><b>Sello que se llena:</b> en cada ficha el anillo de transparencia se completa y los puntos aparecen uno a uno.</li>
+    <li><b>Portada:</b> “Car Kings, tu mejor opción”, fotos de tus autos pasando y si estás abierto en ese momento.</li>
+    <li><b>Tres formas de estrenar:</b> de contado, tu auto a cuenta o te lo compramos. Hay una barrita donde el cliente pone cuánto trae de contado (y si deja su auto) y la página le dice cuáles le alcanzan.</li>
+    <li><b>Los que ya están listos:</b> tus autos con foto, año, precio y papeles.</li>
+    <li><b>Por qué Car Kings, cómo comprar, servicios</b> (detallado: lavado de interiores, pulida, encerada) y <b>vende tu auto</b>.</li>
+    <li><b>Fotos del lote, ubicación, horario</b> y tus dos teléfonos.</li>
   </ol>
-  <p class="note">Todo se anima solo con transform y opacity (fluido en celulares de gama media) y se apaga si el celular tiene activado “reducir movimiento”. La inspiración es la energía de sitios como el de Red Bull, no su marca.</p>
-
-  <h2 class="wide"><small>05 · Técnica</small>Rápido, ligero y suyo</h2>
+  <h3>La ficha de cada auto</h3>
+  <p>Al tocar un auto se abre su ficha: galería de fotos para deslizar, precio de contado, año, km, transmisión, motor, color y <b>papeles</b> (factura original, legalizado, baja de placas, etc.), lo que trae de equipo, y botones para: preguntar si sigue disponible, pedir video, agendar prueba de manejo, apartarlo o dejar su auto a cuenta. Si un dato todavía no lo tenemos (por ejemplo los km), dice “Pregúntale a Alan”, para que te escriban.</p>
+  <h3>Cómo te llegan los clientes</h3>
+  <div class="flow"><span>Ve el auto</span><i>→</i><span>Botón verde</span><i>→</i><span>Tu WhatsApp: “Hola Alan, me interesa el Mazda 6 Sport 2015 de $189,500 (CK-07)”</span></div>
+  <div class="flow"><span>“Tengo $150 mil y un Aveo”</span><i>→</i><span>Barrita de presupuesto</span><i>→</i><span>Le enseña los que le alcanzan</span><i>→</i><span>Te escribe</span></div>
+  <div class="flow"><span>Quiere vender o dejar su auto</span><i>→</i><span>Marca, modelo, año, km</span><i>→</i><span>Te llega por WhatsApp para que le des precio</span></div>
+  <div class="flow"><span>QR en el parabrisas</span><i>→</i><span>Abre la página</span><i>→</i><span>Ve la ficha completa del auto</span></div>
+  <p class="note" style="margin-top:8px">Cada mensaje dice de dónde vino (la página, un volante, el parabrisas…), así sabes qué te está trayendo gente.</p>
+  <h3>Extras para que la gente se quede</h3>
   <ul>
-    <li><b>Sin frameworks:</b> HTML, CSS y JS; ~110 KB de inventario y abre al instante con 4G. Funciona sin señal después de la primera visita.</li>
-    <li><b>Inventario en un archivo aparte</b> (<code>inventario.js</code>): hoy son 240 autos de ejemplo; mañana se reemplaza con los de Alan o se conecta a un panel.</li>
-    <li><b>Fotos:</b> hoy siluetas dibujadas con el color real de cada auto. Al llegar las fotos, cada auto usa la suya (campo <code>foto</code>) y la galería ya tiene sus espacios (frente, lateral, atrás, interior, tablero, cajuela, motor y video vertical).</li>
-    <li><b>SEO local listo:</b> datos estructurados de <i>AutoDealer</i> y de cada auto (<i>Car</i>), horario, dirección. Hoy en <i>noindex</i> hasta cerrar trato.</li>
-    <li><b>Medición por QR:</b> cada pieza impresa lleva su código (cartel, volante, sticker, parabrisas, tarjeta) y el mensaje de WhatsApp dice de dónde llegó el cliente.</li>
+    <li><b>Catálogo con filtros</b> por marca, año, precio, transmisión y color.</li>
+    <li><b>Reels:</b> un auto por pantalla, como TikTok, con las fotos verticales de tus videos.</li>
+    <li><b>Quiz de 4 preguntas</b> (para qué lo usa, cuánto trae, transmisión, qué le importa) que le recomienda autos y te manda sus respuestas.</li>
+    <li><b>Comparador</b> de hasta 3 autos y <b>favoritos</b> sin registrarse. Compartir manda el auto a la pareja o al familiar que decide.</li>
+  </ul>
+  <h3>Además</h3>
+  <ul>
+    <li><b>Tarjeta digital:</b> tu tarjeta en el celular con WhatsApp, llamada, ubicación y botón para guardar tu contacto. La mandas por WhatsApp o la abre un QR.</li>
+    <li><b>Kit para imprimir:</b> cartel “¿Buscas auto?”, cartel “¿Quieres vender tu auto?”, tarjeta de parabrisas (año, km, precio, papeles y número de auto), volantes, stickers con QR y tarjetas de presentación.</li>
   </ul>
 
-  <h2 class="wide"><small>06 · Para Alan</small>Lo que necesitamos de ti</h2>
+  <h2 class="wide"><small>03 · El día a día</small>Qué tienes que hacer tú</h2>
   <ol>
-    <li>Ubicación exacta en Google Maps (pin) y si hay estacionamiento para clientes.</li>
-    <li>¿Vendes solo seminuevos o también nuevos? ¿Cuántos autos tienes hoy en el lote?</li>
-    <li>¿“AutosDeluxe” es el nombre oficial? ¿Tienes logo? Si no, el del sitio puede quedarse.</li>
-    <li>¿Trabajas con financieras? ¿Cuáles y con qué tasa o enganche mínimo aproximado?</li>
-    <li>¿Das garantía? ¿De cuánto tiempo y qué cubre?</li>
-    <li>¿Recibes autos a cuenta y a consignación? ¿Qué comisión cobras por consignar?</li>
-    <li>¿Haces prueba de manejo a domicilio? ¿Cuánto es el apartado y se reembolsa?</li>
-    <li>Precios del detallado (lavado, interiores, pulido, encerado).</li>
-    <li>¿Cómo llevas hoy tu inventario (Excel, Marketplace, libreta)? Con eso armamos la carga.</li>
-    <li>Fotos y videos de los autos, del lote y tuyas; y fotos de entregas con permiso de los clientes.</li>
-    <li>Enlace de tu página de Facebook AutosDeluxe, Instagram y TikTok.</li>
+    <li><b>Llega un auto nuevo:</b> le tomas 3 o 4 fotos (de frente, de lado, por dentro) y me mandas precio, año, km y papeles. En minutos aparece en la página.</li>
+    <li><b>Se aparta o se vende:</b> me avisas y cambia a “Apartado” o “Vendido”, para que nadie pregunte por uno que ya se fue.</li>
+    <li><b>Contestas tu WhatsApp</b> como siempre; la diferencia es que el mensaje ya llega con el auto y el precio.</li>
+  </ol>
+  <p class="note">Más adelante se puede hacer un panel para que tú mismo subas los autos desde el celular.</p>
+
+  <h2 class="wide"><small>04 · Para Alan</small>Lo que falta confirmar</h2>
+  <ol>
+    <li><b>Kilómetros</b> de los autos que no los dijiste en el video (Passat, Tracker, Versa, Jetta, Mazdas).</li>
+    <li><b>Transmisión</b> del Passat 2018 y del Jetta Sport 2018.</li>
+    <li>Ubicación exacta en Google Maps (pin).</li>
+    <li>¿Cuánto es el apartado? En la página pusimos $5,000; ¿se reembolsa?</li>
+    <li>Precios del detallado (lavado de interiores, pulida, encerada).</li>
+    <li>¿Sigues recibiendo autos a consignación? Tu tarjeta lo dice; en la página y lo impreso lo dejamos en “te lo compramos” y “a cuenta”.</li>
+    <li>Enlace de tu página de Facebook, Instagram o TikTok.</li>
+    <li>Si tienes el logo de las lonas en archivo, lo ponemos tal cual en lugar de la corona.</li>
   </ol>
 
   <h3>Mensaje sugerido para mandarle a Alan</h3>
-  <div class="msg">Hola Alan, te hice una propuesta de página para AutosDeluxe. Ábrela desde tu celular:
+  <div class="msg">Hola Alan, ya quedó la nueva versión con el nombre Car Kings. Ábrela desde tu celular:
 https://lukoffmon.github.io/WebDesignLKM/alan-kibsaim/
 
-Busca autos por mensualidad, cada auto trae su ficha con factura, dueños y km, y todos los botones te mandan el mensaje directo a tu WhatsApp con el auto ya escrito.
+Están tus 10 autos con sus fotos y precios de los videos, y ya no sale nada de crédito: solo de contado, tu auto a cuenta y te lo compramos. Cada botón te manda el mensaje directo a tu WhatsApp con el auto ya escrito.
 
-También te hice tu tarjeta digital:
+Tu tarjeta digital, también con Car Kings:
 https://lukoffmon.github.io/WebDesignLKM/alan-kibsaim/tarjeta/
 
-Los autos que salen son de ejemplo. Si te late, cargamos los tuyos con fotos reales.</div>
-  <p class="note" style="margin-top:30px">Propuesta hecha por LKM’r. El inventario, los precios y las fotos de entregas del sitio demo son de ejemplo.</p>
+Cómo funciona todo, explicado:
+https://lukoffmon.github.io/WebDesignLKM/alan-kibsaim/propuesta/
+
+Me faltan los km de algunos autos y la transmisión del Passat y el Jetta para completarlos.</div>
+  <p class="note" style="margin-top:30px">Propuesta hecha por LKM’r. Autos, precios y fotos tomados de los videos de Alan (diciembre 2026).</p>
 </main>
 </body>
 </html>

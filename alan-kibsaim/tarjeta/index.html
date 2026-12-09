@@ -3,21 +3,21 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<title>Alan Kibsaim · AutosDeluxe · Tarjeta digital</title>
-<meta name="description" content="Alan Kibsaim, AutosDeluxe: compra, venta y consignación de autos seminuevos en Aguascalientes. WhatsApp 449 203 5530." />
+<title>Alan Kibsaim · Car Kings · Tarjeta digital</title>
+<meta name="description" content="Alan Kibsaim, Car Kings: venta de autos seminuevos de contado, tu auto a cuenta, compra, consignación y detallado en Aguascalientes. WhatsApp 449 203 5530." />
 <meta name="robots" content="noindex" />
-<meta name="theme-color" content="#0b0c0e" />
-<meta property="og:title" content="Alan Kibsaim · AutosDeluxe" />
-<meta property="og:description" content="Compra, venta y consignación de autos en Aguascalientes. Guarda mi contacto." />
+<meta name="theme-color" content="#09090b" />
+<meta property="og:title" content="Alan Kibsaim · Car Kings" />
+<meta property="og:description" content="Car Kings, tu mejor opción en seminuevos en Aguascalientes. Guarda mi contacto." />
 <meta property="og:image" content="https://lukoffmon.github.io/WebDesignLKM/alan-kibsaim/img/og.png" />
 <link rel="icon" href="../img/icon.svg" type="image/svg+xml" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,400..900;1,62..125,400..900&display=swap" rel="stylesheet" />
 <style>
-:root{--bg:#0b0c0e;--card:#16191e;--line:rgba(255,255,255,.09);--text:#f5f3ee;--mute:#a4a8b0;--gold:#f2b544;--gold2:#ffd27a;--ink:#14110a;--wa:#25d366;--ok:#34d47e;--ease:cubic-bezier(.2,.8,.2,1)}
+:root{--bg:#09090b;--card:#16191e;--line:rgba(255,255,255,.09);--text:#f5f3ee;--mute:#a4a8b0;--gold:#ffc21a;--gold2:#ffdb5c;--ink:#160f00;--red:#e3161b;--grad:linear-gradient(180deg,#ffe46b,#ffc21a 48%,#ff9500);--wa:#25d366;--ok:#34d47e;--ease:cubic-bezier(.2,.8,.2,1)}
 *{box-sizing:border-box;margin:0;padding:0}
-body{min-height:100svh;background:radial-gradient(90% 50% at 50% 0%,rgba(242,181,68,.16),transparent 70%),var(--bg);color:var(--text);font-family:Archivo,system-ui,sans-serif;-webkit-font-smoothing:antialiased;display:flex;justify-content:center}
+body{min-height:100svh;background:radial-gradient(90% 50% at 50% 0%,rgba(255,194,26,.16),transparent 70%),radial-gradient(60% 40% at 100% 100%,rgba(227,22,27,.14),transparent 70%),var(--bg);color:var(--text);font-family:Archivo,system-ui,sans-serif;-webkit-font-smoothing:antialiased;display:flex;justify-content:center}
 a{color:inherit;text-decoration:none}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 :focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:10px}
@@ -27,17 +27,17 @@ main{width:100%;max-width:440px;padding:22px 18px calc(30px + env(safe-area-inse
 @keyframes enter{from{transform:translateY(30px);opacity:0}}
 .card.flip{transform:rotateY(180deg)}
 .face{position:absolute;inset:0;border-radius:20px;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden;box-shadow:0 30px 60px rgba(0,0,0,.55),inset 0 0 0 1px rgba(255,255,255,.08)}
-.front{background:linear-gradient(135deg,#1d2027,#0d0f12 60%);padding:20px 22px;display:flex;flex-direction:column;justify-content:space-between}
+.front{background:linear-gradient(135deg,#1c1c22,#0b0b0d 60%);padding:20px 22px;display:flex;flex-direction:column;justify-content:space-between}
 .front::after{content:"";position:absolute;inset:-40%;background:linear-gradient(115deg,transparent 40%,rgba(255,255,255,.14) 50%,transparent 60%);transform:translateX(-60%);animation:shine 4s 1.2s ease-in-out infinite}
 @keyframes shine{0%,60%{transform:translateX(-60%)}100%{transform:translateX(60%)}}
 .front .top{display:flex;justify-content:space-between;align-items:flex-start}
-.mark{width:40px;height:40px;border-radius:11px;background:var(--gold);color:var(--ink);display:grid;place-items:center;font-weight:900;font-stretch:125%}
-.brand{text-align:right;font-stretch:125%;font-weight:900;font-size:.95rem;letter-spacing:.04em;line-height:1}
+.mark{width:46px;height:46px;display:block}
+.brand{text-align:right;font-stretch:125%;font-weight:900;font-style:italic;font-size:.95rem;letter-spacing:.04em;line-height:1}
 .brand small{display:block;font-size:.6rem;font-weight:700;letter-spacing:.18em;color:var(--mute);margin-top:4px;font-stretch:100%}
-.front h1{font-stretch:125%;font-weight:900;font-size:clamp(1.7rem,8vw,2.1rem);line-height:.95;text-transform:uppercase}
-.front h1 span{color:var(--gold)}
+.front h1{font-stretch:125%;font-weight:900;font-style:italic;font-size:clamp(1.7rem,8vw,2.1rem);line-height:.95;text-transform:uppercase}
+.front h1 span{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
 .front p{font-size:.78rem;color:var(--mute);margin-top:6px}
-.stripe{position:absolute;right:-30px;bottom:22px;width:55%;height:3px;background:linear-gradient(90deg,transparent,var(--gold));opacity:.8}
+.stripe{position:absolute;right:0;bottom:0;width:46%;height:12px;background:conic-gradient(#f6f4ef 25%,#0b0b0d 0 50%,#f6f4ef 0 75%,#0b0b0d 0) 0 0/12px 12px;opacity:.85}
 .back{transform:rotateY(180deg);background:#f5f3ee;color:#111;display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:center;padding:18px}
 .back img{width:clamp(110px,34vw,150px);height:auto;border-radius:8px}
 .back b{display:block;font-stretch:118%;font-weight:900;font-size:1.1rem;line-height:1.1}
@@ -57,22 +57,24 @@ main{width:100%;max-width:440px;padding:22px 18px calc(30px + env(safe-area-inse
 .btn{display:flex;align-items:center;gap:14px;min-height:60px;padding:0 18px;border-radius:18px;background:var(--card);border:1px solid var(--line);font-weight:800;font-size:1.02rem;transition:transform .2s var(--ease),border-color .2s;opacity:0;animation:up .6s var(--ease) forwards;animation-delay:calc(.35s + var(--i)*60ms)}
 @keyframes up{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 .btn:active{transform:scale(.97)}
-.btn:hover{border-color:rgba(242,181,68,.5)}
+.btn:hover{border-color:rgba(255,194,26,.5)}
 .btn svg{width:24px;height:24px;flex:none}
 .btn small{display:block;font-weight:500;color:var(--mute);font-size:.8rem}
 .btn .go{margin-left:auto;color:var(--mute)}
 .btn.wa{background:var(--wa);color:#04210f;border:0}
 .btn.wa small{color:#0b4a24}
-.btn.gold{background:var(--gold);color:var(--ink);border:0}
+.btn.gold{background:var(--grad);color:var(--ink);border:0}
 .btn.gold small{color:#5c4410}
 .row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+
 .row .btn{flex-direction:column;justify-content:center;gap:6px;min-height:84px;text-align:center;font-size:.92rem}
 .hours{margin-top:18px;border-radius:18px;border:1px solid var(--line);padding:6px 16px;background:var(--card)}
 .hours li{list-style:none;display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid var(--line);font-size:.92rem}
 .hours li:last-child{border:0}
 .hours li.today{color:var(--gold);font-weight:800}
 .svc{display:flex;flex-wrap:wrap;gap:6px;margin:16px 0 0}
-.svc span{font-size:.8rem;font-weight:700;padding:6px 12px;border-radius:999px;background:rgba(242,181,68,.12);color:var(--gold2)}
+.svc span{font-size:.8rem;font-weight:700;padding:6px 12px;border-radius:999px;background:rgba(255,194,26,.12);color:var(--gold2)}
+.row #share{grid-column:1/-1;min-height:60px;flex-direction:row}
 footer{margin-top:26px;text-align:center;font-size:.75rem;color:#6f747d}
 footer a{text-decoration:underline}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.btn{opacity:1}}
@@ -83,8 +85,8 @@ footer a{text-decoration:underline}
   <div class="scene">
     <div class="card" id="card" role="button" tabindex="0" aria-label="Tarjeta de presentación. Toca para ver el código QR.">
       <div class="face front">
-        <div class="top"><span class="mark">AD</span><span class="brand">AUTOSDELUXE<small>AGUASCALIENTES</small></span></div>
-        <div><h1>Alan<br><span>Kibsaim</span></h1><p>Compra · venta · consignación · detallado</p></div>
+        <div class="top"><svg class="mark" viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="cg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe46b"/><stop offset=".5" stop-color="#ffc21a"/><stop offset="1" stop-color="#ff9500"/></linearGradient></defs><path d="M12 44 9 19l12 10 11-16 11 16 12-10-3 25z" fill="url(#cg)"/><rect x="12" y="47" width="40" height="6" rx="2" fill="url(#cg)"/><circle cx="9" cy="17" r="3" fill="#ffe46b"/><circle cx="32" cy="11" r="3" fill="#ffe46b"/><circle cx="55" cy="17" r="3" fill="#ffe46b"/><circle cx="32" cy="37" r="3.2" fill="#e3161b"/></svg><span class="brand">CAR KINGS<small>TU MEJOR OPCIÓN</small></span></div>
+        <div><h1>Alan<br><span>Kibsaim</span></h1><p>Venta · a cuenta · consignación · detallado</p></div>
         <span class="stripe"></span>
       </div>
       <div class="face back">
@@ -99,27 +101,28 @@ footer a{text-decoration:underline}
     <div class="avatar"><i aria-hidden="true">AK</i></div>
     <div>
       <h2>Alan Kibsaim</h2>
-      <p>AutosDeluxe · Santa Anita IV Sección, Ags.</p>
+      <p>Car Kings · Santa Anita IV Sección, Ags.</p>
       <span class="status" id="status"><i></i><span>Horario</span></span>
     </div>
   </div>
-  <p class="bio">Vendo autos seminuevos con precio, kilómetros, dueños y factura a la vista. Te compro el tuyo, lo tomo a cuenta o lo vendo por ti a consignación. Escríbeme y te contesto yo, no un bot.</p>
+  <p class="bio">Vendo autos seminuevos escogidos, con su precio de contado a la vista. ¿Traes tu auto? Te lo tomo a cuenta y pagas la diferencia, te lo compro o lo vendo por ti a consignación. Escríbeme y te contesto yo, no un bot.</p>
 
   <nav class="actions" aria-label="Contacto">
     <a class="btn wa" id="wa" style="--i:0" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19z"/></svg><span>Escríbeme por WhatsApp<small>449 203 5530</small></span><span class="go">→</span></a>
-    <a class="btn gold" id="site" href="../?o=t" style="--i:1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 15l2-6a2 2 0 0 1 2-1.4h10A2 2 0 0 1 19 9l2 6v3H3z"/><circle cx="7.5" cy="16.5" r="1.5"/><circle cx="16.5" cy="16.5" r="1.5"/></svg><span>Ver mis autos<small>Catálogo con precio y mensualidad</small></span><span class="go">→</span></a>
+    <a class="btn gold" id="site" href="../?o=t" style="--i:1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 15l2-6a2 2 0 0 1 2-1.4h10A2 2 0 0 1 19 9l2 6v3H3z"/><circle cx="7.5" cy="16.5" r="1.5"/><circle cx="16.5" cy="16.5" r="1.5"/></svg><span>Ver mis autos<small>Fotos reales y precio de contado</small></span><span class="go">→</span></a>
     <a class="btn" href="alan-kibsaim.vcf" download style="--i:2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/><path d="M19 3v6M16 6h6"/></svg><span>Guardar contacto<small>Se agrega a tu agenda</small></span></a>
     <div class="row">
-      <a class="btn" href="tel:+524492035530" style="--i:3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>Llamar</a>
+      <a class="btn" href="tel:+524492035530" style="--i:3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>Llamar<small>449 203 5530</small></a>
+      <a class="btn" href="tel:+524495114028" style="--i:4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>Llamar<small>449 511 4028</small></a>
       <a class="btn" id="maps" target="_blank" rel="noopener" style="--i:4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-7 7-12a7 7 0 0 0-14 0c0 5 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/></svg>Cómo llegar</a>
       <a class="btn" id="fb" target="_blank" rel="noopener" style="--i:5"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M14.5 8H13a2 2 0 0 0-2 2v11M9 13h5"/></svg>Facebook</a>
       <button class="btn" id="share" style="--i:6"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5"/><path d="M5 13v6h14v-6"/></svg>Compartir tarjeta</button>
     </div>
   </nav>
 
-  <div class="svc"><span>Seminuevos</span><span>Te compro tu auto</span><span>Auto a cuenta</span><span>Consignación</span><span>Detallado automotriz</span></div>
+  <div class="svc"><span>Venta de autos de contado</span><span>Tu auto a cuenta</span><span>Te compro tu auto</span><span>Consignación</span><span>Detallado automotriz</span><span>Lavado de interiores</span><span>Pulida</span><span>Encerada</span></div>
   <ul class="hours" id="hours"></ul>
-  <footer>AutosDeluxe · Aguascalientes, Ags.<br>Tarjeta digital hecha por LKM’r</footer>
+  <footer>Car Kings · Aguascalientes, Ags. · Por ahora sin crédito: contado o tu auto a cuenta.<br>Tarjeta digital hecha por LKM’r</footer>
 </main>
 <script>
 (function () {
@@ -127,15 +130,15 @@ footer a{text-decoration:underline}
   var HOR = [[9, 18], [9, 21], [9, 21], [9, 21], [9, 21], [9, 21], [9, 21]];
   var o = new URLSearchParams(location.search).get("o");
   document.getElementById("wa").href = "https://wa.me/" + WA + "?text=" + encodeURIComponent("Hola Alan, " + (o === "t" ? "escaneé tu tarjeta" : "vi tu tarjeta digital") + ". Quiero información de un auto.");
-  document.getElementById("maps").href = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent("AutosDeluxe Santa Anita IV Sección Aguascalientes");
-  document.getElementById("fb").href = "https://www.facebook.com/search/top?q=" + encodeURIComponent("AutosDeluxe Aguascalientes");
+  document.getElementById("maps").href = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent("Car Kings Santa Anita IV Sección Aguascalientes");
+  document.getElementById("fb").href = "https://www.facebook.com/search/top?q=" + encodeURIComponent("Car Kings Aguascalientes");
   var card = document.getElementById("card");
   function flip() { card.classList.toggle("flip"); }
   card.addEventListener("click", flip);
   card.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); flip(); } });
   document.getElementById("share").addEventListener("click", function () {
-    var url = SITE + "tarjeta/", text = "Alan Kibsaim · AutosDeluxe. Autos seminuevos en Aguascalientes:";
-    if (navigator.share) navigator.share({ title: "Alan Kibsaim · AutosDeluxe", text: text, url: url }).catch(function () {});
+    var url = SITE + "tarjeta/", text = "Alan Kibsaim · Car Kings, tu mejor opción. Autos seminuevos en Aguascalientes:";
+    if (navigator.share) navigator.share({ title: "Alan Kibsaim · Car Kings", text: text, url: url }).catch(function () {});
     else window.open("https://wa.me/?text=" + encodeURIComponent(text + " " + url), "_blank", "noopener");
   });
   // Horario con la hora de Aguascalientes
