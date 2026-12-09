@@ -3,29 +3,32 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<title>Autos seminuevos en Aguascalientes | AutosDeluxe · Alan Kibsaim</title>
-<meta name="description" content="Autos seminuevos en Aguascalientes con precio, kilómetros, dueños y factura a la vista. Busca por mensualidad, pide un video del auto y pregúntale directo a Alan por WhatsApp." />
+<title>Car Kings · Autos seminuevos en Aguascalientes | Tu mejor opción</title>
+<meta name="description" content="Car Kings, con Alan Kibsaim: seminuevos en Aguascalientes con precio de contado a la vista. Tomamos tu auto a cuenta, te lo compramos o lo vendemos a consignación. Detallado automotriz." />
 <meta name="robots" content="noindex" /><!-- quitar al cerrar trato con Alan -->
-<meta name="theme-color" content="#0b0c0e" />
+<meta name="theme-color" content="#09090b" />
 <meta property="og:type" content="website" />
 <meta property="og:locale" content="es_MX" />
-<meta property="og:title" content="AutosDeluxe · Autos con la verdad por delante" />
-<meta property="og:description" content="Seminuevos en Aguascalientes. Precio, km, dueños y factura de cada auto, a la vista. Pregúntale a Alan por WhatsApp." />
+<meta property="og:title" content="Car Kings · Tu mejor opción en seminuevos" />
+<meta property="og:description" content="Seminuevos en Aguascalientes, precio de contado a la vista. Tu auto a cuenta o te lo compramos. Pregúntale a Alan por WhatsApp." />
 <meta property="og:image" content="https://lukoffmon.github.io/WebDesignLKM/alan-kibsaim/img/og.png" />
 <meta name="twitter:card" content="summary_large_image" />
 <link rel="icon" href="img/icon.svg" type="image/svg+xml" />
 <link rel="manifest" href="manifest.webmanifest" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,400..900;1,62..125,400..900&display=swap" rel="stylesheet" />
+<link rel="preload" as="image" href="img/autos/ck10-1.webp" />
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"AutoDealer","name":"AutosDeluxe · Alan Kibsaim","description":"Compra, venta y consignación de autos seminuevos. Detallado automotriz.","telephone":"+52 449 203 5530","url":"https://lukoffmon.github.io/WebDesignLKM/alan-kibsaim/","areaServed":"Aguascalientes","address":{"@type":"PostalAddress","streetAddress":"Santa Anita IV Sección","addressLocality":"Aguascalientes","addressRegion":"Ags.","addressCountry":"MX"},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],"opens":"09:00","closes":"21:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Sunday","opens":"09:00","closes":"18:00"}]}
+{"@context":"https://schema.org","@type":"AutoDealer","name":"Car Kings · Alan Kibsaim","slogan":"Tu mejor opción","description":"Venta de autos seminuevos de contado, toma de autos a cuenta, compra de autos y consignación. Detallado automotriz: lavado de interiores, pulida y encerada.","telephone":["+52 449 203 5530","+52 449 511 4028"],"url":"https://lukoffmon.github.io/WebDesignLKM/alan-kibsaim/","image":"https://lukoffmon.github.io/WebDesignLKM/alan-kibsaim/img/autos/lote-1.webp","areaServed":"Aguascalientes","paymentAccepted":"Contado","address":{"@type":"PostalAddress","streetAddress":"Santa Anita IV Sección","addressLocality":"Aguascalientes","addressRegion":"Ags.","addressCountry":"MX"},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],"opens":"09:00","closes":"21:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Sunday","opens":"09:00","closes":"18:00"}]}
 </script>
 <style>
 :root{
-  --bg:#0b0c0e;--bg2:#111317;--card:#16191e;--card2:#1c2026;--line:rgba(255,255,255,.08);--line2:rgba(255,255,255,.16);
-  --text:#f5f3ee;--mute:#a4a8b0;--dim:#6f747d;
-  --gold:#f2b544;--gold2:#ffd27a;--ink:#14110a;--ok:#34d47e;--warn:#ffb020;--red:#ff5a5f;--wa:#25d366;
+  --bg:#09090b;--bg2:#0f0f12;--card:#15151a;--card2:#1c1c22;--line:rgba(255,255,255,.08);--line2:rgba(255,255,255,.16);
+  --text:#f6f4ef;--mute:#a7a9b0;--dim:#6e7079;
+  --gold:#ffc21a;--gold2:#ffdb5c;--orange:#ff8a00;--red:#e3161b;--ink:#160f00;--ok:#34d47e;--warn:#ffb020;--wa:#25d366;
+  --grad:linear-gradient(180deg,#ffe46b 0%,#ffc21a 48%,#ff9500 100%);
+  --check:conic-gradient(#f6f4ef 25%,#09090b 0 50%,#f6f4ef 0 75%,#09090b 0) 0 0/12px 12px;
   --r:18px;--ease:cubic-bezier(.2,.8,.2,1);--spring:cubic-bezier(.34,1.56,.64,1);
   --safe-b:env(safe-area-inset-bottom,0px);
 }
@@ -40,75 +43,84 @@ img,svg{display:block}
 :focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:8px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .num{font-variant-numeric:tabular-nums}
-.wide{font-stretch:125%;font-weight:900;letter-spacing:-.01em;line-height:.95;text-transform:uppercase}
+.wide{font-stretch:125%;font-weight:900;font-style:italic;letter-spacing:-.01em;line-height:.95;text-transform:uppercase}
+.gold{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
 .wrap{max-width:1180px;margin:0 auto;padding:0 18px}
 .eyebrow{font-size:.72rem;font-weight:800;letter-spacing:.24em;text-transform:uppercase;color:var(--gold)}
 h2.sec{font-size:clamp(1.9rem,8.2vw,4.2rem);margin:.35em 0 .3em}
 .sub{color:var(--mute);max-width:56ch}
 section.block{padding:84px 0 20px}
+.flag{height:12px;background:var(--check);opacity:.9}
 
 /* Botones */
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:.55em;min-height:52px;padding:0 22px;border-radius:999px;font-weight:800;font-size:1rem;transition:transform .2s var(--ease),background .2s;white-space:nowrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.55em;min-height:52px;padding:0 22px;border-radius:999px;font-weight:800;font-size:1rem;transition:transform .2s var(--ease),filter .2s,border-color .2s;white-space:nowrap}
 .btn:active{transform:scale(.96)}
 .btn svg{width:22px;height:22px;flex:none}
-.btn-gold{background:var(--gold);color:var(--ink)}
-.btn-gold:hover{background:var(--gold2)}
+.btn-gold{background:var(--grad);color:var(--ink);box-shadow:0 6px 20px rgba(255,170,0,.25)}
+.btn-gold:hover{filter:brightness(1.08)}
+.btn-red{background:var(--red);color:#fff}
 .btn-wa{background:var(--wa);color:#04210f}
 .btn-ghost{border:1.5px solid var(--line2);color:var(--text)}
 .btn-ghost:hover{border-color:var(--gold)}
 .btn-block{width:100%}
 .btn-sm{min-height:42px;padding:0 16px;font-size:.92rem}
 
-/* Barra demo + header */
-.demo{background:var(--gold);color:var(--ink);font-size:.72rem;font-weight:800;text-align:center;padding:6px 12px;letter-spacing:.02em}
-header.top{position:sticky;top:0;z-index:40;background:rgba(11,12,14,.78);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+/* Barra de propuesta + header */
+.demo{background:var(--red);color:#fff;font-size:.72rem;font-weight:800;text-align:center;padding:6px 12px;letter-spacing:.02em}
+header.top{position:sticky;top:0;z-index:40;background:rgba(9,9,11,.8);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
 .top .wrap{display:flex;align-items:center;justify-content:space-between;height:60px;gap:10px}
 .logo{display:flex;align-items:center;gap:10px}
-.logo-mark{width:34px;height:34px;border-radius:10px;background:var(--gold);color:var(--ink);display:grid;place-items:center;font-weight:900;font-stretch:125%;font-size:1rem}
-.logo b{display:block;font-stretch:125%;font-weight:900;letter-spacing:.02em;font-size:1rem;line-height:1}
-.logo small{display:block;font-size:.68rem;color:var(--mute);letter-spacing:.1em;text-transform:uppercase}
+.logo svg.crown{width:40px;height:40px;flex:none}
+.logo b{display:block;font-stretch:125%;font-weight:900;font-style:italic;letter-spacing:.01em;font-size:1.12rem;line-height:1}
+.logo small{display:block;font-size:.66rem;color:var(--mute);letter-spacing:.1em;text-transform:uppercase}
 .top-act{display:flex;gap:6px}
 .ibtn{position:relative;width:44px;height:44px;border-radius:12px;display:grid;place-items:center;border:1px solid var(--line)}
 .ibtn svg{width:22px;height:22px}
 .ibtn .dot{position:absolute;top:4px;right:4px;min-width:18px;height:18px;border-radius:9px;background:var(--gold);color:var(--ink);font-size:.68rem;font-weight:900;display:grid;place-items:center;padding:0 4px}
 .ibtn .dot:empty{display:none}
 
+/* Fotos (horizontal: cubre; vertical: completa sobre fondo difuminado) */
+.pic{position:absolute;inset:0;overflow:hidden;background:#101014}
+.pic img{width:100%;height:100%;object-fit:cover}
+.pic.v img{object-fit:contain;position:relative}
+.pic .bgb{position:absolute!important;inset:0;object-fit:cover!important;filter:blur(16px) brightness(.5) saturate(1.2);transform:scale(1.25)}
+
 /* HERO */
-.hero{position:relative;overflow:hidden;min-height:calc(100svh - 90px);display:flex;flex-direction:column;justify-content:flex-end;padding:28px 0 26px;isolation:isolate}
-.hero::before{content:"";position:absolute;inset:0;z-index:-3;background:radial-gradient(80% 60% at 70% 70%,rgba(242,181,68,.16),transparent 60%),radial-gradient(60% 50% at 10% 10%,rgba(255,255,255,.05),transparent 60%)}
-.road{position:absolute;left:0;right:0;bottom:0;height:46%;z-index:-2;opacity:.45;perspective:320px;overflow:hidden;mask-image:linear-gradient(transparent,#000 40%)}
-.road i{position:absolute;left:50%;bottom:-40%;width:14px;height:260%;margin-left:-7px;transform:rotateX(72deg);transform-origin:bottom;background:repeating-linear-gradient(to top,rgba(242,181,68,.75) 0 60px,transparent 60px 140px)}
-.road i{animation:road .9s linear infinite}
-@keyframes road{to{transform:rotateX(72deg) translateY(140px)}}
-.road b{position:absolute;bottom:0;height:2px;width:60%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.4),transparent);animation:streak 1.6s linear infinite;opacity:.6}
-.road b:nth-child(2){bottom:20%;animation-delay:-.5s;width:40%}
-.road b:nth-child(3){bottom:42%;animation-delay:-1s;width:30%}
-@keyframes streak{from{transform:translateX(160%)}to{transform:translateX(-160%)}}
-.ghost{position:absolute;top:8%;left:0;z-index:-1;font-stretch:125%;font-weight:900;font-size:clamp(6rem,34vw,22rem);line-height:.8;color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.09);white-space:nowrap;will-change:transform}
+.hero{position:relative;overflow:hidden;padding:26px 0 30px;isolation:isolate}
+.hero::before{content:"";position:absolute;inset:0;z-index:-3;background:radial-gradient(70% 55% at 80% 75%,rgba(255,170,0,.18),transparent 60%),radial-gradient(50% 40% at 0% 100%,rgba(227,22,27,.18),transparent 70%)}
+.ghost{position:absolute;top:5%;left:0;z-index:-1;font-stretch:125%;font-weight:900;font-style:italic;font-size:clamp(6rem,34vw,22rem);line-height:.8;color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.08);white-space:nowrap;will-change:transform}
 .hero .eyebrow{margin-bottom:14px}
-.title{font-size:clamp(2.5rem,10.6vw,6.6rem)}
-.title .ln{display:block;overflow:hidden;padding-bottom:.04em}
+.crown-big{width:64px;height:64px;margin-bottom:6px;animation:crown 1s var(--spring) both}
+@keyframes crown{from{transform:translateY(-30px) rotate(-14deg);opacity:0}}
+.title{font-size:clamp(2.7rem,12vw,6.8rem)}
+.title .ln{display:block;overflow:hidden;padding:0 .08em .04em 0}
 .title .ln>span{display:inline-block;transform:translateY(105%);animation:up .9s var(--ease) forwards}
 .title .ln:nth-child(2)>span{animation-delay:.12s}
 .title .ln:nth-child(3)>span{animation-delay:.24s}
-.title .acc{color:var(--gold)}
 @keyframes up{to{transform:none}}
-.lead{margin:18px 0 0;font-size:1.08rem;color:#d7d6d1;max-width:36ch;opacity:0;animation:fade .8s .5s forwards}
+.lead{margin:18px 0 0;font-size:1.08rem;color:#dcdad4;max-width:38ch;opacity:0;animation:fade .8s .5s forwards}
 @keyframes fade{to{opacity:1}}
-.hero-car{position:relative;margin:22px -18px 0 -6px;height:clamp(150px,44vw,330px)}
-.hero-car .car-svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
-.hero-car .stage{position:absolute;inset:0}
-.stage.in{animation:drivein 1s var(--ease) both}
-.stage.out{animation:driveout .6s cubic-bezier(.6,0,.9,.4) both}
-@keyframes drivein{0%{transform:translateX(-110%) skewX(8deg)}70%{transform:translateX(3%) skewX(-3deg)}100%{transform:none}}
-@keyframes driveout{to{transform:translateX(130%) skewX(-10deg);opacity:.6}}
-.stage .beam{opacity:0;animation:fade .5s 1s forwards}
-.stage.in .whl{animation:spin .5s linear 2}
-@keyframes spin{from{transform:rotate(-360deg)}to{transform:none}}
-.hero-cap{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:4px;padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:rgba(22,25,30,.7);backdrop-filter:blur(8px)}
-.hero-cap p{font-size:.92rem;line-height:1.25}
-.hero-cap p b{display:block;font-size:1rem}
-.hero-cap .go{color:var(--gold);font-weight:800;font-size:.9rem;white-space:nowrap}
+.pays{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px;opacity:0;animation:fade .8s .7s forwards}
+.pays span{font-size:.78rem;font-weight:800;padding:6px 12px;border-radius:999px;border:1px solid var(--line2);display:inline-flex;gap:6px;align-items:center}
+.pays span::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--gold)}
+.pays span.no{color:var(--mute)}
+.pays span.no::before{background:var(--dim)}
+.show{position:relative;display:block;margin-top:22px;aspect-ratio:4/3;border-radius:22px;overflow:hidden;border:1px solid var(--line2);box-shadow:0 30px 60px rgba(0,0,0,.5);background:#101014}
+.show .slide{position:absolute;inset:0;opacity:0;transition:opacity .9s var(--ease)}
+.show .slide.on{opacity:1}
+.show .slide.on img{animation:kb 6s linear both}
+@keyframes kb{from{transform:scale(1.02)}to{transform:scale(1.1)}}
+.show .slide.v.on img:not(.bgb){animation:none}
+.show::after{content:"";position:absolute;inset:auto 0 0 0;height:55%;background:linear-gradient(transparent,rgba(0,0,0,.85));pointer-events:none}
+.show .flag{position:absolute;top:0;left:0;right:0;z-index:2;height:10px}
+.show-cap{position:absolute;left:14px;right:14px;bottom:12px;z-index:3;display:flex;align-items:flex-end;justify-content:space-between;gap:12px}
+.show-cap p{font-size:.9rem;line-height:1.2}
+.show-cap p b{display:block;font-size:1.15rem;font-stretch:115%;font-weight:900}
+.show-cap .price{font-size:1.05rem}
+.show-cap .go{flex:none;font-weight:800;font-size:.85rem;padding:8px 12px;border-radius:999px;background:var(--grad);color:var(--ink)}
+.show-dots{position:absolute;top:20px;right:12px;z-index:3;display:flex;gap:4px}
+.show-dots i{width:16px;height:3px;border-radius:2px;background:rgba(255,255,255,.35)}
+.show-dots i.on{background:var(--gold)}
 .hero-search{margin-top:18px;display:flex;gap:8px}
 .field{flex:1;display:flex;align-items:center;gap:10px;height:54px;padding:0 16px;border-radius:16px;background:var(--card);border:1px solid var(--line2)}
 .field svg{width:20px;height:20px;color:var(--mute);flex:none}
@@ -116,13 +128,6 @@ header.top{position:sticky;top:0;z-index:40;background:rgba(11,12,14,.78);backdr
 .field input::placeholder{color:var(--dim)}
 .hero-cta{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
 .hero-cta .btn{padding:0 10px;font-size:.95rem}
-
-/* Tacómetro */
-.tach{display:flex;align-items:center;gap:14px;margin-top:18px}
-.tach svg{width:96px;height:62px;flex:none}
-.tach .needle{transform-origin:50px 50px;transform:rotate(-120deg);transition:transform 1.4s var(--spring)}
-.tach p{font-size:.85rem;color:var(--mute);line-height:1.3}
-.tach p b{display:block;font-size:2rem;color:var(--text);font-stretch:125%;font-weight:900;line-height:1}
 .open-pill{display:inline-flex;align-items:center;gap:8px;font-size:.8rem;font-weight:700;padding:6px 12px;border-radius:999px;border:1px solid var(--line2);margin-bottom:14px}
 .open-pill i{width:8px;height:8px;border-radius:50%;background:var(--dim)}
 .open-pill.on i{background:var(--ok);box-shadow:0 0 0 0 rgba(52,212,126,.6);animation:ping 1.8s infinite}
@@ -135,22 +140,30 @@ header.top{position:sticky;top:0;z-index:40;background:rgba(11,12,14,.78);backdr
 /* Stats */
 .stats{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;margin-top:34px}
 .stats div{background:var(--bg2);padding:18px 16px}
-.stats b{display:block;font-size:clamp(1.6rem,7vw,2.6rem);font-stretch:125%;font-weight:900;line-height:1;color:var(--gold)}
+.stats b{display:block;font-size:clamp(1.6rem,7vw,2.6rem);font-stretch:125%;font-weight:900;font-style:italic;line-height:1}
 .stats span{font-size:.82rem;color:var(--mute)}
 
-/* Mensualidad */
-.budget{margin-top:22px;padding:22px 18px;border-radius:24px;background:linear-gradient(160deg,#1a1d23,#101216);border:1px solid var(--line2)}
-.budget-big{display:flex;align-items:baseline;gap:8px;margin:6px 0 10px}
-.budget-big b{font-size:clamp(2.8rem,14vw,4.6rem);font-stretch:125%;font-weight:900;line-height:1}
+/* Formas de pago + presupuesto */
+.ways{display:grid;gap:12px;margin-top:24px}
+.way{position:relative;overflow:hidden;padding:22px 20px;border-radius:22px;background:var(--card);border:1px solid var(--line2)}
+.way .n{font-stretch:125%;font-weight:900;font-style:italic;font-size:3rem;line-height:1;color:transparent;-webkit-text-stroke:1.5px var(--gold)}
+.way h3{font-size:1.5rem;font-stretch:118%;font-weight:900;font-style:italic;line-height:1.05;margin:8px 0 6px;text-transform:uppercase}
+.way p{color:#cfcfca}
+.way.hot{background:linear-gradient(150deg,#2a1c00,#15151a 60%);border-color:rgba(255,194,26,.45)}
+.nocred{margin-top:14px;display:flex;gap:12px;align-items:flex-start;padding:14px 16px;border-radius:16px;border:1px dashed var(--line2);color:var(--mute);font-size:.92rem}
+.nocred svg{width:22px;height:22px;flex:none;color:var(--gold)}
+.budget{margin-top:22px;padding:22px 18px;border-radius:24px;background:linear-gradient(160deg,#1b1b21,#0f0f12);border:1px solid var(--line2)}
+.budget-big{display:flex;align-items:baseline;gap:8px;margin:6px 0 10px;flex-wrap:wrap}
+.budget-big b{font-size:clamp(2.6rem,13vw,4.4rem);font-stretch:125%;font-weight:900;font-style:italic;line-height:1}
 .budget-big span{color:var(--mute)}
 input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:36px;background:transparent}
-input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:3px;background:linear-gradient(90deg,var(--gold) var(--p,50%),#2a2e36 var(--p,50%))}
-input[type=range]::-moz-range-track{height:6px;border-radius:3px;background:linear-gradient(90deg,var(--gold) var(--p,50%),#2a2e36 var(--p,50%))}
+input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:3px;background:linear-gradient(90deg,var(--gold) var(--p,50%),#2a2a32 var(--p,50%))}
+input[type=range]::-moz-range-track{height:6px;border-radius:3px;background:linear-gradient(90deg,var(--gold) var(--p,50%),#2a2a32 var(--p,50%))}
 input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:28px;margin-top:-11px;border-radius:50%;background:#fff;border:6px solid var(--gold);box-shadow:0 4px 14px rgba(0,0,0,.5)}
 input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;background:#fff;border:6px solid var(--gold)}
 .seg{display:flex;gap:6px;flex-wrap:wrap}
 .seg button,.chip{min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line2);font-size:.88rem;font-weight:700;color:#d8d8d4;display:inline-flex;align-items:center;gap:6px;white-space:nowrap;transition:background .2s,color .2s,border-color .2s}
-.seg button[aria-pressed=true],.chip[aria-pressed=true]{background:var(--text);color:var(--bg);border-color:var(--text)}
+.seg button[aria-pressed=true],.chip[aria-pressed=true]{background:var(--gold);color:var(--ink);border-color:var(--gold)}
 .lbl{display:block;font-size:.78rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin:16px 0 8px}
 .budget-out{margin-top:18px;padding-top:18px;border-top:1px dashed var(--line2)}
 .budget-out p{font-size:1.1rem}
@@ -163,47 +176,46 @@ input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;bac
 
 /* Tarjeta de auto */
 .card{position:relative;border-radius:var(--r);background:var(--card);border:1px solid var(--line);overflow:hidden;transition:transform .25s var(--ease),border-color .25s}
-.card:hover{border-color:var(--line2)}
+.card:hover{border-color:rgba(255,194,26,.4)}
 .card:active{transform:scale(.98)}
 .card-link{display:block}
-.card-art{position:relative;aspect-ratio:4/3;background:radial-gradient(120% 90% at 50% 120%,color-mix(in srgb,var(--c) 42%,#0d0f12),#0d0f12 72%);display:grid;place-items:center;overflow:hidden}
-.card-art .car-svg{width:92%;transform:translateY(8%);transition:transform .5s var(--ease)}
-.card:hover .card-art .car-svg{transform:translateY(8%) translateX(3%)}
-.card-art img{width:100%;height:100%;object-fit:cover}
-.badge{position:absolute;top:10px;left:10px;font-size:.68rem;font-weight:800;letter-spacing:.04em;padding:4px 8px;border-radius:999px;background:rgba(0,0,0,.55);backdrop-filter:blur(6px);text-transform:uppercase}
-.badge.new{background:var(--gold);color:var(--ink)}
+.card-art{position:relative;aspect-ratio:4/3;overflow:hidden}
+.card:hover .pic:not(.v) img{transform:scale(1.04)}
+.card .pic img{transition:transform .6s var(--ease)}
+.badge{position:absolute;z-index:2;top:10px;left:10px;font-size:.68rem;font-weight:800;letter-spacing:.04em;padding:4px 8px;border-radius:999px;background:rgba(0,0,0,.6);backdrop-filter:blur(6px);text-transform:uppercase}
+.badge.yr{background:var(--grad);color:var(--ink)}
 .badge.apartado{background:var(--warn);color:#2a1900}
 .badge.vendido{background:var(--red);color:#fff}
-.card-id{position:absolute;bottom:8px;left:10px;font-size:.66rem;color:rgba(255,255,255,.55);font-weight:700}
+.card-id{position:absolute;z-index:2;bottom:8px;left:10px;font-size:.66rem;color:rgba(255,255,255,.75);font-weight:800;text-shadow:0 1px 4px #000}
 .card-body{padding:12px 12px 14px}
 .card-meta{font-size:.76rem;color:var(--mute)}
 .card h3{font-size:1rem;line-height:1.2;margin:2px 0 6px;font-weight:800}
 .card h3 span{color:var(--mute);font-weight:600}
 .price{font-size:1.25rem;font-weight:900;font-stretch:112%}
-.mo{font-size:.8rem;color:var(--gold)}
-.card-fav{position:absolute;top:6px;right:6px;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:rgba(0,0,0,.45);backdrop-filter:blur(6px)}
+.mo{font-size:.78rem;color:var(--gold);font-weight:700}
+.card-fav{position:absolute;z-index:2;top:6px;right:6px;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:rgba(0,0,0,.5);backdrop-filter:blur(6px)}
 .card-fav svg{width:20px;height:20px}
 .card-fav[aria-pressed=true] svg{fill:var(--gold);color:var(--gold);animation:pop .35s var(--spring)}
 @keyframes pop{50%{transform:scale(1.35)}}
 .card-wa{position:absolute;right:10px;bottom:12px;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--wa);color:#04210f}
 .card-wa svg{width:20px;height:20px}
 
-/* Por qué Alan: tarjetas apiladas */
+/* Por qué: tarjetas apiladas */
 .pillars{margin-top:26px;display:grid;gap:14px}
-.pillar{position:sticky;top:calc(76px + var(--i)*10px);min-height:250px;padding:24px 20px;border-radius:24px;background:var(--card2);border:1px solid var(--line2);box-shadow:0 -20px 40px rgba(0,0,0,.45);transform-origin:top center}
+.pillar{position:sticky;top:calc(76px + var(--i)*10px);min-height:230px;padding:24px 20px;border-radius:24px;background:var(--card2);border:1px solid var(--line2);box-shadow:0 -20px 40px rgba(0,0,0,.45);transform-origin:top center}
 @supports (animation-timeline:view()){
   .pillar{animation:shrink linear both;animation-timeline:view();animation-range:exit-crossing 0% exit-crossing 100%}
   @keyframes shrink{to{transform:scale(.9);opacity:.4}}
 }
-.pillar .n{font-stretch:125%;font-weight:900;font-size:3.4rem;line-height:1;color:transparent;-webkit-text-stroke:1.5px var(--gold)}
+.pillar .n{font-stretch:125%;font-weight:900;font-style:italic;font-size:3.4rem;line-height:1;color:transparent;-webkit-text-stroke:1.5px var(--gold)}
 .pillar h3{font-size:1.6rem;font-stretch:118%;font-weight:900;line-height:1.05;margin:10px 0 8px}
 .pillar p{color:#cfcfca}
 .pillar small{display:block;margin-top:12px;color:var(--dim);font-size:.75rem}
 
 /* Cómo funciona */
 .steps{position:relative;margin-top:26px;padding-left:34px}
-.steps::before{content:"";position:absolute;left:10px;top:6px;bottom:6px;width:3px;border-radius:2px;background:#262a31}
-.steps .fill{position:absolute;left:10px;top:6px;bottom:6px;width:3px;border-radius:2px;background:var(--gold);transform-origin:top;transform:scaleY(0)}
+.steps::before{content:"";position:absolute;left:10px;top:6px;bottom:6px;width:3px;border-radius:2px;background:#26262e}
+.steps .fill{position:absolute;left:10px;top:6px;bottom:6px;width:3px;border-radius:2px;background:var(--grad);transform-origin:top;transform:scaleY(0)}
 .step{position:relative;padding:0 0 28px}
 .step::before{content:"";position:absolute;left:-30px;top:4px;width:15px;height:15px;border-radius:50%;background:var(--bg);border:3px solid var(--gold)}
 .step h3{font-size:1.3rem;font-stretch:118%;font-weight:900}
@@ -214,16 +226,20 @@ input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;bac
 .svc article{padding:20px;border-radius:var(--r);background:var(--card);border:1px solid var(--line)}
 .svc h3{font-size:1.25rem;font-weight:900;font-stretch:115%;margin-bottom:4px}
 .svc p{color:var(--mute);font-size:.95rem;margin-bottom:14px}
-.svc .ico{width:44px;height:44px;border-radius:12px;background:rgba(242,181,68,.12);color:var(--gold);display:grid;place-items:center;margin-bottom:12px}
+.svc .ico{width:44px;height:44px;border-radius:12px;background:rgba(255,194,26,.12);color:var(--gold);display:grid;place-items:center;margin-bottom:12px}
 .svc .ico svg{width:24px;height:24px}
+.svc .det{grid-column:1/-1;background:linear-gradient(150deg,#1d1500,#15151a 55%);border-color:rgba(255,194,26,.35)}
+.svc .det ul{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 16px;list-style:none}
+.svc .det li{font-weight:900;font-style:italic;font-stretch:118%;text-transform:uppercase;font-size:.95rem;padding:8px 14px;border-radius:10px;background:var(--grad);color:var(--ink);transform:skewX(-6deg)}
 
 /* Promos (reels/quiz) */
-.promo{position:relative;overflow:hidden;contain:paint;margin-top:24px;padding:24px 20px;border-radius:24px;background:linear-gradient(135deg,#221a09,#0f1115 60%);border:1px solid rgba(242,181,68,.3)}
-.promo h3{font-size:1.8rem;font-stretch:122%;font-weight:900;line-height:1;margin:6px 0 8px}
-.promo p{color:#d3d1cb;max-width:34ch;margin-bottom:16px}
-.phone{position:absolute;right:-26px;bottom:-30px;width:130px;height:240px;border-radius:26px;border:3px solid #333;background:#0b0c0e;overflow:hidden;transform:rotate(10deg)}
-.phone .car-svg{position:absolute;bottom:60px;left:-30%;width:160%;animation:bob 3s ease-in-out infinite}
-@keyframes bob{50%{transform:translateY(-8px)}}
+.promo{position:relative;overflow:hidden;contain:paint;margin-top:24px;padding:24px 20px;border-radius:24px;background:linear-gradient(135deg,#261a00,#0f0f12 60%);border:1px solid rgba(255,194,26,.3);min-height:220px}
+.promo h3{font-size:1.8rem;font-stretch:122%;font-weight:900;line-height:1;margin:6px 0 8px;position:relative}
+.promo p{color:#d3d1cb;max-width:28ch;margin-bottom:16px;position:relative}
+.promo .btn{position:relative}
+.phone{position:absolute;right:-18px;bottom:-34px;width:124px;height:230px;border-radius:24px;border:3px solid #333;background:#0b0b0d;overflow:hidden;transform:rotate(10deg)}
+.phone img{width:100%;height:100%;object-fit:cover;animation:bob 3s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-8px) scale(1.04)}}
 
 /* Formularios */
 form.card-form{margin-top:20px;padding:20px;border-radius:var(--r);background:var(--card);border:1px solid var(--line);display:grid;gap:12px}
@@ -234,33 +250,29 @@ select.inp{appearance:none;background-image:linear-gradient(45deg,transparent 50
 .row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .note{font-size:.78rem;color:var(--dim)}
 
-/* Ya se fueron */
-.ticker{overflow:hidden;margin:22px -18px 0;border-block:1px solid var(--line);background:var(--bg2)}
-.ticker-in{display:flex;gap:28px;width:max-content;padding:14px 0;animation:tick 60s linear infinite}
-.ticker:hover .ticker-in{animation-play-state:paused}
-.ticker a{display:flex;align-items:center;gap:10px;font-weight:700;white-space:nowrap}
-.ticker a i{font-style:normal;font-size:.72rem;font-weight:800;padding:3px 8px;border-radius:999px;background:rgba(255,90,95,.15);color:#ff9a9d}
-@keyframes tick{to{transform:translateX(-50%)}}
-
-/* Entregas */
-.wall{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:22px}
-.polaroid{padding:8px 8px 12px;border-radius:6px;background:#efece4;color:#222;transform:rotate(var(--r,-2deg))}
-.polaroid div{aspect-ratio:1;border-radius:3px;background:repeating-linear-gradient(135deg,#ddd8cc 0 10px,#e6e2d8 10px 20px);display:grid;place-items:center;text-align:center;font-size:.72rem;color:#7b7566;padding:10px}
-.polaroid p{font-family:"Segoe Print","Bradley Hand",cursive;font-size:.85rem;margin-top:6px;text-align:center}
+/* El lote */
+.lot{display:grid;grid-template-columns:2fr 1fr;grid-template-rows:auto auto;gap:10px;margin-top:22px}
+.lot figure{position:relative;border-radius:18px;overflow:hidden;border:1px solid var(--line)}
+.lot figure:first-child{grid-column:1/-1;aspect-ratio:16/9}
+.lot figure:nth-child(2){aspect-ratio:16/10}
+.lot figure:nth-child(3){aspect-ratio:auto}
+.lot figcaption{position:absolute;left:10px;bottom:8px;z-index:2;font-size:.75rem;font-weight:800;padding:3px 8px;border-radius:999px;background:rgba(0,0,0,.6)}
 
 /* Ubicación */
-.map{position:relative;margin-top:22px;border-radius:var(--r);overflow:hidden;border:1px solid var(--line2);aspect-ratio:16/10;background:#1a2230}
+.map{position:relative;display:block;margin-top:22px;border-radius:var(--r);overflow:hidden;border:1px solid var(--line2);aspect-ratio:16/10;background:#161620}
 .map svg{width:100%;height:100%}
 .map .pin{position:absolute;left:52%;top:42%;transform:translate(-50%,-100%);animation:drop 1s var(--spring) both}
-.map .pin svg{width:44px;height:44px}
+.map .pin svg{width:46px;height:46px}
 @keyframes drop{from{transform:translate(-50%,-260%);opacity:0}}
 .hours{margin-top:14px;border-radius:var(--r);background:var(--card);border:1px solid var(--line);padding:6px 16px}
 .hours li{list-style:none;display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--line);font-size:.95rem}
 .hours li:last-child{border:0}
 .hours li.today{color:var(--gold);font-weight:800}
 
-footer{margin-top:80px;padding:40px 0 calc(120px + var(--safe-b));border-top:1px solid var(--line);color:var(--mute);font-size:.88rem}
-footer .big{font-size:clamp(2.4rem,13vw,6rem);color:var(--text);margin-bottom:18px}
+footer{margin-top:80px;border-top:1px solid var(--line);color:var(--mute);font-size:.88rem}
+footer .wrap{padding-top:40px;padding-bottom:calc(120px + var(--safe-b))}
+footer .big{font-size:clamp(2.6rem,14vw,6.4rem);margin-bottom:6px}
+footer .slogan{font-size:1.1rem;font-weight:800;color:var(--text);margin-bottom:18px}
 footer a{text-decoration:underline;text-underline-offset:3px}
 
 /* WhatsApp flotante + comparar */
@@ -277,14 +289,14 @@ footer a{text-decoration:underline;text-underline-offset:3px}
 .toast{position:fixed;left:50%;top:76px;z-index:120;transform:translate(-50%,-30px);opacity:0;padding:10px 16px;border-radius:999px;background:var(--text);color:var(--bg);font-weight:800;font-size:.9rem;transition:all .35s var(--spring);pointer-events:none;max-width:calc(100vw - 32px);text-align:center}
 .toast.show{transform:translate(-50%,0);opacity:1}
 
-/* Vistas (catálogo, ficha, reels, comparar, quiz) */
+/* Vistas */
 .view{position:fixed;inset:0;z-index:60;background:var(--bg);overflow-y:auto;overscroll-behavior:contain;transform:translateY(100%);visibility:hidden;transition:transform .45s var(--ease),visibility 0s .45s}
 .view.open{transform:none;visibility:visible;transition:transform .45s var(--ease),visibility 0s}
 #v-auto{z-index:70;transform:translateX(100%)}
 #v-auto.open{transform:none}
 #v-comparar{z-index:75}
 #v-reels{z-index:65;overflow:hidden}
-.vbar{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:10px;height:60px;padding:0 12px;background:rgba(11,12,14,.86);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.vbar{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:10px;height:60px;padding:0 12px;background:rgba(9,9,11,.86);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
 .vbar h2{flex:1;font-size:1.05rem;font-weight:900;font-stretch:115%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .vbar h2 small{color:var(--mute);font-weight:600;font-stretch:100%;font-size:.85rem;margin-left:6px}
 
@@ -301,7 +313,7 @@ footer a{text-decoration:underline;text-underline-offset:3px}
 .cat-meta{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 12px 4px;font-size:.88rem;color:var(--mute)}
 .cat-meta select{background:var(--card);border:1px solid var(--line2);border-radius:10px;height:38px;padding:0 10px;font-size:.85rem}
 .active-filters{display:flex;flex-wrap:wrap;gap:6px;padding:4px 12px 0}
-.active-filters button{font-size:.78rem;padding:5px 10px;border-radius:999px;background:rgba(242,181,68,.14);color:var(--gold2);font-weight:700}
+.active-filters button{font-size:.78rem;padding:5px 10px;border-radius:999px;background:rgba(255,194,26,.14);color:var(--gold2);font-weight:700}
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding:10px 12px 140px}
 @media (min-width:720px){.grid{grid-template-columns:repeat(3,1fr)}}
 @media (min-width:1040px){.grid{grid-template-columns:repeat(4,1fr);max-width:1240px;margin:0 auto}}
@@ -314,7 +326,7 @@ footer a{text-decoration:underline;text-underline-offset:3px}
 .sheet-bg.open{opacity:1;visibility:visible;transition:opacity .3s}
 .sheet{position:fixed;left:0;right:0;bottom:0;z-index:91;max-height:88svh;overflow-y:auto;background:var(--bg2);border-radius:24px 24px 0 0;padding:8px 18px calc(18px + var(--safe-b));transform:translateY(100%);transition:transform .4s var(--ease);max-width:640px;margin:0 auto}
 .sheet.open{transform:none}
-.sheet .grab{width:44px;height:5px;border-radius:3px;background:#3a3e46;margin:4px auto 10px}
+.sheet .grab{width:44px;height:5px;border-radius:3px;background:#3a3a44;margin:4px auto 10px}
 .sheet h3{font-size:1.3rem;font-weight:900;font-stretch:115%}
 .sheet .foot{position:sticky;bottom:calc(-18px - var(--safe-b));display:grid;grid-template-columns:1fr 2fr;gap:10px;padding:14px 0 4px;background:var(--bg2);margin-top:18px}
 .swatches{display:flex;flex-wrap:wrap;gap:10px}
@@ -323,24 +335,28 @@ footer a{text-decoration:underline;text-underline-offset:3px}
 .rangeval{float:right;color:var(--text);text-transform:none;letter-spacing:0}
 
 /* Ficha */
-.f-stage{position:relative;height:min(62vw,380px);background:radial-gradient(90% 80% at 50% 100%,color-mix(in srgb,var(--c) 50%,#0b0c0e),#0b0c0e 70%);overflow:hidden;display:grid;place-items:end center}
-.f-stage .car-svg{width:min(118%,760px);margin-bottom:6%;animation:drivein 1s var(--ease) both}
-.f-stage .whl{animation:spin .5s linear 2}
-.f-stage .lines{position:absolute;inset:auto 0 12% 0;height:30%;background:repeating-linear-gradient(90deg,rgba(255,255,255,.06) 0 2px,transparent 2px 40px);animation:streak2 .8s linear 1;opacity:.6}
-@keyframes streak2{from{transform:translateX(40px)}}
-.f-gal{display:flex;gap:8px;overflow-x:auto;padding:10px 14px;scrollbar-width:none}
-.f-gal::-webkit-scrollbar{display:none}
-.slot{flex:0 0 116px;aspect-ratio:4/3;border-radius:12px;border:1.5px dashed var(--line2);display:grid;place-items:center;text-align:center;font-size:.7rem;color:var(--dim);padding:6px;line-height:1.2}
-.slot.v{flex-basis:70px;aspect-ratio:9/16}
-.slot b{display:block;color:var(--mute);font-size:.76rem}
+.gal{position:relative}
+.gal-in{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.gal-in::-webkit-scrollbar{display:none}
+.gal-in figure{position:relative;flex:0 0 100%;aspect-ratio:4/3;max-height:62svh;scroll-snap-align:center}
+.gal-n{position:absolute;right:12px;bottom:12px;z-index:3;font-size:.8rem;font-weight:800;padding:4px 10px;border-radius:999px;background:rgba(0,0,0,.65)}
+.gal-arr{position:absolute;top:50%;z-index:3;width:42px;height:42px;margin-top:-21px;border-radius:50%;display:none;place-items:center;background:rgba(0,0,0,.55)}
+.gal-arr svg{width:20px;height:20px}
+.gal-arr.l{left:10px}.gal-arr.r{right:10px}
+@media (hover:hover){.gal-arr{display:grid}}
+.gal-th{display:flex;gap:6px;overflow-x:auto;padding:8px 14px;scrollbar-width:none}
+.gal-th::-webkit-scrollbar{display:none}
+.gal-th button{position:relative;flex:0 0 64px;height:48px;border-radius:10px;overflow:hidden;border:2px solid transparent;opacity:.6}
+.gal-th button[aria-current=true]{border-color:var(--gold);opacity:1}
 .f-head{padding:8px 16px 0}
 .f-head .tags{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}
 .tag{font-size:.72rem;font-weight:800;padding:4px 10px;border-radius:999px;background:var(--card2);color:var(--mute)}
 .tag.ok{background:rgba(52,212,126,.14);color:var(--ok)}
 .tag.warn{background:rgba(255,176,32,.16);color:var(--warn)}
 .tag.bad{background:rgba(255,90,95,.16);color:#ff9a9d}
-.f-head h1{font-size:clamp(1.9rem,8vw,3rem);font-stretch:118%;font-weight:900;line-height:1}
-.f-head h1 span{display:block;font-size:.5em;color:var(--mute);font-weight:700;font-stretch:100%;margin-top:6px}
+.tag.pap{background:rgba(255,194,26,.14);color:var(--gold2)}
+.f-head h1{font-size:clamp(1.9rem,8vw,3rem);font-stretch:118%;font-weight:900;font-style:italic;line-height:1;text-transform:uppercase}
+.f-head h1 span{display:block;font-size:.5em;color:var(--mute);font-weight:700;font-stretch:100%;font-style:normal;text-transform:none;margin-top:6px}
 .f-price{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 12px;margin:14px 0 4px}
 .f-price b{font-size:clamp(2.2rem,10vw,3.4rem);font-stretch:118%;font-weight:900;line-height:1}
 .f-price span{color:var(--gold);font-weight:800}
@@ -348,33 +364,19 @@ footer a{text-decoration:underline;text-underline-offset:3px}
 .spec{padding:12px 10px;border-radius:14px;background:var(--card);border:1px solid var(--line)}
 .spec svg{width:22px;height:22px;color:var(--gold);margin-bottom:6px}
 .spec b{display:block;font-size:.95rem;line-height:1.15}
+.spec b.q{color:var(--mute);font-weight:700;font-size:.85rem}
 .spec span{font-size:.72rem;color:var(--mute)}
 .box{margin:12px 16px;padding:18px 16px;border-radius:20px;background:var(--card);border:1px solid var(--line)}
 .box h2{font-size:1.25rem;font-weight:900;font-stretch:115%;margin-bottom:4px}
 .box>p{color:var(--mute);font-size:.92rem}
-.seal{display:flex;gap:16px;align-items:center;margin:14px 0 6px}
-.seal svg.ring{width:88px;height:88px;flex:none;transform:rotate(-90deg)}
-.seal .ring circle.p{stroke-dasharray:251;stroke-dashoffset:251;transition:stroke-dashoffset 1.6s var(--ease)}
-.seal.in .ring circle.p{stroke-dashoffset:var(--off)}
-.seal b{font-size:1.6rem;font-stretch:118%;font-weight:900;display:block;line-height:1}
-.checks li{list-style:none;display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-top:1px solid var(--line);opacity:0;transform:translateX(-12px);transition:all .5s var(--ease);transition-delay:calc(var(--i)*120ms + .3s)}
-.seal-box.in .checks li{opacity:1;transform:none}
+.box.hot{background:linear-gradient(150deg,#251900,#15151a 60%);border-color:rgba(255,194,26,.35)}
+.checks{margin-top:10px}
+.checks li{list-style:none;display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-top:1px solid var(--line);opacity:0;transform:translateX(-12px);transition:all .5s var(--ease);transition-delay:calc(var(--i)*90ms + .2s)}
+.checks.in li{opacity:1;transform:none}
 .checks svg{width:22px;height:22px;flex:none;color:var(--ok)}
-.checks li.w svg{color:var(--warn)}
+.checks li.eq svg{color:var(--gold)}
 .checks b{display:block;font-size:.95rem}
 .checks span{font-size:.82rem;color:var(--mute)}
-.calc-out{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
-.calc-out div{padding:12px;border-radius:12px;background:var(--bg2)}
-.calc-out div:first-child{grid-column:1/-1;background:rgba(242,181,68,.1);border:1px solid rgba(242,181,68,.35)}
-.calc-out b{display:block;font-size:1.15rem;font-weight:900}
-.calc-out div:first-child b{font-size:2.2rem;font-stretch:118%;color:var(--gold2);line-height:1.1}
-.calc-out span{font-size:.75rem;color:var(--mute)}
-.bars li{list-style:none;padding:8px 0}
-.bars .t{display:flex;justify-content:space-between;font-size:.9rem;margin-bottom:6px}
-.bars .bar{height:8px;border-radius:4px;background:var(--bg2);overflow:hidden}
-.bars .bar i{display:block;height:100%;border-radius:4px;background:var(--gold);transform-origin:left;transform:scaleX(var(--w));transition:transform .6s var(--ease)}
-.bars .total{display:flex;justify-content:space-between;align-items:baseline;margin-top:8px;padding-top:12px;border-top:1px dashed var(--line2)}
-.bars .total b{font-size:1.6rem;font-weight:900;font-stretch:118%}
 .days{display:flex;gap:8px;overflow-x:auto;padding:2px 0 6px;scrollbar-width:none}
 .days button{flex:0 0 auto;width:64px;padding:8px 0;border-radius:14px;border:1px solid var(--line2);text-align:center;line-height:1.15}
 .days button b{display:block;font-size:1.25rem}
@@ -384,9 +386,8 @@ footer a{text-decoration:underline;text-underline-offset:3px}
 .tech{width:100%;border-collapse:collapse;margin-top:10px;font-size:.92rem}
 .tech td{padding:9px 0;border-bottom:1px solid var(--line)}
 .tech td:last-child{text-align:right;font-weight:700}
-.equip{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
-.equip span{font-size:.8rem;padding:6px 10px;border-radius:999px;background:var(--bg2);border:1px solid var(--line)}
-.f-cta{position:sticky;bottom:0;z-index:5;display:grid;grid-template-columns:auto auto 1fr;gap:8px;padding:10px 12px calc(10px + var(--safe-b));background:rgba(11,12,14,.9);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid var(--line)}
+.tech td.q{color:var(--mute);font-weight:600}
+.f-cta{position:sticky;bottom:0;z-index:5;display:grid;grid-template-columns:auto auto 1fr;gap:8px;padding:10px 12px calc(10px + var(--safe-b));background:rgba(9,9,11,.92);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid var(--line)}
 .f-cta .ibtn{width:52px;height:52px;border-radius:16px}
 .f-cta .ibtn[aria-pressed=true]{background:var(--text);color:var(--bg)}
 .f-cta .ibtn[aria-pressed=true].fav svg{fill:currentColor}
@@ -395,26 +396,24 @@ footer a{text-decoration:underline;text-underline-offset:3px}
 /* Reels */
 .reels{height:100%;overflow-y:auto;scroll-snap-type:y mandatory;overscroll-behavior:contain;scrollbar-width:none}
 .reels::-webkit-scrollbar{display:none}
-.reel{position:relative;height:100svh;scroll-snap-align:start;scroll-snap-stop:always;overflow:hidden;background:radial-gradient(100% 70% at 50% 62%,color-mix(in srgb,var(--c) 55%,#07080a),#07080a 75%)}
-.reel .rl-ghost{position:absolute;top:13%;left:-4%;font-stretch:125%;font-weight:900;font-size:24vw;line-height:.85;color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.12);white-space:nowrap;text-transform:uppercase}
-.reel .rl-car{position:absolute;left:-6%;right:-6%;top:38%;transform:translateX(-120%);transition:transform .9s var(--ease)}
-.reel.on .rl-car{transform:none}
-.reel .rl-car .car-svg{width:100%}
-.reel.on .whl{animation:spin .6s linear 2}
-.rl-info{position:absolute;left:16px;right:84px;bottom:calc(28px + var(--safe-b))}
-.rl-info h3{font-size:2rem;font-stretch:122%;font-weight:900;line-height:1;margin:8px 0 6px}
-.rl-info p{color:#d5d3ce;font-size:.95rem}
+.reel{position:relative;height:100svh;scroll-snap-align:start;scroll-snap-stop:always;overflow:hidden;background:#000}
+.reel .pic img{transform:scale(1.08);transition:transform 6s linear}
+.reel.on .pic img{transform:none}
+.reel::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(0,0,0,.45),transparent 25%,transparent 45%,rgba(0,0,0,.9));pointer-events:none}
+.rl-info{position:absolute;z-index:2;left:16px;right:84px;bottom:calc(28px + var(--safe-b))}
+.rl-info h3{font-size:2rem;font-stretch:122%;font-weight:900;font-style:italic;line-height:1;margin:8px 0 6px;text-transform:uppercase}
+.rl-info p{color:#e5e3de;font-size:.95rem}
 .rl-info .price{font-size:1.9rem;margin-top:8px}
 .rl-info .price .mo{display:block;font-size:.9rem;font-stretch:100%}
 .rl-info .btn{margin-top:12px}
-.rl-rail{position:absolute;right:12px;bottom:calc(40px + var(--safe-b));display:grid;gap:14px;justify-items:center}
-.rl-rail a,.rl-rail button{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.12);backdrop-filter:blur(8px)}
+.rl-rail{position:absolute;z-index:2;right:12px;bottom:calc(40px + var(--safe-b));display:grid;gap:14px;justify-items:center}
+.rl-rail a,.rl-rail button{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.14);backdrop-filter:blur(8px)}
 .rl-rail svg{width:24px;height:24px}
 .rl-rail .wa{background:var(--wa);color:#04210f}
 .rl-rail [aria-pressed=true] svg{fill:var(--gold);color:var(--gold)}
 .rl-top{position:absolute;top:0;left:0;right:0;z-index:3;display:flex;justify-content:space-between;align-items:center;padding:12px 12px 0}
 .rl-top .ibtn{background:rgba(0,0,0,.4);backdrop-filter:blur(8px);border:0}
-.rl-hint{position:absolute;left:50%;top:74px;transform:translateX(-50%);font-size:.8rem;font-weight:700;color:var(--mute);animation:hint 1.6s ease-in-out infinite;white-space:nowrap;pointer-events:none}
+.rl-hint{position:absolute;z-index:2;left:50%;top:74px;transform:translateX(-50%);font-size:.8rem;font-weight:700;color:#ddd;animation:hint 1.6s ease-in-out infinite;white-space:nowrap;pointer-events:none}
 @keyframes hint{50%{transform:translate(-50%,-10px)}}
 
 /* Comparador */
@@ -430,7 +429,7 @@ footer a{text-decoration:underline;text-underline-offset:3px}
 /* Quiz */
 .quiz{max-width:560px;margin:0 auto;padding:18px 16px 60px}
 .qbar{height:6px;border-radius:3px;background:var(--card2);overflow:hidden;margin-bottom:22px}
-.qbar i{display:block;height:100%;background:var(--gold);transform-origin:left;transform:scaleX(var(--p,0));transition:transform .5s var(--ease)}
+.qbar i{display:block;height:100%;background:var(--grad);transform-origin:left;transform:scaleX(var(--p,0));transition:transform .5s var(--ease)}
 .quiz h3{font-size:clamp(1.8rem,8vw,2.6rem);font-stretch:118%;font-weight:900;line-height:1.02;margin:6px 0 18px}
 .qopts{display:grid;gap:10px}
 .qopts button{display:flex;align-items:center;gap:14px;padding:16px;border-radius:18px;background:var(--card);border:1.5px solid var(--line2);text-align:left;font-weight:800;font-size:1.05rem;transition:transform .2s,border-color .2s;animation:qin .45s var(--ease) both;animation-delay:calc(var(--i)*60ms)}
@@ -439,36 +438,37 @@ footer a{text-decoration:underline;text-underline-offset:3px}
 .qopts button em{font-style:normal;font-size:1.6rem}
 .qopts button small{display:block;font-weight:500;color:var(--mute);font-size:.85rem}
 @keyframes qin{from{opacity:0;transform:translateY(16px)}}
-.match{position:absolute;bottom:10px;right:10px;font-size:.72rem;font-weight:900;padding:4px 8px;border-radius:999px;background:var(--ok);color:#03210f}
+.match{position:absolute;z-index:2;bottom:10px;right:10px;font-size:.72rem;font-weight:900;padding:4px 8px;border-radius:999px;background:var(--ok);color:#03210f}
 
 @media (min-width:900px){
-  .hero{min-height:auto;padding:70px 0 40px}
-  .hero .wrap{display:grid;grid-template-columns:1.05fr 1fr;gap:30px;align-items:center}
-  .hero-car{margin:0;height:340px}
-  .title{font-size:clamp(3rem,5.4vw,5.4rem)}
+  .hero{padding:60px 0 40px}
+  .hero .wrap{display:grid;grid-template-columns:1fr 1.05fr;gap:40px;align-items:center}
+  .show{margin-top:0}
+  .title{font-size:clamp(3rem,5.6vw,5.6rem)}
   h2.sec{font-size:clamp(2rem,4.4vw,3.8rem)}
   .stats{grid-template-columns:repeat(4,1fr)}
-  .svc{grid-template-columns:repeat(2,1fr)}
+  .ways{grid-template-columns:repeat(3,1fr)}
+  .svc{grid-template-columns:repeat(3,1fr)}
   .pillars{max-width:720px}
-  .wall{grid-template-columns:repeat(3,1fr)}
   .split{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start}
-  .view .box,.view .specs,.view .f-head,.view .f-gal{max-width:760px;margin-left:auto;margin-right:auto}
+  .lot{grid-template-columns:2fr 1fr 1fr}
+  .lot figure:first-child{grid-column:auto;grid-row:span 2;aspect-ratio:auto;min-height:360px}
+  .view .box,.view .specs,.view .f-head,.view .gal,.view .gal-th{max-width:760px;margin-left:auto;margin-right:auto}
 }
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
-  .ticker-in{animation:none}
   [data-reveal]{opacity:1;transform:none}
 }
 </style>
 </head>
 <body>
-<div class="demo" role="note">Propuesta de sitio · inventario de ejemplo (demo). Los autos y precios no son reales.</div>
+<div class="demo" role="note">Propuesta de sitio para Car Kings · autos y precios tomados de los videos de Alan (dic. 2026).</div>
 
 <header class="top">
   <div class="wrap">
-    <a class="logo" href="#/" aria-label="AutosDeluxe, inicio">
-      <span class="logo-mark" aria-hidden="true">AD</span>
-      <span><b>AUTOSDELUXE</b><small>con Alan Kibsaim</small></span>
+    <a class="logo" href="#/" aria-label="Car Kings, inicio">
+      <svg class="crown" data-crown></svg>
+      <span><b>CAR KINGS</b><small>con Alan Kibsaim</small></span>
     </a>
     <nav class="top-act" aria-label="Accesos">
       <a class="ibtn" href="#/catalogo" aria-label="Buscar autos"><svg data-i="search"></svg></a>
@@ -480,86 +480,93 @@ footer a{text-decoration:underline;text-underline-offset:3px}
 <main id="home">
   <!-- HERO -->
   <section class="hero" aria-labelledby="h-title">
-    <div class="road" aria-hidden="true"><i></i><b></b><b></b><b></b></div>
-    <div class="ghost" aria-hidden="true" id="ghost">DELUXE · AGS ·</div>
+    <div class="ghost" aria-hidden="true" id="ghost">CAR KINGS · AGS ·</div>
     <div class="wrap">
       <div>
         <p class="open-pill" id="openPill"><i></i><span>Horario</span></p>
+        <svg class="crown-big" data-crown aria-hidden="true"></svg>
         <p class="eyebrow">Seminuevos en Aguascalientes</p>
-        <h1 class="title wide" id="h-title"><span class="ln"><span>Autos con</span></span><span class="ln"><span>la verdad</span></span><span class="ln"><span class="acc">por delante.</span></span></h1>
-        <p class="lead">Precio, kilómetros, dueños y factura de cada auto, a la vista. Y en el WhatsApp te contesta Alan, no un bot.</p>
+        <h1 class="title wide" id="h-title"><span class="ln"><span>Car Kings,</span></span><span class="ln"><span>tu mejor</span></span><span class="ln"><span class="gold">opción.</span></span></h1>
+        <p class="lead">Pocos autos, bien escogidos, con su precio de contado a la vista. ¿Traes tu auto? Te lo tomamos a cuenta o te lo compramos.</p>
+        <div class="pays" aria-label="Formas de pago"><span>De contado</span><span>Tu auto a cuenta</span><span>Te compramos el tuyo</span></div>
         <form class="hero-search" id="heroSearch" role="search">
-          <label class="field"><svg data-i="search"></svg><span class="sr">Busca tu auto</span><input name="q" placeholder="Versa, CR-V, pickup, 2021…" autocomplete="off" enterkeyhint="search" /></label>
+          <label class="field"><svg data-i="search"></svg><span class="sr">Busca tu auto</span><input name="q" placeholder="CX-5, Jetta, Versa, 2018…" autocomplete="off" enterkeyhint="search" /></label>
         </form>
         <div class="hero-cta">
-          <a class="btn btn-gold" href="#/catalogo"><span data-n="disp">—</span>&nbsp;autos</a>
+          <a class="btn btn-gold" href="#/catalogo">Ver los <span data-n="disp">—</span>&nbsp;autos</a>
           <a class="btn btn-wa" data-wa="general" target="_blank" rel="noopener"><svg data-i="wa"></svg>Escríbele</a>
         </div>
       </div>
-      <div>
-        <div class="hero-car" id="heroCar" aria-live="polite"></div>
-        <a class="hero-cap" id="heroCap" href="#/catalogo"><p><b>—</b><span class="num">—</span></p><span class="go">Ver ficha →</span></a>
-        <div class="tach" aria-hidden="true">
-          <svg viewBox="0 0 100 62"><path d="M10 52 A40 40 0 0 1 90 52" fill="none" stroke="#262a31" stroke-width="8" stroke-linecap="round"/><path d="M10 52 A40 40 0 0 1 90 52" fill="none" stroke="#f2b544" stroke-width="8" stroke-linecap="round" stroke-dasharray="126" stroke-dashoffset="22"/><g class="needle" id="needle"><line x1="50" y1="52" x2="50" y2="18" stroke="#fff" stroke-width="3" stroke-linecap="round"/></g><circle cx="50" cy="52" r="5" fill="#fff"/></svg>
-          <p><b class="num" id="tachN">0</b>autos listos para manejar hoy</p>
-        </div>
-      </div>
+      <a class="show" id="show" href="#/catalogo" aria-label="Autos en el lote">
+        <span class="flag" aria-hidden="true"></span>
+        <span class="show-dots" id="showDots" aria-hidden="true"></span>
+        <span class="show-cap"><p><b>—</b><span class="price num">—</span></p><span class="go">Ver ficha →</span></span>
+      </a>
     </div>
   </section>
 
   <div class="wrap">
     <div class="stats" data-reveal>
-      <div><b class="num" data-count="disp">0</b><span>autos disponibles</span></div>
-      <div><b class="num" data-count="desde" data-money>0</b><span>precio desde</span></div>
-      <div><b class="num" data-count="dias">0</b><span>días en promedio en venderse</span></div>
-      <div><b>1</b><span>persona que te atiende: Alan</span></div>
+      <div><b class="num gold" data-count="disp">0</b><span>autos en el lote, escogidos uno por uno</span></div>
+      <div><b class="num gold" data-count="desde" data-money>0</b><span>precio de contado desde</span></div>
+      <div><b class="gold">A cuenta</b><span>dejas tu auto y pagas la diferencia</span></div>
+      <div><b class="gold">1</b><span>persona que te atiende: Alan</span></div>
     </div>
   </div>
 
-  <!-- MENSUALIDAD -->
-  <section class="block" id="mensualidad" aria-labelledby="h-mes">
+  <!-- FORMAS DE PAGO -->
+  <section class="block" id="pago" aria-labelledby="h-pago">
     <div class="wrap">
-      <p class="eyebrow" data-reveal>Busca por lo que puedes pagar</p>
-      <h2 class="sec wide" id="h-mes" data-reveal>¿Cuánto puedes pagar al mes?</h2>
-      <p class="sub" data-reveal>Nadie compra un auto de contado “porque sí”. Dinos tu mensualidad y te enseñamos solo los que te alcanzan.</p>
+      <p class="eyebrow" data-reveal>Así se compra en Car Kings</p>
+      <h2 class="sec wide" id="h-pago" data-reveal>Tres formas de estrenar</h2>
+      <div class="ways">
+        <article class="way hot" data-reveal style="--i:0"><span class="n">01</span><h3>De contado</h3><p>El precio del parabrisas es el precio de contado. Sin enganches, sin intereses, sin mensualidades que crecen.</p></article>
+        <article class="way" data-reveal style="--i:1"><span class="n">02</span><h3>Tu auto a cuenta</h3><p>Traes tu auto, lo valuamos y lo tomamos a cuenta de uno del lote. Tú pagas solo la diferencia.</p></article>
+        <article class="way" data-reveal style="--i:2"><span class="n">03</span><h3>Te lo compramos</h3><p>¿Solo quieres vender? Te compramos tu auto a buen precio, o lo vendemos por ti a consignación.</p></article>
+      </div>
+      <p class="nocred" data-reveal><svg data-i="alert"></svg><span>Por ahora no manejamos crédito: todas las ventas son de contado o con tu auto a cuenta.</span></p>
+
       <div class="budget" data-reveal>
-        <div class="budget-big"><b class="num" id="bAmt">$6,000</b><span>al mes</span></div>
-        <input type="range" id="bRange" min="2500" max="25000" step="250" value="6000" aria-label="Mensualidad máxima" />
-        <span class="lbl">Enganche</span>
-        <div class="seg" id="bEng" role="group" aria-label="Enganche"></div>
-        <span class="lbl">Plazo</span>
-        <div class="seg" id="bPlazo" role="group" aria-label="Plazo"></div>
+        <span class="lbl" style="margin-top:0">¿Cuánto traes para tu auto?</span>
+        <div class="budget-big"><b class="num" id="bAmt">$190,000</b><span>de contado</span></div>
+        <input type="range" id="bRange" min="100000" max="230000" step="5000" value="190000" aria-label="Presupuesto de contado" />
+        <span class="lbl">¿Dejas tu auto a cuenta?</span>
+        <div class="seg" id="bCuenta" role="group" aria-label="¿Dejas tu auto a cuenta?"></div>
+        <div id="bCuentaBox" hidden>
+          <span class="lbl">¿En cuánto crees que vale el tuyo? <b class="rangeval num" id="bMioV"></b></span>
+          <input type="range" id="bMio" min="20000" max="200000" step="5000" value="60000" aria-label="Valor estimado de tu auto" />
+        </div>
         <div class="budget-out">
           <p>Te alcanzan <b class="num" id="bCount">0</b> autos</p>
           <div class="rail" id="bRail"></div>
-          <a class="btn btn-gold btn-block" id="bGo" href="#/catalogo">Ver todos los que me alcanzan</a>
-          <p class="note" style="margin-top:10px">Estimación con tasa anual de referencia del 15.9 %. La mensualidad real depende de la financiera y de tu historial.</p>
+          <a class="btn btn-gold btn-block" id="bGo" href="#/catalogo">Ver los que me alcanzan</a>
+          <p class="note" style="margin-top:10px" id="bNote">El valor de tu auto lo confirma Alan al verlo. Mándale fotos por WhatsApp y te da su oferta.</p>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- RECIÉN LLEGADOS -->
+  <!-- EN EL LOTE -->
   <section class="block" aria-labelledby="h-new">
     <div class="wrap">
-      <p class="eyebrow" data-reveal>Esta semana en el lote</p>
-      <h2 class="sec wide" id="h-new" data-reveal>Recién llegados</h2>
+      <p class="eyebrow" data-reveal>Hoy en el lote</p>
+      <h2 class="sec wide" id="h-new" data-reveal>Los que ya están listos</h2>
       <div class="rail" id="newRail"></div>
-      <a class="btn btn-ghost" href="#/catalogo?sort=recientes">Ver todo el inventario →</a>
+      <a class="btn btn-ghost" href="#/catalogo">Ver todos con filtros →</a>
     </div>
   </section>
 
-  <!-- POR QUÉ ALAN -->
+  <!-- POR QUÉ -->
   <section class="block" id="por-que" aria-labelledby="h-why">
     <div class="wrap">
-      <p class="eyebrow" data-reveal>Por qué con Alan</p>
-      <h2 class="sec wide" id="h-why" data-reveal>Lo que otros lotes no te dicen</h2>
+      <p class="eyebrow" data-reveal>Por qué Car Kings</p>
+      <h2 class="sec wide" id="h-why" data-reveal>Pocos autos, <span class="gold">bien escogidos</span></h2>
       <div class="pillars">
-        <article class="pillar" style="--i:0"><span class="n">01</span><h3>Sin letras chiquitas.</h3><p>Cada auto trae precio, kilómetros, número de dueños, tipo de factura y estado de servicios. Si un auto es refacturado, te lo decimos de frente y te explicamos por qué.</p></article>
-        <article class="pillar" style="--i:1"><span class="n">02</span><h3>Le escribes a Alan, no a un bot.</h3><p>Preguntas por WhatsApp y te contesta una persona que conoce cada auto del lote. ¿No puedes venir? Te manda un video del auto o te hace una videollamada.</p></article>
-        <article class="pillar" style="--i:2"><span class="n">03</span><h3>Hoy lo ves, hoy lo manejas.</h3><p>Agenda tu prueba de manejo desde la ficha del auto. Y si no puedes venir a Santa Anita, te lo llevamos a tu casa o trabajo en Aguascalientes.</p><small>Prueba a domicilio: propuesta, por confirmar con Alan.</small></article>
-        <article class="pillar" style="--i:3"><span class="n">04</span><h3>Tu auto también cuenta.</h3><p>Te compramos tu auto, lo tomamos a cuenta o lo vendemos por ti a consignación. Y antes de entregarte el tuyo, pasa por detallado.</p></article>
-        <article class="pillar" style="--i:4"><span class="n">05</span><h3>De aquí, para la gente de aquí.</h3><p>Un lote de Aguascalientes, en Santa Anita IV Sección. Abierto de lunes a sábado hasta las 9 de la noche, y los domingos hasta las 6.</p></article>
+        <article class="pillar" style="--i:0"><span class="n">01</span><h3>Calidad antes que cantidad.</h3><p>No tenemos cientos de autos: tenemos alrededor de diez, y Alan conoce cada uno. Te dice qué tiene, qué papeles trae y qué le falta.</p></article>
+        <article class="pillar" style="--i:1"><span class="n">02</span><h3>El precio, en el parabrisas.</h3><p>Cada auto trae su precio de contado a la vista, aquí y en el lote. Lo que ves es lo que pagas.</p></article>
+        <article class="pillar" style="--i:2"><span class="n">03</span><h3>Le escribes a Alan, no a un bot.</h3><p>Preguntas por WhatsApp y te contesta él. ¿No puedes venir? Te manda video del auto o te hace videollamada desde el lote.</p></article>
+        <article class="pillar" style="--i:3"><span class="n">04</span><h3>Tu auto también cuenta.</h3><p>Lo tomamos a cuenta y pagas la diferencia, te lo compramos o lo vendemos por ti a consignación.</p></article>
+        <article class="pillar" style="--i:4"><span class="n">05</span><h3>Te lo entregamos brillando.</h3><p>También somos detallado automotriz: lavado de interiores, pulida y encerada. Tu auto sale como debe.</p></article>
       </div>
     </div>
   </section>
@@ -571,10 +578,10 @@ footer a{text-decoration:underline;text-underline-offset:3px}
       <h2 class="sec wide" id="h-how" data-reveal>Del “me late” a las llaves</h2>
       <div class="steps" id="steps">
         <span class="fill" id="stepsFill"></span>
-        <div class="step" data-reveal><h3>1 · Elige</h3><p>Busca por modelo, por mensualidad o haz el quiz de 5 preguntas. Guarda tus favoritos sin registrarte.</p></div>
-        <div class="step" data-reveal><h3>2 · Pregunta</h3><p>Un toque y le escribes a Alan con el número del auto ya puesto. Pídele fotos, video o una videollamada.</p></div>
+        <div class="step" data-reveal><h3>1 · Elige</h3><p>Busca por modelo o por lo que traes, o haz el quiz de 4 preguntas. Guarda tus favoritos sin registrarte.</p></div>
+        <div class="step" data-reveal><h3>2 · Pregunta</h3><p>Un toque y le escribes a Alan con el número del auto ya puesto. Pídele más fotos, video o videollamada.</p></div>
         <div class="step" data-reveal><h3>3 · Pruébalo</h3><p>Elige día y hora para manejarlo. Revisa la factura y el REPUVE con calma.</p></div>
-        <div class="step" data-reveal><h3>4 · Estrénalo</h3><p>Apártalo, arma tu crédito o deja tu auto a cuenta. Te lo entregamos detallado y listo.</p></div>
+        <div class="step" data-reveal><h3>4 · Llévatelo</h3><p>Págalo de contado o deja tu auto a cuenta. Te lo entregamos detallado y listo.</p></div>
       </div>
     </div>
   </section>
@@ -584,28 +591,28 @@ footer a{text-decoration:underline;text-underline-offset:3px}
     <div class="promo" data-reveal>
       <p class="eyebrow">Modo reels</p>
       <h3 class="wide">Desliza autos<br>como en TikTok</h3>
-      <p>Un auto por pantalla. Desliza hacia arriba, dale corazón al que te guste y pregunta sin salirte.</p>
+      <p>Un auto por pantalla, con sus fotos reales. Dale corazón al que te guste y pregunta sin salirte.</p>
       <a class="btn btn-gold" href="#/reels">Empezar a deslizar</a>
-      <div class="phone" aria-hidden="true" id="phoneCar"></div>
+      <div class="phone" aria-hidden="true"><img src="img/autos/ck04-3-v.webp" alt="" loading="lazy" /></div>
     </div>
-    <div class="promo" data-reveal style="background:linear-gradient(135deg,#0d1a14,#0f1115 60%);border-color:rgba(52,212,126,.3)">
-      <p class="eyebrow" style="color:var(--ok)">¿No sabes cuál?</p>
-      <h3 class="wide">5 preguntas<br>y te digo cuál</h3>
-      <p>Para qué lo usas, cuántos viajan y cuánto quieres pagar. Te recomendamos 3 autos del lote.</p>
-      <a class="btn btn-ghost" href="#/quiz">Hacer el quiz</a>
+    <div class="promo" data-reveal style="background:linear-gradient(135deg,#2a0708,#0f0f12 60%);border-color:rgba(227,22,27,.4)">
+      <p class="eyebrow" style="color:#ff6b6f">¿No sabes cuál?</p>
+      <h3 class="wide">4 preguntas<br>y te digo cuál</h3>
+      <p>Para qué lo usas, cuánto traes y qué te importa. Te recomendamos 3 autos del lote.</p>
+      <a class="btn btn-red" href="#/quiz">Hacer el quiz</a>
     </div>
   </section>
 
-  <!-- SERVICIOS -->
+  <!-- SERVICIOS (los de la bandera) -->
   <section class="block" id="servicios" aria-labelledby="h-svc">
     <div class="wrap">
       <p class="eyebrow" data-reveal>Más que vender autos</p>
-      <h2 class="sec wide" id="h-svc" data-reveal>Compra, venta, consignación y detallado</h2>
+      <h2 class="sec wide" id="h-svc" data-reveal>Venta, consignación y detallado</h2>
       <div class="svc">
-        <article data-reveal style="--i:0"><span class="ico"><svg data-i="car"></svg></span><h3>Compra tu seminuevo</h3><p>Más de 200 autos con ficha completa: sedanes, SUV, pickups, minivans y deportivos.</p><a class="btn btn-ghost btn-sm" href="#/catalogo">Ver catálogo</a></article>
-        <article data-reveal style="--i:1"><span class="ico"><svg data-i="cash"></svg></span><h3>Te compramos tu auto</h3><p>Mándanos los datos y unas fotos y te damos una oferta. Sin vueltas.</p><a class="btn btn-ghost btn-sm" href="#vende" data-modo="vender">Cotizar mi auto</a></article>
-        <article data-reveal style="--i:2"><span class="ico"><svg data-i="key"></svg></span><h3>Consignación</h3><p>Deja tu auto con nosotros y lo vendemos por ti: fotos, publicación, citas y papeleo. Tú no contestas a nadie.</p><a class="btn btn-ghost btn-sm" href="#vende" data-modo="consignar">Dejarlo a consignación</a></article>
-        <article data-reveal style="--i:3"><span class="ico"><svg data-i="spark"></svg></span><h3>Detallado automotriz</h3><p>Lavado a detalle, interiores, pulido y encerado. Para que tu auto se vea como el día que lo compraste.</p><a class="btn btn-ghost btn-sm" data-wa="detallado" target="_blank" rel="noopener">Agendar detallado</a></article>
+        <article data-reveal style="--i:0"><span class="ico"><svg data-i="car"></svg></span><h3>Venta de autos</h3><p>Seminuevos escogidos, con fotos reales y su precio de contado.</p><a class="btn btn-ghost btn-sm" href="#/catalogo">Ver el lote</a></article>
+        <article data-reveal style="--i:1"><span class="ico"><svg data-i="cash"></svg></span><h3>Compra y a cuenta</h3><p>Te compramos tu auto a buen precio o lo tomamos a cuenta de uno nuestro.</p><a class="btn btn-ghost btn-sm" href="#vende" data-modo="vender">Cotizar mi auto</a></article>
+        <article data-reveal style="--i:2"><span class="ico"><svg data-i="key"></svg></span><h3>Consignación</h3><p>Deja tu auto con nosotros y lo vendemos por ti: fotos, publicación, citas y papeleo.</p><a class="btn btn-ghost btn-sm" href="#vende" data-modo="consignar">Dejarlo a consignación</a></article>
+        <article class="det" data-reveal style="--i:3"><span class="ico"><svg data-i="spark"></svg></span><h3>Detallado automotriz</h3><p>Para que tu auto se vea como el día que lo compraste.</p><ul><li>Lavado de interiores</li><li>Pulida</li><li>Encerada</li></ul><a class="btn btn-gold btn-sm" data-wa="detallado" target="_blank" rel="noopener">Agendar detallado</a></article>
       </div>
     </div>
   </section>
@@ -630,10 +637,10 @@ footer a{text-decoration:underline;text-underline-offset:3px}
         <p class="eyebrow" data-reveal>¿No está el que buscas?</p>
         <h2 class="sec wide" data-reveal>Avísame cuando llegue</h2>
         <form class="card-form" id="alertForm" data-reveal>
-          <input class="inp" name="busco" placeholder="Ej. CR-V 2019 o más nueva" required />
+          <input class="inp" name="busco" placeholder="Ej. CR-V 2018 o más nueva" required />
           <div class="row2">
-            <select class="inp" name="max" aria-label="Presupuesto máximo"><option value="">Presupuesto</option><option>Hasta $150,000</option><option>Hasta $250,000</option><option>Hasta $350,000</option><option>Hasta $500,000</option><option>Más de $500,000</option></select>
-            <select class="inp" name="pago" aria-label="Forma de pago"><option value="">Forma de pago</option><option>Contado</option><option>Crédito</option><option>Dejo mi auto a cuenta</option></select>
+            <select class="inp" name="max" aria-label="Presupuesto de contado"><option value="">Presupuesto</option><option>Hasta $120,000</option><option>Hasta $170,000</option><option>Hasta $220,000</option><option>Más de $220,000</option></select>
+            <select class="inp" name="pago" aria-label="Forma de pago"><option value="">Forma de pago</option><option>De contado</option><option>Dejo mi auto a cuenta</option></select>
           </div>
           <button class="btn btn-gold btn-block" type="submit">Avísame por WhatsApp</button>
           <p class="note">Alan te escribe en cuanto entre uno así al lote.</p>
@@ -642,23 +649,17 @@ footer a{text-decoration:underline;text-underline-offset:3px}
     </div>
   </section>
 
-  <!-- YA SE FUERON -->
-  <section class="block" aria-labelledby="h-sold">
+  <!-- EL LOTE -->
+  <section class="block" aria-labelledby="h-lot">
     <div class="wrap">
-      <p class="eyebrow" data-reveal>Aquí sí se venden</p>
-      <h2 class="sec wide" id="h-sold" data-reveal>Ya se fueron</h2>
-      <p class="sub" data-reveal><b class="num" data-n="vend">—</b> autos vendidos en el último mes. En promedio se van en <b class="num" data-n="dias">—</b> días. Si te gusta uno, no lo pienses mucho.</p>
-      <div class="ticker"><div class="ticker-in" id="ticker"></div></div>
-    </div>
-  </section>
-
-  <!-- ENTREGAS -->
-  <section class="block" aria-labelledby="h-wall">
-    <div class="wrap">
-      <p class="eyebrow" data-reveal>Muro de entregas</p>
-      <h2 class="sec wide" id="h-wall" data-reveal>Gente de Ags. estrenando</h2>
-      <p class="sub" data-reveal>Aquí van las fotos reales de cada entrega, con permiso del cliente. Nada de fotos de banco.</p>
-      <div class="wall" id="wall"></div>
+      <p class="eyebrow" data-reveal>Así se ve Car Kings</p>
+      <h2 class="sec wide" id="h-lot" data-reveal>Ven a verlos en persona</h2>
+      <p class="sub" data-reveal>Fotos reales del lote y del tianguis de autos. Nada de fotos de banco.</p>
+      <div class="lot" data-reveal>
+        <figure><span class="pic"><img src="img/autos/lote-1.webp" alt="Fachada del lote de Car Kings con autos en exhibición" loading="lazy" /></span><figcaption>El lote</figcaption></figure>
+        <figure><span class="pic"><img src="img/autos/lote-3.webp" alt="Autos dentro del lote de Car Kings" loading="lazy" /></span><figcaption>Adentro</figcaption></figure>
+        <figure><span class="pic v"><img class="bgb" src="img/autos/bandera-v.webp" alt="" aria-hidden="true" loading="lazy" /><img src="img/autos/bandera-v.webp" alt="Bandera de Car Kings en el tianguis de autos" loading="lazy" /></span><figcaption>En el tianguis</figcaption></figure>
+      </div>
     </div>
   </section>
 
@@ -670,8 +671,8 @@ footer a{text-decoration:underline;text-underline-offset:3px}
         <h2 class="sec wide" id="h-map" data-reveal>Santa Anita IV Sección</h2>
         <p class="sub" data-reveal>Aguascalientes, Ags. Antes de venir, mándale un WhatsApp a Alan con el auto que quieres ver y te lo tiene listo.</p>
         <a class="map" id="mapLink" target="_blank" rel="noopener" aria-label="Abrir ubicación en Google Maps" data-reveal>
-          <svg viewBox="0 0 400 250" aria-hidden="true"><rect width="400" height="250" fill="#1b2433"/><g stroke="#2b3850" stroke-width="10" fill="none"><path d="M-10 170 L410 120"/><path d="M60 -10 L150 260"/><path d="M250 -10 L230 260"/><path d="M-10 60 L410 40"/></g><g stroke="#25324a" stroke-width="5" fill="none"><path d="M0 110 L400 90"/><path d="M110 0 L190 250"/><path d="M320 0 L330 250"/><path d="M0 210 L400 190"/></g><path d="M-10 230 C80 180 160 210 240 150 S360 90 410 70" stroke="#2f5f9e" stroke-width="5" fill="none" opacity=".7"/><text x="214" y="70" fill="#c6cfdb" font-family="Archivo,sans-serif" font-weight="800" font-size="15" letter-spacing="1">SANTA ANITA IV</text></svg>
-          <span class="pin"><svg viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7z" fill="#f2b544"/><circle cx="12" cy="9" r="2.6" fill="#14110a"/></svg></span>
+          <svg viewBox="0 0 400 250" aria-hidden="true"><rect width="400" height="250" fill="#17171f"/><g stroke="#262633" stroke-width="10" fill="none"><path d="M-10 170 L410 120"/><path d="M60 -10 L150 260"/><path d="M250 -10 L230 260"/><path d="M-10 60 L410 40"/></g><g stroke="#22222c" stroke-width="5" fill="none"><path d="M0 110 L400 90"/><path d="M110 0 L190 250"/><path d="M320 0 L330 250"/><path d="M0 210 L400 190"/></g><path d="M-10 230 C80 180 160 210 240 150 S360 90 410 70" stroke="#e3161b" stroke-width="4" fill="none" opacity=".6"/><text x="214" y="70" fill="#d3d3db" font-family="Archivo,sans-serif" font-weight="800" font-size="15" letter-spacing="1">SANTA ANITA IV</text></svg>
+          <span class="pin"><svg viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7z" fill="#ffc21a"/><path d="M8.6 10.6 8 6.6l2 1.7L12 5.6l2 2.7 2-1.7-.6 4z" fill="#160f00"/></svg></span>
         </a>
       </div>
       <div>
@@ -679,6 +680,7 @@ footer a{text-decoration:underline;text-underline-offset:3px}
         <div style="display:grid;gap:10px;margin-top:14px">
           <a class="btn btn-gold" id="mapBtn" target="_blank" rel="noopener"><svg data-i="pin"></svg>Cómo llegar</a>
           <a class="btn btn-ghost" data-wa="ubicacion" target="_blank" rel="noopener">Pídele la ubicación exacta a Alan</a>
+          <div class="row2"><a class="btn btn-ghost btn-sm" href="tel:+524492035530"><svg data-i="phone"></svg>449 203 5530</a><a class="btn btn-ghost btn-sm" href="tel:+524495114028"><svg data-i="phone"></svg>449 511 4028</a></div>
           <a class="btn btn-ghost" href="tarjeta/">Tarjeta digital de Alan</a>
         </div>
       </div>
@@ -687,28 +689,29 @@ footer a{text-decoration:underline;text-underline-offset:3px}
 </main>
 
 <footer>
+  <div class="flag" aria-hidden="true"></div>
   <div class="wrap">
-    <p class="big wide">AUTOS<br><span style="color:var(--gold)">DELUXE</span></p>
-    <p>Compra, venta y consignación de autos · Detallado automotriz<br>Santa Anita IV Sección, Aguascalientes, Ags.<br>WhatsApp <a data-wa="general" target="_blank" rel="noopener">449 203 5530</a> · Facebook: AutosDeluxe</p>
-    <p style="margin-top:14px">Precios y mensualidades informativos, sujetos a cambio y a disponibilidad. Aviso de privacidad: por redactar.</p>
+    <p class="big wide">CAR <span class="gold">KINGS</span></p>
+    <p class="slogan">Tu mejor opción.</p>
+    <p>Venta de autos y consignación · Compramos tu auto o lo tomamos a cuenta · Detallado automotriz: lavado de interiores, pulida y encerada<br>Santa Anita IV Sección, Aguascalientes, Ags.<br>WhatsApp <a data-wa="general" target="_blank" rel="noopener">449 203 5530</a> · Tel. <a href="tel:+524495114028">449 511 4028</a></p>
+    <p style="margin-top:14px">Precios de contado, informativos y sujetos a disponibilidad. Por ahora no manejamos crédito. Aviso de privacidad: por redactar.</p>
     <p style="margin-top:14px">Propuesta de sitio hecha por <b>LKM’r</b>. <a href="propuesta/">Ver la propuesta completa</a>.</p>
   </div>
 </footer>
 
 <!-- VISTAS -->
 <section class="view" id="v-catalogo" aria-label="Catálogo" aria-hidden="true">
-  <div class="vbar"><button class="ibtn" data-close aria-label="Volver"><svg data-i="back"></svg></button><h2 id="catTitle">Catálogo <small id="catCount"></small></h2><a class="ibtn" href="#/favoritos" aria-label="Favoritos"><svg data-i="heart"></svg><span class="dot" data-favcount></span></a></div>
+  <div class="vbar"><button class="ibtn" data-close aria-label="Volver"><svg data-i="back"></svg></button><h2 id="catTitle">El lote <small id="catCount"></small></h2><a class="ibtn" href="#/favoritos" aria-label="Favoritos"><svg data-i="heart"></svg><span class="dot" data-favcount></span></a></div>
   <div class="cat-tools">
     <div class="row">
-      <label class="field"><svg data-i="search"></svg><span class="sr">Buscar</span><input id="q" type="search" placeholder="Busca marca, modelo, año o A-123" autocomplete="off" enterkeyhint="search" /></label>
+      <label class="field"><svg data-i="search"></svg><span class="sr">Buscar</span><input id="q" type="search" placeholder="Busca marca, modelo, año o CK-01" autocomplete="off" enterkeyhint="search" /></label>
       <button class="filters-btn" id="openFilters" aria-haspopup="dialog"><svg data-i="sliders"></svg>Filtros<span class="dot" id="fCount"></span></button>
     </div>
     <div class="chips" id="chips" role="group" aria-label="Filtros rápidos"></div>
   </div>
   <div class="active-filters" id="activeF"></div>
-  <div class="cat-meta"><span id="catInfo"></span><label><span class="sr">Ordenar</span><select id="sort"><option value="recientes">Recién llegados</option><option value="precio-asc">Precio: menor a mayor</option><option value="precio-desc">Precio: mayor a menor</option><option value="mensual-asc">Mensualidad más baja</option><option value="anio-desc">Más nuevos</option><option value="km-asc">Menos kilómetros</option></select></label></div>
+  <div class="cat-meta"><span id="catInfo"></span><label><span class="sr">Ordenar</span><select id="sort"><option value="precio-asc">Precio: menor a mayor</option><option value="precio-desc">Precio: mayor a menor</option><option value="anio-desc">Más nuevos</option></select></label></div>
   <div class="grid" id="grid"></div>
-  <div id="sentinel" style="height:2px"></div>
 </section>
 
 <section class="view" id="v-auto" aria-label="Ficha del auto" aria-hidden="true"></section>
@@ -731,12 +734,8 @@ footer a{text-decoration:underline;text-underline-offset:3px}
   <h3 id="sheetT">Filtros</h3>
   <span class="lbl">Marca</span><select class="inp" id="fMarca"></select>
   <span class="lbl">Año desde</span><select class="inp" id="fAnio"></select>
-  <span class="lbl">Precio máximo <b class="rangeval num" id="fPrecioV"></b></span><input type="range" id="fPrecio" min="100000" max="1000000" step="10000" />
-  <span class="lbl">Mensualidad máxima <b class="rangeval num" id="fMesV"></b></span><input type="range" id="fMes" min="2500" max="25000" step="250" />
-  <span class="lbl">Kilometraje máximo <b class="rangeval num" id="fKmV"></b></span><input type="range" id="fKm" min="20000" max="200000" step="5000" />
+  <span class="lbl">Precio máximo <b class="rangeval num" id="fPrecioV"></b></span><input type="range" id="fPrecio" min="100000" max="230000" step="5000" />
   <span class="lbl">Transmisión</span><div class="seg" id="fTrans"></div>
-  <span class="lbl">Combustible</span><div class="seg" id="fComb"></div>
-  <span class="lbl">Pasajeros</span><div class="seg" id="fPas"></div>
   <span class="lbl">Color</span><div class="swatches" id="fColor"></div>
   <div class="foot"><button class="btn btn-ghost" id="fClear">Limpiar</button><button class="btn btn-gold" id="fApply">Ver autos</button></div>
 </div>
@@ -752,48 +751,46 @@ footer a{text-decoration:underline;text-underline-offset:3px}
 "use strict";
 /* ===== Configuración del negocio ===== */
 var BIZ = {
-  nombre: "AutosDeluxe", dueno: "Alan", wa: "524492035530",
-  maps: "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent("AutosDeluxe Santa Anita IV Sección Aguascalientes"),
+  nombre: "Car Kings", dueno: "Alan", wa: "524492035530", tel2: "524495114028",
+  maps: "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent("Car Kings Santa Anita IV Sección Aguascalientes"),
   // 0 = domingo. [abre, cierra] en horas
   horario: [[9, 18], [9, 21], [9, 21], [9, 21], [9, 21], [9, 21], [9, 21]],
   apartado: 5000 // monto sugerido para apartar (por confirmar con Alan)
 };
-var CRED = { tasa: 15.9, eng: 20, plazo: 48 };
-var GAS = { "Gasolina": 24.5, "Diésel": 26.5, "Híbrido": 24.5 };
-var MANT = { sedan: 850, hatch: 800, suv: 1150, pickup: 1250, deportivo: 1800, minivan: 1250 };
-var REFRENDO = 1100; // anual aprox. en Ags. (por confirmar)
-var TIPOS = { sedan: "Sedán", hatch: "Hatchback", suv: "SUV", pickup: "Pickup", deportivo: "Deportivo", minivan: "Minivan" };
-var EQUIPO_BASE = ["Aire acondicionado", "Bluetooth", "Bolsas de aire", "Frenos ABS", "Vidrios eléctricos"];
+var TIPOS = { sedan: "Sedán", hatch: "Hatchback", suv: "SUV" };
 var ORIGEN = { p: "el cartel", v: "un volante", s: "un sticker", pb: "el parabrisas de un auto", t: "la tarjeta de Alan", ig: "Instagram", fb: "Facebook" };
+var Q = "Pregúntale a Alan";
 
 /* ===== Íconos ===== */
 var I = {
   search: '<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>',
   heart: '<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>',
-  back: '<path d="M15 5l-7 7 7 7"/>', x: '<path d="M6 6l12 12M18 6 6 18"/>',
+  back: '<path d="M15 5l-7 7 7 7"/>', fwd: '<path d="M9 5l7 7-7 7"/>', x: '<path d="M6 6l12 12M18 6 6 18"/>',
   wa: '<path d="M4 20l1.3-3.9A8 8 0 1 1 8 19z"/><path d="M9.5 8.5c0 3 2.5 5.8 5.5 6l1-1.3-2-1-1 .8c-1-.5-2-1.5-2.4-2.5l.8-1-1-2z" fill="currentColor" stroke="none"/>',
   sliders: '<path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/>',
   share: '<path d="M12 3v12M7 8l5-5 5 5"/><path d="M5 13v6h14v-6"/>',
   cmp: '<path d="M8 4v16M16 4v16M4 8h8M12 16h8"/>', grid: '<rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/>',
   cal: '<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/>', video: '<rect x="3" y="6" width="13" height="12" rx="2"/><path d="m16 10 5-3v10l-5-3z"/>',
   gauge: '<path d="M4 16a8 8 0 1 1 16 0"/><path d="m12 16 4-5"/>', gear: '<circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/>',
-  fuel: '<path d="M5 20V5a1 1 0 0 1 1-1h7a1 1 0 0 1 1 1v15M3 20h13M5 10h9M14 8l3 2v7a1.5 1.5 0 0 0 3 0V9l-2-2"/>', seat: '<path d="M7 4v9h9l2 7M7 13l-2 7"/><path d="M7 4h3v6"/>',
   engine: '<path d="M4 10h3l2-3h6v3h3v7h-3v2H9l-2-3H4z"/>', check: '<circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/>', alert: '<circle cx="12" cy="12" r="9"/><path d="M12 7v6M12 16.5v.5"/>',
   car: '<path d="M3 15l2-6a2 2 0 0 1 2-1.4h10A2 2 0 0 1 19 9l2 6v3H3z"/><circle cx="7.5" cy="16.5" r="1.5"/><circle cx="16.5" cy="16.5" r="1.5"/>',
   cash: '<rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/>', key: '<circle cx="8" cy="15" r="4"/><path d="m11 12 8-8M16 7l2 2M14 9l2 2"/>',
   spark: '<path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 16l.7 2 2 .7-2 .7-.7 2-.7-2-2-.7 2-.7z"/>', pin: '<path d="M12 21s7-7 7-12a7 7 0 0 0-14 0c0 5 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/>',
-  doc: '<path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13h7M9 17h5"/>', users: '<circle cx="9" cy="8" r="3"/><path d="M3 20a6 6 0 0 1 12 0M16 4a3 3 0 0 1 0 6M18 20a6 6 0 0 0-3-5"/>',
-  shield: '<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="m8.5 12 2.5 2.5 4.5-5"/>', wrench: '<path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-.6-.6-2.4z"/>',
-  door: '<path d="M5 3h10l4 4v14H5z"/><path d="M5 11h14M14 15h2"/>'
+  doc: '<path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13h7M9 17h5"/>', palette: '<circle cx="12" cy="12" r="9"/><circle cx="8.5" cy="10" r="1.3"/><circle cx="12" cy="7.5" r="1.3"/><circle cx="15.5" cy="10" r="1.3"/><path d="M12 21a3 3 0 0 1 0-6h2"/>',
+  swap: '<path d="M4 8h13l-3-3M20 16H7l3 3"/>', phone: '<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/>'
 };
 function icon(n, cls) { return '<svg' + (cls ? ' class="' + cls + '"' : "") + ' viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (I[n] || "") + "</svg>"; }
-function hydrateIcons(root) { (root || document).querySelectorAll("svg[data-i]").forEach(function (s) { s.outerHTML = icon(s.getAttribute("data-i")); }); }
+var CROWN = '<svg viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="cg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe46b"/><stop offset=".5" stop-color="#ffc21a"/><stop offset="1" stop-color="#ff9500"/></linearGradient></defs><path d="M12 44 9 19l12 10 11-16 11 16 12-10-3 25z" fill="url(#cg)"/><rect x="12" y="47" width="40" height="6" rx="2" fill="url(#cg)"/><circle cx="9" cy="17" r="3" fill="#ffe46b"/><circle cx="32" cy="11" r="3" fill="#ffe46b"/><circle cx="55" cy="17" r="3" fill="#ffe46b"/><circle cx="32" cy="37" r="3.2" fill="#e3161b"/></svg>';
+function hydrateIcons(root) {
+  (root || document).querySelectorAll("svg[data-i]").forEach(function (s) { s.outerHTML = icon(s.getAttribute("data-i")); });
+  (root || document).querySelectorAll("svg[data-crown]").forEach(function (s) { var c = s.getAttribute("class"); s.outerHTML = CROWN.replace("<svg ", '<svg class="' + c + '" '); });
+}
 
 /* ===== Utilidades ===== */
 var $ = function (s, r) { return (r || document).querySelector(s); };
 var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
 var money = function (n) { return "$" + Math.round(n).toLocaleString("es-MX"); };
-var km = function (n) { return n.toLocaleString("es-MX") + " km"; };
+var kmf = function (n) { return n == null ? null : n.toLocaleString("es-MX") + " km"; };
 var esc = function (s) { return String(s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); };
 var norm = function (s) { return String(s).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, ""); };
 var reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -801,30 +798,29 @@ var params = new URLSearchParams(location.search);
 var origen = ORIGEN[params.get("o")] || "";
 function waURL(text) { return "https://wa.me/" + BIZ.wa + "?text=" + encodeURIComponent(text + (origen ? "\n\n(Te encontré por " + origen + ")" : "")); }
 function name(c) { return c.marca + " " + c.modelo; }
-function full(c) { return name(c) + " " + c.version + " " + c.anio; }
-function mensual(precio, eng, plazo, tasa) {
-  var P = precio * (1 - eng / 100), r = tasa / 100 / 12;
-  return r ? P * r / (1 - Math.pow(1 + r, -plazo)) : P / plazo;
-}
-function mDefault(c) { return mensual(c.precio, CRED.eng, CRED.plazo, CRED.tasa); }
+function full(c) { return name(c) + (c.version ? " " + c.version : "") + " " + c.anio; }
 function toast(t) { var el = $("#toast"); el.textContent = t; el.classList.add("show"); clearTimeout(toast.t); toast.t = setTimeout(function () { el.classList.remove("show"); }, 1800); }
-function store(k, v) { try { if (v === undefined) return JSON.parse(localStorage.getItem("ad:" + k)); localStorage.setItem("ad:" + k, JSON.stringify(v)); } catch (e) { return null; } }
+function store(k, v) { try { if (v === undefined) return JSON.parse(localStorage.getItem("ck:" + k)); localStorage.setItem("ck:" + k, JSON.stringify(v)); } catch (e) { return null; } }
+function pic(src, alt, eager) {
+  var v = /-v\.webp$/.test(src), l = eager ? "" : ' loading="lazy"';
+  return '<span class="pic' + (v ? " v" : "") + '">' + (v ? '<img class="bgb" src="' + src + '" alt="" aria-hidden="true"' + l + ' />' : "") + '<img src="' + src + '" alt="' + esc(alt) + '"' + l + ' decoding="async" /></span>';
+}
+function art(c, eager) { return pic(c.fotos[0], full(c) + ", color " + c.color.toLowerCase(), eager); }
 
 var ALL = window.INVENTARIO || [];
-var BYID = {}; ALL.forEach(function (c) { BYID[c.id] = c; c._s = norm([c.marca, c.modelo, c.version, c.anio, c.color, TIPOS[c.tipo], c.tipo, c.id, c.trans, c.comb].join(" ")); });
+var BYID = {}; ALL.forEach(function (c) { BYID[c.id] = c; c._s = norm([c.marca, c.modelo, c.version, c.anio, c.color, TIPOS[c.tipo], c.tipo, c.id, c.id.replace("-", ""), c.trans || "", c.papeles.join(" "), c.equipo.join(" ")].join(" ")); });
 var ENVENTA = ALL.filter(function (c) { return c.estado !== "vendido"; });
 var DISP = ALL.filter(function (c) { return c.estado === "disponible"; });
-var VEND = ALL.filter(function (c) { return c.estado === "vendido"; }).sort(function (a, b) { return a.dias - b.dias; });
-var favs = store("favs") || [];
-var cmp = store("cmp") || [];
+var favs = (store("favs") || []).filter(function (id) { return BYID[id]; });
+var cmp = (store("cmp") || []).filter(function (id) { return BYID[id]; });
 
 /* ===== Mensajes de WhatsApp ===== */
 var MSG = {
-  general: function () { return "Hola Alan, vi tu página de AutosDeluxe y quiero información de un auto."; },
-  detallado: function () { return "Hola Alan, quiero agendar un detallado para mi auto. ¿Qué días tienes y cuánto cuesta?"; },
-  ubicacion: function () { return "Hola Alan, ¿me mandas la ubicación exacta del lote en Santa Anita? Quiero ir a ver autos."; },
-  disponible: function (c) { return "Hola Alan, vi el " + full(c) + " (" + c.id + ") de " + money(c.precio) + " en tu página. ¿Sigue disponible?"; },
-  video: function (c, t) { return "Hola Alan, ¿me mandas " + (t || "un video") + " del " + full(c) + " (" + c.id + ")? Lo vi en tu página."; }
+  general: function () { return "Hola Alan, vi la página de Car Kings y quiero información de un auto."; },
+  detallado: function () { return "Hola Alan, quiero agendar un detallado para mi auto (lavado de interiores, pulida o encerada). ¿Qué días tienes y cuánto cuesta?"; },
+  ubicacion: function () { return "Hola Alan, ¿me mandas la ubicación exacta de Car Kings? Quiero ir a ver autos."; },
+  disponible: function (c) { return "Hola Alan, vi el " + full(c) + " (" + c.id + ") de " + money(c.precio) + " en la página de Car Kings. ¿Sigue disponible?"; },
+  video: function (c, t) { return "Hola Alan, ¿me mandas " + (t || "un video") + " del " + full(c) + " (" + c.id + ")? Lo vi en la página."; }
 };
 function bindWA(root) { $$("[data-wa]", root).forEach(function (a) { var f = MSG[a.getAttribute("data-wa")]; if (f) a.href = waURL(f()); }); }
 
@@ -834,29 +830,28 @@ function agsNow() {
   var o = {}; p.forEach(function (x) { o[x.type] = x.value; });
   return { d: ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"].indexOf(o.weekday), h: (+o.hour % 24) + (+o.minute) / 60 };
 }
+function fmtH(x) { return (x > 12 ? x - 12 : x) + ":00 " + (x >= 12 ? "pm" : "am"); }
 function renderHours() {
   var n = agsNow(), h = BIZ.horario[n.d], open = n.h >= h[0] && n.h < h[1];
   var pill = $("#openPill"); pill.classList.toggle("on", open);
-  var fmt = function (x) { return (x > 12 ? x - 12 : x) + ":00 " + (x >= 12 ? "pm" : "am"); };
-  pill.querySelector("span").textContent = open ? "Abierto ahora · hasta las " + fmt(h[1]) : "Cerrado ahora · abre " + (n.h < h[0] ? "hoy" : "mañana") + " a las " + fmt(BIZ.horario[n.h < h[0] ? n.d : (n.d + 1) % 7][0]);
+  pill.querySelector("span").textContent = open ? "Abierto ahora · hasta las " + fmtH(h[1]) : "Cerrado ahora · abre " + (n.h < h[0] ? "hoy" : "mañana") + " a las " + fmtH(BIZ.horario[n.h < h[0] ? n.d : (n.d + 1) % 7][0]);
   var dias = ["Domingo", "Lunes", "Martes", "Miércoles", "Jueves", "Viernes", "Sábado"], order = [1, 2, 3, 4, 5, 6, 0];
-  $("#hours").innerHTML = order.map(function (d) { return '<li class="' + (d === n.d ? "today" : "") + '"><span>' + dias[d] + (d === n.d ? " · hoy" : "") + '</span><span class="num">' + fmt(BIZ.horario[d][0]) + " – " + fmt(BIZ.horario[d][1]) + "</span></li>"; }).join("");
+  $("#hours").innerHTML = order.map(function (d) { return '<li class="' + (d === n.d ? "today" : "") + '"><span>' + dias[d] + (d === n.d ? " · hoy" : "") + '</span><span class="num">' + fmtH(BIZ.horario[d][0]) + " – " + fmtH(BIZ.horario[d][1]) + "</span></li>"; }).join("");
 }
 
 /* ===== Tarjeta de auto ===== */
-function art(c, glow) { return c.foto ? '<img src="' + esc(c.foto) + '" alt="' + esc(full(c)) + '" loading="lazy" />' : ART.car(c.tipo, c.hex, { glow: glow, label: full(c) + ", color " + c.color }); }
 function badge(c) {
   if (c.estado === "apartado") return '<span class="badge apartado">Apartado</span>';
   if (c.estado === "vendido") return '<span class="badge vendido">Vendido</span>';
-  if (c.dias <= 7) return '<span class="badge new">Recién llegado</span>';
-  return "";
+  return '<span class="badge yr">' + c.anio + "</span>";
 }
+function meta(c) { return [c.anio, kmf(c.km), c.trans].filter(Boolean).join(" · "); }
 function card(c, extra) {
   var fav = favs.indexOf(c.id) > -1;
-  return '<article class="card" style="--c:' + c.hex + '">' +
+  return '<article class="card">' +
     '<a class="card-link" href="#/auto/' + c.id + '"><div class="card-art">' + badge(c) + (extra || "") + art(c) + '<span class="card-id">' + c.id + '</span></div>' +
-    '<div class="card-body"><p class="card-meta num">' + c.anio + " · " + km(c.km) + " · " + (c.trans === "Automática" ? "Aut." : "Std.") + '</p><h3>' + esc(name(c)) + ' <span>' + esc(c.version) + '</span></h3>' +
-    '<p class="price num">' + money(c.precio) + '</p><p class="mo num">' + (c.estado === "vendido" ? "Se vendió en " + c.vendioEn + " días" : "desde " + money(mDefault(c)) + "/mes") + '</p></div></a>' +
+    '<div class="card-body"><p class="card-meta num">' + esc(meta(c)) + '</p><h3>' + esc(name(c)) + (c.version ? ' <span>' + esc(c.version) + '</span>' : "") + '</h3>' +
+    '<p class="price num">' + money(c.precio) + '</p><p class="mo">' + (c.estado === "vendido" ? "Ya se vendió" : "De contado · " + esc(c.papeles[0] || c.color)) + '</p></div></a>' +
     '<button class="card-fav" data-fav="' + c.id + '" aria-pressed="' + fav + '" aria-label="Guardar en favoritos ' + esc(name(c)) + '">' + icon("heart") + '</button>' +
     (c.estado !== "vendido" ? '<a class="card-wa" href="' + waURL(MSG.disponible(c)) + '" target="_blank" rel="noopener" aria-label="Preguntar a Alan si sigue disponible el ' + esc(name(c)) + '">' + icon("wa") + '</a>' : "") +
     '</article>';
@@ -888,7 +883,7 @@ function toggleCmp(id) {
 }
 function share(c) {
   var url = location.origin + location.pathname + "?auto=" + c.id;
-  var text = full(c) + " · " + money(c.precio) + " · " + km(c.km) + ". Míralo en AutosDeluxe:";
+  var text = full(c) + " · " + money(c.precio) + " de contado. Míralo en Car Kings:";
   if (navigator.share) { navigator.share({ title: full(c), text: text, url: url }).catch(function () {}); }
   else { window.open("https://wa.me/?text=" + encodeURIComponent(text + " " + url), "_blank", "noopener"); }
 }
@@ -901,67 +896,65 @@ document.addEventListener("click", function (e) {
   else if (b.hasAttribute("data-close")) { e.preventDefault(); goBack(); }
 });
 
-/* ===== HERO ===== */
-var heroPool = DISP.filter(function (c) { return c.anio >= 2019; }).sort(function (a, b) { return a.dias - b.dias; }).slice(0, 14);
+/* ===== HERO: fotos reales en rotación ===== */
+var heroPool = DISP.filter(function (c) { return !/-v\.webp$/.test(c.fotos[0]); }).concat(DISP.filter(function (c) { return /-v\.webp$/.test(c.fotos[0]); }));
 var heroI = 0;
-function showHero(first) {
-  var c = heroPool[heroI % heroPool.length], box = $("#heroCar");
-  var put = function () {
-    box.innerHTML = '<div class="stage in">' + ART.car(c.tipo, c.hex, { glow: true, label: full(c) }) + "</div>";
-    var cap = $("#heroCap"); cap.href = "#/auto/" + c.id;
-    cap.querySelector("b").textContent = full(c);
-    cap.querySelector(".num").textContent = money(c.precio) + " · desde " + money(mDefault(c)) + "/mes";
-  };
-  var st = box.querySelector(".stage");
-  if (first || !st || reduce) put(); else { st.className = "stage out"; setTimeout(put, 550); }
-  heroI++;
+function buildHero() {
+  var box = $("#show");
+  box.insertAdjacentHTML("afterbegin", heroPool.map(function (c, i) { return '<span class="slide' + (i ? "" : " on") + (/-v\.webp$/.test(c.fotos[0]) ? " v" : "") + '">' + pic(c.fotos[0], full(c), i < 2) + "</span>"; }).join(""));
+  $("#showDots").innerHTML = heroPool.map(function (_, i) { return "<i" + (i ? "" : ' class="on"') + "></i>"; }).join("");
+  showHero(0);
+}
+function showHero(i) {
+  var c = heroPool[i], box = $("#show");
+  $$(".slide", box).forEach(function (s, k) { s.classList.toggle("on", k === i); });
+  $$("#showDots i").forEach(function (d, k) { d.classList.toggle("on", k === i); });
+  box.href = "#/auto/" + c.id;
+  box.setAttribute("aria-label", "Ver ficha del " + full(c));
+  $(".show-cap b", box).textContent = full(c);
+  $(".show-cap .price", box).textContent = money(c.precio) + " de contado";
 }
 function countUp(el, to, isMoney, dur) {
   if (reduce) { el.textContent = isMoney ? money(to) : to.toLocaleString("es-MX"); return; }
   var t0 = performance.now(); dur = dur || 1400;
   (function f(t) { var p = Math.min(1, (t - t0) / dur), v = to * (1 - Math.pow(1 - p, 3)); el.textContent = isMoney ? money(v) : Math.round(v).toLocaleString("es-MX"); if (p < 1) requestAnimationFrame(f); })(t0);
 }
-function tach() {
-  var n = $("#needle");
-  // barrido de arranque: sube al tope y baja a su lugar
-  n.style.transform = "rotate(110deg)";
-  setTimeout(function () { n.style.transform = "rotate(" + (-120 + 230 * Math.min(1, DISP.length / 260)) + "deg)"; }, reduce ? 0 : 700);
-  countUp($("#tachN"), DISP.length, false, 1600);
-}
 
 /* ===== Stats ===== */
-var avgVenta = Math.round(VEND.reduce(function (t, c) { return t + c.vendioEn; }, 0) / Math.max(1, VEND.length));
-var STAT = { disp: DISP.length, desde: Math.min.apply(null, ENVENTA.map(function (c) { return c.precio; })), dias: avgVenta, vend: VEND.length };
+var STAT = { disp: DISP.length, desde: Math.min.apply(null, ENVENTA.map(function (c) { return c.precio; })) };
 $$("[data-n]").forEach(function (el) { el.textContent = STAT[el.getAttribute("data-n")]; });
 
-/* ===== Buscador por mensualidad ===== */
-var B = { max: 6000, eng: 20, plazo: 48 };
+/* ===== Presupuesto de contado (con o sin auto a cuenta) ===== */
+var B = { max: 190000, cuenta: false, mio: 60000 };
 function seg(el, opts, val, cb, fmt) {
   el.innerHTML = opts.map(function (o) { return '<button type="button" data-v="' + o + '" aria-pressed="' + (String(o) === String(val)) + '">' + (fmt ? fmt(o) : o) + "</button>"; }).join("");
   el.onclick = function (e) { var b = e.target.closest("button"); if (!b) return; $$("button", el).forEach(function (x) { x.setAttribute("aria-pressed", x === b); }); cb(b.getAttribute("data-v")); };
 }
 function rangeFill(r) { r.style.setProperty("--p", ((r.value - r.min) / (r.max - r.min) * 100) + "%"); }
-function fits() { return ENVENTA.filter(function (c) { return c.estado === "disponible" && mensual(c.precio, B.eng, B.plazo, CRED.tasa) <= B.max; }); }
+function tope() { return B.max + (B.cuenta ? B.mio : 0); }
+function fits() { var t = tope(); return DISP.filter(function (c) { return c.precio <= t; }); }
 function renderBudget() {
-  var r = $("#bRange"); rangeFill(r);
+  rangeFill($("#bRange")); rangeFill($("#bMio"));
   $("#bAmt").textContent = money(B.max);
+  $("#bMioV").textContent = money(B.mio);
+  $("#bCuentaBox").hidden = !B.cuenta;
   var f = fits();
   $("#bCount").textContent = f.length;
-  var best = f.slice().sort(function (a, b) { return b.anio - a.anio || a.km - b.km; }).slice(0, 8);
-  $("#bRail").innerHTML = best.length ? best.map(function (c) { return card(c); }).join("") : '<p class="note" style="padding:10px 0">Sube un poco la mensualidad o el enganche para ver opciones.</p>';
-  $("#bGo").textContent = f.length ? "Ver los " + f.length + " autos que me alcanzan" : "Avísame cuando haya uno";
+  var best = f.slice().sort(function (a, b) { return b.precio - a.precio; });
+  $("#bRail").innerHTML = best.length ? best.map(function (c) { return card(c); }).join("") : '<p class="note" style="padding:10px 0">Con eso aún no hay uno en el lote. Dile a Alan qué buscas y te avisa.</p>';
+  $("#bGo").textContent = f.length ? "Ver los " + f.length + " que me alcanzan" : "Avísame cuando haya uno";
   $("#bGo").href = f.length ? "#/catalogo" : "#avisame";
+  $("#bNote").textContent = B.cuenta ? "Te alcanza hasta " + money(tope()) + " sumando tu auto. El valor del tuyo lo confirma Alan al verlo: mándale fotos por WhatsApp." : "Precios de contado. Si dejas tu auto a cuenta, el valor del tuyo se resta del precio.";
 }
 $("#bRange").addEventListener("input", function (e) { B.max = +e.target.value; renderBudget(); });
-seg($("#bEng"), [10, 20, 30, 40], B.eng, function (v) { B.eng = +v; renderBudget(); }, function (o) { return o + " %"; });
-seg($("#bPlazo"), [24, 36, 48, 60], B.plazo, function (v) { B.plazo = +v; renderBudget(); }, function (o) { return o + " meses"; });
-$("#bGo").addEventListener("click", function () { if (!fits().length) return; resetFilters(); cat.mensualMax = B.max; cat.eng = B.eng; cat.plazo = B.plazo; cat.sort = "mensual-asc"; });
+$("#bMio").addEventListener("input", function (e) { B.mio = +e.target.value; renderBudget(); });
+seg($("#bCuenta"), ["no", "si"], "no", function (v) { B.cuenta = v === "si"; renderBudget(); }, function (o) { return o === "si" ? "Sí, dejo mi auto" : "No, solo contado"; });
+$("#bGo").addEventListener("click", function () { if (!fits().length) return; resetFilters(); cat.precioMax = tope(); cat.sort = "precio-desc"; });
 
 /* ===== Catálogo ===== */
-var DEF = { q: "", tipos: [], marca: "", anioMin: 0, precioMax: 0, mensualMax: 0, kmMax: 0, trans: "", comb: "", pasMin: 0, color: "", nuevos: false, fav: false, sort: "recientes", eng: CRED.eng, plazo: CRED.plazo };
+var DEF = { q: "", tipos: [], marca: "", anioMin: 0, precioMax: 0, trans: "", color: "", fav: false, sort: "precio-asc" };
 var cat = JSON.parse(JSON.stringify(DEF));
 function resetFilters() { var s = cat.fav; cat = JSON.parse(JSON.stringify(DEF)); cat.fav = s; }
-var shown = 0, results = [];
 function filtered() {
   var q = norm(cat.q).trim().split(/\s+/).filter(Boolean);
   var src = cat.fav ? ALL.filter(function (c) { return favs.indexOf(c.id) > -1; }) : ENVENTA;
@@ -971,34 +964,26 @@ function filtered() {
     if (cat.marca && c.marca !== cat.marca) return false;
     if (cat.anioMin && c.anio < cat.anioMin) return false;
     if (cat.precioMax && c.precio > cat.precioMax) return false;
-    if (cat.mensualMax && mensual(c.precio, cat.eng, cat.plazo, CRED.tasa) > cat.mensualMax) return false;
-    if (cat.kmMax && c.km > cat.kmMax) return false;
     if (cat.trans && c.trans !== cat.trans) return false;
-    if (cat.comb && c.comb !== cat.comb) return false;
-    if (cat.pasMin && c.pas < cat.pasMin) return false;
     if (cat.color && c.color !== cat.color) return false;
-    if (cat.nuevos && c.dias > 7) return false;
     return true;
   }).sort(function (a, b) {
     switch (cat.sort) {
-      case "precio-asc": return a.precio - b.precio;
       case "precio-desc": return b.precio - a.precio;
-      case "mensual-asc": return a.precio - b.precio;
-      case "anio-desc": return b.anio - a.anio || a.km - b.km;
-      case "km-asc": return a.km - b.km;
-      default: return (a.estado === "apartado") - (b.estado === "apartado") || a.dias - b.dias;
+      case "anio-desc": return b.anio - a.anio || a.precio - b.precio;
+      default: return (a.estado === "apartado") - (b.estado === "apartado") || a.precio - b.precio;
     }
   });
 }
 var QUICK = [
-  { k: "nuevos", t: "Recién llegados", on: function () { return cat.nuevos; }, set: function () { cat.nuevos = !cat.nuevos; } },
-  { k: "aut", t: "Automático", on: function () { return cat.trans === "Automática"; }, set: function () { cat.trans = cat.trans === "Automática" ? "" : "Automática"; } },
-  { k: "250", t: "Menos de $250 mil", on: function () { return cat.precioMax === 250000; }, set: function () { cat.precioMax = cat.precioMax === 250000 ? 0 : 250000; } },
-  { k: "7p", t: "7+ pasajeros", on: function () { return cat.pasMin === 7; }, set: function () { cat.pasMin = cat.pasMin === 7 ? 0 : 7; } },
-  { k: "2021", t: "2021 o más nuevo", on: function () { return cat.anioMin === 2021; }, set: function () { cat.anioMin = cat.anioMin === 2021 ? 0 : 2021; } }
+  { t: "Automático", on: function () { return cat.trans === "Automática"; }, set: function () { cat.trans = cat.trans === "Automática" ? "" : "Automática"; } },
+  { t: "Menos de $150 mil", on: function () { return cat.precioMax === 150000; }, set: function () { cat.precioMax = cat.precioMax === 150000 ? 0 : 150000; } },
+  { t: "2018 o más nuevo", on: function () { return cat.anioMin === 2018; }, set: function () { cat.anioMin = cat.anioMin === 2018 ? 0 : 2018; } },
+  { t: "Factura original", on: function () { return norm(cat.q) === "factura original"; }, set: function () { cat.q = norm(cat.q) === "factura original" ? "" : "factura original"; } }
 ];
+var tiposHay = Object.keys(TIPOS).filter(function (t) { return ENVENTA.some(function (c) { return c.tipo === t; }); });
 function renderChips() {
-  $("#chips").innerHTML = Object.keys(TIPOS).map(function (t) { return '<button class="chip" data-tipo="' + t + '" aria-pressed="' + (cat.tipos.indexOf(t) > -1) + '">' + ART.icon(t) + TIPOS[t] + "</button>"; }).join("") +
+  $("#chips").innerHTML = tiposHay.map(function (t) { return '<button class="chip" data-tipo="' + t + '" aria-pressed="' + (cat.tipos.indexOf(t) > -1) + '">' + (window.ART ? ART.icon(t) : "") + TIPOS[t] + "</button>"; }).join("") +
     QUICK.map(function (q, i) { return '<button class="chip" data-quick="' + i + '" aria-pressed="' + q.on() + '">' + q.t + "</button>"; }).join("");
 }
 $("#chips").addEventListener("click", function (e) {
@@ -1010,22 +995,17 @@ $("#chips").addEventListener("click", function (e) {
 function activeList() {
   var a = [];
   if (cat.marca) a.push(["marca", cat.marca]);
-  if (cat.anioMin && cat.anioMin !== 2021) a.push(["anioMin", "Desde " + cat.anioMin]);
-  if (cat.precioMax && cat.precioMax !== 250000) a.push(["precioMax", "Hasta " + money(cat.precioMax)]);
-  if (cat.mensualMax) a.push(["mensualMax", "Hasta " + money(cat.mensualMax) + "/mes"]);
-  if (cat.kmMax) a.push(["kmMax", "Hasta " + km(cat.kmMax)]);
+  if (cat.anioMin && cat.anioMin !== 2018) a.push(["anioMin", "Desde " + cat.anioMin]);
+  if (cat.precioMax && cat.precioMax !== 150000) a.push(["precioMax", "Hasta " + money(cat.precioMax)]);
   if (cat.trans && cat.trans !== "Automática") a.push(["trans", cat.trans]);
-  if (cat.comb) a.push(["comb", cat.comb]);
-  if (cat.pasMin && cat.pasMin !== 7) a.push(["pasMin", cat.pasMin + "+ pasajeros"]);
   if (cat.color) a.push(["color", cat.color]);
   return a;
 }
 function renderCatalog() {
-  results = filtered(); shown = 0;
-  $("#grid").innerHTML = "";
-  $("#catTitle").firstChild.textContent = cat.fav ? "Tus favoritos " : "Catálogo ";
+  var results = filtered();
+  $("#catTitle").firstChild.textContent = cat.fav ? "Tus favoritos " : "El lote ";
   $("#catCount").textContent = results.length;
-  $("#catInfo").textContent = results.length + (results.length === 1 ? " auto" : " autos");
+  $("#catInfo").textContent = results.length + (results.length === 1 ? " auto" : " autos") + " · precios de contado";
   $("#sort").value = cat.sort;
   if ($("#q").value !== cat.q) $("#q").value = cat.q;
   var act = activeList();
@@ -1037,7 +1017,7 @@ function renderCatalog() {
       '<h3>No hay uno así… todavía</h3><p>Dile a Alan qué buscas y te avisa cuando llegue.</p><p style="margin-top:16px"><a class="btn btn-gold" href="' + waURL("Hola Alan, busco un auto así: " + describeFilters() + ". ¿Me avisas cuando te llegue uno?") + '" target="_blank" rel="noopener">Avísame cuando llegue</a></p>') + "</div>";
     return;
   }
-  more();
+  $("#grid").innerHTML = results.map(function (c) { return card(c); }).join("");
 }
 function describeFilters() {
   var d = [];
@@ -1047,13 +1027,6 @@ function describeFilters() {
   activeList().forEach(function (x) { d.push(x[1].toLowerCase()); });
   return d.join(", ") || "cualquier modelo";
 }
-function more() {
-  var next = results.slice(shown, shown + 24);
-  if (!next.length) return;
-  $("#grid").insertAdjacentHTML("beforeend", next.map(function (c) { return card(c); }).join(""));
-  shown += next.length;
-}
-new IntersectionObserver(function (es) { if (es[0].isIntersecting && $("#v-catalogo").classList.contains("open")) more(); }, { root: $("#v-catalogo"), rootMargin: "800px" }).observe($("#sentinel"));
 var qT;
 $("#q").addEventListener("input", function (e) { clearTimeout(qT); qT = setTimeout(function () { cat.q = e.target.value; renderCatalog(); }, 120); });
 $("#sort").addEventListener("change", function (e) { cat.sort = e.target.value; renderCatalog(); });
@@ -1063,41 +1036,32 @@ $("#heroSearch").addEventListener("submit", function (e) { e.preventDefault(); r
 /* ===== Hoja de filtros ===== */
 var marcas = {}; ENVENTA.forEach(function (c) { marcas[c.marca] = (marcas[c.marca] || 0) + 1; });
 $("#fMarca").innerHTML = '<option value="">Todas las marcas</option>' + Object.keys(marcas).sort().map(function (m) { return '<option value="' + m + '">' + m + " (" + marcas[m] + ")</option>"; }).join("");
-var anios = []; for (var y = 2025; y >= 2016; y--) anios.push(y);
-$("#fAnio").innerHTML = '<option value="0">Cualquier año</option>' + anios.map(function (y) { return '<option value="' + y + '">' + y + " o más nuevo</option>"; }).join("");
+var anios = {}; ENVENTA.forEach(function (c) { anios[c.anio] = 1; });
+$("#fAnio").innerHTML = '<option value="0">Cualquier año</option>' + Object.keys(anios).sort().reverse().map(function (y) { return '<option value="' + y + '">' + y + " o más nuevo</option>"; }).join("");
 var colores = {}; ENVENTA.forEach(function (c) { colores[c.color] = c.hex; });
 var draft;
 function openSheet() {
   draft = JSON.parse(JSON.stringify(cat));
   $("#fMarca").value = draft.marca; $("#fAnio").value = draft.anioMin;
-  setRange("#fPrecio", draft.precioMax || 1000000); setRange("#fMes", draft.mensualMax || 25000); setRange("#fKm", draft.kmMax || 200000);
-  seg($("#fTrans"), ["", "Automática", "Manual"], draft.trans, function (v) { draft.trans = v; sheetCount(); }, function (o) { return o || "Todas"; });
-  seg($("#fComb"), ["", "Gasolina", "Diésel", "Híbrido"], draft.comb, function (v) { draft.comb = v; sheetCount(); }, function (o) { return o || "Todos"; });
-  seg($("#fPas"), [0, 5, 7], draft.pasMin, function (v) { draft.pasMin = +v; sheetCount(); }, function (o) { return o ? o + "+" : "Cualquiera"; });
+  setRange("#fPrecio", draft.precioMax || 230000);
+  seg($("#fTrans"), ["", "Automática", "Estándar"], draft.trans, function (v) { draft.trans = v; sheetCount(); }, function (o) { return o || "Todas"; });
   $("#fColor").innerHTML = Object.keys(colores).map(function (c) { return '<button type="button" style="--s:' + colores[c] + '" data-color="' + c + '" aria-pressed="' + (draft.color === c) + '" aria-label="' + c + '" title="' + c + '"></button>'; }).join("");
   $("#sheet").classList.add("open"); $("#sheetBg").classList.add("open"); sheetCount();
   setTimeout(function () { $("#fMarca").focus(); }, 300);
 }
 function closeSheet() { $("#sheet").classList.remove("open"); $("#sheetBg").classList.remove("open"); $("#openFilters").focus(); }
 function setRange(sel, v) { var r = $(sel); r.value = v; rangeLabel(r); }
-function rangeLabel(r) {
-  rangeFill(r);
-  var v = +r.value, max = +r.max, id = r.id, lab = $("#" + id + "V");
-  lab.textContent = v >= max ? "Sin límite" : id === "fKm" ? km(v) : money(v) + (id === "fMes" ? "/mes" : "");
-}
+function rangeLabel(r) { rangeFill(r); $("#" + r.id + "V").textContent = +r.value >= +r.max ? "Sin límite" : money(+r.value); }
 function readSheet() {
   draft.marca = $("#fMarca").value; draft.anioMin = +$("#fAnio").value;
-  var p = $("#fPrecio"), m = $("#fMes"), k = $("#fKm");
-  draft.precioMax = +p.value >= +p.max ? 0 : +p.value;
-  draft.mensualMax = +m.value >= +m.max ? 0 : +m.value;
-  draft.kmMax = +k.value >= +k.max ? 0 : +k.value;
+  var p = $("#fPrecio"); draft.precioMax = +p.value >= +p.max ? 0 : +p.value;
 }
 function sheetCount() {
   readSheet();
   var keep = cat; cat = draft; var n = filtered().length; cat = keep;
-  $("#fApply").textContent = n ? "Ver " + n + " autos" : "Sin resultados";
+  $("#fApply").textContent = n ? "Ver " + n + (n === 1 ? " auto" : " autos") : "Sin resultados";
 }
-["#fPrecio", "#fMes", "#fKm"].forEach(function (s) { $(s).addEventListener("input", function (e) { rangeLabel(e.target); sheetCount(); }); });
+$("#fPrecio").addEventListener("input", function (e) { rangeLabel(e.target); sheetCount(); });
 ["#fMarca", "#fAnio"].forEach(function (s) { $(s).addEventListener("change", sheetCount); });
 $("#fColor").addEventListener("click", function (e) { var b = e.target.closest("button"); if (!b) return; draft.color = draft.color === b.dataset.color ? "" : b.dataset.color; $$("button", $("#fColor")).forEach(function (x) { x.setAttribute("aria-pressed", x.dataset.color === draft.color); }); sheetCount(); });
 $("#openFilters").addEventListener("click", openSheet);
@@ -1106,171 +1070,121 @@ $("#fApply").addEventListener("click", function () { readSheet(); cat = draft; c
 $("#fClear").addEventListener("click", function () { var f = cat.fav; draft = JSON.parse(JSON.stringify(DEF)); draft.fav = f; cat = draft; closeSheet(); renderCatalog(); });
 
 /* ===== Ficha del auto ===== */
-function costoReal(c, kmMes) {
-  var gas = kmMes / c.rend * GAS[c.comb];
-  var seguro = Math.max(9500, c.precio * 0.045) / 12;
-  var mant = MANT[c.tipo] * (c.km > 120000 ? 1.25 : 1);
-  return [["Gasolina", gas], ["Seguro de cobertura amplia", seguro], ["Mantenimiento", mant], ["Refrendo y verificación", REFRENDO / 12]];
-}
-function seal(c) {
-  var items = [
-    [c.factura === "Original", c.factura === "Original" ? "Factura original" : "Refacturado", c.factura === "Original" ? "Primera factura de agencia, a nombre del primer dueño." : "Tiene refactura; Alan te enseña el historial y te explica el porqué."],
-    [true, c.duenos + (c.duenos === 1 ? " dueño" : " dueños"), "Historial de dueños anteriores revisado."],
-    [true, "REPUVE sin reporte", "Sin reporte de robo. Consúltalo tú mismo con la placa o el NIV."],
-    [true, "Servicios " + c.servicios.toLowerCase(), "Bitácora de servicios disponible para revisión."],
-    [true, "Kilometraje verificado", km(c.km) + " revisados contra servicios y facturas."],
-    [true, "Sin adeudos", "Refrendo y tenencias al corriente, sin multas pendientes."]
-  ];
-  var ok = items.filter(function (x) { return x[0]; }).length, off = 251 - 251 * ok / items.length;
-  return '<div class="box seal-box" id="sealBox"><h2>Sello de transparencia</h2><p>Lo que revisamos de este auto antes de ponerlo a la venta.</p>' +
-    '<div class="seal"><svg class="ring" viewBox="0 0 100 100" style="--off:' + off + '"><circle cx="50" cy="50" r="40" fill="none" stroke="#262a31" stroke-width="9"/><circle class="p" cx="50" cy="50" r="40" fill="none" stroke="' + (ok === items.length ? "#34d47e" : "#f2b544") + '" stroke-width="9" stroke-linecap="round"/></svg><div><b class="num">' + ok + "/" + items.length + '</b><span class="note">puntos en verde</span></div></div>' +
-    '<ul class="checks">' + items.map(function (x, i) { return '<li class="' + (x[0] ? "" : "w") + '" style="--i:' + i + '">' + icon(x[0] ? "check" : "alert") + "<div><b>" + esc(x[1]) + "</b><span>" + esc(x[2]) + "</span></div></li>"; }).join("") + "</ul>" +
-    '<p class="note" style="margin-top:8px">Checklist de ejemplo: se llena con la revisión real de cada auto.</p></div>';
-}
 function nextDays() {
   var out = [], d = new Date(), names = ["Dom", "Lun", "Mar", "Mié", "Jue", "Vie", "Sáb"];
   for (var i = 0; i < 7; i++) { var x = new Date(d.getFullYear(), d.getMonth(), d.getDate() + i); out.push({ k: i, t: i === 0 ? "Hoy" : i === 1 ? "Mañana" : names[x.getDay()], n: x.getDate(), dow: x.getDay(), label: (i === 0 ? "hoy " : i === 1 ? "mañana " : "el " + ["domingo", "lunes", "martes", "miércoles", "jueves", "viernes", "sábado"][x.getDay()] + " ") + x.getDate() }); }
   return out;
 }
+function gallery(c) {
+  return '<div class="gal"><div class="gal-in" id="galIn">' + c.fotos.map(function (f, i) { return "<figure>" + pic(f, full(c) + ", foto " + (i + 1) + " de " + c.fotos.length, i === 0) + "</figure>"; }).join("") + "</div>" +
+    '<span class="gal-n num" id="galN">1 / ' + c.fotos.length + '</span><button class="gal-arr l" data-g="-1" aria-label="Foto anterior">' + icon("back") + '</button><button class="gal-arr r" data-g="1" aria-label="Foto siguiente">' + icon("fwd") + "</button></div>" +
+    '<div class="gal-th" id="galTh">' + c.fotos.map(function (f, i) { return '<button data-gi="' + i + '" aria-current="' + (i === 0) + '" aria-label="Ver foto ' + (i + 1) + '">' + pic(f, "") + "</button>"; }).join("") + "</div>";
+}
 function renderAuto(id) {
   var c = BYID[id], v = $("#v-auto");
-  if (!c) { v.innerHTML = '<div class="vbar"><button class="ibtn" data-close aria-label="Volver">' + icon("back") + '</button><h2>No encontramos ese auto</h2></div><div class="empty"><h3>Ese número de auto no existe</h3><p>Revisa el número (ej. A-123) o búscalo en el catálogo.</p><p style="margin-top:16px"><a class="btn btn-gold" href="#/catalogo">Ir al catálogo</a></p></div>'; return; }
+  if (!c) { v.innerHTML = '<div class="vbar"><button class="ibtn" data-close aria-label="Volver">' + icon("back") + '</button><h2>No encontramos ese auto</h2></div><div class="empty"><h3>Ese número de auto no existe</h3><p>Revisa el número (ej. CK-04) o búscalo en el lote.</p><p style="margin-top:16px"><a class="btn btn-gold" href="#/catalogo">Ver el lote</a></p></div>'; return; }
   var fav = favs.indexOf(c.id) > -1, inCmp = cmp.indexOf(c.id) > -1, sold = c.estado === "vendido", aps = c.estado === "apartado";
-  var st = sold ? '<span class="tag bad">Vendido hace ' + c.dias + ' días</span>' : aps ? '<span class="tag warn">Apartado</span>' : '<span class="tag ok">Disponible</span>';
-  var sims = ENVENTA.filter(function (x) { return x.id !== c.id && x.estado === "disponible" && (x.tipo === c.tipo) && Math.abs(x.precio - c.precio) < c.precio * 0.25; }).slice(0, 8);
+  var st = sold ? '<span class="tag bad">Vendido</span>' : aps ? '<span class="tag warn">Apartado</span>' : '<span class="tag ok">Disponible</span>';
+  var sims = DISP.filter(function (x) { return x.id !== c.id; }).sort(function (a, b) { return (a.tipo !== c.tipo) - (b.tipo !== c.tipo) || Math.abs(a.precio - c.precio) - Math.abs(b.precio - c.precio); }).slice(0, 6);
   var days = nextDays();
-  v.style.setProperty("--c", c.hex);
+  var specs = [["cal", c.anio, "Año"], ["gauge", kmf(c.km), "Kilometraje"], ["gear", c.trans, "Transmisión"], ["engine", c.motor, "Motor"], ["palette", c.color, "Color"], ["doc", c.papeles[0], "Papeles"]];
   v.innerHTML =
     '<div class="vbar"><button class="ibtn" data-close aria-label="Volver">' + icon("back") + '</button><h2>' + esc(name(c)) + ' <small>' + c.id + '</small></h2><button class="ibtn" data-share="' + c.id + '" aria-label="Compartir este auto">' + icon("share") + "</button></div>" +
-    '<div class="f-stage" style="--c:' + c.hex + '"><span class="lines" aria-hidden="true"></span>' + art(c, true) + "</div>" +
-    '<div class="f-gal" aria-label="Galería">' + ["Frente", "Lateral", "Atrás", "Interior", "Tablero", "Cajuela", "Motor"].map(function (s) { return '<div class="slot"><span><b>' + s + "</b>Foto real próximamente</span></div>"; }).join("") + '<div class="slot v"><span><b>Video</b>9:16</span></div></div>' +
-    '<div class="f-head"><div class="tags">' + st + (c.dias <= 7 && !sold ? '<span class="tag">Recién llegado</span>' : "") + '<span class="tag">' + c.id + '</span><span class="tag">' + c.color + "</span></div>" +
-    "<h1>" + esc(name(c)) + "<span>" + esc(c.version) + " · " + c.anio + "</span></h1>" +
-    '<div class="f-price"><b class="num" id="fPriceN">' + money(c.precio) + "</b>" + (sold ? "" : '<span class="num">o desde ' + money(mDefault(c)) + "/mes</span>") + "</div>" +
-    '<p class="note">' + (sold ? "Este ya se vendió en " + c.vendioEn + " días. Si buscas uno igual, Alan te avisa cuando llegue." : "Precio de contado. La mensualidad es una estimación con " + CRED.eng + " % de enganche a " + CRED.plazo + " meses.") + "</p></div>" +
-    '<div class="specs">' +
-      [["cal", c.anio, "Año"], ["gauge", km(c.km), "Kilometraje"], ["gear", c.trans, "Transmisión"], ["fuel", c.comb + " · " + c.rend + " km/l", "Combustible"], ["seat", c.pas + " pasajeros", c.puertas + " puertas"], ["engine", c.motor, "Motor"]]
-        .map(function (s) { return '<div class="spec">' + icon(s[0]) + "<b>" + esc(s[1]) + "</b><span>" + s[2] + "</span></div>"; }).join("") + "</div>" +
-    (sold ? '<div class="box"><h2>¿Te gustaba este?</h2><p>Dile a Alan y te avisa en cuanto llegue uno igual o parecido.</p><p style="margin-top:14px"><a class="btn btn-gold btn-block" href="' + waURL("Hola Alan, vi que ya vendiste el " + full(c) + " (" + c.id + "). ¿Me avisas si te llega uno igual o parecido?") + '" target="_blank" rel="noopener">Avísame si llega uno igual</a></p></div>' : "") +
-    seal(c) +
-    (sold ? "" :
-    '<div class="box" id="calcBox"><h2>Calcula tu mensualidad</h2><p>Mueve el enganche y el plazo. Es una estimación: la tasa final la da la financiera.</p>' +
-      '<span class="lbl">Enganche <b class="rangeval num" id="cEngV"></b></span><input type="range" id="cEng" min="10" max="60" step="5" value="' + CRED.eng + '" />' +
-      '<span class="lbl">Plazo</span><div class="seg" id="cPlazo"></div>' +
-      '<span class="lbl">Tasa anual estimada <b class="rangeval num" id="cTasaV"></b></span><input type="range" id="cTasa" min="10" max="26" step=".5" value="' + CRED.tasa + '" />' +
-      '<div class="calc-out"><div><span>Mensualidad estimada</span><b class="num" id="cMes"></b></div><div><span>Enganche</span><b class="num" id="cEngM"></b></div><div><span>A financiar</span><b class="num" id="cFin"></b></div></div>' +
-      '<a class="btn btn-ghost btn-block" id="cWA" target="_blank" rel="noopener" style="margin-top:12px">Mándale esta cotización a Alan</a></div>' +
-    '<div class="box" id="costBox"><h2>Lo que cuesta tenerlo</h2><p>Además de la mensualidad: lo que gastarías al mes en este auto, en Aguascalientes.</p>' +
-      '<span class="lbl">¿Cuánto manejas al mes? <b class="rangeval num" id="kmMesV"></b></span><input type="range" id="kmMes" min="400" max="4000" step="100" value="1200" />' +
-      '<ul class="bars" id="bars"></ul><p class="note">Estimación con gasolina a ' + money(GAS[c.comb]) + "/litro, seguro aprox. y mantenimiento promedio de un " + TIPOS[c.tipo].toLowerCase() + ".</p></div>" +
+    gallery(c) +
+    '<div class="f-head"><div class="tags">' + st + '<span class="tag">' + c.id + '</span>' + c.papeles.map(function (p) { return '<span class="tag pap">' + esc(p) + "</span>"; }).join("") + "</div>" +
+    "<h1>" + esc(name(c)) + "<span>" + esc((c.version ? c.version + " · " : "") + c.anio + " · " + TIPOS[c.tipo]) + "</span></h1>" +
+    '<div class="f-price"><b class="num">' + money(c.precio) + "</b>" + (sold ? "" : "<span>de contado</span>") + "</div>" +
+    '<p class="note">' + (sold ? "Este ya se vendió. Si buscas uno igual, Alan te avisa cuando llegue." : "Precio de contado, el mismo que trae en el parabrisas. Si dejas tu auto a cuenta, pagas solo la diferencia.") + "</p></div>" +
+    '<div class="specs">' + specs.map(function (s) { return '<div class="spec">' + icon(s[0]) + (s[1] ? "<b>" + esc(s[1]) + "</b>" : '<b class="q">' + Q + "</b>") + "<span>" + s[2] + "</span></div>"; }).join("") + "</div>" +
+    '<div class="box"><h2>Lo que dice el parabrisas</h2><p>Lo que Alan anota de cada auto. Lo demás, pregúntaselo: te contesta él.</p><ul class="checks" id="checks">' +
+      c.papeles.map(function (p) { return ["doc", p, "Papeles"]; }).concat(c.equipo.map(function (e) { return ["spark", e, "Equipo"]; })).map(function (x, i) { return '<li class="' + (x[2] === "Equipo" ? "eq" : "") + '" style="--i:' + i + '">' + icon("check") + "<div><b>" + esc(x[1]) + "</b><span>" + x[2] + "</span></div></li>"; }).join("") +
+      '<li style="--i:' + (c.papeles.length + c.equipo.length) + '">' + icon("alert") + "<div><b>Revísalo tú también</b><span>Consulta el REPUVE con la placa o el NIV antes de comprar. Alan te enseña la factura y los papeles.</span></div></li></ul></div>" +
+    (sold ? '<div class="box"><h2>¿Te gustaba este?</h2><p>Dile a Alan y te avisa en cuanto llegue uno igual o parecido.</p><p style="margin-top:14px"><a class="btn btn-gold btn-block" href="' + waURL("Hola Alan, vi que ya vendiste el " + full(c) + " (" + c.id + "). ¿Me avisas si te llega uno igual o parecido?") + '" target="_blank" rel="noopener">Avísame si llega uno igual</a></p></div>' :
+    '<div class="box hot"><h2>¿Traes auto? Déjalo a cuenta</h2><p>Dinos cuál es y Alan te dice cuánto te toma por él. Pagas solo la diferencia.</p>' +
+      '<input class="inp" id="acMio" placeholder="Tu auto: marca, modelo y año" style="margin-top:12px" />' +
+      '<a class="btn btn-gold btn-block" id="acGo" target="_blank" rel="noopener" style="margin-top:10px">' + icon("swap") + "Cotizar mi auto a cuenta</a></div>" +
     '<div class="box"><h2>Pídele un video a Alan</h2><p>¿No puedes venir? Alan te graba el auto o te hace una videollamada desde el lote.</p><div style="display:grid;gap:8px;margin-top:14px">' +
       [["un video del motor encendido", "Motor encendido"], ["un recorrido en video por dentro y por fuera", "Recorrido completo"], ["una videollamada en vivo", "Videollamada en vivo"]].map(function (x) { return '<a class="btn btn-ghost" href="' + waURL(MSG.video(c, x[0])) + '" target="_blank" rel="noopener">' + icon("video") + x[1] + "</a>"; }).join("") + "</div></div>" +
-    '<div class="box"><h2>Agenda tu prueba de manejo</h2><p>En el lote de Santa Anita o a domicilio en Aguascalientes.</p>' +
+    '<div class="box"><h2>Agenda tu prueba de manejo</h2><p>Elige día y hora; Alan te confirma por WhatsApp.</p>' +
       '<span class="lbl">Día</span><div class="days" id="tdDays">' + days.map(function (d) { return '<button type="button" data-k="' + d.k + '" aria-pressed="' + (d.k === 1) + '"><span>' + d.t + "</span><b>" + d.n + "</b></button>"; }).join("") + "</div>" +
       '<span class="lbl">Hora</span><div class="seg" id="tdHour"></div>' +
-      '<span class="lbl">¿Dónde?</span><div class="seg" id="tdWhere"></div>' +
-      '<input class="inp" id="tdCol" placeholder="Tu colonia (si es a domicilio)" style="margin-top:10px;display:none" />' +
       '<a class="btn btn-gold btn-block" id="tdGo" target="_blank" rel="noopener" style="margin-top:14px">' + icon("cal") + "Confirmar por WhatsApp</a></div>" +
-    '<div class="box"><h2>' + (aps ? "Este auto está apartado" : "Apártalo antes de que se vaya") + "</h2><p>" + (aps ? "Alguien ya lo apartó. Si la venta no se concreta, Alan te avisa primero." : "Con " + money(BIZ.apartado) + " lo apartas mientras arreglas el crédito o vienes a verlo. Se descuenta del precio. (Monto por confirmar con Alan.)") + "</p>" +
+    '<div class="box"><h2>' + (aps ? "Este auto está apartado" : "Apártalo antes de que se vaya") + "</h2><p>" + (aps ? "Alguien ya lo apartó. Si la venta no se concreta, Alan te avisa primero." : "Con " + money(BIZ.apartado) + " lo apartas mientras juntas el resto o traes tu auto para dejarlo a cuenta. Se descuenta del precio. (Monto por confirmar con Alan.)") + "</p>" +
       '<a class="btn ' + (aps ? "btn-ghost" : "btn-gold") + ' btn-block" style="margin-top:14px" target="_blank" rel="noopener" href="' + waURL(aps ? "Hola Alan, vi que el " + full(c) + " (" + c.id + ") está apartado. Si se libera, ¿me avisas?" : "Hola Alan, quiero apartar el " + full(c) + " (" + c.id + ") de " + money(c.precio) + ". ¿Cómo te hago el anticipo de " + money(BIZ.apartado) + "?") + '">' + (aps ? "Avísame si se libera" : "Quiero apartarlo") + "</a></div>") +
     '<div class="box"><h2>Ficha técnica</h2><table class="tech"><tbody>' +
-      [["Marca", c.marca], ["Modelo", c.modelo], ["Versión", c.version], ["Año", c.anio], ["Carrocería", TIPOS[c.tipo]], ["Motor", c.motor], ["Transmisión", c.trans], ["Combustible", c.comb], ["Rendimiento aprox.", c.rend + " km/l"], ["Kilometraje", km(c.km)], ["Color", c.color], ["Pasajeros", c.pas], ["Puertas", c.puertas], ["Factura", c.factura], ["Dueños", c.duenos], ["Servicios", c.servicios]]
-        .map(function (r) { return "<tr><td>" + r[0] + "</td><td>" + esc(r[1]) + "</td></tr>"; }).join("") + "</tbody></table>" +
-      '<span class="lbl">Equipamiento</span><div class="equip">' + EQUIPO_BASE.concat(c.equipo).map(function (e) { return "<span>" + esc(e) + "</span>"; }).join("") + "</div></div>" +
-    (sims.length ? '<div class="box" style="background:none;border:0;padding:0 0 0"><h2 style="padding:0 2px">También te pueden gustar</h2><div class="rail" style="margin:8px -16px 0;padding-left:16px">' + sims.map(function (x) { return card(x); }).join("") + "</div></div>" : "") +
+      [["Marca", c.marca], ["Modelo", c.modelo], ["Versión", c.version || null], ["Año", c.anio], ["Carrocería", TIPOS[c.tipo]], ["Motor", c.motor], ["Transmisión", c.trans], ["Kilometraje", kmf(c.km)], ["Color", c.color], ["Papeles", c.papeles.join(", ")], ["Número de auto", c.id]]
+        .map(function (r) { return "<tr><td>" + r[0] + "</td>" + (r[1] != null && r[1] !== "" ? "<td>" + esc(r[1]) + "</td>" : '<td class="q">' + Q + "</td>") + "</tr>"; }).join("") + "</tbody></table></div>" +
+    (sims.length ? '<div class="box" style="background:none;border:0;padding:0"><h2 style="padding:0 2px">También te pueden gustar</h2><div class="rail" style="margin:8px -16px 0;padding-left:16px">' + sims.map(function (x) { return card(x); }).join("") + "</div></div>" : "") +
     '<div style="height:20px"></div>' +
     '<div class="f-cta"><button class="ibtn fav" data-fav="' + c.id + '" aria-pressed="' + fav + '" aria-label="Guardar en favoritos">' + icon("heart") + '</button><button class="ibtn" data-cmp="' + c.id + '" aria-pressed="' + inCmp + '" aria-label="Agregar al comparador">' + icon("cmp") + "</button>" +
-      (sold ? '<a class="btn btn-gold" href="#/catalogo">Ver autos parecidos</a>' : '<a class="btn btn-wa" target="_blank" rel="noopener" href="' + waURL(MSG.disponible(c)) + '">' + icon("wa") + "¿Sigue disponible?</a>") + "</div>";
+      (sold ? '<a class="btn btn-gold" href="#/catalogo">Ver otros autos</a>' : '<a class="btn btn-wa" target="_blank" rel="noopener" href="' + waURL(MSG.disponible(c)) + '">' + icon("wa") + "¿Sigue disponible?</a>") + "</div>";
   v.scrollTop = 0;
   // JSON-LD del auto
   var ld = $("#ld-car"); if (!ld) { ld = document.createElement("script"); ld.type = "application/ld+json"; ld.id = "ld-car"; document.head.appendChild(ld); }
-  ld.textContent = JSON.stringify({ "@context": "https://schema.org", "@type": "Car", name: full(c), brand: c.marca, model: c.modelo, vehicleModelDate: String(c.anio), color: c.color, mileageFromOdometer: { "@type": "QuantitativeValue", value: c.km, unitCode: "KMT" }, vehicleTransmission: c.trans, fuelType: c.comb, seatingCapacity: c.pas, offers: { "@type": "Offer", price: c.precio, priceCurrency: "MXN", availability: sold ? "https://schema.org/SoldOut" : "https://schema.org/InStock", seller: { "@type": "AutoDealer", name: "AutosDeluxe · Alan Kibsaim" } } });
-  document.title = full(c) + " · " + money(c.precio) + " | AutosDeluxe";
-  // Sello animado al entrar en vista
-  var sb = $("#sealBox", v);
-  new IntersectionObserver(function (es, o) { if (es[0].isIntersecting) { sb.classList.add("in"); $(".seal", sb).classList.add("in"); o.disconnect(); } }, { root: v, threshold: .3 }).observe(sb);
+  var car = { "@context": "https://schema.org", "@type": "Car", name: full(c), brand: c.marca, model: c.modelo, vehicleModelDate: String(c.anio), color: c.color, image: c.fotos.map(function (f) { return new URL(f, location.href).href; }), offers: { "@type": "Offer", price: c.precio, priceCurrency: "MXN", availability: sold ? "https://schema.org/SoldOut" : "https://schema.org/InStock", seller: { "@type": "AutoDealer", name: "Car Kings · Alan Kibsaim" } } };
+  if (c.km != null) car.mileageFromOdometer = { "@type": "QuantitativeValue", value: c.km, unitCode: "KMT" };
+  if (c.trans) car.vehicleTransmission = c.trans;
+  ld.textContent = JSON.stringify(car);
+  document.title = full(c) + " · " + money(c.precio) + " | Car Kings";
+  // Galería
+  var gi = $("#galIn", v), n = c.fotos.length;
+  function goPic(i) { gi.scrollTo({ left: Math.max(0, Math.min(n - 1, i)) * gi.clientWidth, behavior: reduce ? "auto" : "smooth" }); }
+  gi.addEventListener("scroll", function () { var i = Math.round(gi.scrollLeft / gi.clientWidth); $("#galN", v).textContent = (i + 1) + " / " + n; $$("#galTh button", v).forEach(function (b, k) { b.setAttribute("aria-current", k === i); }); }, { passive: true });
+  $$(".gal-arr", v).forEach(function (b) { b.onclick = function () { goPic(Math.round(gi.scrollLeft / gi.clientWidth) + +b.dataset.g); }; });
+  $("#galTh", v).onclick = function (e) { var b = e.target.closest("[data-gi]"); if (b) goPic(+b.dataset.gi); };
+  // Lista animada al entrar en vista
+  var ck = $("#checks", v);
+  new IntersectionObserver(function (es, o) { if (es[0].isIntersecting) { ck.classList.add("in"); o.disconnect(); } }, { root: v, threshold: .2 }).observe(ck);
   if (sold) return;
-  // Calculadora
-  var C = { eng: CRED.eng, plazo: CRED.plazo, tasa: CRED.tasa };
-  function calc() {
-    var e = $("#cEng"), t = $("#cTasa"); rangeFill(e); rangeFill(t);
-    C.eng = +e.value; C.tasa = +t.value;
-    var m = mensual(c.precio, C.eng, C.plazo, C.tasa), eM = c.precio * C.eng / 100;
-    $("#cEngV").textContent = C.eng + " % · " + money(eM); $("#cTasaV").textContent = C.tasa.toFixed(1) + " %";
-    $("#cMes").textContent = money(m); $("#cEngM").textContent = money(eM); $("#cFin").textContent = money(c.precio - eM);
-    $("#cWA").href = waURL("Hola Alan, coticé el " + full(c) + " (" + c.id + ") en tu página: enganche de " + money(eM) + " (" + C.eng + " %), " + C.plazo + " meses, mensualidad aprox. de " + money(m) + ". ¿Me ayudas con el crédito?");
-  }
-  $("#cEng").oninput = calc; $("#cTasa").oninput = calc;
-  seg($("#cPlazo"), [12, 24, 36, 48, 60], C.plazo, function (x) { C.plazo = +x; calc(); }, function (o) { return o + " m"; });
-  calc();
-  // Costo real
-  function cost() {
-    var r = $("#kmMes"); rangeFill(r); var k = +r.value;
-    $("#kmMesV").textContent = km(k);
-    var rows = costoReal(c, k), tot = rows.reduce(function (t, x) { return t + x[1]; }, 0), mx = Math.max.apply(null, rows.map(function (x) { return x[1]; }));
-    $("#bars").innerHTML = rows.map(function (x) { return '<li><div class="t"><span>' + x[0] + '</span><b class="num">' + money(x[1]) + '</b></div><div class="bar"><i style="--w:' + (x[1] / mx).toFixed(3) + '"></i></div></li>'; }).join("") +
-      '<li class="total"><span>Total al mes (sin mensualidad)</span><b class="num">' + money(tot) + "</b></li>";
-  }
-  $("#kmMes").oninput = cost; cost();
+  // A cuenta
+  function ac() { var m = $("#acMio").value.trim(); $("#acGo").href = waURL("Hola Alan, me interesa el " + full(c) + " (" + c.id + ") de " + money(c.precio) + " y quiero dejar mi auto a cuenta" + (m ? ": " + m : "") + ". ¿Cuánto me tomas por él? Ahorita te mando fotos."); }
+  $("#acMio").oninput = ac; ac();
   // Prueba de manejo
-  var TD = { d: 1, h: "12:00", where: "En el lote" };
+  var TD = { d: 1, h: "12:00" };
   function tdHours() {
     var dow = days[TD.d].dow, cl = BIZ.horario[dow][1], hs = [];
     for (var h = 10; h <= cl - 1; h += 2) hs.push(h + ":00");
     if (hs.indexOf(TD.h) < 0) TD.h = hs[1] || hs[0];
     seg($("#tdHour"), hs, TD.h, function (x) { TD.h = x; td(); });
   }
-  function td() {
-    $("#tdCol").style.display = TD.where === "A domicilio" ? "" : "none";
-    var col = $("#tdCol").value.trim();
-    $("#tdGo").href = waURL("Hola Alan, quiero hacer la prueba de manejo del " + full(c) + " (" + c.id + ") " + days[TD.d].label + " a las " + TD.h + ", " + (TD.where === "A domicilio" ? "a domicilio" + (col ? " en la colonia " + col : "") : "en el lote de Santa Anita") + ". ¿Se puede?");
-  }
+  function td() { $("#tdGo").href = waURL("Hola Alan, quiero hacer la prueba de manejo del " + full(c) + " (" + c.id + ") " + days[TD.d].label + " a las " + TD.h + ". ¿Se puede?"); }
   $("#tdDays").onclick = function (e) { var b = e.target.closest("button"); if (!b) return; TD.d = +b.dataset.k; $$("button", $("#tdDays")).forEach(function (x) { x.setAttribute("aria-pressed", x === b); }); tdHours(); td(); };
-  seg($("#tdWhere"), ["En el lote", "A domicilio"], TD.where, function (x) { TD.where = x; td(); });
-  $("#tdCol").oninput = td;
   tdHours(); td();
 }
 
 /* ===== Reels ===== */
-var reelList = DISP.slice().sort(function (a, b) { return a.dias - b.dias; }), reelN = 0, reelIO;
+var reelIO;
 function reel(c, i) {
-  var fav = favs.indexOf(c.id) > -1;
-  return '<section class="reel" style="--c:' + c.hex + '" aria-label="' + esc(full(c)) + '"><div class="rl-ghost" aria-hidden="true">' + esc(c.modelo) + '</div><div class="rl-car">' + art(c, true) + "</div>" +
-    '<div class="rl-info"><span class="badge' + (c.dias <= 7 ? " new" : "") + '" style="position:static">' + (c.dias <= 7 ? "Recién llegado" : c.id) + "</span><h3>" + esc(name(c)) + "</h3><p>" + esc(c.version) + " · " + c.anio + " · " + km(c.km) + " · " + c.trans + '</p><p class="price num">' + money(c.precio) + ' <span class="mo">desde ' + money(mDefault(c)) + '/mes</span></p><a class="btn btn-ghost btn-sm" href="#/auto/' + c.id + '">Ver ficha completa</a></div>' +
+  var fav = favs.indexOf(c.id) > -1, f = c.fotos.filter(function (x) { return /-v\.webp$/.test(x); })[0] || c.fotos[0];
+  return '<section class="reel" aria-label="' + esc(full(c)) + '">' + pic(f, full(c), i < 2) +
+    '<div class="rl-info"><span class="badge yr" style="position:static">' + c.anio + "</span><h3>" + esc(name(c)) + "</h3><p>" + esc([c.version, kmf(c.km), c.trans, c.papeles[0]].filter(Boolean).join(" · ")) + '</p><p class="price num">' + money(c.precio) + ' <span class="mo">de contado</span></p><a class="btn btn-ghost btn-sm" href="#/auto/' + c.id + '">Ver ficha y fotos</a></div>' +
     '<div class="rl-rail"><button data-fav="' + c.id + '" aria-pressed="' + fav + '" aria-label="Favorito">' + icon("heart") + '</button><button data-cmp="' + c.id + '" aria-pressed="' + (cmp.indexOf(c.id) > -1) + '" aria-label="Comparar">' + icon("cmp") + '</button><button data-share="' + c.id + '" aria-label="Compartir">' + icon("share") + '</button><a class="wa" href="' + waURL(MSG.disponible(c)) + '" target="_blank" rel="noopener" aria-label="Preguntar por WhatsApp">' + icon("wa") + "</a></div>" +
     (i === 0 ? '<p class="rl-hint">Desliza hacia arriba ↑</p>' : "") + "</section>";
 }
-function moreReels() {
-  var box = $("#reels"), next = reelList.slice(reelN, reelN + 15);
-  next.forEach(function (c, k) { box.insertAdjacentHTML("beforeend", reel(c, reelN + k)); reelIO.observe(box.lastElementChild); });
-  reelN += next.length;
-}
 function initReels() {
   if (reelIO) return;
-  reelIO = new IntersectionObserver(function (es) {
-    es.forEach(function (e) {
-      e.target.classList.toggle("on", e.isIntersecting);
-      if (e.isIntersecting && e.target === $("#reels").lastElementChild) moreReels();
-    });
-  }, { root: $("#reels"), threshold: .6 });
-  moreReels();
+  var box = $("#reels");
+  box.innerHTML = DISP.map(reel).join("");
+  reelIO = new IntersectionObserver(function (es) { es.forEach(function (e) { e.target.classList.toggle("on", e.isIntersecting); }); }, { root: box, threshold: .6 });
+  $$(".reel", box).forEach(function (r) { reelIO.observe(r); });
 }
 
 /* ===== Comparador ===== */
 function renderCompare() {
   var list = cmp.map(function (id) { return BYID[id]; }).filter(Boolean);
-  if (!list.length) { $("#cmpBody").innerHTML = '<div class="empty"><h3>Aún no hay autos para comparar</h3><p>En la ficha de cada auto toca el botón de comparar. Puedes poner hasta 3.</p><p style="margin-top:16px"><a class="btn btn-gold" href="#/catalogo">Ir al catálogo</a></p></div>'; return; }
+  if (!list.length) { $("#cmpBody").innerHTML = '<div class="empty"><h3>Aún no hay autos para comparar</h3><p>En la ficha de cada auto toca el botón de comparar. Puedes poner hasta 3.</p><p style="margin-top:16px"><a class="btn btn-gold" href="#/catalogo">Ver el lote</a></p></div>'; return; }
   var rows = [
-    ["Precio", function (c) { return c.precio; }, money, "min"], ["Mensualidad", mDefault, function (v) { return money(v) + "/mes"; }, "min"],
-    ["Año", function (c) { return c.anio; }, String, "max"], ["Kilometraje", function (c) { return c.km; }, km, "min"],
-    ["Rendimiento", function (c) { return c.rend; }, function (v) { return v + " km/l"; }, "max"], ["Gasto al mes", function (c) { return costoReal(c, 1200).reduce(function (t, x) { return t + x[1]; }, 0); }, money, "min"],
-    ["Dueños", function (c) { return c.duenos; }, String, "min"], ["Pasajeros", function (c) { return c.pas; }, String, "max"],
-    ["Transmisión", function (c) { return c.trans; }, String], ["Motor", function (c) { return c.motor; }, String], ["Factura", function (c) { return c.factura; }, String], ["Equipo extra", function (c) { return c.equipo.length; }, function (v) { return v + " extras"; }, "max"]
+    ["Precio de contado", function (c) { return c.precio; }, money, "min"], ["Año", function (c) { return c.anio; }, String, "max"],
+    ["Kilometraje", function (c) { return c.km; }, function (v) { return v == null ? Q : kmf(v); }, "min"],
+    ["Transmisión", function (c) { return c.trans; }, function (v) { return v || Q; }], ["Motor", function (c) { return c.motor; }, String],
+    ["Carrocería", function (c) { return TIPOS[c.tipo]; }, String], ["Papeles", function (c) { return c.papeles.join(", "); }, String],
+    ["Equipo", function (c) { return c.equipo.join(", "); }, String]
   ];
   $("#cmpBody").innerHTML = '<div class="cmp">' + list.map(function (c) {
-    return '<div class="cmp-col"><a href="#/auto/' + c.id + '"><div class="card-art" style="--c:' + c.hex + '">' + art(c) + "</div><h3>" + esc(full(c)) + "</h3></a>" +
+    return '<div class="cmp-col"><a href="#/auto/' + c.id + '"><div class="card-art">' + art(c) + "</div><h3>" + esc(full(c)) + "</h3></a>" +
       rows.map(function (r) {
-        var vals = list.map(r[1]), v = r[1](c), best = r[3] && list.length > 1 && v === (r[3] === "min" ? Math.min : Math.max).apply(null, vals) && vals.filter(function (x) { return x === v; }).length < list.length;
+        var vals = list.map(r[1]).filter(function (x) { return x != null; }), v = r[1](c);
+        var best = r[3] && v != null && vals.length > 1 && v === (r[3] === "min" ? Math.min : Math.max).apply(null, vals) && vals.filter(function (x) { return x === v; }).length < vals.length;
         return '<div class="cmp-row' + (best ? " best" : "") + '"><span>' + r[0] + '</span><b class="num">' + esc(r[2](v)) + "</b></div>";
       }).join("") +
       '<div style="display:grid;gap:8px;padding:12px 0"><a class="btn btn-wa btn-sm" target="_blank" rel="noopener" href="' + waURL(MSG.disponible(c)) + '">' + icon("wa") + 'Preguntar</a><button class="btn btn-ghost btn-sm" data-cmp="' + c.id + '">Quitar</button></div></div>';
@@ -1282,42 +1196,41 @@ $("#cmpX").addEventListener("click", function () { cmp = []; store("cmp", cmp); 
 
 /* ===== Quiz ===== */
 var QZ = [
-  { q: "¿Para qué lo vas a usar?", k: "uso", o: [["🏙️", "Diario en la ciudad", "Trabajo, escuela, mandados", "ciudad"], ["👨‍👩‍👧", "Para la familia", "Escuela, viajes, fines de semana", "familia"], ["🛠️", "Para trabajar", "Carga, herramienta, rancho", "trabajo"], ["🔥", "Por gusto", "Quiero algo que se sienta", "gusto"]] },
-  { q: "¿Cuántos viajan normalmente?", k: "pas", o: [["🧍", "1 o 2", "Casi siempre voy solo o en pareja", 2], ["👨‍👩‍👦", "3 a 5", "La familia o los amigos", 5], ["🚐", "6 o más", "Familia grande", 7]] },
-  { q: "¿Cuánto quieres pagar al mes?", k: "mes", o: [["💵", "Hasta $5,000", "", 5000], ["💵", "$5,000 a $8,000", "", 8000], ["💰", "$8,000 a $12,000", "", 12000], ["💎", "Más de $12,000", "", 30000]] },
-  { q: "¿Por dónde manejas más?", k: "ruta", o: [["🚦", "Ciudad", "Tráfico y topes", "ciudad"], ["🛣️", "Carretera", "Viajes a Zacatecas, León, Guadalajara", "carretera"], ["🌵", "Terracería", "Rancho, obra, caminos de tierra", "terraceria"], ["🔀", "De todo", "Un poco de cada uno", "mixto"]] },
-  { q: "¿Qué te importa más?", k: "prio", o: [["⛽", "Que gaste poco", "", "gasto"], ["📦", "Espacio", "", "espacio"], ["⚡", "Potencia y estilo", "", "potencia"], ["🛡️", "Que me dure años", "", "dura"]] }
+  { q: "¿Para qué lo vas a usar?", k: "uso", o: [["🏙️", "Diario en la ciudad", "Trabajo, escuela, mandados", "ciudad"], ["👨‍👩‍👧", "Para la familia", "Escuela, viajes, fines de semana", "familia"], ["🚕", "Para trabajar", "Plataforma, ruta, negocio", "trabajo"], ["🔥", "Por gusto", "Quiero algo que se sienta", "gusto"]] },
+  { q: "¿Cuánto traes para tu auto?", k: "max", o: [["💵", "Hasta $120,000", "", 120000], ["💵", "$120,000 a $170,000", "", 170000], ["💰", "$170,000 a $210,000", "", 210000], ["👑", "Más de $210,000", "", 999999]] },
+  { q: "¿Automático o estándar?", k: "trans", o: [["🅰️", "Automático", "Sin pedal de clutch", "Automática"], ["⚙️", "Estándar", "Me gusta meter cambios", "Estándar"], ["🤷", "Me da igual", "", ""]] },
+  { q: "¿Qué te importa más?", k: "prio", o: [["⛽", "Que gaste poco", "", "gasto"], ["📦", "Espacio", "", "espacio"], ["✨", "Que sea lo más nuevo", "", "nuevo"], ["😎", "Estilo y equipo", "", "estilo"]] }
 ];
 var QA = {}, qStep = 0;
 function score(c) {
-  var s = 0, m = mDefault(c);
-  s += { ciudad: { sedan: 30, hatch: 30, suv: 12 }, familia: { suv: 32, minivan: 36, sedan: 8 }, trabajo: { pickup: 45, suv: 10 }, gusto: { deportivo: 45, suv: 10, sedan: 6 } }[QA.uso][c.tipo] || 0;
-  if (QA.pas === 7) s += c.pas >= 7 ? 40 : -40; else if (QA.pas === 5) s += c.pas >= 5 ? 8 : -30;
-  s += m <= QA.mes ? 30 : -Math.min(80, (m - QA.mes) / QA.mes * 120);
-  s += { ciudad: c.rend >= 16 ? 14 : 0, carretera: (c.tipo === "sedan" || c.tipo === "suv") ? 10 : 0, terraceria: { pickup: 26, suv: 14 }[c.tipo] || -10, mixto: c.tipo === "suv" ? 10 : 0 }[QA.ruta];
-  s += { gasto: (c.rend - 12) * 3, espacio: { suv: 18, minivan: 22, pickup: 14 }[c.tipo] || 0, potencia: (c.tipo === "deportivo" ? 25 : 0) + (/V8|V6|Turbo/.test(c.motor) ? 14 : 0), dura: (/Toyota|Honda|Nissan|Mazda/.test(c.marca) ? 14 : 0) + (c.km < 60000 ? 8 : 0) }[QA.prio];
-  return s + (c.anio - 2016) * 1.2;
+  var s = 0;
+  s += { ciudad: { sedan: 24, hatch: 30, suv: 10 }, familia: { suv: 34, sedan: 14, hatch: 4 }, trabajo: { sedan: 26, hatch: 26, suv: 6 }, gusto: { suv: 16, sedan: 16, hatch: 6 } }[QA.uso][c.tipo] || 0;
+  s += c.precio <= QA.max ? 34 : -Math.min(90, (c.precio - QA.max) / QA.max * 160);
+  if (QA.trans) s += c.trans === QA.trans ? 22 : c.trans ? -26 : 0;
+  s += { gasto: (c.tipo !== "suv" ? 12 : 0) + (/Versa|V-Drive|Aveo/.test(c.modelo) ? 10 : 0), espacio: c.tipo === "suv" ? 22 : c.tipo === "sedan" ? 8 : 0, nuevo: (c.anio - 2007) * 2, estilo: (/Mazda|Volkswagen/.test(c.marca) ? 12 : 0) + c.equipo.length * 3 }[QA.prio];
+  if (QA.uso === "gusto" && /Mazda|Jetta|Passat/.test(name(c))) s += 10;
+  return s + (c.anio - 2007) * 0.6;
 }
 function renderQuiz() {
   var box = $("#quiz");
   if (qStep < QZ.length) {
-    var Q = QZ[qStep];
-    box.innerHTML = '<div class="qbar"><i style="--p:' + (qStep / QZ.length) + '"></i></div><p class="eyebrow">Pregunta ' + (qStep + 1) + " de " + QZ.length + "</p><h3>" + Q.q + '</h3><div class="qopts">' +
-      Q.o.map(function (o, i) { return '<button style="--i:' + i + '" data-qi="' + i + '"><em aria-hidden="true">' + o[0] + "</em><span>" + o[1] + (o[2] ? "<small>" + o[2] + "</small>" : "") + "</span></button>"; }).join("") + "</div>" +
+    var Qs = QZ[qStep];
+    box.innerHTML = '<div class="qbar"><i style="--p:' + (qStep / QZ.length) + '"></i></div><p class="eyebrow">Pregunta ' + (qStep + 1) + " de " + QZ.length + "</p><h3>" + Qs.q + '</h3><div class="qopts">' +
+      Qs.o.map(function (o, i) { return '<button style="--i:' + i + '" data-qi="' + i + '"><em aria-hidden="true">' + o[0] + "</em><span>" + o[1] + (o[2] ? "<small>" + o[2] + "</small>" : "") + "</span></button>"; }).join("") + "</div>" +
       (qStep ? '<p style="margin-top:18px"><button class="btn btn-ghost btn-sm" data-qback>← Atrás</button></p>' : "");
     return;
   }
   var ranked = DISP.map(function (c) { return [c, score(c)]; }).sort(function (a, b) { return b[1] - a[1]; }).slice(0, 3);
-  var top = ranked[0][1];
-  var resp = QZ.map(function (Q) { var o = Q.o.filter(function (x) { return x[3] === QA[Q.k]; })[0]; return o[1].toLowerCase(); });
+  var top = Math.max(1, ranked[0][1]);
+  var resp = QZ.map(function (Qs) { var o = Qs.o.filter(function (x) { return x[3] === QA[Qs.k]; })[0]; return o[1].toLowerCase(); });
   box.innerHTML = '<div class="qbar"><i style="--p:1"></i></div><p class="eyebrow">Tu resultado</p><h3>Estos 3 son para ti</h3><div class="grid" style="grid-template-columns:1fr;padding:0 0 10px">' +
-    ranked.map(function (r) { return card(r[0], '<span class="match">' + Math.max(62, Math.round(96 * r[1] / top)) + " % para ti</span>"); }).join("") + "</div>" +
-    '<a class="btn btn-wa btn-block" target="_blank" rel="noopener" href="' + waURL("Hola Alan, hice el quiz en tu página. Lo uso: " + resp[0] + "; viajan " + resp[1] + "; quiero pagar " + resp[2] + " al mes; manejo en " + resp[3] + "; me importa: " + resp[4] + ". Me salieron: " + ranked.map(function (r) { return full(r[0]) + " (" + r[0].id + ")"; }).join(", ") + ". ¿Qué me recomiendas?") + '">' + icon("wa") + "Mándale mis respuestas a Alan</a>" +
+    ranked.map(function (r) { return card(r[0], '<span class="match">' + Math.max(55, Math.min(98, Math.round(96 * r[1] / top))) + " % para ti</span>"); }).join("") + "</div>" +
+    '<a class="btn btn-wa btn-block" target="_blank" rel="noopener" href="' + waURL("Hola Alan, hice el quiz en la página de Car Kings. Lo uso: " + resp[0] + "; traigo: " + resp[1] + "; transmisión: " + resp[2] + "; me importa: " + resp[3] + ". Me salieron: " + ranked.map(function (r) { return full(r[0]) + " (" + r[0].id + ")"; }).join(", ") + ". ¿Qué me recomiendas?") + '">' + icon("wa") + "Mándale mis respuestas a Alan</a>" +
     '<p style="margin-top:12px;text-align:center"><button class="btn btn-ghost btn-sm" data-qreset>Volver a empezar</button></p>';
 }
 $("#quiz").addEventListener("click", function (e) {
   var b = e.target.closest("button"); if (!b) return;
-  if (b.hasAttribute("data-qi")) { var Q = QZ[qStep]; QA[Q.k] = Q.o[+b.dataset.qi][3]; qStep++; renderQuiz(); $("#v-quiz").scrollTop = 0; }
+  if (b.hasAttribute("data-qi")) { var Qs = QZ[qStep]; QA[Qs.k] = Qs.o[+b.dataset.qi][3]; qStep++; renderQuiz(); $("#v-quiz").scrollTop = 0; }
   else if (b.hasAttribute("data-qback")) { qStep--; renderQuiz(); }
   else if (b.hasAttribute("data-qreset")) { qStep = 0; QA = {}; renderQuiz(); }
 });
@@ -1325,13 +1238,14 @@ $("#quiz").addEventListener("click", function (e) {
 /* ===== Formularios ===== */
 var sellMode = "vender", sellFact = "Original";
 var MODES = { vender: "Te lo compramos", cuenta: "Lo dejo a cuenta", consignar: "A consignación" };
-seg($("#sellMode"), Object.keys(MODES), sellMode, function (v) { sellMode = v; }, function (o) { return MODES[o]; });
+function sellSeg() { seg($("#sellMode"), Object.keys(MODES), sellMode, function (v) { sellMode = v; }, function (o) { return MODES[o]; }); }
+sellSeg();
 seg($("#sellFact"), ["Original", "Refacturado", "No sé"], sellFact, function (v) { sellFact = v; }, function (o) { return "Factura: " + o; });
-var ys = '<option value="">Año</option>'; for (var yy = 2026; yy >= 2005; yy--) ys += "<option>" + yy + "</option>"; $("#sellForm").anio.innerHTML = ys;
-$$("[data-modo]").forEach(function (a) { a.addEventListener("click", function () { sellMode = a.dataset.modo; seg($("#sellMode"), Object.keys(MODES), sellMode, function (v) { sellMode = v; }, function (o) { return MODES[o]; }); }); });
+var ys = '<option value="">Año</option>'; for (var yy = 2026; yy >= 2000; yy--) ys += "<option>" + yy + "</option>"; $("#sellForm").anio.innerHTML = ys;
+$$("[data-modo]").forEach(function (a) { a.addEventListener("click", function () { sellMode = a.dataset.modo; sellSeg(); }); });
 $("#sellForm").addEventListener("submit", function (e) {
   e.preventDefault(); var f = e.target;
-  var intro = { vender: "quiero venderte mi auto", cuenta: "quiero dejar mi auto a cuenta de uno de tu lote", consignar: "quiero dejarte mi auto a consignación" }[sellMode];
+  var intro = { vender: "quiero venderte mi auto", cuenta: "quiero dejar mi auto a cuenta de uno de Car Kings", consignar: "quiero dejarte mi auto a consignación" }[sellMode];
   window.open(waURL("Hola Alan, " + intro + ":\n• " + f.marca.value + " " + f.modelo.value + " " + f.anio.value + "\n• " + (f.km.value ? Number(f.km.value.replace(/\D/g, "")).toLocaleString("es-MX") + " km" : "Km: por confirmar") + "\n• Factura: " + sellFact + (f.nota.value ? "\n• Notas: " + f.nota.value : "") + "\nAhorita te mando fotos."), "_blank", "noopener");
 });
 $("#alertForm").addEventListener("submit", function (e) {
@@ -1355,7 +1269,7 @@ function route() {
     if (qs.get("q")) { resetFilters(); cat.q = qs.get("q"); }
     if (!$("#v-catalogo").classList.contains("open") || wasFav !== cat.fav || qs.toString()) renderCatalog();
   }
-  if (base === "auto") { open.auto = 1; renderAuto(arg); }
+  if (base === "auto") { open.auto = 1; renderAuto(arg && arg.toUpperCase()); }
   if (base === "reels") { open.reels = 1; initReels(); }
   if (base === "comparar") { open.comparar = 1; renderCompare(); }
   if (base === "quiz") { open.quiz = 1; if (!$("#quiz").innerHTML) renderQuiz(); }
@@ -1367,7 +1281,7 @@ function route() {
   document.documentElement.classList.toggle("locked", any);
   $("#home").toggleAttribute("inert", any);
   $("#fab").classList.toggle("hide", !!(open.auto || open.reels || open.quiz || open.comparar));
-  if (base !== "auto") document.title = "Autos seminuevos en Aguascalientes | AutosDeluxe · Alan Kibsaim";
+  if (base !== "auto") document.title = "Car Kings · Autos seminuevos en Aguascalientes | Tu mejor opción";
   setCmpUI(); setFavUI();
   if (!any && h && h[0] !== "/") { var t = document.getElementById(h); if (t) t.scrollIntoView(); }
 }
@@ -1384,18 +1298,13 @@ function init() {
   hydrateIcons(); bindWA();
   $("#mapLink").href = $("#mapBtn").href = BIZ.maps;
   renderHours(); setInterval(renderHours, 60000);
-  showHero(true); if (!reduce) setInterval(function () { if (!document.hidden && window.scrollY < innerHeight) showHero(); }, 4800);
-  tach();
-  $("#phoneCar").innerHTML = ART.car("suv", "#f2b544");
-  $(".hero-cta [data-n]").textContent = ENVENTA.length;
+  buildHero();
+  if (!reduce) setInterval(function () { if (!document.hidden && window.scrollY < innerHeight) { heroI = (heroI + 1) % heroPool.length; showHero(heroI); } }, 4200);
   renderBudget();
-  $("#newRail").innerHTML = DISP.slice().sort(function (a, b) { return a.dias - b.dias; }).slice(0, 10).map(function (c) { return card(c); }).join("");
-  var tk = VEND.map(function (c) { return '<a href="#/auto/' + c.id + '">' + esc(name(c) + " " + c.anio) + " <i>se fue en " + c.vendioEn + " días</i></a>"; }).join("");
-  $("#ticker").innerHTML = tk + tk;
-  $("#wall").innerHTML = ["Tu foto aquí", "Entrega de la semana", "Primer auto de la familia", "De Calvillo a Santa Anita", "Cambió su pickup", "Estrenando en Jesús María"].map(function (t, i) { return '<div class="polaroid" style="--r:' + (i % 2 ? 2 : -2) + 'deg" data-reveal><div>Foto real de entrega<br>(con permiso del cliente)</div><p>' + t + "</p></div>"; }).join("");
+  $("#newRail").innerHTML = DISP.slice().sort(function (a, b) { return b.anio - a.anio; }).map(function (c) { return card(c); }).join("");
   // reveals
   var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }); }, { rootMargin: "0px 0px -8% 0px" });
-  $$("[data-reveal]").forEach(function (el, i) { io.observe(el); });
+  $$("[data-reveal]").forEach(function (el) { io.observe(el); });
   // stats count-up
   var so = new IntersectionObserver(function (es, o) { if (es[0].isIntersecting) { $$("[data-count]").forEach(function (el) { countUp(el, STAT[el.dataset.count], el.hasAttribute("data-money")); }); o.disconnect(); } });
   so.observe($(".stats"));
@@ -1411,10 +1320,10 @@ function init() {
     });
   }, { passive: true });
   if (reduce) fill.style.transform = "none";
-  // enlaces directos: ?auto=A-123 o ?o=pb (parabrisas: abre el buscador)
+  // enlaces directos: ?auto=CK-04 o ?o=pb (parabrisas: abre el buscador)
   var a = params.get("auto") || params.get("id");
   if (a && !location.hash) location.replace("#/auto/" + a.toUpperCase());
-  else if (params.get("o") === "pb" && !location.hash) { location.replace("#/catalogo"); setTimeout(function () { $("#q").placeholder = "Escribe el número del parabrisas (A-123)"; $("#q").focus(); }, 500); }
+  else if (params.get("o") === "pb" && !location.hash) { location.replace("#/catalogo"); setTimeout(function () { $("#q").placeholder = "Escribe el número del parabrisas (CK-04)"; $("#q").focus(); }, 500); }
   history.replaceState({ d: 0 }, "");
   route();
   if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("sw.js").catch(function () {});
