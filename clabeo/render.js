@@ -2,7 +2,7 @@
 
 import { plantillaPorId, textoSobre, alfa, mezclar, contraste, FUENTES } from './plantillas.js';
 import { formatearCLABE, formatearTarjeta, formatearCuenta, soloDigitos } from './bancos.js';
-import { matrizQR, dibujarQRConMarco, dibujarQR, PROPORCION_MARCO } from './qr.js';
+import { matrizQR, dibujarQRConMarco, dibujarQR, PROPORCION_MARCO, altoConMarco } from './qr.js';
 import { CONFIG } from './config.js';
 
 export const FORMATOS = {
@@ -36,6 +36,23 @@ export function cargarImagen(src) {
 
 const imagenLista = (src) => (src ? imagenes.get(src)?.listo ?? null : null);
 
+// El centro del QR usa su propio ícono cuadrado si existe; si no, el logo.
+export const logoDelQR = (estado) => estado.datos.logoQR || estado.datos.logo;
+
+// Opciones del QR tal como se imprimen: en la plantilla Estándar el marco siempre va, en el color principal si no se eligió otro.
+export function opcionesQR(estado) {
+  const qr = { ...estado.qr };
+  if (plantillaPorId(estado.diseno.plantilla).estandar) { qr.marco = true; qr.marcoColor ||= estado.diseno.colores.primario; }
+  return qr;
+}
+
+// Dibuja una imagen completa (sin recortar) centrada dentro de una caja.
+function dibujarContenido(ctx, img, x, y, w, h) {
+  const iw = img.naturalWidth || img.width, ih = img.naturalHeight || img.height;
+  const k = Math.min(w / iw, h / ih);
+  ctx.drawImage(img, x + (w - iw * k) / 2, y + (h - ih * k) / 2, iw * k, ih * k);
+}
+
 const pesoDe = (familia) => FUENTES.find((f) => f.id === familia)?.peso ?? 700;
 
 export async function prepararRecursos(estado) {
@@ -46,7 +63,7 @@ export async function prepararRecursos(estado) {
     cargas.push(document.fonts.load(`${pesoDe(f)} 40px "${f}"`), document.fonts.load(`400 40px "${f}"`));
     if (f === 'Inter') cargas.push(document.fonts.load('600 40px "Inter"'));
   }
-  cargas.push(cargarImagen(estado.datos.logo));
+  cargas.push(cargarImagen(estado.datos.logo), cargarImagen(estado.datos.logoQR));
   await Promise.all(cargas);
   await document.fonts.ready;
 }
@@ -292,8 +309,9 @@ function construirBloques(ctx, estado, P, op, U, colorTexto) {
   const bloques = [];
 
   const dibujarLogo = (x, y, lado, enBanda = false) => {
-    ctx.save();
     const forma = d.logoForma || 'circulo';
+    if (forma === 'libre' && logo) { dibujarContenido(ctx, logo, x, y, lado, lado); return; }
+    ctx.save();
     const ruta = () => (forma === 'circulo'
       ? (ctx.beginPath(), ctx.arc(x + lado / 2, y + lado / 2, lado / 2, 0, Math.PI * 2))
       : rutaRedondeada(ctx, x, y, lado, lado, forma === 'redondeado' ? lado * 0.24 : lado * 0.04));
@@ -561,7 +579,7 @@ export function formatearTelefono(t) {
 function bloqueQR(ctx, estado, op, U, P) {
   const url = op.urlQR;
   const m = url ? matrizQR(url, estado.qr.logo) : null;
-  const logo = imagenLista(estado.datos.logo);
+  const logo = imagenLista(logoDelQR(estado));
   const qrOp = estado.qr;
   return {
     esQR: true,
@@ -590,6 +608,207 @@ function bloqueQR(ctx, estado, op, U, P) {
   };
 }
 
+// ---------- Estándar Clabeo (placa impresa) ----------
+// Composición fija pensada para imprimir. Las reglas están en ESTANDAR.md.
+
+const PASOS = ['Escanea', 'Copia el número', 'Transfiere'];
+
+function cuentaActiva(estado, i = 0) {
+  const lista = (estado.cuentas || []).filter((k) => k.banco || k.clabe || k.tarjeta || k.cuenta);
+  return lista[Math.min(i, lista.length - 1)] || {};
+}
+
+function numerosDe(k) {
+  return [
+    k.clabe && ['CLABE interbancaria', formatearCLABE(k.clabe)],
+    k.tarjeta && ['Tarjeta de débito', formatearTarjeta(k.tarjeta)],
+    k.cuenta && ['Número de cuenta', formatearCuenta(k.cuenta)],
+  ].filter(Boolean);
+}
+
+function dibujarEstandar(ctx, w, h, sangrado, estado, op) {
+  const d = estado.diseno;
+  const c = d.colores;
+  const datos = estado.datos;
+  const banda = c.banda || c.texto;
+  const sobreBanda = textoSobre(banda);
+  const vertical = h / w >= 1.25;
+  const U = (vertical ? w : Math.min(w, h * 1.2)) / 100;
+  const ft = d.fuenteTitulo;
+  const acento = contraste(c.primario, c.fondo) >= 3 ? c.primario : c.texto;
+  const k = cuentaActiva(estado, op.cuenta);
+  const numeros = numerosDe(k);
+  const b = sangrado;
+
+  // Fondo, banda superior con festón y pie (la banda y el pie cubren el sangrado)
+  ctx.fillStyle = c.fondo;
+  ctx.fillRect(-b, -b, w + b * 2, h + b * 2);
+  const altoBanda = vertical ? h * 0.165 : h * 0.25;
+  const altoPie = 6.5 * U;
+  ctx.fillStyle = banda;
+  ctx.fillRect(-b, -b, w + b * 2, altoBanda + b);
+  const r = 2.1 * U;
+  const n = Math.ceil((w + b * 2) / (r * 2));
+  ctx.beginPath();
+  for (let i = 0; i <= n; i++) { const cx = -b + r + i * r * 2; ctx.moveTo(cx + r, altoBanda); ctx.arc(cx, altoBanda, r, 0, Math.PI); }
+  ctx.fill();
+  ctx.fillRect(-b, h - altoPie, w + b * 2, altoPie + b);
+
+  // Logo (o el nombre) dentro de la banda
+  const logo = imagenLista(datos.logo);
+  const nombre = datos.negocio || datos.titular || 'Tu negocio';
+  if (logo) dibujarContenido(ctx, logo, w * 0.12, altoBanda * 0.14, w * 0.76, altoBanda * 0.72);
+  else escribir(ctx, nombre, w * 0.08, altoBanda * 0.3, w * 0.84, altoBanda * 0.38, { peso: pesoDe(ft), familia: ft, color: sobreBanda, alinear: 'centro', minimo: 8 });
+
+  // Pie: redes o sitio a la izquierda, marca de Clabeo a la derecha
+  const yPie = h - altoPie + altoPie * 0.3;
+  escribir(ctx, datos.red || datos.giro || '', 5 * U, yPie, w * 0.62, 2.9 * U, { peso: 700, familia: 'Inter', color: sobreBanda, minimo: 6 });
+  escribir(ctx, `Hecho con ${CONFIG.marca.toLowerCase()}`, w * 0.62, yPie + 0.3 * U, w * 0.38 - 5 * U, 2.4 * U, { peso: 600, familia: 'Inter', color: alfa(sobreBanda, 0.7), alinear: 'der', minimo: 6 });
+
+  // Piezas del cuerpo
+  const cta = (datos.cta || 'Paga con transferencia').toUpperCase();
+  const pieza = {
+    cta: { alto: 7.8 * U, dibujar: (x, y, a) => escribir(ctx, cta, x, y, a, 7.6 * U, { peso: 800, familia: ft, color: acento, alinear: 'centro', minimo: 10, espaciado: U * 0.1 }) },
+    pasos: {
+      alto: 8 * U,
+      dibujar: (x, y, a) => {
+        const col = a / PASOS.length;
+        // mismo tamaño para los tres pasos: el que quepa en el más largo
+        ctx.font = fuente(700, 2.8 * U, 'Inter');
+        const largo = Math.max(...PASOS.map((t) => ctx.measureText(t).width));
+        const tamPaso = 2.8 * U * Math.min(1, (col - 2 * U) / largo);
+        PASOS.forEach((t, i) => {
+          const cx = x + col * (i + 0.5);
+          ctx.fillStyle = acento;
+          ctx.beginPath(); ctx.arc(cx, y + 2.6 * U, 2.6 * U, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = textoSobre(acento); ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+          ctx.font = fuente(800, 3.2 * U, 'Inter');
+          ctx.fillText(String(i + 1), cx, y + 2.7 * U);
+          escribir(ctx, t, cx - col / 2 + U, y + 6 * U, col - 2 * U, tamPaso, { peso: 700, familia: 'Inter', color: c.texto, alinear: 'centro', minimo: 6 });
+        });
+      },
+    },
+    datos: {
+      alto: 7 * U + 6.2 * U + numeros.length * 11 * U + (datos.titular ? 6.5 * U : 0) + (datos.concepto ? 5.5 * U : 0),
+      dibujar: (x, y, a) => {
+        const alto = pieza.datos.alto;
+        ctx.save();
+        ctx.fillStyle = '#FFFFFF';
+        if (d.sombra) { ctx.shadowColor = 'rgba(0,0,0,.12)'; ctx.shadowBlur = 2.5 * U; ctx.shadowOffsetY = 0.6 * U; }
+        rutaRedondeada(ctx, x, y, a, alto, 3 * U); ctx.fill();
+        ctx.restore();
+        ctx.lineWidth = 0.35 * U; ctx.strokeStyle = alfa(c.primario, 0.55);
+        rutaRedondeada(ctx, x, y, a, alto, 3 * U); ctx.stroke();
+        const pad = 4 * U;
+        let yy = y + 3.5 * U;
+        // Banco
+        const chip = [k.banco, k.alias].filter(Boolean).join(' · ') || 'Banco';
+        const tamChip = 3.2 * U;
+        ctx.font = fuente(800, tamChip, 'Inter');
+        const wChip = Math.min(a - pad * 2, ctx.measureText(chip).width + 4 * U);
+        ctx.fillStyle = banda;
+        rutaRedondeada(ctx, x + (a - wChip) / 2, yy, wChip, 6.2 * U, 3.1 * U); ctx.fill();
+        escribir(ctx, chip, x + (a - wChip) / 2 + 2 * U, yy + 1.4 * U, wChip - 4 * U, tamChip, { peso: 800, familia: 'Inter', color: sobreBanda, alinear: 'centro', minimo: 6 });
+        yy += 9.4 * U;
+        for (const [etiqueta, valor] of numeros) {
+          escribir(ctx, etiqueta.toUpperCase(), x + pad, yy, a - pad * 2, 2.5 * U, { peso: 700, familia: 'Inter', color: alfa(c.texto, 0.75), alinear: 'centro', espaciado: U * 0.25 });
+          escribir(ctx, valor, x + pad, yy + 3.2 * U, a - pad * 2, 6.6 * U, { peso: 700, familia: 'JetBrains Mono', color: c.texto, alinear: 'centro', minimo: 4 });
+          yy += 11 * U;
+        }
+        if (datos.titular) {
+          escribir(ctx, `A nombre de ${datos.titular}`, x + pad, yy, a - pad * 2, 3.4 * U, { peso: 700, familia: 'Inter', color: c.texto, alinear: 'centro', minimo: 6 });
+          yy += 6.5 * U;
+        }
+        if (datos.concepto) escribir(ctx, `Concepto: ${datos.concepto}`, x + pad, yy, a - pad * 2, 3 * U, { peso: 600, familia: 'Inter', color: alfa(c.texto, 0.8), alinear: 'centro', minimo: 6 });
+      },
+    },
+  };
+
+  // QR con marco en el color de la marca
+  const url = op.urlQR;
+  const m = url ? matrizQR(url, estado.qr.logo) : null;
+  const logoQR = imagenLista(logoDelQR(estado));
+  const dibujarElQR = (x, y, ancho) => {
+    if (!m) {
+      ctx.save();
+      ctx.setLineDash([U, U * 0.8]); ctx.lineWidth = U * 0.35; ctx.strokeStyle = alfa(c.texto, 0.5);
+      rutaRedondeada(ctx, x, y, ancho, ancho, U * 2); ctx.stroke();
+      ctx.restore();
+      escribir(ctx, 'El QR se genera al publicar', x, y + ancho / 2 - 2 * U, ancho, 3.4 * U, { peso: 700, familia: 'Inter', color: alfa(c.texto, 0.7), alinear: 'centro' });
+      return;
+    }
+    const borde = ancho * 0.035;
+    const qrOp = opcionesQR(estado);
+    dibujarQRConMarco(ctx, x + borde, y + borde, ancho - borde * 2, m, qrOp, logoQR, ft);
+  };
+
+  const y0 = altoBanda + r + 3.5 * U;
+  const y1 = h - altoPie - 3.5 * U;
+  // Placa 3:4 (15×20): falta alto para apilar todo, así que los pasos van a un lado del QR
+  if (vertical && h / w < 1.45) {
+    const x = 7 * U, a = w - 14 * U;
+    const gap0 = 3 * U;
+    const fijos = pieza.cta.alto + pieza.datos.alto;
+    const anchoQR = Math.min(a * 0.6, (y1 - y0 - fijos - gap0 * 3) / altoConMarco(1));
+    const altoQR = altoConMarco(anchoQR);
+    const gap = Math.max(gap0, (y1 - y0 - fijos - altoQR) / 3);
+    let y = y0 + (gap - gap0) / 2;
+    pieza.cta.dibujar(x, y, a); y += pieza.cta.alto + gap;
+    const xQR = x + (a - anchoQR - a * 0.34) / 2;
+    dibujarElQR(xQR, y, anchoQR);
+    // pasos en columna, a la derecha del QR
+    const xp = xQR + anchoQR + 4 * U, ap = x + a - xp;
+    const paso = altoQR / PASOS.length;
+    ctx.font = fuente(700, 3.4 * U, 'Inter');
+    const largo = Math.max(...PASOS.map((t) => ctx.measureText(t).width));
+    const tam = 3.4 * U * Math.min(1, (ap - 8 * U) / largo);
+    PASOS.forEach((t, i) => {
+      const cy = y + paso * (i + 0.5);
+      ctx.fillStyle = acento;
+      ctx.beginPath(); ctx.arc(xp + 3 * U, cy, 3 * U, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = textoSobre(acento); ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      ctx.font = fuente(800, 3.6 * U, 'Inter');
+      ctx.fillText(String(i + 1), xp + 3 * U, cy + 0.15 * U);
+      escribir(ctx, t, xp + 7.5 * U, cy - tam * 0.62, ap - 7.5 * U, tam, { peso: 700, familia: 'Inter', color: c.texto, minimo: 6 });
+    });
+    y += altoQR + gap;
+    pieza.datos.dibujar(x + a * 0.04, y, a * 0.92);
+    return;
+  }
+  if (vertical) {
+    const x = 7 * U, a = w - 14 * U;
+    const fijos = pieza.cta.alto + pieza.pasos.alto + pieza.datos.alto;
+    const huecos = 4;
+    const gap0 = 2.8 * U;
+    const anchoQR = Math.min(w * 0.66, (y1 - y0 - fijos - gap0 * huecos) / (altoConMarco(1)));
+    const altoQR = altoConMarco(anchoQR);
+    const gap = Math.max(gap0, (y1 - y0 - fijos - altoQR) / huecos);
+    let y = y0 + (gap - gap0) / 2;
+    pieza.cta.dibujar(x, y, a); y += pieza.cta.alto + gap;
+    dibujarElQR((w - anchoQR) / 2, y, anchoQR); y += altoQR + gap;
+    pieza.pasos.dibujar(x, y, a); y += pieza.pasos.alto + gap;
+    pieza.datos.dibujar(x + a * 0.04, y, a * 0.92);
+    return;
+  }
+  // Apaisado o cuadrado: datos a la izquierda, QR a la derecha
+  const sep = 5 * U;
+  const xIzq = 6 * U;
+  const anchoQR = Math.min(w * 0.4, (y1 - y0) / altoConMarco(1));
+  const anchoIzq = w - anchoQR - sep - 12 * U;
+  const alturaIzq = pieza.cta.alto + pieza.pasos.alto + pieza.datos.alto + 2 * 3.2 * U;
+  const escala = Math.min(1, (y1 - y0) / alturaIzq);
+  ctx.save();
+  let y = y0 + Math.max(0, (y1 - y0 - alturaIzq * escala) / 2);
+  ctx.translate(xIzq, y); ctx.scale(escala, escala);
+  let yy = 0;
+  const a = anchoIzq / escala;
+  pieza.cta.dibujar(0, yy, a); yy += pieza.cta.alto + 3.2 * U;
+  pieza.datos.dibujar(0, yy, a); yy += pieza.datos.alto + 3.2 * U;
+  pieza.pasos.dibujar(0, yy, a);
+  ctx.restore();
+  dibujarElQR(w - 6 * U - anchoQR, y0 + (y1 - y0 - altoConMarco(anchoQR)) / 2, anchoQR);
+}
+
 // ---------- Dibujo principal ----------
 
 export function dibujarTarjeta(canvas, estado, op = {}) {
@@ -609,6 +828,13 @@ export function dibujarTarjeta(canvas, estado, op = {}) {
     pintarFondo(ctx, w + b * 2, h + b * 2, d);
     ctx.translate(b, b);
   }
+  if (P.estandar) {
+    dibujarEstandar(ctx, w, h, b, estado, op);
+    if (op.marcaAgua) pintarMarcaAgua(ctx, w, h, Math.min(w, h) / 100, d.colores.fondo);
+    ctx.restore();
+    if (b && op.marcasCorte) pintarMarcasCorte(ctx, w, h, b);
+    return canvas;
+  }
   // Sin esquinas transparentes: WhatsApp las pinta de negro. En pantalla las redondea el CSS.
   if (!b) pintarFondo(ctx, w, h, d);
   if (!P.sinPatron) pintarPatron(ctx, w, h, d, U, P.patronFuerte);
@@ -624,16 +850,18 @@ export function dibujarTarjeta(canvas, estado, op = {}) {
   if (apaisado) distribuirApaisado(ctx, bloques, qr, caja, U, total);
   else distribuirColumna(bloques, qr, caja, U, total, P);
 
-  if (op.marcaAgua) {
-    const tam = 2.4 * U;
-    ctx.save();
-    ctx.globalAlpha = 0.6;
-    escribir(ctx, `Hecho con ${CONFIG.marca} · vista de prueba`, w - 62 * U, h - tam - 1.8 * U, 60 * U, tam, { peso: 700, familia: 'Inter', color: d.colores.texto, alinear: 'der' });
-    ctx.restore();
-  }
+  if (op.marcaAgua) pintarMarcaAgua(ctx, w, h, U, d.colores.texto);
   ctx.restore();
   if (b && op.marcasCorte) pintarMarcasCorte(ctx, w, h, b);
   return canvas;
+}
+
+function pintarMarcaAgua(ctx, w, h, U, color) {
+  const tam = 2.4 * U;
+  ctx.save();
+  ctx.globalAlpha = 0.6;
+  escribir(ctx, `Hecho con ${CONFIG.marca} · vista de prueba`, w - 62 * U, h - tam - 1.8 * U, 60 * U, tam, { peso: 700, familia: 'Inter', color, alinear: 'der' });
+  ctx.restore();
 }
 
 function sumaAltos(bloques, a, s, gap) {

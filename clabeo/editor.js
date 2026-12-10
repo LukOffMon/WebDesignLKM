@@ -3,7 +3,7 @@
 import { CONFIG, enlaceWhatsApp } from './config.js';
 import { BANCOS, OTROS_BANCOS, bancoDeCLABE, mensajeCLABE, mensajeTarjeta, validarCLABE, validarTarjeta, soloDigitos, avisoDatoSensible, formatearCLABE, formatearTarjeta } from './bancos.js';
 import { PLANTILLAS, TEMAS, FUENTES, PATRONES, MOSTRAR_CAMPOS, estadoInicial, disenoDeTema, temaPorId, plantillaPorId, contrasteDiseno, arreglarContraste, sorprendeme, textoSobre } from './plantillas.js';
-import { FORMATOS, dibujarTarjeta, prepararRecursos, exportarPNG, nombreArchivo, cargarImagen, limpiar } from './render.js';
+import { FORMATOS, dibujarTarjeta, prepararRecursos, exportarPNG, nombreArchivo, cargarImagen, limpiar, logoDelQR, opcionesQR } from './render.js';
 import { matrizQR, canvasQR, svgQR, leerQR, problemasQR, hacerLegible } from './qr.js';
 import { generarSlug, urlPublica, enlaceVistaPrevia, urlParaQR } from './compartir.js';
 import { crearZIP } from './zip.js';
@@ -233,12 +233,15 @@ function sincronizarFormulario() {
     const v = leer(estado, el.dataset.k);
     if (el.type === 'checkbox') el.checked = !!v;
     else if (el.type === 'radio') el.checked = el.value === v;
+    else if (v == null && el.dataset.defecto) el.value = el.dataset.defecto === 'marco' ? (opcionesQR(estado).marcoColor || estado.qr.frente) : leer(estado, el.dataset.defecto);
     else el.value = v ?? '';
   }
   pintarCuentas();
   pintarSeleccion();
   pintarLogoMini();
+  pintarIconoQRMini();
   $('#logo-quitar').hidden = !estado.datos.logo;
+  $('#logoqr-quitar').hidden = !estado.datos.logoQR;
   $('#logo-ajustes').hidden = !fuenteLogo;
   $$('[data-sensible]').forEach(revisarSensible);
 }
@@ -380,6 +383,7 @@ async function alSubirLogo(ev) {
 
 function recortarLogo() {
   if (!fuenteLogo) return;
+  if (estado.diseno.logoForma === 'libre') { guardarLogo(logoLibre(fuenteLogo, 1024)); return; }
   const lado = 512;
   const c = document.createElement('canvas');
   c.width = c.height = lado;
@@ -395,11 +399,58 @@ function recortarLogo() {
   const x = (lado - w) / 2 + Number($('#logo-x').value) * libreX;
   const y = (lado - h) / 2 + Number($('#logo-y').value) * libreY;
   ctx.drawImage(fuenteLogo, x, y, w, h);
-  let url = c.toDataURL('image/webp', 0.88);
-  if (!url.startsWith('data:image/webp')) url = c.toDataURL('image/png');
+  guardarLogo(c);
+}
+
+const aDataURL = (c) => { const url = c.toDataURL('image/webp', 0.88); return url.startsWith('data:image/webp') ? url : c.toDataURL('image/png'); };
+
+function guardarLogo(c) {
+  const url = aDataURL(c);
   estado.datos.logo = url;
   $('#logo-quitar').hidden = false;
   cargarImagen(url).then(() => { pintarLogoMini(); cambio(); });
+}
+
+// Logo completo, sin recorte ni fondo: lo ajusta la plantilla (sirve para logos horizontales).
+function logoLibre(img, max) {
+  const iw = img.naturalWidth || img.width || max, ih = img.naturalHeight || img.height || max;
+  const escala = Math.min(1, max / Math.max(iw, ih));
+  const c = document.createElement('canvas');
+  c.width = Math.round(iw * escala); c.height = Math.round(ih * escala);
+  c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+  return c;
+}
+
+// Ícono del QR: cuadrado, fondo blanco, el dibujo completo al centro.
+async function alSubirIconoQR(ev) {
+  const archivo = ev.target.files?.[0];
+  ev.target.value = '';
+  if (!archivo) return;
+  if (archivo.size > 8 * 1024 * 1024) { avisar('El ícono pesa más de 8 MB: usa uno más ligero'); return; }
+  const url = await new Promise((ok) => { const r = new FileReader(); r.onload = () => ok(r.result); r.readAsDataURL(archivo); });
+  const img = await cargarImagen(url);
+  if (!img) { avisar('No pude abrir esa imagen'); return; }
+  const lado = 256;
+  const c = document.createElement('canvas');
+  c.width = c.height = lado;
+  const ctx = c.getContext('2d');
+  ctx.fillStyle = '#FFFFFF'; ctx.fillRect(0, 0, lado, lado);
+  const iw = img.naturalWidth || img.width || lado, ih = img.naturalHeight || img.height || lado;
+  const e = Math.min(lado / iw, lado / ih) * 0.92;
+  ctx.drawImage(img, (lado - iw * e) / 2, (lado - ih * e) / 2, iw * e, ih * e);
+  estado.datos.logoQR = aDataURL(c);
+  await cargarImagen(estado.datos.logoQR);
+  pintarIconoQRMini();
+  $('#logoqr-quitar').hidden = false;
+  cambio();
+}
+
+function pintarIconoQRMini() {
+  const c = $('#logoqr-mini');
+  const ctx = c.getContext('2d');
+  ctx.clearRect(0, 0, c.width, c.height);
+  if (!estado.datos.logoQR) return;
+  cargarImagen(estado.datos.logoQR).then((img) => { if (img) ctx.drawImage(img, 0, 0, c.width, c.height); });
 }
 const recortarLogoLuego = retrasar(recortarLogo, 120);
 
@@ -519,8 +570,8 @@ async function pintarPanelQR() {
   }
   $('#btn-qr-png').disabled = $('#btn-qr-svg').disabled = $('#btn-qr-png-imp').disabled = false;
   const m = matrizQR(urlQR, estado.qr.logo);
-  const logo = estado.datos.logo ? await cargarImagen(estado.datos.logo) : null;
-  const render = canvasQR(m, estado.qr, logo, 600);
+  const logo = logoDelQR(estado) ? await cargarImagen(logoDelQR(estado)) : null;
+  const render = canvasQR(m, opcionesQR(estado), logo, 600, estado.diseno.fuenteTitulo);
   c.width = render.width; c.height = render.height;
   ctx.drawImage(render, 0, 0);
   const lectura = leerQR(render, urlQR);
@@ -542,13 +593,13 @@ async function descargarQR(tipo) {
   const m = matrizQR(urlQR, estado.qr.logo);
   const base = `qr-${limpiar(nombreTarjeta(estado))}`;
   if (tipo === 'svg') {
-    const svg = svgQR(m, estado.qr, estado.datos.logo);
+    const svg = svgQR(m, opcionesQR(estado), logoDelQR(estado), estado.diseno.fuenteTitulo);
     await entregarArchivo(new Blob([svg], { type: 'image/svg+xml' }), `${base}.svg`);
     return;
   }
-  const logo = estado.datos.logo ? await cargarImagen(estado.datos.logo) : null;
+  const logo = logoDelQR(estado) ? await cargarImagen(logoDelQR(estado)) : null;
   const lado = tipo === 'imprimir' ? 1772 : 1024;
-  const c = canvasQR(m, estado.qr, logo, lado);
+  const c = canvasQR(m, opcionesQR(estado), logo, lado, estado.diseno.fuenteTitulo);
   const blob = await new Promise((ok) => c.toBlob(ok, 'image/png'));
   await entregarArchivo(blob, `${base}${tipo === 'imprimir' ? '-300dpi' : ''}.png`);
 }
@@ -627,10 +678,10 @@ async function zipEntrega() {
     archivos.push({ nombre: nombreArchivo(publico, f), datos: new Uint8Array(await blob.arrayBuffer()) });
   }
   const m = matrizQR(url, publico.qr.logo);
-  const logo = publico.datos.logo ? await cargarImagen(publico.datos.logo) : null;
-  const qrBlob = await new Promise((ok) => canvasQR(m, publico.qr, logo, 1772).toBlob(ok, 'image/png'));
+  const logo = logoDelQR(publico) ? await cargarImagen(logoDelQR(publico)) : null;
+  const qrBlob = await new Promise((ok) => canvasQR(m, opcionesQR(publico), logo, 1772, publico.diseno.fuenteTitulo).toBlob(ok, 'image/png'));
   archivos.push({ nombre: 'qr.png', datos: new Uint8Array(await qrBlob.arrayBuffer()) });
-  archivos.push({ nombre: 'qr.svg', datos: svgQR(m, publico.qr, publico.datos.logo) });
+  archivos.push({ nombre: 'qr.svg', datos: svgQR(m, opcionesQR(publico), logoDelQR(publico), publico.diseno.fuenteTitulo) });
   archivos.push({
     nombre: 'LEEME.txt',
     datos: [
@@ -727,6 +778,10 @@ export function iniciarEditor() {
   ['#logo-zoom', '#logo-x', '#logo-y'].forEach((s) => $(s).addEventListener('input', recortarLogoLuego));
   $('#logo-fondo-blanco').addEventListener('change', recortarLogo);
   $('#logo-quitar').onclick = () => { estado.datos.logo = null; fuenteLogo = null; sincronizarFormulario(); cambio(); };
+  $('#logoqr-archivo').addEventListener('change', alSubirIconoQR);
+  $('#logoqr-quitar').onclick = () => { estado.datos.logoQR = null; sincronizarFormulario(); cambio(); };
+  // al cambiar a forma libre (o salir de ella) se vuelve a preparar el logo desde la imagen original
+  $('[data-k="diseno.logoForma"]').addEventListener('change', () => setTimeout(recortarLogo));
 
   $('#btn-deshacer').onclick = () => moverHistorial(-1);
   $('#btn-rehacer').onclick = () => moverHistorial(1);

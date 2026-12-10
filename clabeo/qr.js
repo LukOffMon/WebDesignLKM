@@ -1,7 +1,7 @@
 // QR personalizado: geometría única para canvas y SVG, más verificación de lectura.
 // Usa los globales `qrcode` (qrcode-generator) y `jsQR`, cargados desde vendor/.
 
-import { contraste, luminancia, mezclar } from './plantillas.js';
+import { contraste, luminancia, mezclar, textoSobre } from './plantillas.js';
 
 const ZONA = 4; // zona silenciosa en módulos
 
@@ -124,16 +124,20 @@ export function dibujarQR(ctx, x, y, lado, m, op, logo) {
 // Alto total del QR con marco de texto (proporción respecto al lado).
 export const PROPORCION_MARCO = 0.2;
 
+// Alto que ocupa un QR con marco cuyo ancho total (borde incluido) es `ancho`.
+export const altoConMarco = (ancho) => { const borde = ancho * 0.035; const lado = ancho - borde * 2; return borde + lado * (1 + PROPORCION_MARCO); };
+
 export function dibujarQRConMarco(ctx, x, y, lado, m, op, logo, fuente = 'Bricolage Grotesque') {
   if (!op.marco) { dibujarQR(ctx, x, y, lado, m, op, logo); return lado; }
   const banda = lado * PROPORCION_MARCO;
   const borde = lado * 0.035;
   const alto = lado + banda;
+  const colorMarco = op.marcoColor || op.frente;
   ctx.save();
-  ctx.fillStyle = op.frente;
+  ctx.fillStyle = colorMarco;
   ctx.beginPath(); trazarRect(ctx, x - borde, y - borde, lado + borde * 2, alto + borde, Array(4).fill(lado * 0.07)); ctx.fill();
   dibujarQR(ctx, x, y, lado, m, op, logo);
-  ctx.fillStyle = op.fondo;
+  ctx.fillStyle = op.marcoColor ? textoSobre(colorMarco) : op.fondo;
   ctx.textAlign = 'center';
   ctx.textBaseline = 'middle';
   let tam = banda * 0.42;
@@ -168,9 +172,10 @@ export function svgQR(m, op, logoURL, fuente = 'Bricolage Grotesque') {
       `<clipPath id="l"><rect x="${lx}" y="${lx}" width="${ll}" height="${ll}" rx="${ll * 0.22}"/></clipPath>` +
       `<image href="${logoURL}" x="${lx}" y="${lx}" width="${ll}" height="${ll}" clip-path="url(#l)" preserveAspectRatio="xMidYMid slice"/>`;
   }
+  const colorMarco = op.marcoColor || op.frente;
   const marco = op.marco
-    ? `<rect width="${ancho}" height="${alto}" rx="${total * 0.07}" fill="${op.frente}"/>` +
-      `<text x="${ancho / 2}" y="${borde + total + banda / 2}" fill="${op.fondo}" font-family="${fuente}, system-ui, sans-serif" font-weight="800" font-size="${banda * 0.42}" text-anchor="middle" dominant-baseline="middle">${escaparXML(op.textoMarco || '')}</text>`
+    ? `<rect width="${ancho}" height="${alto}" rx="${total * 0.07}" fill="${colorMarco}"/>` +
+      `<text x="${ancho / 2}" y="${borde + total + banda / 2}" fill="${op.marcoColor ? textoSobre(colorMarco) : op.fondo}" font-family="${fuente}, system-ui, sans-serif" font-weight="800" font-size="${banda * 0.42}" text-anchor="middle" dominant-baseline="middle">${escaparXML(op.textoMarco || '')}</text>`
     : '';
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${ancho} ${alto}" width="1024" height="${Math.round(1024 * alto / ancho)}">` +
     marco + `<rect x="${borde}" y="${borde}" width="${total}" height="${total}" fill="${op.fondo}"/>` +
@@ -210,7 +215,7 @@ export function canvasQR(m, op, logo, lado = 1024, fuente) {
   const banda = op.marco ? lado * PROPORCION_MARCO : 0;
   const borde = op.marco ? lado * 0.035 : 0;
   c.width = Math.round(lado + borde * 2);
-  c.height = Math.round(lado + banda + borde * 2);
+  c.height = Math.round(lado + banda + borde); // el marco empieza en y = 0 y la franja del texto lo cierra abajo
   const ctx = c.getContext('2d', { willReadFrequently: true });
   if (op.marco) dibujarQRConMarco(ctx, borde, borde, lado, m, op, logo, fuente);
   else dibujarQR(ctx, 0, 0, lado, m, op, logo);

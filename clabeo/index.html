@@ -173,8 +173,20 @@
               <label class="campo-check"><input type="checkbox" id="logo-fondo-blanco" checked> Fondo blanco detrás del logo</label>
             </div>
           </div>
+          <div class="campo logo-campo">
+            <span>Ícono para el centro del QR <i>opcional · cuadrado</i></span>
+            <div class="logo-fila">
+              <canvas id="logoqr-mini" width="160" height="160" aria-hidden="true"></canvas>
+              <div>
+                <label class="boton boton-claro boton-chico subir">Subir ícono<input type="file" id="logoqr-archivo" accept="image/png,image/jpeg,image/svg+xml,image/webp"></label>
+                <button type="button" class="enlace" id="logoqr-quitar" hidden>Quitar ícono</button>
+                <small class="ayuda">Si no subes uno, el QR usa tu logo.</small>
+              </div>
+            </div>
+          </div>
           <label class="campo"><span>WhatsApp o teléfono <i>opcional</i></span><input data-k="datos.telefono" inputmode="tel" maxlength="16" autocomplete="tel" placeholder="449 123 4567"></label>
           <label class="campo"><span>Instagram, Facebook o correo <i>opcional</i></span><input data-k="datos.red" maxlength="40" placeholder="@tunegocio"></label>
+          <label class="campo"><span>Llamado a la acción <i>plantilla Estándar</i></span><input data-k="datos.cta" maxlength="32" placeholder="Paga con transferencia"></label>
           <label class="campo"><span>Concepto sugerido <i>opcional</i></span><input data-k="datos.concepto" maxlength="40" placeholder="Tu nombre + pedido" data-sensible><small class="aviso" aria-live="polite"></small></label>
           <label class="campo"><span>Mensaje corto <i>opcional</i></span><input data-k="datos.mensaje" maxlength="70" placeholder="Envía tu comprobante por WhatsApp" data-sensible><small class="aviso" aria-live="polite"></small></label>
         </fieldset>
@@ -198,6 +210,7 @@
             <label><input type="color" data-k="diseno.colores.fondo"><span>Fondo</span></label>
             <label><input type="color" data-k="diseno.colores.fondo2"><span>Fondo 2</span></label>
             <label><input type="color" data-k="diseno.colores.texto"><span>Texto</span></label>
+            <label><input type="color" data-k="diseno.colores.banda" data-defecto="diseno.colores.texto"><span>Banda</span></label>
           </div>
           <p class="contraste-medidor" id="medidor-contraste" aria-live="polite"></p>
           <label class="campo"><span>Degradado</span>
@@ -217,7 +230,7 @@
           <label class="campo"><span>Letra de los datos</span><select data-k="diseno.fuenteDatos" class="op-fuentes"></select></label>
           <label class="campo-rango"><span>Tamaño del logo</span><input type="range" min="0.6" max="1.6" step="0.05" data-k="diseno.logoTam" data-num></label>
           <label class="campo"><span>Posición del logo y el título</span><select data-k="diseno.logoPos"><option value="auto">Según la estructura</option><option value="izq">A la izquierda</option><option value="centro">Centrado</option></select></label>
-          <label class="campo"><span>Forma del logo</span><select data-k="diseno.logoForma"><option value="circulo">Círculo</option><option value="redondeado">Cuadro redondeado</option><option value="cuadrado">Cuadrado</option></select></label>
+          <label class="campo"><span>Forma del logo</span><select data-k="diseno.logoForma"><option value="circulo">Círculo</option><option value="redondeado">Cuadro redondeado</option><option value="cuadrado">Cuadrado</option><option value="libre">Libre (logo horizontal, sin recorte)</option></select></label>
         </fieldset>
         <fieldset>
           <legend>Qué se muestra</legend>
@@ -246,6 +259,7 @@
           <div class="colores">
             <label><input type="color" data-k="qr.frente"><span>Módulos</span></label>
             <label><input type="color" data-k="qr.fondo"><span>Fondo</span></label>
+            <label><input type="color" data-k="qr.marcoColor" data-defecto="marco"><span>Marco</span></label>
           </div>
           <button type="button" class="enlace" id="btn-qr-tema">Usar los colores de la temática</button>
           <label class="campo-check"><input type="checkbox" data-k="qr.logo"> Logo al centro</label>

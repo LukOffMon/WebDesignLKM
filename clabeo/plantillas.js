@@ -7,6 +7,7 @@ export const FUENTES = [
   { id: 'Fraunces', nombre: 'Fraunces', peso: 700 },
   { id: 'Pacifico', nombre: 'Pacifico', peso: 400 },
   { id: 'Bebas Neue', nombre: 'Bebas', peso: 400 },
+  { id: 'League Spartan', nombre: 'Spartan', peso: 800 },
 ];
 
 export const PATRONES = [
@@ -23,6 +24,8 @@ export const PATRONES = [
 // numeros: plano | caja | ticket | pastilla
 // marco: ninguno | grueso | ticket | panel | linea
 export const PLANTILLAS = [
+  // Estándar Clabeo: composición fija para placas impresas (ver ESTANDAR.md).
+  { id: 'estandar', nombre: 'Estándar Clabeo (placa)', alinear: 'centro', encabezado: 'banda', numeros: 'caja', marco: 'ninguno', qr: true, estandar: true },
   { id: 'clasica', nombre: 'Clásica', alinear: 'izq', encabezado: 'banda', numeros: 'plano', marco: 'ninguno', qr: false },
   { id: 'vertical', nombre: 'Vertical', alinear: 'centro', encabezado: 'logoArriba', numeros: 'caja', marco: 'ninguno', qr: false },
   { id: 'minimal', nombre: 'Minimal', alinear: 'izq', encabezado: 'simple', numeros: 'plano', marco: 'linea', qr: false, sinPatron: true },
@@ -96,12 +99,12 @@ export function estadoInicial() {
     publicado: false,
     sinMarca: false,
     datos: {
-      titular: '', negocio: '', tipo: 'negocio', giro: '', logo: null,
+      titular: '', negocio: '', tipo: 'negocio', giro: '', logo: null, logoQR: null, cta: 'Paga con transferencia',
       telefono: '', red: '', concepto: '', mensaje: 'Envía tu comprobante por WhatsApp',
     },
     cuentas: [{ banco: '', clabe: '', tarjeta: '', cuenta: '', alias: '' }],
     diseno: disenoDeTema('taqueria', 'clasica'),
-    qr: { modulos: 'redondeado', ojos: 'redondeado', frente: '#2B1B0E', fondo: '#FFFFFF', logo: true, logoTam: 0.2, marco: true, textoMarco: 'Escanea para pagarme' },
+    qr: { modulos: 'redondeado', ojos: 'redondeado', frente: '#2B1B0E', fondo: '#FFFFFF', logo: true, logoTam: 0.2, marco: true, marcoColor: null, textoMarco: 'Escanea para pagarme' },
   };
 }
 
@@ -184,7 +187,7 @@ export function sorprendeme(disenoActual, azar = Math.random) {
     texto: oscuro ? hslAHex(h, 30, 95) : hslAHex(h, 45, 14),
   };
   const elegir = (lista) => lista[Math.floor(azar() * lista.length)];
-  const plantillasSimples = PLANTILLAS.filter((p) => !p.multi).map((p) => p.id);
+  const plantillasSimples = PLANTILLAS.filter((p) => !p.multi && !p.estandar).map((p) => p.id);
   const nuevo = {
     ...disenoActual,
     plantilla: elegir(plantillasSimples),

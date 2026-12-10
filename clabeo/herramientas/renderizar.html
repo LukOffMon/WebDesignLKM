@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="es-MX"><head><meta charset="utf-8"><meta name="robots" content="noindex">
+<title>Clabeo · renderizar entrega</title>
+<link rel="stylesheet" href="../fuentes.css">
+<script src="../vendor/qrcode-generator.js"></script>
+<script src="../vendor/jsQR.js"></script>
+</head><body>
+<!-- Lo usa herramientas/entregar.cjs: genera todas las piezas de una tarjeta publicada y verifica sus QR. -->
+<script type="module">
+  import { dibujarTarjeta, prepararRecursos, logoDelQR, opcionesQR, cargarImagen } from '../render.js';
+  import { matrizQR, canvasQR, svgQR, leerQR } from '../qr.js';
+  import { urlPublica } from '../compartir.js';
+
+  const id = new URLSearchParams(location.search).get('id');
+  try {
+    const estado = await (await fetch(`../t/data/${encodeURIComponent(id)}.json`, { cache: 'no-store' })).json();
+    await prepararRecursos(estado);
+    await document.fonts.ready;
+    const url = urlPublica(estado.slug);
+    const piezas = [
+      ['placa-10x15-corte', 'placa10x15', { sangrado: true, marcasCorte: false }],
+      ['placa-15x20-corte', 'placa15x20', { sangrado: true, marcasCorte: false }],
+      ['placa-10x15', 'placa10x15', {}],
+      ['placa-15x20', 'placa15x20', {}],
+      ['historia', 'historia', {}],
+      ['cuadrado', 'cuadrado', {}],
+      ['horizontal', 'horizontal', {}],
+    ];
+    const salida = {};
+    for (const [nombre, formato, op] of piezas) {
+      const c = document.createElement('canvas');
+      dibujarTarjeta(c, estado, { formato, urlQR: url, ...op });
+      salida[nombre] = { png: c.toDataURL('image/png'), w: c.width, h: c.height, qr: leerQR(c, url) };
+    }
+    // QR suelto: 2400 px de lado (8 cm a 300 dpi) y SVG vectorial
+    const m = matrizQR(url, estado.qr.logo);
+    const logoURL = logoDelQR(estado);
+    const logo = logoURL ? await cargarImagen(logoURL) : null;
+    const fuente = estado.diseno.fuenteTitulo;
+    const qrOp = opcionesQR(estado);
+    const cq = canvasQR(m, qrOp, logo, 2400, fuente);
+    salida.qr = { png: cq.toDataURL('image/png'), w: cq.width, h: cq.height, qr: leerQR(cq, url) };
+    salida.svg = svgQR(m, qrOp, logoURL, fuente);
+    salida.url = url;
+    salida.version = m.version;
+    window.resultado = salida;
+    document.body.dataset.listo = '1';
+  } catch (e) {
+    window.resultado = { error: String(e) };
+    document.body.dataset.listo = 'error';
+  }
+</script>
+</body></html>

@@ -134,6 +134,30 @@ const guardarDataURL = (url, nombre) => fs.writeFileSync(path.join(SALIDA, nombr
     afirmar(r.leido === r.url, JSON.stringify(r));
   });
 
+  await prueba('Estándar Clabeo: la placa 10×15 y la 15×20 se leen, también reducidas al 35 % (lectura de lejos)', async () => {
+    await p.click('#op-plantillas [data-plantilla="estandar"]');
+    await p.waitForTimeout(400);
+    const r = await p.evaluate(async () => {
+      const { exportarPNG } = await import('./render.js');
+      const e = window.Clabeo.estado();
+      const url = window.Clabeo.urlQR();
+      const out = { url, plantilla: e.diseno.plantilla };
+      for (const formato of ['placa10x15', 'placa15x20']) {
+        const bmp = await createImageBitmap(await exportarPNG(e, formato, { urlQR: url, sangrado: true }));
+        for (const f of [1, 0.35]) {
+          const c = new OffscreenCanvas(Math.round(bmp.width * f), Math.round(bmp.height * f));
+          const ctx = c.getContext('2d');
+          ctx.drawImage(bmp, 0, 0, c.width, c.height);
+          const img = ctx.getImageData(0, 0, c.width, c.height);
+          out[`${formato}@${f}`] = jsQR(img.data, img.width, img.height)?.data === url;
+        }
+      }
+      return out;
+    });
+    afirmar(r.plantilla === 'estandar' && Object.entries(r).filter(([k]) => k.includes('@')).every(([, v]) => v), JSON.stringify(r));
+    await p.click('#op-plantillas [data-plantilla="placa"]');
+  });
+
   await prueba('PNG: historia, cuadrado, horizontal y placa se exportan con las dimensiones exactas', async () => {
     await p.click('#op-plantillas [data-plantilla="clasica"]');
     await p.click('#op-temas [data-tema="taqueria"]');
@@ -215,6 +239,19 @@ const guardarDataURL = (url, nombre) => fs.writeFileSync(path.join(SALIDA, nombr
       if (id === 'cafe-la-esquina-x8rt') await t.screenshot({ path: path.join(SALIDA, 'publica-1280.png'), fullPage: true });
       await t.close();
     }
+  });
+
+  await prueba('Pasteko: la página pública carga y "Copiar tarjeta" deja los 16 dígitos de la tarjeta', async () => {
+    const t = await abrir(ctx, `${BASE}t/?id=pasteko-rjqa`, 't:pasteko');
+    await t.click('[data-copiar="tarjeta"]');
+    const copiado = await t.evaluate(() => navigator.clipboard.readText());
+    const r = await t.evaluate(async () => {
+      const e = await (await fetch('data/pasteko-rjqa.json')).json();
+      const { validarTarjeta } = await import('../bancos.js');
+      return { tarjeta: e.cuentas[0].tarjeta, valida: validarTarjeta(e.cuentas[0].tarjeta), plantilla: e.diseno.plantilla, franja: document.querySelector('#franja').hidden };
+    });
+    afirmar(copiado === r.tarjeta && /^\d{16}$/.test(copiado) && r.valida && r.plantilla === 'estandar' && r.franja, JSON.stringify({ copiado, ...r }));
+    await t.close();
   });
 
   await prueba('Slug inexistente muestra el mensaje amable', async () => {
