@@ -1,0 +1,72 @@
+{
+  "version": 1,
+  "slug": "cafe-la-esquina-x8rt",
+  "publicado": true,
+  "sinMarca": true,
+  "datos": {
+    "titular": "Laura Méndez Ruiz",
+    "negocio": "Café La Esquina",
+    "tipo": "negocio",
+    "giro": "Café de especialidad",
+    "logo": null,
+    "telefono": "",
+    "red": "",
+    "concepto": "Número de pedido",
+    "mensaje": "Gracias por tu visita"
+  },
+  "cuentas": [
+    {
+      "banco": "Mercado Pago",
+      "clabe": "722969001234567892",
+      "tarjeta": "",
+      "cuenta": "",
+      "alias": ""
+    }
+  ],
+  "diseno": {
+    "plantilla": "placa",
+    "tema": "cafe",
+    "colores": {
+      "primario": "#6F4E37",
+      "secundario": "#C8A27C",
+      "fondo": "#F3EAE0",
+      "fondo2": "#E7D6C3",
+      "texto": "#3B2A20"
+    },
+    "degradado": "lineal",
+    "angulo": 135,
+    "patron": "ondas",
+    "patronOpacidad": 0.12,
+    "fuenteTitulo": "Fraunces",
+    "fuenteDatos": "Inter",
+    "radio": 24,
+    "sombra": true,
+    "logoTam": 1,
+    "logoPos": "auto",
+    "logoForma": "circulo",
+    "mostrar": {
+      "negocio": true,
+      "titular": true,
+      "banco": true,
+      "clabe": true,
+      "tarjeta": true,
+      "cuenta": true,
+      "concepto": true,
+      "mensaje": true,
+      "contacto": true,
+      "logo": true,
+      "qr": true
+    }
+  },
+  "qr": {
+    "modulos": "redondeado",
+    "ojos": "redondeado",
+    "frente": "#3B2A20",
+    "fondo": "#FFFFFF",
+    "logo": true,
+    "logoTam": 0.2,
+    "marco": true,
+    "textoMarco": "Escanea para pagarme"
+  },
+  "ejemplo": true
+}
