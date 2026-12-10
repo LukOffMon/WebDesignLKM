@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Clabeo · Tarjetas de transferencia digitales con tu logo</title>
+<meta name="description" content="Convierte tu CLABE en una tarjeta digital con tu logo y tus colores. Tus clientes copian el número con un toque, ven tu banco y a nombre de quién va. Como imagen, enlace o QR para tu mostrador.">
+<link rel="canonical" href="https://lukoffmon.github.io/WebDesignLKM/clabeo/">
+<meta name="theme-color" content="#14151F">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_MX">
+<meta property="og:site_name" content="Clabeo">
+<meta property="og:title" content="Clabeo · Que te paguen sin dictar 18 dígitos">
+<meta property="og:description" content="Tarjetas de transferencia digitales con tu logo: PNG para WhatsApp, enlace con botones de copiar y QR personalizado para tu mostrador.">
+<meta property="og:url" content="https://lukoffmon.github.io/WebDesignLKM/clabeo/">
+<meta property="og:image" content="https://lukoffmon.github.io/WebDesignLKM/clabeo/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Clabeo · Que te paguen sin dictar 18 dígitos">
+<meta name="twitter:description" content="Tarjetas de transferencia digitales con tu logo, enlace para copiar y QR para tu mostrador.">
+<meta name="twitter:image" content="https://lukoffmon.github.io/WebDesignLKM/clabeo/img/og.png">
+<link rel="icon" href="img/icono.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="img/icono-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="preload" href="fonts/bricolage-grotesque-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="fuentes.css">
+<link rel="stylesheet" href="estilos.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Product",
+  "name": "Clabeo · Tarjeta de transferencia digital",
+  "description": "Tarjeta digital con tus datos para recibir transferencias (CLABE, tarjeta, titular y banco), con tu logo, enlace público con botones de copiar y QR personalizado.",
+  "brand": { "@type": "Brand", "name": "Clabeo" },
+  "image": "https://lukoffmon.github.io/WebDesignLKM/clabeo/img/og.png",
+  "url": "https://lukoffmon.github.io/WebDesignLKM/clabeo/"
+}
+</script>
+<script src="vendor/qrcode-generator.js" defer></script>
+<script src="vendor/jsQR.js" defer></script>
+<script type="module" src="sitio.js"></script>
+</head>
+<body>
+<a class="saltar" href="#crear">Ir al editor</a>
+
+<header class="barra">
+  <a class="marca" href="#inicio" aria-label="Clabeo, inicio">
+    <svg class="marca-icono" viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="12" fill="#FF5A36"/><rect x="8" y="13" width="32" height="22" rx="5" fill="#fff"/><rect x="12" y="18" width="11" height="3.4" rx="1.7" fill="#14151F"/><rect x="12" y="25" width="24" height="3.4" rx="1.7" fill="#14151F" opacity=".5"/><circle cx="35" cy="19.7" r="2.6" fill="#2EC4B6"/></svg>
+    <span>clabeo</span>
+  </a>
+  <nav aria-label="Secciones">
+    <a href="#como">Cómo funciona</a>
+    <a href="#recibes">Qué recibes</a>
+    <a href="#seguridad">Seguridad</a>
+    <a href="#preguntas">Preguntas</a>
+  </nav>
+  <a class="boton boton-chico" href="#crear">Crear la mía</a>
+</header>
+
+<main id="inicio">
+
+<section class="hero">
+  <div class="hero-texto">
+    <p class="eyebrow">Tarjetas de transferencia digitales</p>
+    <h1>Que te paguen sin dictar <span class="subrayado">18&nbsp;dígitos</span>.</h1>
+    <p class="hero-sub">Clabeo convierte tu CLABE en una tarjeta con tu logo y tus colores. Tu cliente copia el número con un toque, ve tu banco y a nombre de quién va. Mándala como imagen, compártela como enlace o ponla con un QR en tu mostrador.</p>
+    <div class="hero-acciones">
+      <a class="boton" href="#crear">Crea la tuya gratis</a>
+      <a class="boton boton-claro" href="#contacto" data-wa="placa">Pide tu placa</a>
+    </div>
+    <ul class="hero-puntos">
+      <li>Sin apps ni registros</li>
+      <li>Tus datos no salen de tu teléfono</li>
+      <li>Funciona con cualquier banco</li>
+    </ul>
+  </div>
+  <div class="hero-demo" aria-hidden="true">
+    <div class="demo-tarjeta"><canvas id="hero-canvas" width="800" height="500"></canvas></div>
+    <div class="demo-boton"><span class="demo-dedo"></span>Copiar CLABE</div>
+    <div class="demo-toast">¡Copiado!</div>
+  </div>
+</section>
+
+<section class="seccion problema" aria-labelledby="t-problema">
+  <h2 id="t-problema">Pedir y mandar datos bancarios es un desmadre</h2>
+  <div class="escenas">
+    <article class="escena">
+      <span class="escena-num">1</span>
+      <h3>"¿Me la dictas otra vez?"</h3>
+      <p>Por teléfono, 18 dígitos uno por uno. A la mitad se corta la llamada y hay que volver a empezar.</p>
+    </article>
+    <article class="escena">
+      <span class="escena-num">2</span>
+      <h3>La foto borrosa de la tarjeta</h3>
+      <p>Con reflejo, cortada y con el nombre tapado. Tu cliente adivina un número y se equivoca.</p>
+    </article>
+    <article class="escena">
+      <span class="escena-num">3</span>
+      <h3>Un dígito mal copiado</h3>
+      <p>La transferencia rebota o el titular no coincide. Pierdes tiempo y tu cliente duda de pagarte así.</p>
+    </article>
+  </div>
+</section>
+
+<section class="seccion" id="como" aria-labelledby="t-como">
+  <h2 id="t-como">Así funciona</h2>
+  <ol class="pasos">
+    <li><b>Llenas tus datos</b><span>Titular, banco y CLABE. Detectamos tu banco con los primeros 3 dígitos y revisamos que la CLABE esté bien escrita.</span></li>
+    <li><b>Eliges el diseño</b><span>10 estructuras, 12 temáticas y todos los colores que quieras, con tu logo.</span></li>
+    <li><b>Compartes</b><span>Imagen para WhatsApp y estados, enlace con botones de copiar o QR para tu mostrador.</span></li>
+  </ol>
+</section>
+
+<section class="editor seccion" id="crear" aria-labelledby="t-crear">
+  <div class="editor-cabeza">
+    <h2 id="t-crear">Crea tu tarjeta</h2>
+    <p>Lo que escribas aquí se guarda solo en este teléfono o computadora.</p>
+    <div class="editor-herramientas">
+      <button type="button" class="boton-icono" id="btn-deshacer" aria-label="Deshacer" title="Deshacer"><svg viewBox="0 0 24 24"><path d="M9 14 4 9l5-5M4 9h11a5 5 0 0 1 0 10h-3"/></svg></button>
+      <button type="button" class="boton-icono" id="btn-rehacer" aria-label="Rehacer" title="Rehacer"><svg viewBox="0 0 24 24"><path d="m15 14 5-5-5-5M20 9H9a5 5 0 0 0 0 10h3"/></svg></button>
+      <button type="button" class="boton boton-claro boton-chico" id="btn-sorpresa">Sorpréndeme</button>
+      <button type="button" class="boton boton-claro boton-chico" id="btn-mis">Mis tarjetas <span id="n-mis">0</span></button>
+    </div>
+    <p class="aviso-distribuidor" id="aviso-dist" hidden>Modo distribuidor activo: publicar, ZIP de entrega, placas para imprimir y PNG sin marca de agua. <button type="button" class="enlace" id="btn-salir-dist">Salir</button></p>
+  </div>
+
+  <div class="editor-cuerpo">
+    <div class="ed-vista" id="ed-vista">
+      <div class="vista-marco"><canvas id="vista" width="1600" height="1000" aria-label="Vista previa de la tarjeta" role="img"></canvas></div>
+      <div class="vista-controles">
+        <div class="chips" role="radiogroup" aria-label="Formato de la vista previa" id="vista-formatos"></div>
+        <div class="chips" id="vista-cuentas" aria-label="Cuenta mostrada"></div>
+        <button type="button" class="enlace vista-reducir" id="btn-reducir" aria-expanded="true">Reducir vista</button>
+      </div>
+      <p class="alerta" id="alerta-contraste" hidden><span></span> <button type="button" class="enlace" id="btn-contraste">Arreglar contraste</button></p>
+    </div>
+
+    <div class="ed-panel">
+      <div class="pestanas" role="tablist" aria-label="Pasos del editor">
+        <button role="tab" id="tab-datos" aria-controls="panel-datos" aria-selected="true">Datos</button>
+        <button role="tab" id="tab-diseno" aria-controls="panel-diseno" aria-selected="false" tabindex="-1">Diseño</button>
+        <button role="tab" id="tab-qr" aria-controls="panel-qr" aria-selected="false" tabindex="-1">QR</button>
+        <button role="tab" id="tab-exportar" aria-controls="panel-exportar" aria-selected="false" tabindex="-1">Exportar</button>
+      </div>
+
+      <div class="panel" role="tabpanel" id="panel-datos" aria-labelledby="tab-datos">
+        <fieldset>
+          <legend>Tu negocio</legend>
+          <label class="campo"><span>Nombre del negocio <i>opcional</i></span><input data-k="datos.negocio" maxlength="60" autocomplete="organization" placeholder="Taquería Don Chuy"></label>
+          <label class="campo"><span>Titular de la cuenta <i>como aparece en el banco</i></span><input data-k="datos.titular" maxlength="60" autocomplete="name" placeholder="Jesús Ramírez López"></label>
+          <div class="campo"><span id="l-tipo">Tipo de cuenta</span>
+            <div class="segmentado" role="radiogroup" aria-labelledby="l-tipo">
+              <label><input type="radio" name="tipo" value="negocio" data-k="datos.tipo"> Negocio</label>
+              <label><input type="radio" name="tipo" value="personal" data-k="datos.tipo"> Personal</label>
+            </div>
+          </div>
+          <label class="campo"><span>Giro o frase corta <i>opcional</i></span><input data-k="datos.giro" maxlength="50" placeholder="Tacos al pastor y de suadero"></label>
+          <div class="campo logo-campo">
+            <span>Logo <i>PNG, JPG o SVG</i></span>
+            <div class="logo-fila">
+              <canvas id="logo-mini" width="160" height="160" aria-hidden="true"></canvas>
+              <div>
+                <label class="boton boton-claro boton-chico subir">Subir logo<input type="file" id="logo-archivo" accept="image/png,image/jpeg,image/svg+xml,image/webp"></label>
+                <button type="button" class="enlace" id="logo-quitar" hidden>Quitar logo</button>
+              </div>
+            </div>
+            <div class="logo-ajustes" id="logo-ajustes" hidden>
+              <label class="campo-rango"><span>Zoom</span><input type="range" id="logo-zoom" min="1" max="3" step="0.01" value="1"></label>
+              <label class="campo-rango"><span>Horizontal</span><input type="range" id="logo-x" min="-1" max="1" step="0.01" value="0"></label>
+              <label class="campo-rango"><span>Vertical</span><input type="range" id="logo-y" min="-1" max="1" step="0.01" value="0"></label>
+              <label class="campo-check"><input type="checkbox" id="logo-fondo-blanco" checked> Fondo blanco detrás del logo</label>
+            </div>
+          </div>
+          <div class="campo logo-campo">
+            <span>Ícono para el centro del QR <i>opcional · cuadrado</i></span>
+            <div class="logo-fila">
+              <canvas id="logoqr-mini" width="160" height="160" aria-hidden="true"></canvas>
+              <div>
+                <label class="boton boton-claro boton-chico subir">Subir ícono<input type="file" id="logoqr-archivo" accept="image/png,image/jpeg,image/svg+xml,image/webp"></label>
+                <button type="button" class="enlace" id="logoqr-quitar" hidden>Quitar ícono</button>
+                <small class="ayuda">Si no subes uno, el QR usa tu logo.</small>
+              </div>
+            </div>
+          </div>
+          <label class="campo"><span>WhatsApp o teléfono <i>opcional</i></span><input data-k="datos.telefono" inputmode="tel" maxlength="16" autocomplete="tel" placeholder="449 123 4567"></label>
+          <label class="campo"><span>Instagram, Facebook o correo <i>opcional</i></span><input data-k="datos.red" maxlength="40" placeholder="@tunegocio"></label>
+          <label class="campo"><span>Llamado a la acción <i>plantilla Estándar</i></span><input data-k="datos.cta" maxlength="32" placeholder="Paga con transferencia"></label>
+          <label class="campo"><span>Concepto sugerido <i>opcional</i></span><input data-k="datos.concepto" maxlength="40" placeholder="Tu nombre + pedido" data-sensible><small class="aviso" aria-live="polite"></small></label>
+          <label class="campo"><span>Mensaje corto <i>opcional</i></span><input data-k="datos.mensaje" maxlength="70" placeholder="Envía tu comprobante por WhatsApp" data-sensible><small class="aviso" aria-live="polite"></small></label>
+        </fieldset>
+
+        <fieldset>
+          <legend>Cuentas <i>hasta 4</i></legend>
+          <div id="cuentas"></div>
+          <button type="button" class="boton boton-claro boton-chico" id="btn-cuenta">Agregar otra cuenta</button>
+          <datalist id="lista-bancos"></datalist>
+        </fieldset>
+      </div>
+
+      <div class="panel" role="tabpanel" id="panel-diseno" aria-labelledby="tab-diseno" hidden>
+        <fieldset><legend>Estructura</legend><div class="rejilla-opciones" id="op-plantillas"></div></fieldset>
+        <fieldset><legend>Temática</legend><div class="rejilla-temas" id="op-temas"></div></fieldset>
+        <fieldset>
+          <legend>Colores</legend>
+          <div class="colores">
+            <label><input type="color" data-k="diseno.colores.primario"><span>Principal</span></label>
+            <label><input type="color" data-k="diseno.colores.secundario"><span>Secundario</span></label>
+            <label><input type="color" data-k="diseno.colores.fondo"><span>Fondo</span></label>
+            <label><input type="color" data-k="diseno.colores.fondo2"><span>Fondo 2</span></label>
+            <label><input type="color" data-k="diseno.colores.texto"><span>Texto</span></label>
+            <label><input type="color" data-k="diseno.colores.banda" data-defecto="diseno.colores.texto"><span>Banda</span></label>
+          </div>
+          <p class="contraste-medidor" id="medidor-contraste" aria-live="polite"></p>
+          <label class="campo"><span>Degradado</span>
+            <select data-k="diseno.degradado"><option value="ninguno">Sin degradado</option><option value="lineal">Lineal</option><option value="radial">Radial</option></select></label>
+          <label class="campo-rango"><span>Ángulo</span><input type="range" min="0" max="360" step="5" data-k="diseno.angulo" data-num></label>
+        </fieldset>
+        <fieldset>
+          <legend>Fondo y forma</legend>
+          <label class="campo"><span>Patrón</span><select data-k="diseno.patron" id="op-patron"></select></label>
+          <label class="campo-rango"><span>Intensidad del patrón</span><input type="range" min="0" max="1" step="0.01" data-k="diseno.patronOpacidad" data-num></label>
+          <label class="campo-rango"><span>Esquinas</span><input type="range" min="0" max="48" step="1" data-k="diseno.radio" data-num></label>
+          <label class="campo-check"><input type="checkbox" data-k="diseno.sombra"> Sombra</label>
+        </fieldset>
+        <fieldset>
+          <legend>Letras y logo</legend>
+          <label class="campo"><span>Letra del título</span><select data-k="diseno.fuenteTitulo" class="op-fuentes"></select></label>
+          <label class="campo"><span>Letra de los datos</span><select data-k="diseno.fuenteDatos" class="op-fuentes"></select></label>
+          <label class="campo-rango"><span>Tamaño del logo</span><input type="range" min="0.6" max="1.6" step="0.05" data-k="diseno.logoTam" data-num></label>
+          <label class="campo"><span>Posición del logo y el título</span><select data-k="diseno.logoPos"><option value="auto">Según la estructura</option><option value="izq">A la izquierda</option><option value="centro">Centrado</option></select></label>
+          <label class="campo"><span>Forma del logo</span><select data-k="diseno.logoForma"><option value="circulo">Círculo</option><option value="redondeado">Cuadro redondeado</option><option value="cuadrado">Cuadrado</option><option value="libre">Libre (logo horizontal, sin recorte)</option></select></label>
+        </fieldset>
+        <fieldset>
+          <legend>Qué se muestra</legend>
+          <div class="mostrar" id="op-mostrar"></div>
+        </fieldset>
+        <div class="fila-botones">
+          <button type="button" class="boton boton-claro boton-chico" id="btn-duplicar">Duplicar tarjeta</button>
+          <button type="button" class="boton boton-claro boton-chico" id="btn-reiniciar">Empezar de cero</button>
+        </div>
+      </div>
+
+      <div class="panel" role="tabpanel" id="panel-qr" aria-labelledby="tab-qr" hidden>
+        <div class="qr-vista">
+          <canvas id="qr-canvas" width="600" height="720" role="img" aria-label="Vista previa del QR"></canvas>
+          <div>
+            <p class="qr-estado" id="qr-estado" aria-live="polite"></p>
+            <button type="button" class="boton boton-claro boton-chico" id="btn-legible" hidden>Hacerlo legible</button>
+            <p class="ayuda" id="qr-destino"></p>
+          </div>
+        </div>
+        <fieldset>
+          <legend>Estilo del QR</legend>
+          <label class="campo-check"><input type="checkbox" data-k="diseno.mostrar.qr"> Mostrar el QR dentro de la tarjeta</label>
+          <label class="campo"><span>Módulos</span><select data-k="qr.modulos"><option value="cuadrado">Cuadrados</option><option value="redondeado">Redondeados</option><option value="puntos">Puntos</option></select></label>
+          <label class="campo"><span>Ojos</span><select data-k="qr.ojos"><option value="cuadrado">Cuadrados</option><option value="redondeado">Redondeados</option><option value="hoja">Hoja</option></select></label>
+          <div class="colores">
+            <label><input type="color" data-k="qr.frente"><span>Módulos</span></label>
+            <label><input type="color" data-k="qr.fondo"><span>Fondo</span></label>
+            <label><input type="color" data-k="qr.marcoColor" data-defecto="marco"><span>Marco</span></label>
+          </div>
+          <button type="button" class="enlace" id="btn-qr-tema">Usar los colores de la temática</button>
+          <label class="campo-check"><input type="checkbox" data-k="qr.logo"> Logo al centro</label>
+          <label class="campo-rango"><span>Tamaño del logo en el QR</span><input type="range" min="0.1" max="0.22" step="0.01" data-k="qr.logoTam" data-num></label>
+          <label class="campo-check"><input type="checkbox" data-k="qr.marco"> Marco con texto</label>
+          <label class="campo"><span>Texto del marco</span><input data-k="qr.textoMarco" maxlength="28"></label>
+        </fieldset>
+      </div>
+
+      <div class="panel" role="tabpanel" id="panel-exportar" aria-labelledby="tab-exportar" hidden>
+        <fieldset>
+          <legend>Descargar imagen (PNG)</legend>
+          <p class="ayuda" id="ayuda-agua">Las imágenes llevan una marca de agua discreta. La versión final, sin marca, te la entrega tu distribuidor.</p>
+          <div class="botones-formato" id="exp-formatos"></div>
+          <div class="solo-dist" hidden>
+            <label class="campo-check"><input type="checkbox" id="exp-sangrado"> Sangrado de 3 mm y marcas de corte (placas)</label>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>QR</legend>
+          <div class="fila-botones">
+            <button type="button" class="boton boton-claro boton-chico" id="btn-qr-png">QR en PNG</button>
+            <button type="button" class="boton boton-claro boton-chico solo-dist" id="btn-qr-png-imp" hidden>QR para imprimir (300 dpi)</button>
+            <button type="button" class="boton boton-claro boton-chico" id="btn-qr-svg">QR en SVG</button>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>Enlace de vista previa</legend>
+          <p class="ayuda">Un enlace largo para ver tu tarjeta antes de publicarla. El enlace definitivo es corto y lo genera tu distribuidor.</p>
+          <div class="fila-botones">
+            <button type="button" class="boton boton-claro boton-chico" id="btn-copiar-vista">Copiar enlace</button>
+            <a class="boton boton-claro boton-chico" id="btn-abrir-vista" href="t/" target="_blank" rel="noopener">Abrir vista previa</a>
+          </div>
+          <p class="ayuda" id="vista-nota"></p>
+        </fieldset>
+        <fieldset class="solo-dist" hidden>
+          <legend>Publicar y entregar</legend>
+          <p class="ayuda">Enlace público: <code id="url-publica"></code></p>
+          <div class="fila-botones">
+            <button type="button" class="boton boton-chico" id="btn-publicar">Publicar (descargar JSON)</button>
+            <button type="button" class="boton boton-claro boton-chico" id="btn-zip">ZIP de entrega</button>
+            <button type="button" class="boton boton-claro boton-chico" id="btn-copiar-publica">Copiar enlace público</button>
+          </div>
+          <ol class="pasos-publicar">
+            <li>Descarga el JSON con "Publicar".</li>
+            <li>Súbelo a <code>clabeo/t/data/</code> en el repositorio y haz commit.</li>
+            <li>En uno o dos minutos el enlace público ya funciona. Mándale al cliente el ZIP de entrega.</li>
+          </ol>
+        </fieldset>
+        <div class="contacto-editor">
+          <a class="boton" id="btn-pedir" href="#contacto">Pedir esta tarjeta por WhatsApp</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <dialog id="dlg-mis" aria-labelledby="t-mis">
+    <form method="dialog" class="dlg">
+      <h3 id="t-mis">Mis tarjetas</h3>
+      <p class="ayuda">Se guardan en este navegador. Si borras los datos del navegador, se borran.</p>
+      <ul id="lista-mis" class="lista-mis"></ul>
+      <div class="fila-botones">
+        <button type="button" class="boton boton-chico" id="btn-nueva">Nueva tarjeta</button>
+        <button class="boton boton-claro boton-chico" value="cerrar">Cerrar</button>
+      </div>
+    </form>
+  </dialog>
+</section>
+
+<section class="seccion" id="recibes" aria-labelledby="t-recibes">
+  <h2 id="t-recibes">Qué recibes</h2>
+  <div class="recibes">
+    <article><h3>Imagen para WhatsApp</h3><p>En formato historia, cuadrado y tarjeta. Para tus estados, tu foto de perfil de WhatsApp Business o para mandarla cuando te piden "¿a dónde te deposito?".</p></article>
+    <article><h3>Enlace con botones de copiar</h3><p>Una página con tu tarjeta y botones grandes de "Copiar CLABE", "Copiar tarjeta" y "Copiar todo". Tu cliente lo pega directo en la app de su banco.</p></article>
+    <article><h3>QR con tu logo</h3><p>Con tus colores, tu logo al centro y el texto que quieras. Lo revisamos solo para que siempre se pueda escanear.</p></article>
+    <article><h3>Placa de mostrador</h3><p id="placas-texto">Impresa en acrílico, PVC o sticker para tu caja, tu mostrador o tu puesto.</p></article>
+  </div>
+</section>
+
+<section class="seccion" id="ejemplos" aria-labelledby="t-ejemplos">
+  <h2 id="t-ejemplos">Para quién es</h2>
+  <p class="intro">Tienditas, fondas, taquerías, food trucks, estéticas, barberías, profesionistas, vendedores de Marketplace, tandas, rentas, colegiaturas y eventos. Toca una para editarla.</p>
+  <div class="galeria" id="galeria"></div>
+</section>
+
+<section class="seccion seguridad" id="seguridad" aria-labelledby="t-seguridad">
+  <h2 id="t-seguridad">Seguridad y privacidad</h2>
+  <div class="dos-columnas">
+    <div class="caja-si">
+      <h3>Lo que sí se comparte</h3>
+      <ul><li>CLABE interbancaria</li><li>Número de tarjeta de débito o de cuenta</li><li>Nombre del titular</li><li>Banco</li></ul>
+      <p>Con estos datos solo te pueden <b>depositar</b>. Nadie puede sacar dinero de tu cuenta con tu CLABE.</p>
+    </div>
+    <div class="caja-no">
+      <h3>Lo que nunca se comparte</h3>
+      <ul><li>CVV (los 3 dígitos de atrás)</li><li>Fecha de vencimiento</li><li>NIP</li><li>Contraseñas, token o códigos por SMS</li></ul>
+      <p>El editor te avisa si escribes algo que se parece a uno de estos datos.</p>
+    </div>
+  </div>
+  <p class="nota-privacidad">El editor funciona dentro de tu navegador: tus datos <b>no se envían a ningún servidor</b>. Solo se publican cuando tú o tu distribuidor deciden crear tu enlace público, y esas páginas no aparecen en Google.</p>
+</section>
+
+<section class="seccion" id="preguntas" aria-labelledby="t-preguntas">
+  <h2 id="t-preguntas">Preguntas frecuentes</h2>
+  <div class="faq">
+    <details><summary>¿Es seguro compartir mi CLABE?</summary><p>Sí. La CLABE sirve para recibir dinero, no para sacarlo. Lo que nunca debes compartir es tu CVV, fecha de vencimiento, NIP, contraseñas o códigos por SMS, y Clabeo nunca te los pide.</p></details>
+    <details><summary>¿Qué pasa si cambio de banco?</summary><p>Se actualiza la tarjeta con la nueva cuenta y el enlace y el QR siguen siendo los mismos. Las placas que ya tienes impresas siguen sirviendo.</p></details>
+    <details><summary>¿Sirve con cualquier banco?</summary><p>Sí, con cualquier banco o app que tenga CLABE: BBVA, Banorte, Santander, Banamex, Banco Azteca, BanCoppel, Nu, Mercado Pago, Spin by OXXO y más.</p></details>
+    <details><summary>¿Puedo poner varias cuentas?</summary><p>Sí, hasta 4 en una misma tarjeta. En el enlace público tu cliente elige a cuál depositarte.</p></details>
+    <details><summary>¿Cuánto cuesta?</summary><p>Puedes diseñar y probar tu tarjeta gratis aquí mismo. La versión final (sin marca de agua, con enlace público y QR) y las placas impresas se cotizan por WhatsApp.</p></details>
+    <details><summary>¿Cuánto tarda?</summary><p>El diseño lo haces en minutos. El enlace público queda listo el mismo día y las placas dependen del material.</p></details>
+    <details><summary>¿Funciona sin internet?</summary><p>Sí. Después de abrirlo una vez, el editor y tu tarjeta funcionan aunque no tengas señal. Puedes guardarlo en tu pantalla de inicio como una app.</p></details>
+    <details><summary>¿Cómo se ve en el mostrador?</summary><p>Como una placa con tu logo, tus datos y un QR grande. Tu cliente lo escanea, abre tu enlace y copia la CLABE con un toque. Usa la estructura "Placa de mostrador" para verla.</p></details>
+  </div>
+</section>
+
+<section class="seccion" id="paquetes" aria-labelledby="t-paquetes">
+  <h2 id="t-paquetes">Paquetes</h2>
+  <div class="paquetes" id="lista-paquetes"></div>
+</section>
+
+<section class="seccion contacto" id="contacto" aria-labelledby="t-contacto">
+  <h2 id="t-contacto">¿Lista tu tarjeta?</h2>
+  <p>Mándanos tu diseño por WhatsApp y te entregamos la versión final con enlace, QR y placa.</p>
+  <a class="boton boton-grande" id="btn-whatsapp" href="#contacto">Pedir por WhatsApp</a>
+  <p class="ayuda" id="wa-nota"></p>
+</section>
+
+</main>
+
+<footer class="pie">
+  <p><b>clabeo</b> · Tarjetas de transferencia digitales.</p>
+  <p class="pie-legal">Clabeo no es un banco ni procesa pagos: solo diseña la tarjeta con tus datos para que te transfieran. Los nombres de los bancos son de sus dueños.</p>
+  <p class="pie-legal">Diseñado y desarrollado por LKM’r.</p>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

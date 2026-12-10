@@ -1,0 +1,16 @@
+{
+  "name": "Clabeo · Tarjetas de transferencia",
+  "short_name": "Clabeo",
+  "description": "Diseña tu tarjeta de transferencia con tu logo, compártela como imagen, enlace o QR.",
+  "lang": "es-MX",
+  "start_url": "./#crear",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#FFF7EE",
+  "theme_color": "#14151F",
+  "icons": [
+    { "src": "img/icono-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "img/icono-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" },
+    { "src": "img/icono.svg", "sizes": "any", "type": "image/svg+xml" }
+  ]
+}

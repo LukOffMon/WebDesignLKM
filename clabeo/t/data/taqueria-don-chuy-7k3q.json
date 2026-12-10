@@ -1,0 +1,72 @@
+{
+  "version": 1,
+  "slug": "taqueria-don-chuy-7k3q",
+  "publicado": true,
+  "sinMarca": true,
+  "datos": {
+    "titular": "Jesús Ramírez López",
+    "negocio": "Taquería Don Chuy",
+    "tipo": "negocio",
+    "giro": "Tacos al pastor y de suadero",
+    "logo": null,
+    "telefono": "4491234567",
+    "red": "",
+    "concepto": "Tu nombre + pedido",
+    "mensaje": "Envía tu comprobante por WhatsApp"
+  },
+  "cuentas": [
+    {
+      "banco": "BBVA",
+      "clabe": "012180012345678909",
+      "tarjeta": "4152313800123452",
+      "cuenta": "",
+      "alias": ""
+    }
+  ],
+  "diseno": {
+    "plantilla": "clasica",
+    "tema": "taqueria",
+    "colores": {
+      "primario": "#D7263D",
+      "secundario": "#F4A300",
+      "fondo": "#FFF4E0",
+      "fondo2": "#FFE3B8",
+      "texto": "#2B1B0E"
+    },
+    "degradado": "lineal",
+    "angulo": 160,
+    "patron": "papel",
+    "patronOpacidad": 0.9,
+    "fuenteTitulo": "Bebas Neue",
+    "fuenteDatos": "Inter",
+    "radio": 28,
+    "sombra": true,
+    "logoTam": 1,
+    "logoPos": "auto",
+    "logoForma": "circulo",
+    "mostrar": {
+      "negocio": true,
+      "titular": true,
+      "banco": true,
+      "clabe": true,
+      "tarjeta": true,
+      "cuenta": true,
+      "concepto": true,
+      "mensaje": true,
+      "contacto": true,
+      "logo": true,
+      "qr": false
+    }
+  },
+  "qr": {
+    "modulos": "redondeado",
+    "ojos": "redondeado",
+    "frente": "#2B1B0E",
+    "fondo": "#FFFFFF",
+    "logo": true,
+    "logoTam": 0.2,
+    "marco": true,
+    "textoMarco": "Escanea para pagarme"
+  },
+  "ejemplo": true
+}
