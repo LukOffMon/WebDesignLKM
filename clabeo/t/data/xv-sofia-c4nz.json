@@ -1,0 +1,72 @@
+{
+  "version": 1,
+  "slug": "xv-sofia-c4nz",
+  "publicado": true,
+  "sinMarca": true,
+  "datos": {
+    "titular": "Patricia Gómez Torres",
+    "negocio": "Mis XV · Sofía",
+    "tipo": "negocio",
+    "giro": "Cooperación para la fiesta",
+    "logo": null,
+    "telefono": "",
+    "red": "",
+    "concepto": "Tu nombre",
+    "mensaje": "¡Gracias por acompañarme!"
+  },
+  "cuentas": [
+    {
+      "banco": "Nu",
+      "clabe": "638180004567890122",
+      "tarjeta": "",
+      "cuenta": "",
+      "alias": ""
+    }
+  ],
+  "diseno": {
+    "plantilla": "qr",
+    "tema": "fiesta",
+    "colores": {
+      "primario": "#FF4FA3",
+      "secundario": "#FFD23F",
+      "fondo": "#2A0F4F",
+      "fondo2": "#5B23A8",
+      "texto": "#FFFFFF"
+    },
+    "degradado": "radial",
+    "angulo": 0,
+    "patron": "papel",
+    "patronOpacidad": 0.95,
+    "fuenteTitulo": "Pacifico",
+    "fuenteDatos": "Inter",
+    "radio": 30,
+    "sombra": true,
+    "logoTam": 1,
+    "logoPos": "auto",
+    "logoForma": "circulo",
+    "mostrar": {
+      "negocio": true,
+      "titular": true,
+      "banco": true,
+      "clabe": true,
+      "tarjeta": true,
+      "cuenta": true,
+      "concepto": true,
+      "mensaje": true,
+      "contacto": true,
+      "logo": true,
+      "qr": false
+    }
+  },
+  "qr": {
+    "modulos": "redondeado",
+    "ojos": "redondeado",
+    "frente": "#111111",
+    "fondo": "#FFFFFF",
+    "logo": true,
+    "logoTam": 0.2,
+    "marco": true,
+    "textoMarco": "Escanea para pagarme"
+  },
+  "ejemplo": true
+}
