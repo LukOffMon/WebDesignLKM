@@ -50,7 +50,7 @@ Para cambiar una tarjeta ya publicada: ábrela en *Mis tarjetas* (mismo navegado
 
 ## Por confirmar
 
-- WhatsApp y nombre del distribuidor, ciudad (`CONFIG.whatsapp`, `CONFIG.distribuidor`, `CONFIG.ciudad`). Mientras estén en `null`, los botones dicen "número por confirmar".
+- Ciudad (`CONFIG.ciudad`). El dueño de Clabeo es LKM’r Company, WhatsApp 449 209 4034 (`CONFIG.distribuidor`, `CONFIG.whatsapp`).
 - Precios de los paquetes (`CONFIG.paquetes[].precio`). Sin precio se muestra "Cotiza por WhatsApp".
 - Tamaños y materiales de las placas (`CONFIG.placas`). Propuesta: 10 × 15 y 15 × 20 cm en acrílico, PVC o sticker.
 - Pasteko: nombre del titular de la tarjeta (no se puso para no inventarlo) y si quieren agregar su CLABE de 18 dígitos (sirve para transferir desde cualquier banco con SPEI; la tarjeta sola también funciona en la mayoría de las apps). Ver `entregas/pasteko/LEEME.md`.
