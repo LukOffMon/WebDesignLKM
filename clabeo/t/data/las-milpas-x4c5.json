@@ -46,7 +46,7 @@
   },
   "cuentas": [
     {
-      "banco": "",
+      "banco": "Mercado Pago",
       "clabe": "",
       "tarjeta": "",
       "cuenta": "",
@@ -56,297 +56,428 @@
   ],
   "carta": {
     "titulo": "Menú Las Milpas",
-    "fuente": "Precios tomados de lasmilpas.com.mx (diciembre 2026). Pueden cambiar sin aviso.",
+    "sub": "Jesús María, Aguascalientes — Since 2017",
+    "fuente": "Menú y precios tomados de lasmilpas.com.mx (diciembre 2026). Pueden cambiar sin aviso.",
     "whatsapp": "4492657985",
     "mensajeWhatsApp": "Hola, quisiera hacer un pedido de Las Milpas 🌮",
     "secciones": [
       {
         "id": "clasicos",
         "titulo": "Los Clásicos",
-        "sub": "Elige tu carne favorita",
-        "opciones": {
-          "titulo": "Carnes",
-          "lista": [
-            "Barbacoa",
-            "Birria",
-            "Bistec",
-            "Macho",
-            "Chorizo",
-            "Hígado",
-            "Planchados",
-            "Mixto"
-          ]
-        },
-        "items": [
+        "lema": "Elige tu carne favorita",
+        "icono": "fuego",
+        "degradado": [
+          "#EF6C00",
+          "#D84315"
+        ],
+        "bloques": [
           {
-            "nombre": "Taco",
-            "precio": 22,
-            "detalle": "c/u"
+            "tipo": "etiquetas",
+            "titulo": "Elige tu carne",
+            "icono": "chile",
+            "lista": [
+              "Arrachera",
+              "Barbacoa",
+              "Birria",
+              "Bistec",
+              "Macho",
+              "Chorizo",
+              "Hígado",
+              "Planchados",
+              "Mixto"
+            ]
           },
           {
-            "nombre": "Barbiquezo",
-            "precio": 28,
-            "detalle": "c/u"
-          },
-          {
-            "nombre": "Barbiqueza",
-            "precio": 38,
-            "detalle": "c/u"
-          },
-          {
-            "nombre": "Torta",
-            "precio": 50,
-            "extra": "Con queso $60"
+            "tipo": "llaves",
+            "items": [
+              {
+                "nombre": "Tacos",
+                "etiquetas": [
+                  "Barbacoa",
+                  "Birria",
+                  "Bistec",
+                  "Macho",
+                  "Chorizo",
+                  "Hígado",
+                  "Planchados",
+                  "Mixto"
+                ],
+                "rotulo": "c/u",
+                "precio": 22
+              },
+              {
+                "nombre": "Barbiquezo",
+                "etiquetas": [
+                  "Barbacoa",
+                  "Birria",
+                  "Bistec",
+                  "Macho",
+                  "Chorizo",
+                  "Hígado",
+                  "Planchados",
+                  "Mixto"
+                ],
+                "rotulo": "c/u",
+                "precio": 28
+              },
+              {
+                "nombre": "Barbiqueza",
+                "etiquetas": [
+                  "Barbacoa",
+                  "Birria",
+                  "Bistec",
+                  "Macho",
+                  "Chorizo",
+                  "Hígado",
+                  "Planchados",
+                  "Mixto"
+                ],
+                "rotulo": "c/u",
+                "precio": 38
+              },
+              {
+                "nombre": "Torta",
+                "etiquetas": [
+                  "Barbacoa",
+                  "Birria",
+                  "Bistec",
+                  "Macho",
+                  "Chorizo",
+                  "Hígado",
+                  "Planchados",
+                  "Mixto"
+                ],
+                "rotulo": "c/u",
+                "precio": 50,
+                "extra": "Con queso $60"
+              }
+            ]
           }
         ]
       },
       {
         "id": "arrachera",
         "titulo": "Arrachera",
-        "sub": "Corte a la parrilla",
-        "items": [
+        "lema": "Corte a la parrilla",
+        "icono": "llama",
+        "degradado": [
+          "#C62828",
+          "#AD1457"
+        ],
+        "bloques": [
           {
-            "nombre": "Taco",
-            "precio": 30
-          },
-          {
-            "nombre": "Barbiquezo",
-            "precio": 38
-          },
-          {
-            "nombre": "Barbiqueza",
-            "precio": 45
-          },
-          {
-            "nombre": "Torta",
-            "precio": 60,
-            "extra": "Con queso $70"
+            "tipo": "lista",
+            "items": [
+              {
+                "nombre": "Taco",
+                "precio": 30
+              },
+              {
+                "nombre": "Barbiquezo",
+                "precio": 38
+              },
+              {
+                "nombre": "Barbiqueza",
+                "precio": 45
+              },
+              {
+                "nombre": "Torta",
+                "nota": "Con queso $70",
+                "precio": 60
+              }
+            ]
           }
         ]
       },
       {
+        "tipo": "imagen",
+        "src": "data/las-milpas/salsas.webp",
+        "alt": "Salsas de la casa Las Milpas con el restaurante al fondo"
+      },
+      {
         "id": "birria",
         "titulo": "Birria y Menudo",
-        "sub": "Tradición en cada cucharada",
-        "items": [
+        "lema": "Tradición en cada cucharada",
+        "icono": "tazon",
+        "degradado": [
+          "#BF360C",
+          "#B71C1C"
+        ],
+        "bloques": [
           {
-            "nombre": "Birria mediano",
-            "precio": 110
+            "tipo": "lista",
+            "titulo": "Birria",
+            "icono": "arroz",
+            "items": [
+              {
+                "nombre": "Mediano",
+                "precio": 110
+              },
+              {
+                "nombre": "Grande",
+                "precio": 120
+              },
+              {
+                "nombre": "1 Kg — Birria-Barbacoa",
+                "nota": "Para llevar",
+                "precio": 650
+              }
+            ]
           },
           {
-            "nombre": "Birria grande",
-            "precio": 120
-          },
-          {
-            "nombre": "1 kg de birria-barbacoa",
-            "precio": 650,
-            "detalle": "Para llevar"
-          },
-          {
-            "nombre": "Menudo chico",
-            "precio": 95,
-            "detalle": "Solo domingos"
-          },
-          {
-            "nombre": "Menudo mediano",
-            "precio": 110,
-            "detalle": "Solo domingos"
-          },
-          {
-            "nombre": "Menudo grande",
-            "precio": 120,
-            "detalle": "Solo domingos"
+            "tipo": "lista",
+            "titulo": "Menudo",
+            "icono": "taza",
+            "insignia": "Solo Domingos",
+            "items": [
+              {
+                "nombre": "Chico",
+                "precio": 95
+              },
+              {
+                "nombre": "Mediano",
+                "precio": 110
+              },
+              {
+                "nombre": "Grande",
+                "precio": 120
+              }
+            ]
           }
         ]
       },
       {
         "id": "gorditas",
         "titulo": "Gorditas y Quesadillas",
-        "sub": "Masa recién hecha",
-        "opciones": {
-          "titulo": "Guisados disponibles",
-          "lista": [
-            "Chicharrón prensado verde",
-            "Chicharrón prensado rojo",
-            "Frijoles",
-            "Arroz",
-            "Trocito",
-            "Buche",
-            "Chicharrón duro",
-            "Nopales",
-            "Queso",
-            "Huevo",
-            "Deshebrada",
-            "Papas",
-            "Rajas"
-          ]
-        },
-        "items": [
+        "lema": "Masa recién hecha",
+        "icono": "trigo",
+        "degradado": [
+          "#2E7D32",
+          "#1B5E20"
+        ],
+        "bloques": [
           {
-            "nombre": "Gordita de comal o frita",
-            "precio": 28,
-            "extra": "Con queso $32"
+            "tipo": "etiquetas",
+            "titulo": "Guisados disponibles",
+            "icono": "brote",
+            "lista": [
+              "Chicharrón prensado verde",
+              "Chicharrón prensado rojo",
+              "Frijoles",
+              "Arroz",
+              "Trocito",
+              "Buche",
+              "Chicharrón duro",
+              "Nopales",
+              "Queso",
+              "Huevo",
+              "Deshebrada",
+              "Papas",
+              "Rajas"
+            ]
           },
           {
-            "nombre": "Gordita de comal o frita con carne",
-            "precio": 35,
-            "extra": "Con queso $38"
-          },
-          {
-            "nombre": "Quesadilla de comal o frita",
-            "precio": 38
-          },
-          {
-            "nombre": "Quesadilla de comal o frita con carne",
-            "precio": 48
-          },
-          {
-            "nombre": "Taco torteado de guisado",
-            "precio": 25
-          },
-          {
-            "nombre": "Taco torteado de carne",
-            "precio": 48
-          },
-          {
-            "nombre": "Taco de colores",
-            "precio": 15
-          },
-          {
-            "nombre": "Bolillo",
-            "precio": 35
-          },
-          {
-            "nombre": "Plato con 3 guisados",
-            "precio": 55
-          },
-          {
-            "nombre": "Tortilla torteada",
-            "precio": 5
+            "tipo": "lista",
+            "items": [
+              {
+                "nombre": "Gordita de comal o frita",
+                "nota": "Con queso $32",
+                "precio": 28
+              },
+              {
+                "nombre": "Gordita frita o de comal con carne",
+                "nota": "Con queso $38",
+                "precio": 35
+              },
+              {
+                "nombre": "Quesadilla frita o de comal",
+                "precio": 38
+              },
+              {
+                "nombre": "Quesadilla frita o de comal con carne",
+                "precio": 48
+              },
+              {
+                "nombre": "Taco torteado guisado",
+                "precio": 25
+              },
+              {
+                "nombre": "Taco torteado carne",
+                "precio": 48
+              },
+              {
+                "nombre": "Taco de colores",
+                "precio": 15
+              },
+              {
+                "nombre": "Bolillo",
+                "precio": 35
+              },
+              {
+                "nombre": "Plato",
+                "nota": "3 Guisados",
+                "precio": 55
+              },
+              {
+                "nombre": "Tortilla torteada",
+                "precio": 5
+              }
+            ]
           }
         ]
+      },
+      {
+        "tipo": "imagen",
+        "src": "data/las-milpas/mesas.webp",
+        "alt": "Mesas del restaurante Las Milpas en Jesús María, Aguascalientes"
       },
       {
         "id": "bebidas",
-        "titulo": "Bebidas",
-        "sub": "Para acompañar",
-        "items": [
+        "titulo": "Bebidas y Postres",
+        "lema": "Para cerrar con broche de oro",
+        "icono": "taza",
+        "degradado": [
+          "#795548",
+          "#4E342E"
+        ],
+        "bloques": [
           {
-            "nombre": "Café de olla",
-            "precio": 30
+            "tipo": "lista",
+            "titulo": "Bebidas",
+            "icono": "vaso",
+            "items": [
+              {
+                "nombre": "Café de olla",
+                "precio": 30
+              },
+              {
+                "nombre": "Café de olla (1 L)",
+                "precio": 55
+              },
+              {
+                "nombre": "Refresco retornable",
+                "precio": 30
+              },
+              {
+                "nombre": "Refresco (600 ml)",
+                "precio": 35
+              },
+              {
+                "nombre": "Té Helado",
+                "precio": 35
+              },
+              {
+                "nombre": "Néctar",
+                "precio": 28
+              },
+              {
+                "nombre": "Refresco y jugo chico",
+                "precio": 17
+              },
+              {
+                "nombre": "Agua Natural",
+                "precio": 25
+              },
+              {
+                "nombre": "Suero",
+                "precio": 40
+              },
+              {
+                "nombre": "Agua de sabor (1 Litro)",
+                "precio": 50
+              },
+              {
+                "nombre": "Agua de sabor (½ Litro)",
+                "detalle": "Limón · Jamaica · Rompope · Horchata · Taro",
+                "precio": 30
+              },
+              {
+                "nombre": "Cerveza media",
+                "precio": 35
+              }
+            ]
           },
           {
-            "nombre": "Café de olla (1 L)",
-            "precio": 55
+            "tipo": "lista",
+            "titulo": "Vasos Preparados",
+            "icono": "tarro",
+            "items": [
+              {
+                "nombre": "Gringa",
+                "precio": 30
+              },
+              {
+                "nombre": "Michelada",
+                "precio": 25
+              },
+              {
+                "nombre": "Chelada",
+                "precio": 20
+              }
+            ]
           },
           {
-            "nombre": "Refresco retornable",
-            "precio": 30
-          },
-          {
-            "nombre": "Refresco (600 ml)",
-            "precio": 35
-          },
-          {
-            "nombre": "Té helado",
-            "precio": 35
-          },
-          {
-            "nombre": "Néctar",
-            "precio": 28
-          },
-          {
-            "nombre": "Refresco y jugo chico",
-            "precio": 17
-          },
-          {
-            "nombre": "Agua natural",
-            "precio": 25
-          },
-          {
-            "nombre": "Suero",
-            "precio": 40
-          },
-          {
-            "nombre": "Agua de sabor (1 L)",
-            "precio": 50
-          },
-          {
-            "nombre": "Agua de sabor (½ L)",
-            "precio": 30,
-            "detalle": "Limón · Jamaica · Rompope · Horchata · Taro"
-          },
-          {
-            "nombre": "Cerveza media",
-            "precio": 35
-          }
-        ]
-      },
-      {
-        "id": "preparados",
-        "titulo": "Vasos preparados",
-        "items": [
-          {
-            "nombre": "Gringa",
-            "precio": 30
-          },
-          {
-            "nombre": "Michelada",
-            "precio": 25
-          },
-          {
-            "nombre": "Chelada",
-            "precio": 20
-          }
-        ]
-      },
-      {
-        "id": "postres",
-        "titulo": "Postres",
-        "sub": "Para cerrar con broche de oro",
-        "items": [
-          {
-            "nombre": "Duraznos en almíbar",
-            "precio": 45
-          },
-          {
-            "nombre": "Chongos zamoranos",
-            "precio": 50
-          },
-          {
-            "nombre": "Arroz con leche",
-            "precio": 30
-          },
-          {
-            "nombre": "Churro de azúcar",
-            "precio": 10
-          },
-          {
-            "nombre": "Churro relleno",
-            "precio": 12
+            "tipo": "lista",
+            "titulo": "Postres",
+            "icono": "galleta",
+            "items": [
+              {
+                "nombre": "Duraznos en almíbar",
+                "precio": 45
+              },
+              {
+                "nombre": "Chongos zamoranos",
+                "precio": 50
+              },
+              {
+                "nombre": "Arroz con leche",
+                "precio": 30
+              },
+              {
+                "nombre": "Churro de azúcar",
+                "precio": 10
+              },
+              {
+                "nombre": "Churro relleno",
+                "precio": 12
+              },
+              {
+                "nombre": "Café de olla",
+                "precio": 30
+              }
+            ]
           }
         ]
       }
     ],
-    "info": [
-      {
-        "titulo": "Servicio a domicilio",
-        "texto": "Pedidos por WhatsApp al 449 265 7985 o al local 449 110 3141."
-      },
-      {
+    "contacto": {
+      "evento": {
         "titulo": "¿Tienes un evento?",
-        "texto": "Cotiza tu menú por WhatsApp al 449 265 7985."
+        "texto": "Cotiza tu menú con nosotros",
+        "mensaje": "Hola, quisiera cotizar un evento con Las Milpas 🌮"
       },
-      {
-        "titulo": "Formas de pago",
-        "texto": "Transferencia, Visa, Mastercard, Amex y efectivo."
+      "domicilio": {
+        "titulo": "Servicio a Domicilio",
+        "texto": "Contamos con entrega a domicilio",
+        "telefonos": [
+          "4492657985",
+          "4491103141"
+        ]
       },
-      {
-        "titulo": "Dónde estamos",
-        "texto": "Av. Alejandro de la Cruz Saucedo 700, Local 1, 20924 Jesús María, Ags.",
-        "enlace": "https://maps.google.com/?q=Las+Milpas+Jes%C3%BAs+Mar%C3%ADa+Aguascalientes"
-      }
-    ]
+      "pagos": [
+        "Transferencia",
+        "Visa",
+        "Mastercard",
+        "Amex",
+        "Efectivo"
+      ],
+      "direccion": [
+        "Av. Alejandro de la Cruz Saucedo 700-Local 1",
+        "20924 Jesús María, Ags."
+      ],
+      "mapa": "https://maps.google.com/?q=Las+Milpas+Jes%C3%BAs+Mar%C3%ADa+Aguascalientes",
+      "lema": "Since 2017 — Sabor que une familias"
+    }
   },
   "pagina": {
     "tema": "marca"
