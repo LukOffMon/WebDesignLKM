@@ -30,12 +30,36 @@
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Product",
-  "name": "Clabeo · Tarjeta de transferencia digital",
-  "description": "Tarjeta digital con tus datos para recibir transferencias (CLABE, tarjeta, titular y banco), con tu logo, enlace público con botones de copiar y QR personalizado.",
-  "brand": { "@type": "Brand", "name": "Clabeo" },
-  "image": "https://lukoffmon.github.io/WebDesignLKM/clabeo/img/og.png",
-  "url": "https://lukoffmon.github.io/WebDesignLKM/clabeo/"
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://lukoffmon.github.io/WebDesignLKM/clabeo/#lkmr",
+      "name": "LKM’r Company",
+      "url": "https://lukoffmon.github.io/LKMLPR/",
+      "telephone": "+524492094034"
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://lukoffmon.github.io/WebDesignLKM/clabeo/#sitio",
+      "name": "Clabeo",
+      "alternateName": ["Clabeo tarjetas de transferencia", "Clabeo QR"],
+      "url": "https://lukoffmon.github.io/WebDesignLKM/clabeo/",
+      "inLanguage": "es-MX",
+      "publisher": { "@id": "https://lukoffmon.github.io/WebDesignLKM/clabeo/#lkmr" }
+    },
+    {
+      "@type": "WebApplication",
+      "name": "Clabeo",
+      "description": "Tarjeta digital con tus datos para recibir transferencias (CLABE, tarjeta, titular y banco), con tu logo, enlace público con botones de copiar y QR personalizado para tu mostrador.",
+      "url": "https://lukoffmon.github.io/WebDesignLKM/clabeo/",
+      "image": "https://lukoffmon.github.io/WebDesignLKM/clabeo/img/og.png",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "Web",
+      "inLanguage": "es-MX",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "MXN" },
+      "publisher": { "@id": "https://lukoffmon.github.io/WebDesignLKM/clabeo/#lkmr" }
+    }
+  ]
 }
 </script>
 <script src="vendor/qrcode-generator.js" defer></script>
@@ -63,7 +87,7 @@
 
 <section class="hero">
   <div class="hero-texto">
-    <p class="eyebrow">Tarjetas de transferencia digitales</p>
+    <p class="eyebrow">Clabeo · Tarjetas de transferencia digitales</p>
     <h1>Que te paguen sin dictar <span class="subrayado">18&nbsp;dígitos</span>.</h1>
     <p class="hero-sub">Clabeo convierte tu CLABE en una tarjeta con tu logo y tus colores. Tu cliente copia el número con un toque, ve tu banco y a nombre de quién va. Mándala como imagen, compártela como enlace o ponla con un QR en tu mostrador.</p>
     <div class="hero-acciones">
