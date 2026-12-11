@@ -241,6 +241,19 @@ const guardarDataURL = (url, nombre) => fs.writeFileSync(path.join(SALIDA, nombr
     }
   });
 
+  await prueba('Tamales El Abuelo: página pública con titular, tarjeta Azteca válida y menú de 5 sabores', async () => {
+    const t = await abrir(ctx, `${BASE}t/?id=tamales-el-abuelo-2eba`, 't:abuelo');
+    await t.click('[data-copiar="tarjeta"]');
+    const copiado = await t.evaluate(() => navigator.clipboard.readText());
+    const r = await t.evaluate(async () => {
+      const e = await (await fetch('data/tamales-el-abuelo-2eba.json')).json();
+      const { validarTarjeta } = await import('../bancos.js');
+      return { tarjeta: e.cuentas[0].tarjeta, valida: validarTarjeta(e.cuentas[0].tarjeta), menu: e.datos.menu.length, titular: !!document.querySelector('[data-copiar="titular"]'), whatsapp: !document.querySelector('#btn-comprobante').hidden };
+    });
+    afirmar(copiado === r.tarjeta && r.valida && r.menu === 5 && r.titular && r.whatsapp, JSON.stringify({ copiado, ...r }));
+    await t.close();
+  });
+
   await prueba('Pasteko: la página pública carga y "Copiar tarjeta" deja los 16 dígitos de la tarjeta', async () => {
     const t = await abrir(ctx, `${BASE}t/?id=pasteko-rjqa`, 't:pasteko');
     await t.click('[data-copiar="tarjeta"]');

@@ -65,10 +65,10 @@ function paginaConCorte(nombre, archivo, anchoMM, altoMM, titulo) {
   const lista = [];
   for (const [nombre, v] of Object.entries(r)) {
     if (!v || !v.png) continue;
-    if (!v.qr.ok) fallos.push(`${nombre}: leyó ${v.qr.leido}`);
+    if (!v.qr.ok) fallos.push(`${nombre}: se leyó en ${v.qr.aciertos} de ${v.qr.de} escalas (${v.qr.leido ?? 'nada'})`);
     const archivo = `${nombre}.png`;
     fs.writeFileSync(path.join(SALIDA, archivo), Buffer.from(v.png.split(',')[1], 'base64'));
-    lista.push(`${archivo} ${v.w}×${v.h} px · QR ${v.qr.ok ? 'ok' : 'FALLA'}`);
+    lista.push(`${archivo} ${v.w}×${v.h} px · QR ${v.qr.ok ? 'ok' : 'FALLA'} (${v.qr.aciertos}/${v.qr.de} escalas)`);
   }
   fs.writeFileSync(path.join(SALIDA, 'qr.svg'), r.svg);
   if (fallos.length) throw new Error('QR que no llevan a ' + r.url + ':\n' + fallos.join('\n'));

@@ -12,6 +12,21 @@
   import { urlPublica } from '../compartir.js';
 
   const id = new URLSearchParams(location.search).get('id');
+
+  // Un teléfono ve la placa a distintas distancias: se lee la imagen a 5 escalas y debe decodificar en 3 o más.
+  // (jsQR a veces falla en una sola escala de la imagen completa aunque el QR esté bien.)
+  const ESCALAS = [1, 0.9, 0.75, 0.5, 0.35];
+  function leerVarias(canvas, url) {
+    let aciertos = 0, leido = null;
+    for (const e of ESCALAS) {
+      const c = document.createElement('canvas');
+      c.width = Math.round(canvas.width * e); c.height = Math.round(canvas.height * e);
+      c.getContext('2d').drawImage(canvas, 0, 0, c.width, c.height);
+      const r = leerQR(c, url);
+      if (r.ok) aciertos++; else if (r.leido) leido = r.leido;
+    }
+    return { ok: aciertos >= 3, aciertos, de: ESCALAS.length, leido };
+  }
   try {
     const estado = await (await fetch(`../t/data/${encodeURIComponent(id)}.json`, { cache: 'no-store' })).json();
     await prepararRecursos(estado);
@@ -30,7 +45,7 @@
     for (const [nombre, formato, op] of piezas) {
       const c = document.createElement('canvas');
       dibujarTarjeta(c, estado, { formato, urlQR: url, ...op });
-      salida[nombre] = { png: c.toDataURL('image/png'), w: c.width, h: c.height, qr: leerQR(c, url) };
+      salida[nombre] = { png: c.toDataURL('image/png'), w: c.width, h: c.height, qr: leerVarias(c, url) };
     }
     // QR suelto: 2400 px de lado (8 cm a 300 dpi) y SVG vectorial
     const m = matrizQR(url, estado.qr.logo);
@@ -39,7 +54,7 @@
     const fuente = estado.diseno.fuenteTitulo;
     const qrOp = opcionesQR(estado);
     const cq = canvasQR(m, qrOp, logo, 2400, fuente);
-    salida.qr = { png: cq.toDataURL('image/png'), w: cq.width, h: cq.height, qr: leerQR(cq, url) };
+    salida.qr = { png: cq.toDataURL('image/png'), w: cq.width, h: cq.height, qr: leerVarias(cq, url) };
     salida.svg = svgQR(m, qrOp, logoURL, fuente);
     salida.url = url;
     salida.version = m.version;

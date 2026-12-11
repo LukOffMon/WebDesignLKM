@@ -7,7 +7,7 @@ La estructura **Estándar Clabeo (placa)** (`plantilla: 'estandar'`) es la base 
 1. **Banda** con el logo completo (`logoForma: 'libre'`), en `colores.banda` (si falta, `colores.texto`), con festón abajo.
 2. **Llamado** (`datos.cta`, por defecto «Paga con transferencia») en el color principal si contrasta 3:1 con el fondo; si no, en el color de texto.
 3. **QR con marco** en el color principal (o `qr.marcoColor`) y texto del marco (`qr.textoMarco`).
-4. **Tres pasos**: Escanea · Copia el número · Transfiere.
+4. **Tres pasos** (Escanea · Copia el número · Transfiere), o bien un **menú** si la tarjeta trae `datos.menu`: una fila de etiquetas bajo el título «Hay de». Si en una fila casi caben, se achican para no gastar una segunda fila, que le quitaría tamaño al QR.
 5. **Tarjeta de datos** blanca: banco, número(s) en mono, titular y concepto.
 6. **Pie** con sitio o redes (`datos.red`) y «Hecho con clabeo».
 
@@ -20,6 +20,7 @@ En 15×20 (3:4) los pasos van a un lado del QR. En los formatos apaisados y cuad
 - Zona de silencio de 4 módulos, que el marco no invade.
 - El QR lleva siempre a `t/?id=<slug>`, que no cambia. Si los datos cambian, se republica el JSON y lo ya impreso sigue sirviendo.
 - El número también va impreso como texto, por si alguien no puede escanear.
+- Nada en la placa puede parecerse a las esquinas del QR (un anillo oscuro con un centro oscuro). Los ojos de las mascotas, por ejemplo, se dibujan sin contorno oscuro, y el ícono del centro va sin caras. Así se hizo en Tamales El Abuelo.
 
 ## Medidas
 
@@ -37,5 +38,7 @@ En 15×20 (3:4) los pasos van a un lado del QR. En los formatos apaisados y cuad
 1. Diseñar en `?modo=distribuidor` con la estructura Estándar y publicar el JSON en `t/data/`.
 2. Correr `node clabeo/herramientas/entregar.cjs <slug> [cliente]`, que deja todo en `entregas/<cliente>/`. Se detiene si algún QR no lleva a la página pública o si el PDF no mide lo que debe.
 3. Escanear la pieza impresa con un iPhone y un Android antes de entregarla.
+
+La verificación lee cada imagen a 5 escalas (100, 90, 75, 50 y 35 %), como un teléfono a distintas distancias, y exige que decodifique en al menos 3.
 
 Pruebas: `tests/verificar.cjs` comprueba que las placas Estándar se leen a tamaño completo y reducidas al 35 %.
