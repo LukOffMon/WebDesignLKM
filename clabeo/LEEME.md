@@ -14,7 +14,7 @@ Sitio de venta, editor de tarjetas, página pública de cada tarjeta y QR person
 5. **Imprimir (recomendado):** con el JSON ya en `t/data/`, corre `node clabeo/herramientas/entregar.cjs <slug> [cliente]` desde la raíz del repo. Deja en `clabeo/entregas/<cliente>/` las placas con y sin sangrado, las imágenes para redes, el QR suelto (PNG de 8 cm a 300 dpi y SVG) e `imprimir.pdf` con medidas reales, marcas de corte y la ficha para la imprenta. Se detiene si algún QR no lleva exactamente a la página pública o si las páginas del PDF no miden lo que deben.
 6. Comprueba el enlace público y escanea la pieza impresa con dos teléfonos antes de entregar.
 
-Para placas de mostrador usa la estructura **Estándar Clabeo (placa)**: es el estándar de la casa para todos los clientes. Sus reglas (colores, tamaños mínimos del QR, sangrado, materiales) están en [`ESTANDAR.md`](ESTANDAR.md). Primer cliente: Pasteko, en `entregas/pasteko/`.
+Para placas de mostrador usa la estructura **Estándar Clabeo (placa)**: es el estándar de la casa para todos los clientes. Sus reglas (colores, tamaños mínimos del QR, sangrado, materiales) están en [`ESTANDAR.md`](ESTANDAR.md). Clientes: Pasteko (`entregas/pasteko/`) y Tamales El Abuelo (`entregas/tamales-el-abuelo/`, con la marca digital que les hicimos a partir de su lona).
 
 Para cambiar una tarjeta ya publicada: ábrela en *Mis tarjetas* (mismo navegador), edítala y vuelve a descargar el JSON. El slug no cambia, así que el enlace y el QR impresos siguen sirviendo.
 
@@ -50,10 +50,11 @@ Para cambiar una tarjeta ya publicada: ábrela en *Mis tarjetas* (mismo navegado
 
 ## Por confirmar
 
-- WhatsApp y nombre del distribuidor, ciudad (`CONFIG.whatsapp`, `CONFIG.distribuidor`, `CONFIG.ciudad`). Mientras estén en `null`, los botones dicen "número por confirmar".
+- Ciudad (`CONFIG.ciudad`). El dueño de Clabeo es LKM’r Company, WhatsApp 449 209 4034 (`CONFIG.distribuidor`, `CONFIG.whatsapp`).
 - Precios de los paquetes (`CONFIG.paquetes[].precio`). Sin precio se muestra "Cotiza por WhatsApp".
 - Tamaños y materiales de las placas (`CONFIG.placas`). Propuesta: 10 × 15 y 15 × 20 cm en acrílico, PVC o sticker.
 - Pasteko: nombre del titular de la tarjeta (no se puso para no inventarlo) y si quieren agregar su CLABE de 18 dígitos (sirve para transferir desde cualquier banco con SPEI; la tarjeta sola también funciona en la mayoría de las apps). Ver `entregas/pasteko/LEEME.md`.
+- Tamales El Abuelo: que el 449 287 6424 tenga WhatsApp (el botón «Enviar comprobante» de su página abre WhatsApp) y que la tarjeta Azteca esté a nombre de Luis Jonathan Pérez Luna, como dice su letrero.
 - Dominio propio (si lo habrá): cambiar `baseURL` en `config.js` y `canonical`/Open Graph en `index.html`. Ojo: los QR ya impresos apuntan a la `baseURL` anterior.
 - Si se mantiene la descarga libre del PNG con marca de agua (`CONFIG.descargaLibre`).
 - Las claves SPEI de `bancos.js` salen del catálogo de participantes de Banxico; conviene revisarlas contra la lista vigente (Klar, Stori, Albo y Ualá se eligen a mano porque no se confirmó su clave).
