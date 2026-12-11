@@ -724,6 +724,51 @@ function dibujarEstandar(ctx, w, h, sangrado, estado, op) {
     },
   };
 
+  // Menú opcional («Hay de»): ocupa el lugar de los pasos; el CTA, el marco del QR y el número ya explican cómo pagar
+  const menu = (Array.isArray(datos.menu) ? datos.menu : String(datos.menu || '').split(/\s*[,·]\s*/)).map((t) => String(t).trim()).filter(Boolean);
+  const filasChips = (a) => {
+    // si en una fila casi caben (hasta 35 % más ancho), se achican para no gastar otra fila
+    const base = 2.6 * U, sep = 1.1 * U;
+    ctx.font = fuente(700, base, 'Inter');
+    const anchos = menu.map((t) => ctx.measureText(t).width);
+    const total = anchos.reduce((suma, v) => suma + v + 3 * U, 0) + sep * (menu.length - 1);
+    const esc = total > a * 0.96 && total < a * 1.35 ? (a * 0.96) / total : 1;
+    const tam = base * esc, pad = 1.5 * U * esc, alto = 4.9 * U * Math.max(esc, 0.85);
+    const filas = [[]];
+    let ancho = 0;
+    menu.forEach((t, i) => {
+      const wc = Math.min(a, anchos[i] * esc + pad * 2);
+      if (filas.at(-1).length && ancho + sep + wc > a + 0.5) { filas.push([]); ancho = 0; }
+      ancho += (filas.at(-1).length ? sep : 0) + wc;
+      filas.at(-1).push([t, wc]);
+    });
+    return { filas, tam, pad, alto, sep };
+  };
+  const piezaMenu = (a) => {
+    const f = filasChips(a);
+    return {
+      alto: 3.8 * U + f.filas.length * (f.alto + f.sep) - f.sep,
+      dibujar: (x, y, ancho) => {
+        const { filas, tam, pad, alto, sep } = filasChips(ancho);
+        escribir(ctx, 'HAY DE', x, y, ancho, 2.4 * U, { peso: 800, familia: 'Inter', color: acento, alinear: 'centro', espaciado: U * 0.3 });
+        let yy = y + 3.8 * U;
+        for (const fila of filas) {
+          const total = fila.reduce((suma, [, wc]) => suma + wc, 0) + sep * (fila.length - 1);
+          let xx = x + (ancho - total) / 2;
+          for (const [t, wc] of fila) {
+            ctx.fillStyle = '#FFFFFF';
+            rutaRedondeada(ctx, xx, yy, wc, alto, alto / 2); ctx.fill();
+            ctx.lineWidth = 0.3 * U; ctx.strokeStyle = acento; ctx.stroke();
+            escribir(ctx, t, xx + pad, yy + (alto - tam) / 2 - 0.1 * U, wc - pad * 2, tam, { peso: 700, familia: 'Inter', color: c.texto, alinear: 'centro', minimo: 6 });
+            xx += wc + sep;
+          }
+          yy += alto + sep;
+        }
+      },
+    };
+  };
+  const pasosO = (a) => (menu.length ? piezaMenu(a) : pieza.pasos);
+
   // QR con marco en el color de la marca
   const url = op.urlQR;
   const m = url ? matrizQR(url, estado.qr.logo) : null;
@@ -756,13 +801,15 @@ function dibujarEstandar(ctx, w, h, sangrado, estado, op) {
     pieza.cta.dibujar(x, y, a); y += pieza.cta.alto + gap;
     const xQR = x + (a - anchoQR - a * 0.34) / 2;
     dibujarElQR(xQR, y, anchoQR);
-    // pasos en columna, a la derecha del QR
+    // pasos (o menú) en columna, a la derecha del QR
     const xp = xQR + anchoQR + 4 * U, ap = x + a - xp;
     const paso = altoQR / PASOS.length;
+    if (menu.length) { const pm = piezaMenu(ap); pm.dibujar(xp, y + (altoQR - pm.alto) / 2, ap); }
     ctx.font = fuente(700, 3.4 * U, 'Inter');
     const largo = Math.max(...PASOS.map((t) => ctx.measureText(t).width));
     const tam = 3.4 * U * Math.min(1, (ap - 8 * U) / largo);
     PASOS.forEach((t, i) => {
+      if (menu.length) return;
       const cy = y + paso * (i + 0.5);
       ctx.fillStyle = acento;
       ctx.beginPath(); ctx.arc(xp + 3 * U, cy, 3 * U, 0, Math.PI * 2); ctx.fill();
@@ -777,7 +824,8 @@ function dibujarEstandar(ctx, w, h, sangrado, estado, op) {
   }
   if (vertical) {
     const x = 7 * U, a = w - 14 * U;
-    const fijos = pieza.cta.alto + pieza.pasos.alto + pieza.datos.alto;
+    const pp = pasosO(a);
+    const fijos = pieza.cta.alto + pp.alto + pieza.datos.alto;
     const huecos = 4;
     const gap0 = 2.8 * U;
     const anchoQR = Math.min(w * 0.66, (y1 - y0 - fijos - gap0 * huecos) / (altoConMarco(1)));
@@ -786,7 +834,7 @@ function dibujarEstandar(ctx, w, h, sangrado, estado, op) {
     let y = y0 + (gap - gap0) / 2;
     pieza.cta.dibujar(x, y, a); y += pieza.cta.alto + gap;
     dibujarElQR((w - anchoQR) / 2, y, anchoQR); y += altoQR + gap;
-    pieza.pasos.dibujar(x, y, a); y += pieza.pasos.alto + gap;
+    pp.dibujar(x, y, a); y += pp.alto + gap;
     pieza.datos.dibujar(x + a * 0.04, y, a * 0.92);
     return;
   }
@@ -795,7 +843,8 @@ function dibujarEstandar(ctx, w, h, sangrado, estado, op) {
   const xIzq = 6 * U;
   const anchoQR = Math.min(w * 0.4, (y1 - y0) / altoConMarco(1));
   const anchoIzq = w - anchoQR - sep - 12 * U;
-  const alturaIzq = pieza.cta.alto + pieza.pasos.alto + pieza.datos.alto + 2 * 3.2 * U;
+  const pp = pasosO(anchoIzq);
+  const alturaIzq = pieza.cta.alto + pp.alto + pieza.datos.alto + 2 * 3.2 * U;
   const escala = Math.min(1, (y1 - y0) / alturaIzq);
   ctx.save();
   let y = y0 + Math.max(0, (y1 - y0 - alturaIzq * escala) / 2);
@@ -804,7 +853,7 @@ function dibujarEstandar(ctx, w, h, sangrado, estado, op) {
   const a = anchoIzq / escala;
   pieza.cta.dibujar(0, yy, a); yy += pieza.cta.alto + 3.2 * U;
   pieza.datos.dibujar(0, yy, a); yy += pieza.datos.alto + 3.2 * U;
-  pieza.pasos.dibujar(0, yy, a);
+  pp.dibujar(0, yy, a);
   ctx.restore();
   dibujarElQR(w - 6 * U - anchoQR, y0 + (y1 - y0 - altoConMarco(anchoQR)) / 2, anchoQR);
 }
