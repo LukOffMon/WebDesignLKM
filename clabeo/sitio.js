@@ -1,7 +1,7 @@
 // Sitio de venta: hero, galería de ejemplos, paquetes, WhatsApp y PWA.
 import { CONFIG, enlaceWhatsApp } from './config.js';
 import { EJEMPLOS } from './ejemplos.js';
-import { dibujarTarjeta, prepararRecursos } from './render.js';
+import { dibujarTarjeta, prepararRecursos, formatearTelefono } from './render.js';
 import { plantillaPorId, temaPorId } from './plantillas.js';
 import { urlPublica } from './compartir.js';
 import { iniciarEditor, cargarEjemplo, pintarBotonPedido } from './editor.js';
@@ -49,7 +49,9 @@ function pintarWhatsApp() {
   // el mensaje resume la tarjeta actual: se rehace justo antes de usarlo
   principal.addEventListener('pointerenter', () => pintarBotonPedido(principal));
   principal.addEventListener('focus', () => pintarBotonPedido(principal));
-  $('#wa-nota').textContent = CONFIG.whatsapp ? '' : 'El número de WhatsApp está por confirmar.';
+  $('#wa-nota').textContent = CONFIG.whatsapp
+    ? `WhatsApp ${formatearTelefono(CONFIG.whatsapp)}${CONFIG.distribuidor ? ` · ${CONFIG.distribuidor}` : ''}`
+    : 'El número de WhatsApp está por confirmar.';
   const placa = document.querySelector('[data-wa="placa"]');
   const url = enlaceWhatsApp(`Hola, quiero una placa de transferencia de ${CONFIG.marca} para mi negocio.`);
   if (url) { placa.href = url; placa.target = '_blank'; placa.rel = 'noopener'; }
