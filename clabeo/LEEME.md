@@ -14,7 +14,14 @@ Sitio de venta, editor de tarjetas, página pública de cada tarjeta y QR person
 5. **Imprimir (recomendado):** con el JSON ya en `t/data/`, corre `node clabeo/herramientas/entregar.cjs <slug> [cliente]` desde la raíz del repo. Deja en `clabeo/entregas/<cliente>/` las placas con y sin sangrado, las imágenes para redes, el QR suelto (PNG de 8 cm a 300 dpi y SVG) e `imprimir.pdf` con medidas reales, marcas de corte y la ficha para la imprenta. Se detiene si algún QR no lleva exactamente a la página pública o si las páginas del PDF no miden lo que deben.
 6. Comprueba el enlace público y escanea la pieza impresa con dos teléfonos antes de entregar.
 
-Para placas de mostrador usa la estructura **Estándar Clabeo (placa)**: es el estándar de la casa para todos los clientes. Sus reglas (colores, tamaños mínimos del QR, sangrado, materiales) están en [`ESTANDAR.md`](ESTANDAR.md). Clientes: Pasteko (`entregas/pasteko/`) y Tamales El Abuelo (`entregas/tamales-el-abuelo/`, con la marca digital que les hicimos a partir de su lona).
+Para placas de mostrador usa la estructura **Estándar Clabeo (placa)**: es el estándar de la casa para todos los clientes. Sus reglas (colores, tamaños mínimos del QR, sangrado, materiales) están en [`ESTANDAR.md`](ESTANDAR.md). Clientes: Pasteko (`entregas/pasteko/`) Tamales El Abuelo (`entregas/tamales-el-abuelo/`, con la marca digital que les hicimos a partir de su lona) y Las Milpas (`entregas/las-milpas/`).
+
+Para clientes VIP con menú está la estructura **Ticket (placa)** (`ticket-placa`). Es un ticket de papel sobre el color de la marca, con el QR y sus platillos más pedidos. Sus datos opcionales van en el JSON publicado:
+- `datos.ticket`: lema, lugar, destacados, cierre y pie.
+- `carta`: el menú digital completo. Se muestra en la página pública, en `#menu`.
+- `pagina.tema: "marca"`: la página toma los colores de la tarjeta.
+
+Una cuenta puede ser solo `celular`: transferencia a celular por DiMo, cuando el cliente aún no da su CLABE.
 
 Para cambiar una tarjeta ya publicada: ábrela en *Mis tarjetas* (mismo navegador), edítala y vuelve a descargar el JSON. El slug no cambia, así que el enlace y el QR impresos siguen sirviendo.
 
@@ -54,6 +61,7 @@ Para cambiar una tarjeta ya publicada: ábrela en *Mis tarjetas* (mismo navegado
 - Precios de los paquetes (`CONFIG.paquetes[].precio`). Sin precio se muestra "Cotiza por WhatsApp".
 - Tamaños y materiales de las placas (`CONFIG.placas`). Propuesta: 10 × 15 y 15 × 20 cm en acrílico, PVC o sticker.
 - Pasteko: nombre del titular de la tarjeta (no se puso para no inventarlo) y si quieren agregar su CLABE de 18 dígitos (sirve para transferir desde cualquier banco con SPEI; la tarjeta sola también funciona en la mayoría de las apps). Ver `entregas/pasteko/LEEME.md`.
+- Las Milpas: en qué banco está dado de alta en DiMo el 449 265 7985, el nombre completo de Sergio y, si se puede, su CLABE. Ver `entregas/las-milpas/LEEME.md`.
 - Tamales El Abuelo: que el 449 287 6424 tenga WhatsApp (el botón «Enviar comprobante» de su página abre WhatsApp) y que la tarjeta Azteca esté a nombre de Luis Jonathan Pérez Luna, como dice su letrero.
 - Dominio propio (si lo habrá): cambiar `baseURL` en `config.js` y `canonical`/Open Graph en `index.html`. Ojo: los QR ya impresos apuntan a la `baseURL` anterior.
 - Si se mantiene la descarga libre del PNG con marca de agua (`CONFIG.descargaLibre`).

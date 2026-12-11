@@ -13,7 +13,16 @@ La estructura **Estándar Clabeo (placa)** (`plantilla: 'estandar'`) es la base 
 
 En 15×20 (3:4) los pasos van a un lado del QR. En los formatos apaisados y cuadrados, los datos van a la izquierda y el QR a la derecha.
 
-## Reglas del QR
+### Variante VIP: Ticket (placa)
+
+`plantilla: 'ticket-placa'` sigue las mismas reglas del QR, el mismo sangrado y las mismas medidas, con otra composición:
+- Un ticket de papel con dientes sobre rayas del color principal.
+- La insignia (`datos.logo`) montada en el borde superior.
+- Renglones con puntos guía en mono: banco o envío, número, titular y concepto.
+- Abajo, el QR con marco y, a su lado, «Lo más pedido» (`datos.ticket.destacados`).
+
+Si falta espacio, se quitan primero las piezas de menor prioridad (el pie con código de barras, la línea del menú). Nunca se encoge el QR por debajo del 42 % del ancho útil. Sin números de cuenta, la placa lleva el sello «Vista previa · faltan datos bancarios».
+
 
 - Módulos oscuros sobre blanco, con un contraste de 7:1 o más. Nunca módulos claros sobre fondo oscuro.
 - Corrección de errores H. El ícono al centro ocupa 20 % o menos del lado y va sobre blanco. Si hay `datos.logoQR` se usa ese ícono cuadrado; si no, el logo.

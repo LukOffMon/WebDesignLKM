@@ -1,4 +1,4 @@
-:root { --tinta: #14151F; --tinta-2: #3F4254; --crema: #FFF7EE; --coral: #FF5A36; --menta: #2EC4B6; --ok: #157A4A; --linea: #E9E1D6; }
+:root { --acento: #C2410C; --sobre-coral: #14151F; --tinta: #14151F; --tinta-2: #3F4254; --crema: #FFF7EE; --coral: #FF5A36; --menta: #2EC4B6; --ok: #157A4A; --linea: #E9E1D6; }
 *, *::before, *::after { box-sizing: border-box; }
 body { margin: 0; min-height: 100vh; display: flex; flex-direction: column; background: var(--crema); color: var(--tinta); font: 16px/1.5 "Inter", system-ui, -apple-system, sans-serif; overflow-x: hidden; }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; animation: none !important; } }
@@ -19,9 +19,9 @@ h1 { font: 800 1.6rem/1.15 "Bricolage Grotesque", system-ui, sans-serif; margin:
 .datos dd.numero { font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 1.15rem; }
 .acciones { display: grid; gap: 10px; margin-bottom: 10px; }
 .acciones.secundarias { margin-top: 18px; }
-.boton { display: flex; align-items: center; justify-content: center; min-height: 56px; padding: 14px 20px; border-radius: 16px; border: 2px solid var(--tinta); background: var(--coral); color: var(--tinta); font: 800 1.08rem "Inter", sans-serif; text-decoration: none; cursor: pointer; box-shadow: 0 3px 0 var(--tinta); width: 100%; text-align: center; }
+.boton { display: flex; align-items: center; justify-content: center; min-height: 56px; padding: 14px 20px; border-radius: 16px; border: 2px solid var(--tinta); background: var(--coral); color: var(--sobre-coral); font: 800 1.08rem "Inter", sans-serif; text-decoration: none; cursor: pointer; box-shadow: 0 3px 0 var(--tinta); width: 100%; text-align: center; }
 .boton:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--tinta); }
-.boton-claro { background: #fff; font-weight: 700; min-height: 50px; }
+.boton-claro { background: #fff; color: var(--tinta); font-weight: 700; min-height: 50px; }
 .boton.copiado { background: var(--ok); color: #fff; }
 .nota { color: var(--tinta-2); font-size: .9rem; text-align: center; margin-top: 18px; }
 .error { text-align: center; padding: 60px 0; }
@@ -33,4 +33,37 @@ h1 { font: 800 1.6rem/1.15 "Bricolage Grotesque", system-ui, sans-serif; margin:
 .toast { position: fixed; left: 50%; bottom: calc(24px + env(safe-area-inset-bottom)); transform: translate(-50%, 30px); background: var(--tinta); color: #fff; padding: 12px 20px; border-radius: 999px; font-weight: 700; opacity: 0; pointer-events: none; transition: opacity .2s, transform .2s; max-width: calc(100vw - 32px); text-align: center; }
 .toast.visible { opacity: 1; transform: translate(-50%, 0); }
 @media (min-width: 560px) { .acciones { grid-template-columns: 1fr 1fr; } .acciones .boton:last-child:nth-child(odd) { grid-column: 1 / -1; } }
+.boton-menu { margin: 4px 0 16px; font-size: 1.15rem; }
+/* Menú digital */
+.menu { margin-top: 36px; padding-top: 8px; border-top: 2px dashed var(--linea); scroll-margin-top: 8px; }
+.menu-cab { text-align: center; margin: 18px 0 10px; }
+.menu-antetitulo { margin: 0; font-weight: 800; font-size: .78rem; letter-spacing: .16em; text-transform: uppercase; color: var(--acento); }
+.menu h2 { font: 700 2.1rem/1.05 "Oswald", "Bricolage Grotesque", system-ui, sans-serif; text-transform: uppercase; letter-spacing: .02em; margin: 4px 0 0; }
+.menu-sub { color: var(--tinta-2); margin: 2px 0 10px; }
+.menu-chips { position: sticky; top: 0; z-index: 2; display: flex; gap: 8px; overflow-x: auto; padding: 10px 2px; margin: 0 -16px; padding-inline: 16px; background: var(--crema); scrollbar-width: none; }
+.menu-chips::-webkit-scrollbar { display: none; }
+.menu-chips a { flex: none; min-height: 40px; display: inline-flex; align-items: center; padding: 6px 14px; border-radius: 999px; border: 2px solid var(--tinta); background: #fff; color: var(--tinta); font-weight: 700; font-size: .92rem; text-decoration: none; white-space: nowrap; }
+.menu-chips a:active { background: var(--coral); color: var(--sobre-coral); }
+.menu-seccion { background: #fff; border: 1px solid var(--linea); border-radius: 18px; padding: 16px 16px 8px; margin: 14px 0; scroll-margin-top: 70px; box-shadow: 0 6px 18px rgba(20, 21, 31, .06); }
+.menu-seccion h3 { font: 700 1.45rem/1.1 "Oswald", "Bricolage Grotesque", sans-serif; text-transform: uppercase; letter-spacing: .03em; margin: 0; color: var(--acento); }
+.menu-opciones { margin: 6px 0 10px; }
+.menu-opciones-titulo { display: block; font-size: .72rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: var(--tinta-2); margin-bottom: 6px; }
+.menu-opciones ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+.menu-opciones li { padding: 3px 10px; border-radius: 999px; background: var(--crema); border: 1px solid var(--linea); font-size: .86rem; font-weight: 600; }
+.menu-items { list-style: none; margin: 0; padding: 0; }
+.menu-items li { padding: 9px 0; border-top: 1px dashed var(--linea); }
+.menu-items li:first-child { border-top: 0; }
+.menu-fila { display: flex; align-items: baseline; gap: 6px; }
+.menu-nombre { font-weight: 700; }
+.menu-nombre small { font-weight: 500; color: var(--tinta-2); }
+.menu-puntos { flex: 1; border-bottom: 2px dotted #CFC6BA; transform: translateY(-4px); min-width: 12px; }
+.menu-precio { font-family: "JetBrains Mono", ui-monospace, monospace; font-weight: 800; color: var(--acento); white-space: nowrap; }
+.menu-extra { margin: 2px 0 0; font-size: .88rem; color: var(--tinta-2); }
+.menu-info { display: grid; gap: 10px; margin: 18px 0; }
+.menu-info-card { background: var(--tinta); color: #fff; border-radius: 16px; padding: 14px 16px; }
+.menu-info-card h4 { margin: 0 0 2px; font: 700 1.05rem "Oswald", sans-serif; text-transform: uppercase; letter-spacing: .04em; }
+.menu-info-card p { margin: 0; opacity: .9; font-size: .95rem; }
+.menu-info-card a { display: inline-block; margin-top: 6px; color: #fff; font-weight: 700; }
+.menu-subir { display: block; text-align: center; margin: 12px 0 0; color: var(--tinta-2); font-weight: 700; }
+@media (min-width: 560px) { .menu-info { grid-template-columns: 1fr 1fr; } }
 [hidden] { display: none !important; }
