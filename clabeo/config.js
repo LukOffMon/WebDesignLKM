@@ -1,8 +1,8 @@
 // Datos del distribuidor y del negocio. Lo que diga null está "por confirmar".
 export const CONFIG = {
   marca: 'Clabeo',
-  distribuidor: null,          // nombre del distribuidor, por confirmar
-  whatsapp: null,              // 10 dígitos, por confirmar; nunca inventar
+  distribuidor: 'LKM’r Company', // dueño de Clabeo
+  whatsapp: '4492094034',      // WhatsApp de LKM’r Company (10 dígitos)
   ciudad: null,                // por confirmar
   baseURL: 'https://lukoffmon.github.io/WebDesignLKM/clabeo/',
   descargaLibre: true,         // el cliente descarga su PNG (con marca de agua)
