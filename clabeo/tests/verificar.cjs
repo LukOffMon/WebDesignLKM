@@ -267,10 +267,12 @@ const guardarDataURL = (url, nombre) => fs.writeFileSync(path.join(SALIDA, nombr
     await t.close();
   });
 
-  await prueba('Las Milpas: ticket-placa legible, "Copiar celular" da 10 dígitos y el menú digital tiene 7 secciones', async () => {
-    const t = await abrir(ctx, `${BASE}t/?id=las-milpas-x4c5#menu`, 't:milpas');
+  await prueba('Las Milpas: ticket-placa legible, "Copiar celular" da 10 dígitos y el menú digital (vista #menu) tiene sus 5 secciones como el sitio original', async () => {
+    const t = await abrir(ctx, `${BASE}t/?id=las-milpas-x4c5`, 't:milpas');
     await t.click('[data-copiar="celular"]');
     const copiado = await t.evaluate(() => navigator.clipboard.readText());
+    await t.click('#btn-menu');
+    await t.waitForSelector('#menu .menu-seccion');
     await t.addScriptTag({ url: `${BASE}vendor/jsQR.js` });
     const r = await t.evaluate(async () => {
       const e = await (await fetch('data/las-milpas-x4c5.json')).json();
@@ -291,13 +293,15 @@ const guardarDataURL = (url, nombre) => fs.writeFileSync(path.join(SALIDA, nombr
         }
       }
       out.secciones = document.querySelectorAll('#menu .menu-seccion').length;
+      out.vistaMenu = !document.querySelector('#menu').hidden && document.querySelector('#pagina').hidden;
+      out.banco = e.cuentas[0].banco;
       out.boton = !document.querySelector('#btn-menu').hidden;
       out.pedir = document.querySelector('#btn-pedir')?.href || '';
       out.tema = document.body.classList.contains('tema-marca');
       return out;
     });
     const qrOk = Object.entries(r).filter(([k]) => k.includes('@')).every(([, v]) => v === true);
-    afirmar(copiado === '4492657985' && r.plantilla === 'ticket-placa' && qrOk && r.secciones === 7 && r.boton && r.tema && r.pedir.startsWith('https://wa.me/524492657985'), JSON.stringify({ copiado, ...r }));
+    afirmar(copiado === '4492657985' && r.plantilla === 'ticket-placa' && qrOk && r.secciones === 5 && r.vistaMenu && r.banco === 'Mercado Pago' && r.boton && r.tema && r.pedir.startsWith('https://wa.me/524492657985'), JSON.stringify({ copiado, ...r }));
     await t.close();
   });
 
