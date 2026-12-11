@@ -33,28 +33,35 @@ La sacamos de su sitio oficial (lasmilpas.com.mx).
 
 ## Menú digital
 
-Se reconstruyó completo a partir de lasmilpas.com.mx, en diciembre de 2026, y está en `t/data/las-milpas-x4c5.json` → `carta`. Tiene 7 secciones:
-- Los Clásicos, con las 8 carnes.
-- Arrachera.
-- Birria y Menudo.
-- Gorditas y Quesadillas, con los 13 guisados.
-- Bebidas.
-- Vasos preparados.
-- Postres.
+Es una vista propia de su tarjeta, en `#menu`. Se abre con el botón «Ver menú digital» de la página de pago, o directo con el enlace `…?id=las-milpas-x4c5#menu`.
 
-También incluye domicilio, eventos, formas de pago, la dirección con enlace a mapas y el botón «Pedir por WhatsApp».
+Está hecho **1:1 con el menú de lasmilpas.com.mx** (diciembre 2026). Tiene las mismas 5 secciones, con su número, su banda de color y su lema:
+1. Los Clásicos
+2. Arrachera
+3. Birria y Menudo
+4. Gorditas y Quesadillas
+5. Bebidas y Postres
 
-La página toma los colores de la tarjeta (`pagina.tema: "marca"`). Para cambiar un precio, edita el JSON y vuelve a publicar. El enlace y el QR impresos no cambian.
+Los nombres y precios son los mismos, y conserva sus pills de carnes y guisados, sus tarjetas con el precio en llave, el «Solo Domingos» del menudo, sus dos fotos (salsas y mesas) y su pie oscuro de contacto. Las letras son las suyas: Montserrat, Oswald, Poppins y Dancing Script.
+
+Las mejoras sobre el original:
+- Barra fija con las categorías numeradas, que resalta la sección en la que vas.
+- Botón para volver a pagar.
+- Barra inferior siempre visible con «Pagar con transferencia» y «Pedir» por WhatsApp.
+- «Transferencia» agregada en los métodos de pago, con enlace a los datos.
+- Funciona sin conexión y sin cargar nada de otros dominios.
+
+El menú está en `t/data/las-milpas-x4c5.json` → `carta`, y las fotos en `t/data/las-milpas/`. Para cambiar un precio, edita el JSON y vuelve a publicar.
 
 ## Datos
 
-- Transferencia a celular: 449 265 7985. El cliente dijo que «sirve para transferir por ahora».
+- Mercado Pago, transferencia a celular: 449 265 7985. El cliente dijo que «sirve para transferir por ahora».
 - Titular: Sergio.
 - Pedidos y domicilio por WhatsApp: 449 265 7985. Teléfono del local: 449 110 3141 (dato de su sitio).
 
 ## Por confirmar
 
-- **Banco del celular.** Para recibir transferencias con un número de celular, ese número tiene que estar dado de alta en DiMo (Dinero Móvil) en la app de su banco. Confirmar que lo está y en qué banco. Así se puede poner el banco en la placa en lugar de «Transferencia a celular».
+- **Que el 449 265 7985 reciba transferencias de otros bancos.** Ya sabemos que su banco es Mercado Pago. Conviene hacer una prueba de $1 desde otro banco. Si no llega, usar la CLABE de su cuenta de Mercado Pago, que empieza con 722 y la encuentra en la app.
 - La CLABE de 18 dígitos. Es lo más universal; si la pasan, se agrega como segunda línea o se reemplaza el celular.
 - El nombre completo de Sergio, tal como sale en su banco. Quien paga lo compara antes de transferir.
 - Que los precios sigan vigentes, porque salen de su sitio, y el material de la placa. Para mesas conviene acrílico o PVC con laminado mate.

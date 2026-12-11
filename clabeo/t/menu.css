@@ -1,0 +1,122 @@
+/* Menú digital: sistema visual del sitio del cliente (bandas por sección, tarjetas con borde,
+   precios en Oswald, notas en Dancing Script), hecho sin dependencias externas. */
+.vista-menu {
+  --m-acento: #EF6C00; --m-rojo: #C62828; --m-cafe: #795548; --m-oscuro: #1A0A02; --m-crema: #FFF3E0;
+  --m-borde: color-mix(in srgb, var(--m-acento) 14%, transparent);
+  font-family: "Poppins", system-ui, sans-serif; color: var(--m-oscuro); background: #fff;
+  min-height: 100vh; padding-bottom: calc(84px + env(safe-area-inset-bottom));
+}
+body.en-menu { background: #fff; }
+.vista-menu .ico { width: 1em; height: 1em; flex: none; vertical-align: -0.125em; }
+.vista-menu a { -webkit-tap-highlight-color: transparent; }
+.milpas-title { font-family: "Montserrat", sans-serif; font-weight: 900; }
+
+/* Cabecera fija: barra blanca con borde naranja + categorías */
+.m-cabecera { position: sticky; top: 0; z-index: 20; background: rgba(255, 255, 255, .97); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-bottom: 3px solid var(--m-acento); box-shadow: 0 4px 20px rgba(0, 0, 0, .08); }
+.m-barra { max-width: 36rem; margin: 0 auto; display: flex; align-items: center; gap: 10px; padding: 8px 14px; }
+.m-volver { display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 0 12px; border-radius: 999px; background: var(--m-crema); color: var(--m-acento); font-weight: 700; font-size: .85rem; text-decoration: none; border: 1px solid #FFCC80; }
+.m-marca { flex: 1; display: flex; align-items: center; justify-content: center; gap: 8px; min-width: 0; }
+.m-marca img { width: 36px; height: 36px; border-radius: 50%; object-fit: cover; }
+.m-marca span { font-size: 1.05rem; letter-spacing: .02em; text-transform: uppercase; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.m-wa { width: 40px; height: 40px; border-radius: 50%; background: #25D366; color: #fff; display: grid; place-items: center; font-size: 1.3rem; text-decoration: none; }
+.m-nav { max-width: 36rem; margin: 0 auto; display: flex; gap: 8px; overflow-x: auto; padding: 2px 14px 10px; scrollbar-width: none; scroll-behavior: smooth; }
+.m-nav::-webkit-scrollbar { display: none; }
+.m-nav a { --chip: var(--m-acento); flex: none; display: inline-flex; align-items: center; gap: 6px; min-height: 36px; padding: 0 14px; border-radius: 999px; background: #fff; border: 1.5px solid color-mix(in srgb, var(--chip) 35%, transparent); color: var(--m-oscuro); font-weight: 600; font-size: .8rem; text-decoration: none; white-space: nowrap; transition: background .2s, color .2s; }
+.m-nav a b { font-family: "Oswald", sans-serif; font-weight: 700; color: var(--chip); }
+.m-nav a.activo { background: var(--chip); border-color: var(--chip); color: #fff; }
+.m-nav a.activo b { color: rgba(255, 255, 255, .75); }
+
+.m-cont { position: relative; max-width: 36rem; margin: 0 auto; padding: 0 16px; }
+.vista-menu > .m-cont { padding-top: 28px; display: grid; gap: 3.5rem; }
+
+/* Entrada */
+.m-intro { text-align: center; }
+.m-intro-script { font-family: "Dancing Script", cursive; font-weight: 700; font-size: 1.5rem; color: var(--m-acento); margin: 0; }
+.m-intro-titulo { font-size: clamp(2.4rem, 12vw, 3.6rem); line-height: .95; text-transform: uppercase; margin: 2px 0 6px; color: var(--m-oscuro); }
+.m-intro-sub { margin: 0; font-size: .8rem; font-weight: 500; color: var(--m-cafe); letter-spacing: .04em; }
+
+/* Bandas de sección */
+.menu-seccion { scroll-margin-top: 112px; }
+.sec-band { border-radius: 1rem; padding: 1.5rem 1.2rem; margin-bottom: 1.5rem; text-align: center; position: relative; overflow: hidden; background: linear-gradient(135deg, var(--m-acento) 0%, #D84315 100%); box-shadow: 0 8px 24px rgba(26, 10, 2, .12); }
+.sec-band::before { content: ''; position: absolute; inset: 0; background-image: repeating-linear-gradient(45deg, rgba(255, 255, 255, .07) 0, rgba(255, 255, 255, .07) 1px, transparent 1px, transparent 12px); }
+.section-num { position: relative; display: block; font-family: "Poppins", sans-serif; font-size: .6rem; font-weight: 800; letter-spacing: .7em; text-transform: uppercase; color: rgba(255, 255, 255, .6); margin-bottom: .15rem; padding-left: .7em; }
+.menu-section-header { position: relative; margin: 0; font-family: "Oswald", sans-serif; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; line-height: .88; font-size: clamp(2rem, 10vw, 3.8rem); color: #fff; text-shadow: 0 2px 14px rgba(0, 0, 0, .25); }
+.sec-icon { position: absolute; right: 1.2rem; top: 50%; transform: translateY(-50%); width: 2.8rem; height: 2.8rem; color: rgba(255, 255, 255, .1); }
+.sec-tagline { position: relative; font-family: "Dancing Script", cursive; font-size: 1.15rem; color: rgba(255, 255, 255, .78); margin: .45rem 0 0; font-weight: 600; }
+.sec-cuerpo { display: grid; gap: 1rem; }
+
+/* Tarjetas */
+.mcard { background: #fff; border: 1px solid var(--m-borde); border-left: 4px solid var(--m-acento); border-radius: .75rem; box-shadow: 0 2px 10px color-mix(in srgb, var(--m-acento) 7%, transparent); }
+.mcard-lista { padding: 1.25rem; }
+.mcard-etiquetas { padding: 1rem; }
+.elige { display: flex; align-items: center; gap: .4rem; margin: 0 0 .75rem; font-size: .62rem; font-weight: 700; text-transform: uppercase; letter-spacing: .4em; color: var(--m-acento); }
+.pills { display: flex; flex-wrap: wrap; margin: -.2rem; }
+.pill { display: inline-block; font-size: .72rem; font-weight: 600; color: var(--m-rojo); background: var(--m-crema); border: 1px solid #FFCC80; border-radius: 999px; padding: .22rem .75rem; margin: .2rem; white-space: nowrap; }
+
+/* Renglones con línea guía */
+.irow { display: flex; align-items: center; gap: .25rem; padding: .85rem 0; border-bottom: 1px solid color-mix(in srgb, var(--m-acento) 7%, transparent); }
+.irow:last-child { border-bottom: 0; padding-bottom: 0; }
+.subhd-fila + .irow, .mcard-lista > .irow:first-child { padding-top: 0; }
+.icaja { min-width: 0; }
+.iname { margin: 0; font-size: .9rem; font-weight: 500; line-height: 1.35; color: var(--m-oscuro); }
+.inote { margin: .05rem 0 0; font-family: "Dancing Script", cursive; font-size: .98rem; font-weight: 600; color: var(--m-cafe); }
+.idetalle { margin: .15rem 0 0; font-size: .74rem; font-weight: 500; color: var(--m-cafe); }
+.leader { flex: 1 1 auto; border-bottom: 2px dotted color-mix(in srgb, var(--m-acento) 25%, transparent); margin: 0 8px; position: relative; top: -7px; min-width: 12px; }
+.iprice { font-family: "Oswald", sans-serif; font-size: 1.2rem; font-weight: 700; color: var(--m-acento); white-space: nowrap; flex-shrink: 0; }
+.subhd-fila { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding-bottom: .5rem; margin-bottom: .85rem; border-bottom: 1px solid color-mix(in srgb, var(--m-acento) 10%, transparent); }
+.subhd { display: flex; align-items: center; gap: .45rem; margin: 0; font-family: "Oswald", sans-serif; font-size: .82rem; font-weight: 700; color: var(--m-cafe); text-transform: uppercase; letter-spacing: .18em; }
+.insignia-dia { font-size: .62rem; font-weight: 600; padding: .25rem .75rem; border-radius: 999px; background: var(--m-crema); color: var(--m-acento); border: 1px solid #FFCC80; white-space: nowrap; }
+
+/* Tarjetas con llave de precio */
+.llaves { display: grid; gap: .75rem; }
+.brace-wrap { display: flex; align-items: stretch; overflow: hidden; }
+.brace-left { flex: 1; padding: 1.1rem 1.2rem; position: relative; }
+.brace-left::after { content: ''; position: absolute; right: 0; top: 12px; bottom: 12px; width: 1px; background: color-mix(in srgb, var(--m-acento) 18%, transparent); }
+.brace-nombre { margin: 0 0 .6rem; font-weight: 600; font-size: .95rem; }
+.brace-right { width: 88px; min-width: 88px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .05rem; padding: 1rem .6rem; background: var(--m-crema); }
+.brace-lbl { font-size: .55rem; font-weight: 700; text-transform: uppercase; letter-spacing: .12em; color: var(--m-cafe); }
+.brace-amt { font-family: "Oswald", sans-serif; font-size: 2.2rem; font-weight: 700; color: var(--m-acento); line-height: 1; }
+.brace-extra { font-family: "Dancing Script", cursive; font-size: .95rem; font-weight: 700; color: var(--m-cafe); text-align: center; margin-top: .3rem; border-top: 1px solid color-mix(in srgb, var(--m-acento) 20%, transparent); padding-top: .3rem; line-height: 1.3; width: 100%; }
+
+/* Fotos entre secciones */
+.img-divider { border-radius: 1rem; overflow: hidden; box-shadow: 0 4px 20px rgba(0, 0, 0, .12); }
+.img-divider img { width: 100%; height: 220px; object-fit: cover; display: block; }
+
+/* Pie oscuro (contacto) */
+.foot-dark { margin-top: 3.5rem; background: var(--m-oscuro); border-top: 4px solid var(--m-acento); color: #fff; padding: 2.5rem 0 2rem; }
+.foot-dark .m-cont { display: grid; gap: 1rem; }
+.f-marca { text-align: center; padding-bottom: 1.5rem; border-bottom: 1px solid rgba(255, 255, 255, .08); }
+.f-marca img { width: 84px; height: 84px; border-radius: 50%; object-fit: cover; }
+.f-nombre { margin: .4rem 0 0; font-size: 1.8rem; text-transform: uppercase; }
+.f-sub { margin: .2rem 0 0; font-size: .78rem; color: rgba(255, 255, 255, .5); }
+.f-evento { text-align: center; border-radius: 1rem; padding: 1.5rem 1.2rem; background: rgba(255, 255, 255, .05); border: 1px solid color-mix(in srgb, var(--m-acento) 30%, transparent); }
+.f-emoji { font-size: 2rem; }
+.f-evento-titulo { margin: .3rem 0 0; font-family: "Oswald", sans-serif; font-weight: 700; font-size: 1.6rem; text-transform: uppercase; letter-spacing: .03em; }
+.f-evento-texto { margin: .1rem 0 1rem; font-family: "Dancing Script", cursive; font-size: 1.2rem; color: rgba(255, 255, 255, .7); }
+.f-botones { display: grid; gap: .6rem; }
+.f-btn { display: flex; align-items: center; justify-content: center; gap: .5rem; min-height: 48px; border-radius: .75rem; font-weight: 600; font-size: .9rem; text-decoration: none; color: #fff; }
+.f-btn-wa { background: #25D366; box-shadow: 0 4px 16px rgba(37, 211, 102, .25); }
+.f-btn-tel { border: 1px solid rgba(255, 255, 255, .2); }
+.f-caja { border-radius: 1rem; padding: 1.1rem 1.2rem; background: rgba(255, 255, 255, .05); border: 1px solid rgba(255, 255, 255, .08); }
+.f-fila { display: flex; gap: .9rem; align-items: flex-start; }
+.f-ico { flex: none; width: 44px; height: 44px; border-radius: .75rem; display: grid; place-items: center; background: color-mix(in srgb, var(--m-acento) 18%, transparent); color: var(--m-acento); font-size: 1.2rem; }
+.f-caja-titulo { margin: 0; font-weight: 600; font-size: .95rem; }
+.f-caja-texto { margin: .1rem 0 .35rem; font-size: .8rem; color: rgba(255, 255, 255, .5); }
+.f-tel { display: block; color: var(--m-acento); font-family: "Oswald", sans-serif; font-weight: 700; font-size: 1.15rem; text-decoration: none; }
+.f-etiqueta { display: flex; align-items: center; gap: .45rem; margin: 0 0 .75rem; font-size: .62rem; font-weight: 700; text-transform: uppercase; letter-spacing: .3em; color: rgba(255, 255, 255, .45); }
+.f-etiqueta .ico { color: var(--m-acento); }
+.f-pagos { display: flex; flex-wrap: wrap; gap: .5rem; }
+.pay-badge { display: inline-flex; align-items: center; gap: .4rem; font-size: .74rem; font-weight: 600; color: #3E2723; background: #FFFAF4; border: 1px solid rgba(62, 39, 35, .15); border-radius: .5rem; padding: .45rem .8rem; text-decoration: none; }
+.pay-transfer { background: var(--m-acento); color: #fff; border-color: var(--m-acento); }
+.f-ubicacion .f-caja { margin: 0; }
+.f-mapa { display: inline-flex; align-items: center; gap: .4rem; margin-top: .2rem; color: var(--m-acento); font-weight: 600; font-size: .85rem; }
+.f-fuente { margin: .6rem 0 0; text-align: center; font-size: .72rem; color: rgba(255, 255, 255, .35); }
+.f-creditos { margin: 0; text-align: center; font-size: .72rem; color: rgba(255, 255, 255, .25); }
+
+/* Barra inferior: pagar / pedir */
+.m-acciones { position: fixed; z-index: 30; left: 0; right: 0; bottom: 0; display: flex; gap: 8px; justify-content: center; padding: 10px 14px calc(10px + env(safe-area-inset-bottom)); background: linear-gradient(to top, rgba(255, 255, 255, .98) 70%, rgba(255, 255, 255, 0)); }
+.m-accion { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; min-height: 52px; padding: 0 18px; border-radius: 999px; font-weight: 700; font-size: .95rem; text-decoration: none; box-shadow: 0 6px 20px rgba(26, 10, 2, .18); }
+.m-pagar { flex: 1; max-width: 22rem; background: var(--m-acento); color: #fff; }
+.m-pedir { background: #25D366; color: #fff; }
+.m-accion .ico { font-size: 1.15rem; }
+@media (prefers-reduced-motion: reduce) { .m-nav { scroll-behavior: auto; } }

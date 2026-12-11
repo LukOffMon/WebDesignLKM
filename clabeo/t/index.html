@@ -11,6 +11,7 @@
 <link rel="apple-touch-icon" href="../img/icono-192.png">
 <link rel="stylesheet" href="../fuentes.css">
 <link rel="stylesheet" href="estilos.css">
+<link rel="stylesheet" href="menu.css">
 <script src="../vendor/qrcode-generator.js" defer></script>
 <script type="module" src="tarjeta.js"></script>
 </head>
@@ -35,14 +36,13 @@
     <p class="nota">Revisa que el nombre del titular coincida en la app de tu banco antes de transferir.</p>
   </section>
 
-  <section id="menu" class="menu" aria-label="Menú digital" hidden></section>
-
   <section id="error" class="error" hidden>
     <h1>No encontramos esta tarjeta</h1>
     <p>Puede que el enlace esté incompleto o que la tarjeta todavía no se haya publicado. Pídele a quien te lo mandó que lo revise.</p>
     <a class="boton" href="../">Conocer Clabeo</a>
   </section>
 </main>
+<div id="menu" class="vista-menu" aria-label="Menú digital" hidden></div>
 <footer class="pie"><a href="../">Hecho con <b>clabeo</b></a></footer>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 </body>

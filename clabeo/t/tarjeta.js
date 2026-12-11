@@ -3,6 +3,7 @@ import { estadoInicial, textoSobre, contraste, mezclar } from '../plantillas.js'
 import { formatearCLABE, formatearTarjeta, formatearCuenta, soloDigitos } from '../bancos.js';
 import { dibujarTarjeta, prepararRecursos, exportarPNG, nombreArchivo, formatearTelefono } from '../render.js';
 import { decodificarEstado, urlPublica } from '../compartir.js';
+import { icono } from './iconos.js';
 
 const $ = (s) => document.querySelector(s);
 const SLUG_VALIDO = /^[a-z0-9-]{3,64}$/;
@@ -155,8 +156,9 @@ function aplicarTema() {
   document.querySelector('meta[name="theme-color"]')?.setAttribute('content', c.primario);
 }
 
-// ---------- Menú digital (estado.carta)
+// ---------- Menú digital (estado.carta): vista propia en #menu
 const precio = (n) => (typeof n === 'number' ? `$${n.toLocaleString('es-MX')}` : String(n || ''));
+const HEX = /^#[0-9a-f]{6}$/i;
 
 function el(tag, clase, texto) {
   const n = document.createElement(tag);
@@ -164,84 +166,255 @@ function el(tag, clase, texto) {
   if (texto != null) n.textContent = texto;
   return n;
 }
+function conIcono(tag, clase, nombreIcono, texto) {
+  const n = el(tag, clase);
+  const i = icono(nombreIcono, 'ico');
+  if (i) n.append(i);
+  n.append(texto);
+  return n;
+}
+const enlaceWA = (tel, msg) => `https://wa.me/52${tel}${msg ? `?text=${encodeURIComponent(msg)}` : ''}`;
+const telCorto = (t) => `${t.slice(0, 3)}-${t.slice(3, 6)}-${t.slice(6)}`;
+
+function filaItem(it) {
+  const fila = el('div', 'irow');
+  if (it.nota || it.detalle) {
+    const caja = el('div', 'icaja');
+    caja.append(el('p', 'iname', it.nombre));
+    if (it.nota) caja.append(el('p', 'inote', it.nota));
+    if (it.detalle) caja.append(el('p', 'idetalle', it.detalle));
+    fila.append(caja);
+  } else fila.append(el('span', 'iname', it.nombre));
+  fila.append(el('span', 'leader'), el('span', 'iprice', precio(it.precio)));
+  return fila;
+}
+
+function bloqueMenu(b) {
+  if (b.tipo === 'etiquetas') {
+    const c = el('div', 'mcard mcard-etiquetas');
+    c.append(conIcono('p', 'elige', b.icono, b.titulo));
+    const w = el('div', 'pills');
+    b.lista.forEach((x) => w.append(el('span', 'pill', x)));
+    c.append(w);
+    return c;
+  }
+  if (b.tipo === 'llaves') {
+    const w = el('div', 'llaves');
+    for (const it of b.items) {
+      const c = el('div', 'mcard brace-wrap');
+      const izq = el('div', 'brace-left');
+      izq.append(el('p', 'brace-nombre', it.nombre));
+      if (it.etiquetas?.length) {
+        const pw = el('div', 'pills');
+        it.etiquetas.forEach((x) => pw.append(el('span', 'pill', x)));
+        izq.append(pw);
+      }
+      const der = el('div', 'brace-right');
+      if (it.rotulo) der.append(el('span', 'brace-lbl', it.rotulo));
+      der.append(el('span', 'brace-amt', precio(it.precio)));
+      if (it.extra) {
+        const [a, ...resto] = it.extra.split(' $');
+        const ex = el('span', 'brace-extra', a);
+        if (resto.length) ex.append(el('br'), `$${resto.join(' $')}`);
+        der.append(ex);
+      }
+      c.append(izq, der);
+      w.append(c);
+    }
+    return w;
+  }
+  // lista
+  const c = el('div', 'mcard mcard-lista');
+  if (b.titulo) {
+    const cab = el('div', 'subhd-fila');
+    cab.append(conIcono('p', 'subhd', b.icono, b.titulo));
+    if (b.insignia) cab.append(el('span', 'insignia-dia', b.insignia));
+    c.append(cab);
+  }
+  (b.items || []).forEach((it) => c.append(filaItem(it)));
+  return c;
+}
 
 function pintarMenu() {
   const carta = estado.carta;
   if (!carta || !Array.isArray(carta.secciones) || !carta.secciones.length) return;
-  const sec = $('#menu');
-  sec.replaceChildren();
-  const cab = el('header', 'menu-cab');
-  cab.append(el('p', 'menu-antetitulo', 'Menú digital'), el('h2', '', carta.titulo || 'Menú'));
-  if (carta.sub) cab.append(el('p', 'menu-sub', carta.sub));
-  sec.append(cab);
-
-  const nav = el('nav', 'menu-chips');
-  nav.setAttribute('aria-label', 'Categorías del menú');
-  sec.append(nav);
-
-  for (const s of carta.secciones) {
-    const id = `menu-${String(s.id || s.titulo).toLowerCase().replace(/[^a-z0-9]+/g, '-')}`;
-    const a = el('a', '', s.titulo);
-    a.href = `#${id}`;
-    a.onclick = (ev) => { ev.preventDefault(); document.getElementById(id).scrollIntoView({ behavior: 'smooth', block: 'start' }); };
-    nav.append(a);
-
-    const bloque = el('section', 'menu-seccion');
-    bloque.id = id;
-    bloque.append(el('h3', '', s.titulo));
-    if (s.sub) bloque.append(el('p', 'menu-sub', s.sub));
-    if (s.opciones?.lista?.length) {
-      const op = el('div', 'menu-opciones');
-      op.append(el('span', 'menu-opciones-titulo', s.opciones.titulo || 'Opciones'));
-      const ul = el('ul', '');
-      s.opciones.lista.forEach((o) => ul.append(el('li', '', o)));
-      op.append(ul);
-      bloque.append(op);
-    }
-    const lista = el('ul', 'menu-items');
-    for (const it of s.items || []) {
-      const li = el('li', '');
-      const fila = el('div', 'menu-fila');
-      const nombre = el('span', 'menu-nombre', it.nombre);
-      if (it.detalle) nombre.append(' ', el('small', '', it.detalle));
-      fila.append(nombre, el('span', 'menu-puntos'), el('span', 'menu-precio', precio(it.precio)));
-      li.append(fila);
-      if (it.extra) li.append(el('p', 'menu-extra', it.extra));
-      lista.append(li);
-    }
-    bloque.append(lista);
-    sec.append(bloque);
+  const vista = $('#menu');
+  vista.replaceChildren();
+  const pal = carta.paleta || {};
+  for (const [k, v] of Object.entries({ acento: pal.acento || estado.diseno.colores?.primario, rojo: pal.rojo, cafe: pal.cafe, oscuro: pal.oscuro || estado.diseno.colores?.texto, crema: pal.crema })) {
+    if (HEX.test(v || '')) vista.style.setProperty(`--m-${k}`, v);
   }
+  const nombre = estado.datos.negocio || carta.titulo || 'Menú';
+  const tel = soloDigitos(carta.whatsapp || estado.datos.telefono || '').slice(-10);
 
-  if (Array.isArray(carta.info) && carta.info.length) {
-    const info = el('div', 'menu-info');
-    for (const i of carta.info) {
-      const card = el('div', 'menu-info-card');
-      card.append(el('h4', '', i.titulo), el('p', '', i.texto));
-      if (i.enlace && /^https:\/\//.test(i.enlace)) {
-        const a = el('a', '', 'Abrir en mapas');
-        a.href = i.enlace; a.target = '_blank'; a.rel = 'noopener';
-        card.append(a);
-      }
-      info.append(card);
-    }
-    sec.append(info);
-  }
-
-  const tel = soloDigitos(carta.whatsapp || '').slice(-10);
+  // Barra superior fija: volver a pagar · marca · WhatsApp
+  const barra = el('header', 'm-barra');
+  const volver = conIcono('a', 'm-volver', 'atras', 'Pagar');
+  volver.href = '#pagar';
+  volver.setAttribute('aria-label', 'Volver a los datos para pagar');
+  const marca = el('div', 'm-marca');
+  if (estado.datos.logo) { const img = el('img'); img.src = estado.datos.logo; img.alt = ''; marca.append(img); }
+  marca.append(el('span', 'milpas-title', nombre));
+  barra.append(volver, marca);
   if (tel.length === 10) {
-    const a = el('a', 'boton', `Pedir por WhatsApp · ${formatearTelefono(tel)}`);
-    a.href = `https://wa.me/52${tel}?text=${encodeURIComponent(carta.mensajeWhatsApp || 'Hola, quisiera hacer un pedido.')}`;
-    a.target = '_blank'; a.rel = 'noopener'; a.id = 'btn-pedir';
-    sec.append(a);
+    const wa = el('a', 'm-wa');
+    wa.href = enlaceWA(tel, carta.mensajeWhatsApp);
+    wa.target = '_blank'; wa.rel = 'noopener';
+    wa.setAttribute('aria-label', 'Pedir por WhatsApp');
+    wa.append(icono('whatsapp', 'ico'));
+    barra.append(wa);
   }
-  if (carta.fuente) sec.append(el('p', 'nota', carta.fuente));
-  const subir = el('a', 'menu-subir', '↑ Volver a los datos para pagar');
-  subir.href = '#pagina';
-  sec.append(subir);
+  const nav = el('nav', 'm-nav');
+  nav.setAttribute('aria-label', 'Secciones del menú');
+  const cabecera = el('div', 'm-cabecera');
+  cabecera.append(barra, nav);
+  vista.append(cabecera);
 
-  sec.hidden = false;
+  const cont = el('div', 'm-cont');
+  const intro = el('div', 'm-intro');
+  intro.append(el('p', 'm-intro-script', 'Sabor que une familias'), el('h1', 'milpas-title m-intro-titulo', 'Nuestro menú'));
+  if (carta.sub) intro.append(el('p', 'm-intro-sub', carta.sub));
+  cont.append(intro);
+
+  let n = 0;
+  const enlaces = [];
+  for (const s of carta.secciones) {
+    if (s.tipo === 'imagen') {
+      if (!/^data\/[a-z0-9/_-]+\.(webp|jpg|png)$/i.test(s.src || '')) continue;
+      const d = el('div', 'img-divider');
+      const img = el('img');
+      img.src = s.src; img.alt = s.alt || ''; img.loading = 'lazy'; img.width = 1000; img.height = 750;
+      d.append(img);
+      cont.append(d);
+      continue;
+    }
+    n++;
+    const num = String(n).padStart(2, '0');
+    const id = `sec-${String(s.id || n).toLowerCase().replace(/[^a-z0-9]+/g, '-')}`;
+    const sec = el('section', 'menu-seccion');
+    sec.id = id;
+    const banda = el('div', 'sec-band');
+    const [g1, g2] = (s.degradado || []).filter((c) => HEX.test(c));
+    if (g1) banda.style.background = `linear-gradient(135deg, ${g1} 0%, ${g2 || g1} 100%)`;
+    const ic = icono(s.icono, 'sec-icon');
+    if (ic) banda.append(ic);
+    banda.append(el('span', 'section-num', num), el('h2', 'menu-section-header', s.titulo));
+    if (s.lema) banda.append(el('p', 'sec-tagline', s.lema));
+    sec.append(banda);
+    const cuerpo = el('div', 'sec-cuerpo');
+    (s.bloques || []).forEach((b) => cuerpo.append(bloqueMenu(b)));
+    sec.append(cuerpo);
+    cont.append(sec);
+
+    const a = el('a', '');
+    a.href = `#${id}`;
+    a.append(el('b', '', num), ` ${s.titulo}`);
+    a.onclick = (ev) => { ev.preventDefault(); sec.scrollIntoView({ behavior: 'smooth', block: 'start' }); };
+    if (g1) a.style.setProperty('--chip', g1);
+    nav.append(a);
+    enlaces.push([sec, a]);
+  }
+  vista.append(cont);
+
+  // Contacto, como el pie del sitio original
+  const k = carta.contacto || {};
+  const pie = el('footer', 'foot-dark');
+  const pc = el('div', 'm-cont');
+  const marcaPie = el('div', 'f-marca');
+  if (estado.datos.logo) { const img = el('img'); img.src = estado.datos.logo; img.alt = ''; marcaPie.append(img); }
+  marcaPie.append(el('p', 'milpas-title f-nombre', nombre));
+  if (carta.sub) marcaPie.append(el('p', 'f-sub', carta.sub));
+  pc.append(marcaPie);
+  if (k.evento && tel.length === 10) {
+    const ev = el('div', 'f-evento');
+    ev.append(el('div', 'f-emoji', '🎉'), el('p', 'f-evento-titulo', k.evento.titulo), el('p', 'f-evento-texto', k.evento.texto));
+    const bs = el('div', 'f-botones');
+    const a1 = conIcono('a', 'f-btn f-btn-wa', 'whatsapp', 'Cotizar por WhatsApp');
+    a1.href = enlaceWA(tel, k.evento.mensaje); a1.target = '_blank'; a1.rel = 'noopener';
+    const a2 = conIcono('a', 'f-btn f-btn-tel', 'telefono', telCorto(tel));
+    a2.href = `tel:${tel}`;
+    bs.append(a1, a2);
+    ev.append(bs);
+    pc.append(ev);
+  }
+  if (k.domicilio) {
+    const dm = el('div', 'f-caja f-fila');
+    const ic2 = el('div', 'f-ico'); ic2.append(icono('moto', 'ico'));
+    const tx = el('div');
+    tx.append(el('p', 'f-caja-titulo', k.domicilio.titulo), el('p', 'f-caja-texto', k.domicilio.texto));
+    (k.domicilio.telefonos || []).forEach((t) => { const d = soloDigitos(t); const a = el('a', 'f-tel', telCorto(d)); a.href = `tel:${d}`; tx.append(a); });
+    dm.append(ic2, tx);
+    pc.append(dm);
+  }
+  if (k.pagos?.length) {
+    const pg = el('div', 'f-caja');
+    pg.append(conIcono('p', 'f-etiqueta', 'tarjeta', 'Métodos de pago'));
+    const w = el('div', 'f-pagos');
+    for (const m of k.pagos) {
+      if (/transfer/i.test(m)) { const a = conIcono('a', 'pay-badge pay-transfer', 'banco', m); a.href = '#pagar'; w.append(a); }
+      else w.append(conIcono('span', 'pay-badge', /efectivo/i.test(m) ? 'efectivo' : 'tarjeta', m));
+    }
+    pg.append(w);
+    pc.append(pg);
+  }
+  if (k.direccion?.length) {
+    const ub = el('div', 'f-ubicacion');
+    ub.append(conIcono('p', 'f-etiqueta', 'ubicacion', 'Ubicación'));
+    const caja = el('div', 'f-caja f-fila');
+    const ic3 = el('div', 'f-ico'); ic3.append(icono('ubicacion', 'ico'));
+    const tx = el('div');
+    tx.append(el('p', 'f-caja-titulo', k.direccion[0]));
+    if (k.direccion[1]) tx.append(el('p', 'f-caja-texto', k.direccion[1]));
+    if (/^https:\/\//.test(k.mapa || '')) { const a = conIcono('a', 'f-mapa', 'mapa', 'Cómo llegar'); a.href = k.mapa; a.target = '_blank'; a.rel = 'noopener'; tx.append(a); }
+    caja.append(ic3, tx);
+    ub.append(caja);
+    pc.append(ub);
+  }
+  if (carta.fuente) pc.append(el('p', 'f-fuente', carta.fuente));
+  if (k.lema) pc.append(el('p', 'f-creditos', `${nombre} · ${k.lema}`));
+  pie.append(pc);
+  vista.append(pie);
+
+  // Barra inferior: pagar o pedir, siempre a la mano
+  const fondo = el('div', 'm-acciones');
+  const pagar = conIcono('a', 'm-accion m-pagar', 'banco', 'Pagar con transferencia');
+  pagar.href = '#pagar';
+  fondo.append(pagar);
+  if (tel.length === 10) {
+    const pedir = conIcono('a', 'm-accion m-pedir', 'whatsapp', 'Pedir');
+    pedir.href = enlaceWA(tel, carta.mensajeWhatsApp); pedir.target = '_blank'; pedir.rel = 'noopener'; pedir.id = 'btn-pedir';
+    fondo.append(pedir);
+  }
+  vista.append(fondo);
+
+  // Sección activa en la barra de categorías
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver((entradas) => {
+      for (const e of entradas) {
+        if (!e.isIntersecting) continue;
+        for (const [sec, a] of enlaces) {
+          const activo = sec === e.target;
+          a.classList.toggle('activo', activo);
+          if (activo) a.scrollIntoView({ block: 'nearest', inline: 'center' });
+        }
+      }
+    }, { rootMargin: '-45% 0px -50% 0px' });
+    enlaces.forEach(([sec]) => io.observe(sec));
+  }
+
   $('#btn-menu').hidden = false;
+  window.addEventListener('hashchange', mostrarVista);
+}
+
+function mostrarVista() {
+  const enMenu = location.hash === '#menu' && !!estado.carta;
+  $('#menu').hidden = !enMenu;
+  $('#pagina').hidden = enMenu;
+  document.querySelector('.pie').hidden = enMenu;
+  document.body.classList.toggle('en-menu', enMenu);
+  if (enMenu) document.title = `Menú · ${estado.datos.negocio || 'Menú'}`;
+  else document.title = `${estado.datos.negocio || estado.datos.titular || 'Tarjeta de transferencia'} · Datos para transferir`;
+  scrollTo(0, 0);
 }
 
 function pintarCuentas() {
@@ -311,7 +484,7 @@ async function iniciar() {
   await prepararRecursos(estado);
   dibujar();
   if ('serviceWorker' in navigator) navigator.serviceWorker.register('../sw.js', { scope: '../' }).catch(() => {});
-  if (location.hash === '#menu' && !$('#menu').hidden) requestAnimationFrame(() => $('#menu').scrollIntoView());
+  if (estado.carta) mostrarVista();
   document.body.dataset.listo = '1';
 }
 
