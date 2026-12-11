@@ -267,6 +267,40 @@ const guardarDataURL = (url, nombre) => fs.writeFileSync(path.join(SALIDA, nombr
     await t.close();
   });
 
+  await prueba('Las Milpas: ticket-placa legible, "Copiar celular" da 10 dígitos y el menú digital tiene 7 secciones', async () => {
+    const t = await abrir(ctx, `${BASE}t/?id=las-milpas-x4c5#menu`, 't:milpas');
+    await t.click('[data-copiar="celular"]');
+    const copiado = await t.evaluate(() => navigator.clipboard.readText());
+    await t.addScriptTag({ url: `${BASE}vendor/jsQR.js` });
+    const r = await t.evaluate(async () => {
+      const e = await (await fetch('data/las-milpas-x4c5.json')).json();
+      const { exportarPNG, prepararRecursos } = await import('../render.js');
+      const { urlPublica } = await import('../compartir.js');
+      const url = urlPublica(e.slug || 'las-milpas-x4c5');
+      const full = { ...e, cuentas: e.cuentas };
+      await prepararRecursos(full);
+      const out = { url, plantilla: e.diseno.plantilla };
+      for (const formato of ['placa10x15', 'placa15x20']) {
+        const bmp = await createImageBitmap(await exportarPNG(full, formato, { urlQR: url, sangrado: true }));
+        for (const f of [1, 0.5]) {
+          const c = new OffscreenCanvas(Math.round(bmp.width * f), Math.round(bmp.height * f));
+          const cx = c.getContext('2d');
+          cx.drawImage(bmp, 0, 0, c.width, c.height);
+          const img = cx.getImageData(0, 0, c.width, c.height);
+          out[`${formato}@${f}`] = window.jsQR(img.data, img.width, img.height)?.data === url;
+        }
+      }
+      out.secciones = document.querySelectorAll('#menu .menu-seccion').length;
+      out.boton = !document.querySelector('#btn-menu').hidden;
+      out.pedir = document.querySelector('#btn-pedir')?.href || '';
+      out.tema = document.body.classList.contains('tema-marca');
+      return out;
+    });
+    const qrOk = Object.entries(r).filter(([k]) => k.includes('@')).every(([, v]) => v === true);
+    afirmar(copiado === '4492657985' && r.plantilla === 'ticket-placa' && qrOk && r.secciones === 7 && r.boton && r.tema && r.pedir.startsWith('https://wa.me/524492657985'), JSON.stringify({ copiado, ...r }));
+    await t.close();
+  });
+
   await prueba('Slug inexistente muestra el mensaje amable', async () => {
     const t = await abrir(ctx, `${BASE}t/?id=no-existe`, 't:no-existe');
     const r = await t.evaluate(() => [document.body.dataset.listo, document.querySelector('#error').hidden]);

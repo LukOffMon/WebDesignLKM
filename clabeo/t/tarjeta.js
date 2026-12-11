@@ -1,5 +1,5 @@
 // Página pública de una tarjeta: ?id=<slug> (publicada) o #<hash> (vista previa).
-import { estadoInicial } from '../plantillas.js';
+import { estadoInicial, textoSobre, contraste, mezclar } from '../plantillas.js';
 import { formatearCLABE, formatearTarjeta, formatearCuenta, soloDigitos } from '../bancos.js';
 import { dibujarTarjeta, prepararRecursos, exportarPNG, nombreArchivo, formatearTelefono } from '../render.js';
 import { decodificarEstado, urlPublica } from '../compartir.js';
@@ -49,7 +49,7 @@ function completar(e) {
     datos: { ...base.datos, ...e.datos },
     diseno: { ...base.diseno, ...e.diseno, mostrar: { ...base.diseno.mostrar, ...e.diseno?.mostrar } },
     qr: { ...base.qr, ...e.qr },
-    cuentas: (e.cuentas || []).filter((k) => k.banco || k.clabe || k.tarjeta || k.cuenta),
+    cuentas: (e.cuentas || []).filter((k) => k.banco || k.clabe || k.tarjeta || k.cuenta || k.celular),
   };
 }
 
@@ -89,6 +89,7 @@ function textoTodo(k) {
     k.clabe && `CLABE: ${soloDigitos(k.clabe)}`,
     k.tarjeta && `Tarjeta: ${soloDigitos(k.tarjeta)}`,
     k.cuenta && `Cuenta: ${soloDigitos(k.cuenta)}`,
+    k.celular && `Celular para transferir: ${soloDigitos(k.celular)}`,
     estado.datos.concepto && `Concepto: ${estado.datos.concepto}`,
   ].filter(Boolean).join('\n');
 }
@@ -101,6 +102,7 @@ function pintarDatos() {
     ['CLABE interbancaria', k.clabe && formatearCLABE(k.clabe), true],
     ['Tarjeta de débito', k.tarjeta && formatearTarjeta(k.tarjeta), true],
     ['Número de cuenta', k.cuenta && formatearCuenta(k.cuenta), true],
+    ['Celular para transferir', k.celular && formatearTelefono(soloDigitos(k.celular)), true],
     ['Concepto', estado.datos.concepto],
   ].filter(([, v]) => v);
   const dl = $('#datos');
@@ -117,6 +119,7 @@ function pintarDatos() {
     k.clabe && ['Copiar CLABE', soloDigitos(k.clabe), 'clabe'],
     k.tarjeta && ['Copiar tarjeta', soloDigitos(k.tarjeta), 'tarjeta'],
     k.cuenta && ['Copiar cuenta', soloDigitos(k.cuenta), 'cuenta'],
+    k.celular && ['Copiar celular', soloDigitos(k.celular).slice(-10), 'celular'],
     estado.datos.titular && ['Copiar titular', estado.datos.titular, 'titular'],
     ['Copiar todo', textoTodo(k), 'todo'],
   ].filter(Boolean);
@@ -131,6 +134,114 @@ function pintarDatos() {
     b.onclick = () => copiar(valor, b);
     cont.append(b);
   });
+}
+
+// ---------- Tema de marca (opcional): la página toma los colores de la tarjeta
+function aplicarTema() {
+  if (estado.pagina?.tema !== 'marca') return;
+  const c = estado.diseno.colores || {};
+  if (!/^#[0-9a-f]{6}$/i.test(c.primario || '')) return;
+  const raiz = document.documentElement.style;
+  const fondo = /^#[0-9a-f]{6}$/i.test(c.fondo || '') ? c.fondo : '#FFF7EE';
+  raiz.setProperty('--coral', c.primario);
+  raiz.setProperty('--sobre-coral', textoSobre(c.primario));
+  raiz.setProperty('--crema', fondo);
+  if (/^#[0-9a-f]{6}$/i.test(c.texto || '')) raiz.setProperty('--tinta', c.texto);
+  // acento legible sobre blanco para títulos y precios
+  let acento = c.primario;
+  for (let i = 0; i < 12 && contraste(acento, '#FFFFFF') < 4.5; i++) acento = mezclar(acento, '#000000', 0.12);
+  raiz.setProperty('--acento', acento);
+  document.body.classList.add('tema-marca');
+  document.querySelector('meta[name="theme-color"]')?.setAttribute('content', c.primario);
+}
+
+// ---------- Menú digital (estado.carta)
+const precio = (n) => (typeof n === 'number' ? `$${n.toLocaleString('es-MX')}` : String(n || ''));
+
+function el(tag, clase, texto) {
+  const n = document.createElement(tag);
+  if (clase) n.className = clase;
+  if (texto != null) n.textContent = texto;
+  return n;
+}
+
+function pintarMenu() {
+  const carta = estado.carta;
+  if (!carta || !Array.isArray(carta.secciones) || !carta.secciones.length) return;
+  const sec = $('#menu');
+  sec.replaceChildren();
+  const cab = el('header', 'menu-cab');
+  cab.append(el('p', 'menu-antetitulo', 'Menú digital'), el('h2', '', carta.titulo || 'Menú'));
+  if (carta.sub) cab.append(el('p', 'menu-sub', carta.sub));
+  sec.append(cab);
+
+  const nav = el('nav', 'menu-chips');
+  nav.setAttribute('aria-label', 'Categorías del menú');
+  sec.append(nav);
+
+  for (const s of carta.secciones) {
+    const id = `menu-${String(s.id || s.titulo).toLowerCase().replace(/[^a-z0-9]+/g, '-')}`;
+    const a = el('a', '', s.titulo);
+    a.href = `#${id}`;
+    a.onclick = (ev) => { ev.preventDefault(); document.getElementById(id).scrollIntoView({ behavior: 'smooth', block: 'start' }); };
+    nav.append(a);
+
+    const bloque = el('section', 'menu-seccion');
+    bloque.id = id;
+    bloque.append(el('h3', '', s.titulo));
+    if (s.sub) bloque.append(el('p', 'menu-sub', s.sub));
+    if (s.opciones?.lista?.length) {
+      const op = el('div', 'menu-opciones');
+      op.append(el('span', 'menu-opciones-titulo', s.opciones.titulo || 'Opciones'));
+      const ul = el('ul', '');
+      s.opciones.lista.forEach((o) => ul.append(el('li', '', o)));
+      op.append(ul);
+      bloque.append(op);
+    }
+    const lista = el('ul', 'menu-items');
+    for (const it of s.items || []) {
+      const li = el('li', '');
+      const fila = el('div', 'menu-fila');
+      const nombre = el('span', 'menu-nombre', it.nombre);
+      if (it.detalle) nombre.append(' ', el('small', '', it.detalle));
+      fila.append(nombre, el('span', 'menu-puntos'), el('span', 'menu-precio', precio(it.precio)));
+      li.append(fila);
+      if (it.extra) li.append(el('p', 'menu-extra', it.extra));
+      lista.append(li);
+    }
+    bloque.append(lista);
+    sec.append(bloque);
+  }
+
+  if (Array.isArray(carta.info) && carta.info.length) {
+    const info = el('div', 'menu-info');
+    for (const i of carta.info) {
+      const card = el('div', 'menu-info-card');
+      card.append(el('h4', '', i.titulo), el('p', '', i.texto));
+      if (i.enlace && /^https:\/\//.test(i.enlace)) {
+        const a = el('a', '', 'Abrir en mapas');
+        a.href = i.enlace; a.target = '_blank'; a.rel = 'noopener';
+        card.append(a);
+      }
+      info.append(card);
+    }
+    sec.append(info);
+  }
+
+  const tel = soloDigitos(carta.whatsapp || '').slice(-10);
+  if (tel.length === 10) {
+    const a = el('a', 'boton', `Pedir por WhatsApp · ${formatearTelefono(tel)}`);
+    a.href = `https://wa.me/52${tel}?text=${encodeURIComponent(carta.mensajeWhatsApp || 'Hola, quisiera hacer un pedido.')}`;
+    a.target = '_blank'; a.rel = 'noopener'; a.id = 'btn-pedir';
+    sec.append(a);
+  }
+  if (carta.fuente) sec.append(el('p', 'nota', carta.fuente));
+  const subir = el('a', 'menu-subir', '↑ Volver a los datos para pagar');
+  subir.href = '#pagina';
+  sec.append(subir);
+
+  sec.hidden = false;
+  $('#btn-menu').hidden = false;
 }
 
 function pintarCuentas() {
@@ -194,10 +305,13 @@ async function iniciar() {
   pintarCuentas();
   pintarDatos();
   pintarAcciones();
+  aplicarTema();
+  pintarMenu();
   dibujar();
   await prepararRecursos(estado);
   dibujar();
   if ('serviceWorker' in navigator) navigator.serviceWorker.register('../sw.js', { scope: '../' }).catch(() => {});
+  if (location.hash === '#menu' && !$('#menu').hidden) requestAnimationFrame(() => $('#menu').scrollIntoView());
   document.body.dataset.listo = '1';
 }
 
