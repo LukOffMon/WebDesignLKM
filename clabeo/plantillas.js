@@ -8,6 +8,8 @@ export const FUENTES = [
   { id: 'Pacifico', nombre: 'Pacifico', peso: 400 },
   { id: 'Bebas Neue', nombre: 'Bebas', peso: 400 },
   { id: 'League Spartan', nombre: 'Spartan', peso: 800 },
+  { id: 'Montserrat', nombre: 'Montserrat', peso: 900 },
+  { id: 'Oswald', nombre: 'Oswald', peso: 700 },
 ];
 
 export const PATRONES = [
@@ -29,6 +31,7 @@ export const PLANTILLAS = [
   { id: 'clasica', nombre: 'Clásica', alinear: 'izq', encabezado: 'banda', numeros: 'plano', marco: 'ninguno', qr: false },
   { id: 'vertical', nombre: 'Vertical', alinear: 'centro', encabezado: 'logoArriba', numeros: 'caja', marco: 'ninguno', qr: false },
   { id: 'minimal', nombre: 'Minimal', alinear: 'izq', encabezado: 'simple', numeros: 'plano', marco: 'linea', qr: false, sinPatron: true },
+  { id: 'ticket-placa', nombre: 'Ticket (placa)', alinear: 'centro', encabezado: 'simple', numeros: 'ticket', marco: 'ticket', qr: true, ticketPlaca: true },
   { id: 'ticket', nombre: 'Ticket', alinear: 'centro', encabezado: 'simple', numeros: 'ticket', marco: 'ticket', qr: false, todoMono: true },
   { id: 'placa', nombre: 'Placa de mostrador', alinear: 'centro', encabezado: 'logoArriba', numeros: 'caja', marco: 'grueso', qr: true, titular: 'PAGA AQUÍ CON TRANSFERENCIA' },
   { id: 'fondo', nombre: 'Fondo con patrón', alinear: 'izq', encabezado: 'simple', numeros: 'plano', marco: 'panel', qr: false, patronFuerte: true },
@@ -187,7 +190,7 @@ export function sorprendeme(disenoActual, azar = Math.random) {
     texto: oscuro ? hslAHex(h, 30, 95) : hslAHex(h, 45, 14),
   };
   const elegir = (lista) => lista[Math.floor(azar() * lista.length)];
-  const plantillasSimples = PLANTILLAS.filter((p) => !p.multi && !p.estandar).map((p) => p.id);
+  const plantillasSimples = PLANTILLAS.filter((p) => !p.multi && !p.estandar && !p.ticketPlaca).map((p) => p.id);
   const nuevo = {
     ...disenoActual,
     plantilla: elegir(plantillasSimples),
