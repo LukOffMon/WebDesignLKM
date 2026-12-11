@@ -58,6 +58,7 @@ const pesoDe = (familia) => FUENTES.find((f) => f.id === familia)?.peso ?? 700;
 export async function prepararRecursos(estado) {
   const d = estado.diseno;
   const familias = new Set([d.fuenteTitulo, d.fuenteDatos, 'Inter', 'JetBrains Mono', 'Bricolage Grotesque']);
+  if (plantillaPorId(d.plantilla).ticketPlaca) familias.add('Oswald');
   const cargas = [];
   for (const f of familias) {
     cargas.push(document.fonts.load(`${pesoDe(f)} 40px "${f}"`), document.fonts.load(`400 40px "${f}"`));
@@ -614,7 +615,7 @@ function bloqueQR(ctx, estado, op, U, P) {
 const PASOS = ['Escanea', 'Copia el número', 'Transfiere'];
 
 function cuentaActiva(estado, i = 0) {
-  const lista = (estado.cuentas || []).filter((k) => k.banco || k.clabe || k.tarjeta || k.cuenta);
+  const lista = (estado.cuentas || []).filter((k) => k.banco || k.clabe || k.tarjeta || k.cuenta || k.celular);
   return lista[Math.min(i, lista.length - 1)] || {};
 }
 
@@ -623,6 +624,7 @@ function numerosDe(k) {
     k.clabe && ['CLABE interbancaria', formatearCLABE(k.clabe)],
     k.tarjeta && ['Tarjeta de débito', formatearTarjeta(k.tarjeta)],
     k.cuenta && ['Número de cuenta', formatearCuenta(k.cuenta)],
+    k.celular && ['Celular para transferir', formatearTelefono(k.celular)],
   ].filter(Boolean);
 }
 
@@ -858,6 +860,276 @@ function dibujarEstandar(ctx, w, h, sangrado, estado, op) {
   dibujarElQR(w - 6 * U - anchoQR, y0 + (y1 - y0 - altoConMarco(anchoQR)) / 2, anchoQR);
 }
 
+// ---------- Ticket (placa) ----------
+// La estructura Ticket llevada a placa impresa: un recibo de papel sobre el color de la marca,
+// con la insignia arriba, los datos de pago como renglones de ticket, el QR (paga y abre el menú),
+// «lo más pedido» con precios y un cierre. Lo que no cabe se quita antes de achicar el QR.
+
+function dibujarTicketPlaca(ctx, w, h, sangrado, estado, op) {
+  const d = estado.diseno;
+  const c = d.colores;
+  const datos = estado.datos;
+  const t = datos.ticket || {};
+  const b = sangrado;
+  const vertical = h / w >= 1.2;
+  const U = vertical ? Math.min(w / 100, h / 150) : Math.min(h / 62, w / 100);
+  const papel = mezclar(c.fondo, '#FFFFFF', 0.35);
+  const tinta = c.texto;
+  // el color de la marca, oscurecido lo justo para leerse sobre el papel
+  let acento = c.primario;
+  for (let i = 0; i < 12 && contraste(acento, papel) < 3.6; i++) acento = mezclar(acento, '#000000', 0.08);
+  const mono = 'JetBrains Mono';
+  const titulo = d.fuenteTitulo || 'Oswald';
+  const k = cuentaActiva(estado, op.cuenta);
+  const numeros = numerosDe(k);
+  const pendiente = !numeros.length;
+
+  // Fondo de la marca con rayas diagonales muy suaves (cubre el sangrado)
+  ctx.fillStyle = c.primario;
+  ctx.fillRect(-b, -b, w + b * 2, h + b * 2);
+  ctx.save();
+  ctx.strokeStyle = alfa('#FFFFFF', 0.07); ctx.lineWidth = 2.2 * U;
+  for (let x = -h - b; x < w + b; x += 6 * U) { ctx.beginPath(); ctx.moveTo(x, -b); ctx.lineTo(x + h + 2 * b, h + b); ctx.stroke(); }
+  ctx.restore();
+
+  // Papel del ticket: dientes arriba y abajo, muescas a los lados
+  const insignia = imagenLista(datos.logo);
+  const radioIns = (vertical ? 12.5 : 10) * U;
+  const px = (vertical ? 6 : 4) * U;
+  const py0 = vertical ? 4 * U + radioIns : 5 * U;
+  const py1 = h - (vertical ? 7 * U : 6.5 * U);
+  const pw = w - px * 2, ph = py1 - py0;
+  const diente = 1.6 * U;
+  ctx.save();
+  ctx.shadowColor = 'rgba(0,0,0,.28)'; ctx.shadowBlur = 3 * U; ctx.shadowOffsetY = U;
+  ctx.fillStyle = papel;
+  ctx.beginPath();
+  const n = Math.max(8, Math.round(pw / (diente * 2.4)));
+  const paso = pw / n;
+  ctx.moveTo(px, py0 + diente);
+  for (let i = 0; i < n; i++) { ctx.lineTo(px + paso * (i + 0.5), py0); ctx.lineTo(px + paso * (i + 1), py0 + diente); }
+  const yMuesca = vertical ? py0 + ph * 0.5 : py0 + ph * 0.5;
+  ctx.lineTo(px + pw, yMuesca - 2.4 * U);
+  ctx.arc(px + pw, yMuesca, 2.4 * U, -Math.PI / 2, Math.PI / 2, true);
+  ctx.lineTo(px + pw, py1 - diente);
+  for (let i = n; i > 0; i--) { ctx.lineTo(px + paso * (i - 0.5), py1); ctx.lineTo(px + paso * (i - 1), py1 - diente); }
+  ctx.lineTo(px, yMuesca + 2.4 * U);
+  ctx.arc(px, yMuesca, 2.4 * U, Math.PI / 2, -Math.PI / 2, true);
+  ctx.closePath();
+  ctx.fill();
+  ctx.restore();
+
+  // Pie fuera del papel
+  const sobreFondo = textoSobre(c.primario);
+  escribir(ctx, `Hecho con ${CONFIG.marca.toLowerCase()}`, 0, h - (vertical ? 4.6 : 4.4) * U, w, 2.3 * U, { peso: 600, familia: 'Inter', color: alfa(sobreFondo, 0.8), alinear: 'centro' });
+
+  // Utilidades de recibo
+  const raya = (x, y, a, doble = false) => {
+    ctx.save();
+    ctx.strokeStyle = alfa(tinta, 0.55); ctx.lineWidth = 0.28 * U; ctx.setLineDash([1.1 * U, 0.8 * U]);
+    ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x + a, y); ctx.stroke();
+    if (doble) { ctx.beginPath(); ctx.moveTo(x, y + 0.9 * U); ctx.lineTo(x + a, y + 0.9 * U); ctx.stroke(); }
+    ctx.restore();
+  };
+  // renglón «ETIQUETA ........ VALOR»
+  const renglon = (x, y, a, izq, der, tam, { peso = 500, color = tinta, colorDer = color, pesoDer = 700 } = {}) => {
+    ctx.textBaseline = 'top';
+    ctx.font = fuente(pesoDer, tam, mono);
+    let wDer = ctx.measureText(der).width;
+    let tamDer = tam;
+    if (wDer > a * 0.62) { tamDer = tam * (a * 0.62) / wDer; ctx.font = fuente(pesoDer, tamDer, mono); wDer = ctx.measureText(der).width; }
+    ctx.fillStyle = colorDer; ctx.textAlign = 'right';
+    ctx.fillText(der, x + a, y + (tam - tamDer) * 0.8);
+    ctx.font = fuente(peso, tam, mono);
+    ctx.fillStyle = color; ctx.textAlign = 'left';
+    let txt = izq;
+    while (ctx.measureText(txt).width > a - wDer - tam && txt.length > 3) txt = txt.slice(0, -2) + '…';
+    ctx.fillText(txt, x, y);
+    const wIzq = ctx.measureText(txt).width;
+    const punto = ctx.measureText('.').width;
+    const hueco = a - wIzq - wDer - tam * 0.8;
+    if (hueco > punto * 2) {
+      ctx.fillStyle = alfa(color, 0.45);
+      ctx.fillText('.'.repeat(Math.floor(hueco / punto)), x + wIzq + tam * 0.4, y);
+    }
+  };
+
+  // Piezas (alto en px; `fija` = no se quita aunque falte espacio)
+  const pzas = [];
+  const agregar = (alto, dibujar, prioridad = 0, grupo = '') => pzas.push({ alto, dibujar, prioridad, grupo });
+  const lema = (t.lema || datos.giro || '').toUpperCase();
+  if (lema) agregar(6 * U, (x, y, a) => escribir(ctx, lema, x, y, a, 4.4 * U, { peso: 700, familia: titulo, color: tinta, alinear: 'centro', espaciado: U * 0.25, minimo: 8 }), 9);
+  if (t.lugar) agregar(4 * U, (x, y, a) => escribir(ctx, t.lugar.toUpperCase(), x, y, a, 2.35 * U, { peso: 500, familia: mono, color: alfa(tinta, 0.75), alinear: 'centro', minimo: 6 }), 3);
+  agregar(4 * U, (x, y, a) => raya(x, y + 1.4 * U, a, true), 9);
+  agregar(6.6 * U, (x, y, a) => escribir(ctx, (datos.cta || 'Paga con transferencia').toUpperCase(), x, y, a, 4.8 * U, { peso: 700, familia: titulo, color: acento, alinear: 'centro', espaciado: U * 0.15, minimo: 8 }), 9);
+  const tamR = 2.75 * U;
+  if (k.banco || !k.celular) agregar(4.6 * U, (x, y, a) => renglon(x, y, a, 'BANCO', (k.banco || 'POR CONFIRMAR').toUpperCase(), tamR, { colorDer: k.banco ? tinta : alfa(tinta, 0.4) }), 9);
+  else agregar(4.6 * U, (x, y, a) => renglon(x, y, a, 'ENVÍO', 'TRANSFERENCIA A CELULAR', tamR), 9);
+  if (pendiente) {
+    agregar(4.6 * U, (x, y, a) => renglon(x, y, a, 'CLABE / TARJETA', 'POR CONFIRMAR', tamR, { colorDer: alfa(tinta, 0.4) }), 9);
+  } else {
+    for (const [etiqueta, valor] of numeros) {
+      agregar(11.5 * U, (x, y, a) => {
+        escribir(ctx, etiqueta.toUpperCase(), x, y, a, 2.3 * U, { peso: 700, familia: 'Inter', color: alfa(tinta, 0.7), alinear: 'centro', espaciado: U * 0.25 });
+        ctx.fillStyle = alfa(c.primario, 0.1);
+        rutaRedondeada(ctx, x, y + 3.4 * U, a, 7.4 * U, 1.4 * U); ctx.fill();
+        escribir(ctx, valor, x + 2 * U, y + 4.5 * U, a - 4 * U, 5.4 * U, { peso: 700, familia: mono, color: tinta, alinear: 'centro', minimo: 4 });
+      }, 9);
+    }
+  }
+  agregar(4.6 * U, (x, y, a) => renglon(x, y, a, 'TITULAR', (datos.titular || 'POR CONFIRMAR').toUpperCase(), tamR, { colorDer: datos.titular ? tinta : alfa(tinta, 0.4) }), 9);
+  if (datos.concepto) agregar(4.6 * U, (x, y, a) => renglon(x, y, a, 'CONCEPTO', datos.concepto.toUpperCase(), tamR), 8);
+  agregar(4 * U, (x, y, a) => raya(x, y + 1.6 * U, a), 9);
+  const iQR = pzas.length;
+  agregar(0, null, 10); // el QR, de alto variable
+  if (t.menu !== false) agregar(4.6 * U, (x, y, a) => escribir(ctx, t.menuTexto || 'MENÚ DIGITAL: ESCANEA Y TOCA «VER MENÚ»', x, y + 0.6 * U, a, 2.5 * U, { peso: 700, familia: mono, color: acento, alinear: 'centro', minimo: 6 }), 7);
+  const destacados = (t.destacados || []).filter((p) => p && p[0]);
+  if (destacados.length) {
+    agregar(5.4 * U, (x, y, a) => escribir(ctx, (t.tituloDestacados || 'Lo más pedido').toUpperCase(), x, y, a, 3.3 * U, { peso: 700, familia: titulo, color: tinta, alinear: 'centro', espaciado: U * 0.3 }), 5, 'lado');
+    destacados.forEach(([nombre, precio], i) => agregar(4.3 * U, (x, y, a) => renglon(x, y, a, nombre.toUpperCase(), String(precio || ''), 2.45 * U, { peso: 500, pesoDer: 700 }), 4 - i * 0.1, 'lado'));
+  }
+  if (t.cierre) {
+    agregar(1.8 * U, (x, y, a) => raya(x, y + 0.6 * U, a, true), 4.5, 'lado');
+    agregar(5 * U, (x, y, a) => {
+      escribir(ctx, 'TOTAL', x, y + 0.4 * U, a, 2.6 * U, { peso: 800, familia: mono, color: tinta, alinear: 'centro', espaciado: U * 0.3 });
+      escribir(ctx, t.cierre.toUpperCase(), x, y + 3.4 * U, a, 3.3 * U, { peso: 700, familia: titulo, color: acento, alinear: 'centro', minimo: 6 });
+    }, 4.5, 'lado');
+  }
+  if (t.pie) {
+    agregar(9.5 * U, (x, y, a) => {
+      // código de barras decorativo, siempre el mismo para el mismo texto
+      const bw = Math.min(a * 0.7, 46 * U), bx = x + (a - bw) / 2, alto = 4.6 * U;
+      let semilla = [...t.pie].reduce((s, ch) => (s * 31 + ch.charCodeAt(0)) >>> 0, 7);
+      ctx.fillStyle = tinta;
+      for (let xx = 0; xx < bw;) {
+        semilla = (semilla * 1103515245 + 12345) >>> 0;
+        const g = (0.25 + (semilla % 4) * 0.22) * U;
+        if ((semilla >> 3) % 3) ctx.fillRect(bx + xx, y + 0.8 * U, g, alto);
+        xx += g + 0.32 * U;
+      }
+      escribir(ctx, t.pie.toUpperCase(), x, y + 6.2 * U, a, 2.3 * U, { peso: 600, familia: mono, color: alfa(tinta, 0.8), alinear: 'centro', minimo: 6, espaciado: U * 0.12 });
+    }, 2);
+  }
+
+  // QR
+  const url = op.urlQR;
+  const m = url ? matrizQR(url, estado.qr.logo) : null;
+  const logoQR = imagenLista(logoDelQR(estado));
+  const qrOp = { ...opcionesQR(estado), marco: true, marcoColor: estado.qr.marcoColor || c.primario };
+  const dibujarElQR = (x, y, ancho) => {
+    if (!m) {
+      ctx.save(); ctx.setLineDash([U, U * 0.8]); ctx.lineWidth = U * 0.35; ctx.strokeStyle = alfa(tinta, 0.5);
+      rutaRedondeada(ctx, x, y, ancho, ancho, U * 2); ctx.stroke(); ctx.restore();
+      escribir(ctx, 'El QR se genera al publicar', x, y + ancho / 2 - 2 * U, ancho, 3 * U, { peso: 700, familia: 'Inter', color: alfa(tinta, 0.7), alinear: 'centro' });
+      return;
+    }
+    const borde = ancho * 0.035;
+    dibujarQRConMarco(ctx, x + borde, y + borde, ancho - borde * 2, m, qrOp, logoQR, titulo);
+  };
+
+  // Insignia montada sobre el borde superior del papel
+  const dibujarInsignia = (cx, cy, r) => {
+    ctx.save();
+    ctx.shadowColor = 'rgba(0,0,0,.25)'; ctx.shadowBlur = 2.4 * U; ctx.shadowOffsetY = 0.8 * U;
+    ctx.fillStyle = papel; ctx.beginPath(); ctx.arc(cx, cy, r + 1.1 * U, 0, Math.PI * 2); ctx.fill();
+    ctx.restore();
+    if (insignia) dibujarContenido(ctx, insignia, cx - r, cy - r, r * 2, r * 2);
+    else escribir(ctx, datos.negocio || 'Tu negocio', cx - r, cy - 2 * U, r * 2, 4 * U, { peso: 800, familia: titulo, color: tinta, alinear: 'centro' });
+  };
+
+  const sep = 0.8 * U;
+  const ajustar = (lista, disponible, qrMin, qrMax) => {
+    // quita piezas de menor prioridad hasta que el QR llegue a su mínimo
+    let vivas = lista.slice();
+    const altoFijo = () => vivas.reduce((s, p) => s + p.alto + sep, 0);
+    while (disponible - altoFijo() < altoConMarco(qrMin)) {
+      const quitables = vivas.filter((p) => p.prioridad < 9);
+      if (!quitables.length) break;
+      const menor = quitables.reduce((a, p) => (p.prioridad < a.prioridad ? p : a));
+      vivas = vivas.filter((p) => p !== menor);
+    }
+    let anchoQR = Math.min(qrMax, (disponible - altoFijo()) / altoConMarco(1));
+    anchoQR = Math.max(anchoQR, qrMin * 0.8);
+    return { vivas, anchoQR };
+  };
+
+  if (vertical) {
+    const cx = w / 2;
+    dibujarInsignia(cx, py0 + 1.5 * U, radioIns);
+    const x = px + 6 * U, a = pw - 12 * U;
+    const yIni = py0 + radioIns + 3.4 * U, yFin = py1 - 3.6 * U;
+    const arriba = pzas.slice(0, iQR);
+    const lado = pzas.slice(iQR + 1).filter((p) => p.grupo === 'lado');
+    let abajo = pzas.slice(iQR + 1).filter((p) => p.grupo !== 'lado');
+    const suma = (lista) => lista.reduce((s2, p) => s2 + p.alto + sep, 0);
+    const altoLado = suma(lado);
+    // fila central: QR a la izquierda y «lo más pedido» a la derecha (o el QR solo, centrado)
+    const conLado = lado.length > 0;
+    const maxQR = conLado ? a * 0.56 : a * 0.62;
+    let anchoQR;
+    for (;;) {
+      const libre = yFin - yIni - suma(arriba) - suma(abajo);
+      anchoQR = Math.min(maxQR, libre / altoConMarco(1));
+      if (anchoQR >= a * 0.42 || !abajo.length) break;
+      const menor = abajo.reduce((m2, p) => (p.prioridad < m2.prioridad ? p : m2));
+      abajo = abajo.filter((p) => p !== menor);
+    }
+    const altoFila = Math.max(altoConMarco(anchoQR), conLado ? altoLado : 0);
+    const total = suma(arriba) + altoFila + sep + suma(abajo) - sep;
+    const holgura = Math.max(0, yFin - yIni - total);
+    const hueco = holgura / (arriba.length + abajo.length + 2);
+    let y = yIni + hueco;
+    for (const p of arriba) { p.dibujar(x, y, a); y += p.alto + sep + hueco; }
+    if (conLado) {
+      const xL = x + anchoQR + 4 * U, aL = a - anchoQR - 4 * U;
+      dibujarElQR(x, y + (altoFila - altoConMarco(anchoQR)) / 2, anchoQR);
+      // línea punteada vertical entre el QR y la lista
+      ctx.save(); ctx.strokeStyle = alfa(tinta, 0.35); ctx.lineWidth = 0.28 * U; ctx.setLineDash([1.1 * U, 0.8 * U]);
+      ctx.beginPath(); ctx.moveTo(xL - 2 * U, y + U); ctx.lineTo(xL - 2 * U, y + altoFila - U); ctx.stroke(); ctx.restore();
+      let yy = y + (altoFila - altoLado) / 2;
+      for (const p of lado) { p.dibujar(xL, yy, aL); yy += p.alto + sep; }
+    } else {
+      dibujarElQR(cx - anchoQR / 2, y, anchoQR);
+    }
+    y += altoFila + sep + hueco;
+    for (const p of abajo) { p.dibujar(x, y, a); y += p.alto + sep + hueco; }
+  } else {
+    // Apaisado: insignia y datos a la izquierda, QR a la derecha
+    const x = px + 5 * U, aTot = pw - 10 * U;
+    const anchoQR = Math.min(aTot * 0.36, (ph - 8 * U) / altoConMarco(1));
+    const xQR = px + pw - 5 * U - anchoQR;
+    const a = xQR - x - 5 * U;
+    const yIni = py0 + 4 * U, yFin = py1 - 4 * U;
+    const r = Math.min(radioIns, 7.5 * U);
+    const izquierda = pzas.filter((p, i) => i !== iQR && p.prioridad >= 7);
+    const altoIzq = 2 * r + 2 * U + izquierda.reduce((s, p) => s + p.alto + sep, 0);
+    const esc = Math.min(1, (yFin - yIni) / altoIzq);
+    ctx.save();
+    const y0 = yIni + Math.max(0, (yFin - yIni - altoIzq * esc) / 2);
+    ctx.translate(x, y0); ctx.scale(esc, esc);
+    const aa = a / esc;
+    dibujarInsignia(aa / 2, r, r);
+    let y = 2 * r + 2 * U;
+    for (const p of izquierda) { p.dibujar(0, y, aa); y += p.alto + sep; }
+    ctx.restore();
+    dibujarElQR(xQR, py0 + (ph - altoConMarco(anchoQR)) / 2, anchoQR);
+  }
+
+  // Mientras falten los datos bancarios, la pieza dice que es una vista previa
+  if (pendiente) {
+    ctx.save();
+    ctx.translate(w / 2, h * 0.5); ctx.rotate(-0.32);
+    const texto = 'VISTA PREVIA · FALTAN DATOS BANCARIOS';
+    ctx.font = fuente(800, 4.4 * U, 'Inter');
+    const tw = ctx.measureText(texto).width + 6 * U;
+    ctx.fillStyle = alfa('#C62828', 0.86);
+    rutaRedondeada(ctx, -tw / 2, -4.2 * U, tw, 8.4 * U, 1.2 * U); ctx.fill();
+    ctx.fillStyle = '#FFFFFF'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillText(texto, 0, 0.2 * U);
+    ctx.restore();
+  }
+}
+
 // ---------- Dibujo principal ----------
 
 export function dibujarTarjeta(canvas, estado, op = {}) {
@@ -877,8 +1149,8 @@ export function dibujarTarjeta(canvas, estado, op = {}) {
     pintarFondo(ctx, w + b * 2, h + b * 2, d);
     ctx.translate(b, b);
   }
-  if (P.estandar) {
-    dibujarEstandar(ctx, w, h, b, estado, op);
+  if (P.estandar || P.ticketPlaca) {
+    (P.ticketPlaca ? dibujarTicketPlaca : dibujarEstandar)(ctx, w, h, b, estado, op);
     if (op.marcaAgua) pintarMarcaAgua(ctx, w, h, Math.min(w, h) / 100, d.colores.fondo);
     ctx.restore();
     if (b && op.marcasCorte) pintarMarcasCorte(ctx, w, h, b);

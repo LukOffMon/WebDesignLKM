@@ -1,6 +1,6 @@
 // Service worker de Clabeo: el sitio, el editor y la página pública funcionan sin conexión.
 // Al cambiar cualquier archivo precacheado, sube VERSION.
-const VERSION = 'clabeo-v4';
+const VERSION = 'clabeo-v5';
 
 const ARCHIVOS = [
   './', 'index.html', 'estilos.css', 'fuentes.css', 'manifest.webmanifest',
@@ -14,6 +14,7 @@ const ARCHIVOS = [
   'fonts/fraunces-latin-400-normal.woff2', 'fonts/fraunces-latin-700-normal.woff2',
   'fonts/pacifico-latin-400-normal.woff2', 'fonts/bebas-neue-latin-400-normal.woff2',
   'fonts/league-spartan-latin-600-normal.woff2', 'fonts/league-spartan-latin-800-normal.woff2',
+  'fonts/montserrat-latin-900-normal.woff2', 'fonts/oswald-latin-700-normal.woff2',
 ];
 
 self.addEventListener('install', (ev) => {
