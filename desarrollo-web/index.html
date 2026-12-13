@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Desarrollo web LKM’r · Sitios con las herramientas justas</title>
+<meta name="description" content="Desarrollo web LKM’r: sitios rápidos que entienden cómo trabaja tu negocio y suman solo las herramientas que sí te sirven. Hecho en Aguascalientes, México.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://lukoffmon.github.io/WebDesignLKM/desarrollo-web/">
+<meta name="theme-color" content="#0B6E79">
+<meta name="author" content="LKM’r Company">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_MX">
+<meta property="og:site_name" content="Desarrollo web LKM’r">
+<meta property="og:title" content="Desarrollo web LKM’r: tu sitio llega con las herramientas que tu negocio sí usa">
+<meta property="og:description" content="Primero entendemos cómo trabaja tu lugar; después elegimos qué herramientas aplican y cuáles no, y te explicamos por qué. Sin plantillas, sin relleno.">
+<meta property="og:url" content="https://lukoffmon.github.io/WebDesignLKM/desarrollo-web/">
+<meta property="og:image" content="https://lukoffmon.github.io/WebDesignLKM/desarrollo-web/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Desarrollo web LKM’r · Sitios con las herramientas justas">
+<meta name="twitter:description" content="Entendemos tu lugar, elegimos las herramientas que aplican y te explicamos por qué.">
+<meta name="twitter:image" content="https://lukoffmon.github.io/WebDesignLKM/desarrollo-web/img/og.png">
+<link rel="icon" href="img/icono.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/fraunces-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="estilos.css">
+<script src="herramientas.js" defer></script>
+<script src="app.js" defer></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://lukoffmon.github.io/LKMLPR/#org",
+      "name": "LKM’r Company",
+      "url": "https://lukoffmon.github.io/LKMLPR/",
+      "telephone": "+524492094034",
+      "address": { "@type": "PostalAddress", "addressLocality": "Aguascalientes", "addressRegion": "Aguascalientes", "addressCountry": "MX" }
+    },
+    {
+      "@type": "Service",
+      "@id": "https://lukoffmon.github.io/WebDesignLKM/desarrollo-web/#servicio",
+      "name": "Desarrollo web LKM’r",
+      "serviceType": "Desarrollo de sitios web para negocios",
+      "description": "Sitios web a la medida que se construyen después de entender cómo trabaja cada negocio, con las herramientas de LKM’r que le aplican y una ficha que explica cuáles se usaron y por qué.",
+      "provider": { "@id": "https://lukoffmon.github.io/LKMLPR/#org" },
+      "areaServed": "Aguascalientes, México",
+      "url": "https://lukoffmon.github.io/WebDesignLKM/desarrollo-web/",
+      "hasOfferCatalog": {
+        "@type": "OfferCatalog",
+        "name": "Servicios que se pueden sumar al sitio",
+        "itemListElement": [
+          { "@type": "Offer", "name": "Rojo 87 Carta", "price": "290", "priceCurrency": "MXN", "description": "Al mes" },
+          { "@type": "Offer", "name": "Rojo 87 Completo", "price": "1290", "priceCurrency": "MXN", "description": "Al mes" },
+          { "@type": "Offer", "name": "Voztrella", "price": "190", "priceCurrency": "MXN", "description": "Al mes, más $490 de alta" },
+          { "@type": "Offer", "name": "Veraspei", "price": "149", "priceCurrency": "MXN", "description": "Al mes, sobre Clabeo" },
+          { "@type": "Offer", "name": "Sillaviva", "price": "290", "priceCurrency": "MXN", "description": "Al mes, más $90 por silla extra" },
+          { "@type": "Offer", "name": "Vitrinalo", "price": "290", "priceCurrency": "MXN", "description": "Al mes, más alta de $1,500 a $2,500" },
+          { "@type": "Offer", "name": "Alumbria", "price": "390", "priceCurrency": "MXN", "description": "Al mes, más $1,500 de diagnóstico" },
+          { "@type": "Offer", "name": "Veladín", "price": "990", "priceCurrency": "MXN", "description": "Al mes, plan básico" }
+        ]
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        { "@type": "Question", "name": "¿Qué incluye un sitio de LKM’r?", "acceptedAnswer": { "@type": "Answer", "text": "Siempre: sitio rápido y mobile first, SEO local y para IA, botones de WhatsApp con el mensaje armado y una ficha que explica qué herramientas se usaron y por qué. Lo demás depende de tu negocio." } },
+        { "@type": "Question", "name": "¿Tengo que contratar todos los servicios?", "acceptedAnswer": { "@type": "Answer", "text": "No. Cada herramienta se marca como aplica, conviene después o no aplica, con su razón. Si algo no te sirve, no se pone." } },
+        { "@type": "Question", "name": "¿Cómo deciden qué herramientas me tocan?", "acceptedAnswer": { "@type": "Answer", "text": "Con un diagnóstico del entorno: giro, cómo atiendes, cómo cobras, por dónde te llegan los clientes, quién opera, cómo trabajas hoy y cuánto puedes pagar al mes. Las reglas son públicas y están en esta página." } },
+        { "@type": "Question", "name": "¿Cuánto cuesta el sitio?", "acceptedAnswer": { "@type": "Answer", "text": "El desarrollo del sitio se cotiza según lo que lleva. Los servicios con mensualidad tienen precio público en MXN, sin impuestos, y el diagnóstico suma los que aplican." } },
+        { "@type": "Question", "name": "¿Usan plantillas o WordPress?", "acceptedAnswer": { "@type": "Answer", "text": "No. Cada sitio se hace con HTML, CSS y JavaScript sin frameworks, con fuentes propias y sin cookies ni analítica, para que cargue rápido con datos móviles." } },
+        { "@type": "Question", "name": "¿Puedo usar fotos de internet?", "acceptedAnswer": { "@type": "Answer", "text": "No. Solo fotos reales de tu negocio. Y sin carta o lista de precios real no se publican precios: el sitio dice precio en barra o en sucursal." } },
+        { "@type": "Question", "name": "¿Y si después necesito otra herramienta?", "acceptedAnswer": { "@type": "Answer", "text": "La ficha ya dice cuáles convienen después y por qué. Se suman sin rehacer el sitio." } }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="saltar" href="#principal">Saltar al contenido</a>
+
+<header class="barra">
+  <a class="marca" href="#inicio"><img src="img/icono.svg" width="34" height="34" alt=""><span>Desarrollo web <b>LKM’r</b></span></a>
+  <nav aria-label="Secciones">
+    <a href="#como">Cómo trabajamos</a>
+    <a href="#diagnostico">Diagnóstico</a>
+    <a href="#caja">Herramientas</a>
+    <a href="#preguntas">Preguntas</a>
+  </nav>
+</header>
+
+<main id="principal">
+
+<section class="portada" id="inicio" aria-labelledby="t-inicio">
+  <div class="portada-texto">
+    <p class="kicker">LKM’r Company · Aguascalientes, México</p>
+    <h1 id="t-inicio"><span class="h1-nombre">Desarrollo web LKM’r</span> Tu sitio llega con las herramientas que tu negocio sí usa.</h1>
+    <p class="lead">No empezamos por el diseño. Empezamos por tu lugar: cómo atiendes, cómo cobras, por dónde te llegan los clientes y quién va a operar todo. Con eso decidimos qué herramientas aplican, cuáles conviene dejar para después y cuáles no, y te explicamos por qué.</p>
+    <div class="acciones">
+      <a class="boton" href="https://wa.me/524492094034?text=Hola%2C%20me%20interesa%20un%20sitio%20web%20de%20LKM%E2%80%99r%20para%20mi%20negocio" target="_blank" rel="noopener">Quiero mi sitio por WhatsApp</a>
+      <a class="boton boton-claro" href="#diagnostico">Hacer el diagnóstico</a>
+    </div>
+  </div>
+  <div class="portada-arte" aria-hidden="true">
+    <div class="pa-fila pa-si"><span>Aplica</span>Carta o lista de precios</div>
+    <div class="pa-fila pa-si"><span>Aplica</span>Rojo 87 Completo</div>
+    <div class="pa-fila pa-luego"><span>Después</span>Voztrella</div>
+    <div class="pa-fila pa-no"><span>No aplica</span><s>Sillaviva</s></div>
+    <p class="pa-nota">Ejemplo de ficha para un restaurante</p>
+  </div>
+</section>
+
+<section class="seccion" id="que" aria-labelledby="t-que">
+  <p class="kicker">Qué es</p>
+  <h2 id="t-que">Un sitio hecho a la medida, conectado a todo lo que ya construimos</h2>
+  <div class="dos">
+    <p>LKM’r hace sitios para negocios reales de Aguascalientes: cantinas, pizzerías, perfumerías, lotes de autos, despachos. Cada uno resolvió algo concreto, y eso se volvió una <b>herramienta</b>: la carta con ticket de WhatsApp, el kit de QR que dice de dónde llegó el cliente, la calculadora del giro, el sitio que abre sin señal.</p>
+    <p>Además hay <b>servicios</b> con mensualidad que viven fuera del sitio: Rojo 87 para restaurantes, Clabeo y Veraspei para cobrar por transferencia, Voztrella para reseñas, Sillaviva para citas, Vitrinalo para inventario, Alumbria para lo que dicen las IA y Veladín para el WhatsApp de noche. Tu sitio se conecta solo con los que te sirven.</p>
+  </div>
+</section>
+
+<section class="seccion" id="como" aria-labelledby="t-como">
+  <p class="kicker">Cómo trabajamos</p>
+  <h2 id="t-como">Cuatro pasos, siempre en este orden</h2>
+  <ol class="pasos">
+    <li><span class="num">1</span><h3>Entender el lugar</h3><p>Su disposición y su forma de trabajar: giro, mesas o mostrador, citas, cómo cobra, quién contesta el WhatsApp, si falla la señal, si usa cuaderno o sistema y cuánto puede pagar al mes.</p></li>
+    <li><span class="num">2</span><h3>Asignar herramientas</h3><p>Cada herramienta pasa por sus reglas y queda en <b>aplica</b>, <b>conviene después</b> o <b>no aplica</b>, con su razón. Si dos se pisan (por ejemplo, la agenda de Rojo 87 y Sillaviva), se queda una.</p></li>
+    <li><span class="num">3</span><h3>Construir</h3><p>El sitio se hace a mano con las que aplican integradas desde el inicio, con fotos reales y textos honestos. Nada de relleno para que se vea más grande.</p></li>
+    <li><span class="num">4</span><h3>Entregar con ficha</h3><p>El dueño recibe su ficha: qué se usó, dónde quedó en el sitio, qué se dejó para después y cuánto cuesta cada servicio. Así sabe qué paga y por qué.</p></li>
+  </ol>
+</section>
+
+<section class="seccion" id="entorno" aria-labelledby="t-entorno">
+  <p class="kicker">Lo que miramos</p>
+  <h2 id="t-entorno">El entorno decide, no la moda</h2>
+  <ul class="entorno">
+    <li><b>Cómo atiende</b>Mesas, mostrador, para llevar, citas o urgencias. Un sitio para mesas no se parece a uno para pedidos.</li>
+    <li><b>Cómo cobra</b>Si recibe transferencias, entran Clabeo y, si entrega antes de ver el dinero, Veraspei.</li>
+    <li><b>Cómo le llegan</b>Google, IA, redes, recomendación o de paso. Define si vale la pena Alumbria, Voztrella o el kit para redes.</li>
+    <li><b>Quién opera</b>Si tiene meseros con celular, si lo lleva el dueño solo o si ya usa un sistema. No se mete lo que nadie va a usar.</li>
+    <li><b>Su marco de trabajo</b>Todo por WhatsApp, cuaderno, punto de venta o celular. Las herramientas se adaptan a eso, no al revés.</li>
+    <li><b>Su presupuesto</b>Los servicios se acomodan en orden de impacto; lo que no cabe queda como «conviene después».</li>
+  </ul>
+</section>
+
+<section class="seccion" id="diagnostico" aria-labelledby="t-diag">
+  <p class="kicker">Diagnóstico</p>
+  <h2 id="t-diag">Prueba con tu negocio</h2>
+  <p class="intro">Responde lo que sepas; lo que no, déjalo en «No sé» y queda como pendiente. Se calcula en tu navegador: no se envía nada hasta que tú mandes el resumen.</p>
+  <div class="ejemplos" id="ejemplos"><span>Cargar un ejemplo:</span>
+    <button type="button" class="chip" data-ejemplo="restaurante">Restaurante con meseros</button>
+    <button type="button" class="chip" data-ejemplo="barberia">Barbería de 3 sillas</button>
+    <button type="button" class="chip" data-ejemplo="lote-autos">Lote de seminuevos</button>
+    <button type="button" class="chip" data-ejemplo="dentista">Consultorio dental</button>
+  </div>
+  <div class="diag">
+    <form id="form-entorno" class="form-entorno" onsubmit="return false" aria-label="Entorno del negocio"><p class="cargando">Cargando preguntas…</p></form>
+    <div class="resultado" id="resultado" aria-live="polite"></div>
+  </div>
+</section>
+
+<section class="seccion" id="caja" aria-labelledby="t-caja">
+  <p class="kicker">La caja de herramientas</p>
+  <h2 id="t-caja">Todo lo que puede llevar un sitio de LKM’r</h2>
+  <p class="intro">«Visto en» enlaza a sitios reales donde ya funciona. Los precios de los servicios son en MXN, sin impuestos.</p>
+  <!-- catalogo:inicio -->
+  <h3 class="caja-t">Base: va en todo sitio</h3>
+  <p class="caja-n">Sin costo extra y sin excepción.</p>
+  <div class="caja caja-base">
+    <article class="hta" id="h-base-sitio">
+      <h4>Sitio rápido, mobile first</h4>
+      <p>HTML, CSS y JS sin frameworks, fuentes propias, sin cookies ni analítica. Abre al instante en datos móviles.</p>
+      <p class="hta-visto">Visto en: Todos los sitios</p>
+    </article>
+    <article class="hta" id="h-base-seo">
+      <h4>SEO local y para IA</h4>
+      <p>Título y descripción por página, canonical, Open Graph, JSON-LD (negocio, horario, carta o servicio, preguntas), sitemap, IndexNow y llms.txt.</p>
+      <p class="hta-visto">Visto en: <a href="../voztrella/">Productos LKM’r</a></p>
+    </article>
+    <article class="hta" id="h-base-wa">
+      <h4>WhatsApp con mensaje armado</h4>
+      <p>Cada botón abre WhatsApp con el texto ya escrito: qué quiere, de qué página viene y, si aplica, su pedido.</p>
+      <p class="hta-visto">Visto en: <a href="../sabrosos-pizza/">Sabrosos Pizza</a></p>
+    </article>
+    <article class="hta" id="h-base-ficha">
+      <h4>Ficha de herramientas y propuesta</h4>
+      <p>Documento para el dueño: qué se usó, qué no y por qué, con costos. Va en la carpeta del cliente (HERRAMIENTAS.md) y en su propuesta.</p>
+      <p class="hta-visto">Visto en: <a href="../el-yuca/">El Yuca (entrega)</a> · <a href="../cantina-real/">Cantina Real (plan)</a></p>
+    </article>
+  </div>
+  <h3 class="caja-t">Del sitio: se construyen adentro</h3>
+  <p class="caja-n">Se incluyen en el desarrollo cuando aplican. Sin mensualidad.</p>
+  <div class="caja caja-sitio">
+    <article class="hta" id="h-carta">
+      <h4>Carta o lista de precios</h4>
+      <p>La carta completa, por categorías, con extras y alérgenos. Sin carta real no se publican precios: dice «precio en barra».</p>
+      <dl><dt>Sirve</dt><dd>Comida y bebida, o cualquier lista de precios real.</dd><dt>No sirve</dt><dd>Negocios que cotizan cada trabajo.</dd></dl>
+      <p class="hta-visto">Visto en: <a href="../cantina-real/">Cantina Real</a> · <a href="../crunchy-corner/">The Crunchy Corner</a> · <a href="../el-yuca/">El Yuca</a></p>
+    </article>
+    <article class="hta" id="h-pedido-wa">
+      <h4>Carrito con ticket de WhatsApp</h4>
+      <p>El cliente arma su pedido y llega a WhatsApp como ticket ordenado, con total y forma de pago. Sin comisión.</p>
+      <dl><dt>Sirve</dt><dd>Para llevar, domicilio y tiendas.</dd><dt>No sirve</dt><dd>Solo servicio en mesa (ahí manda Rojo 87).</dd></dl>
+      <p class="hta-visto">Visto en: <a href="../sabrosos-pizza/">Sabrosos Pizza</a> · <a href="../jkj-stock/">JkJ Stock</a></p>
+    </article>
+    <article class="hta" id="h-pedido-grupo">
+      <h4>Pedido en grupo por enlace</h4>
+      <p>Un enlace para que la oficina o la fiesta agregue lo suyo y llegue un solo pedido.</p>
+      <dl><dt>Sirve</dt><dd>Comida para llevar que piden grupos.</dd><dt>No sirve</dt><dd>Todo lo demás.</dd></dl>
+      <p class="hta-visto">Visto en: <a href="../sabrosos-pizza/">Sabrosos Pizza</a></p>
+    </article>
+    <article class="hta" id="h-mesa">
+      <h4>«Mi orden» y cuenta dividida</h4>
+      <p>En la mesa cada quien marca lo suyo y se lo enseña al mesero; al final se divide la cuenta.</p>
+      <dl><dt>Sirve</dt><dd>Mesas sin Rojo 87 de servicio.</dd><dt>No sirve</dt><dd>Si ya hay comanda de Rojo 87 o no hay mesas.</dd></dl>
+      <p class="hta-visto">Visto en: <a href="../el-yuca/">El Yuca</a> · <a href="../cantina-real/">Cantina Real</a></p>
+    </article>
+    <article class="hta" id="h-promo-dia">
+      <h4>Promo de cada día</h4>
+      <p>Muestra la promo de hoy con la hora local (antes de las 2 a. m. cuenta como el día anterior).</p>
+      <dl><dt>Sirve</dt><dd>Comida, bebida y ofertas que cambian por día.</dd><dt>No sirve</dt><dd>Servicios con precio fijo.</dd></dl>
+      <p class="hta-visto">Visto en: <a href="../cantina-real/">Cantina Real</a> · <a href="../crunchy-corner/">The Crunchy Corner</a> · <a href="../el-yuca/">El Yuca</a></p>
+    </article>
+    <article class="hta" id="h-reservas-wa">
+      <h4>Reserva o cita por WhatsApp</h4>
+      <p>Formulario corto (día, hora, personas o servicio) que llega armado a WhatsApp. Sin agenda en línea.</p>
+      <dl><dt>Sirve</dt><dd>Pocas reservas o mientras no hay Sillaviva o Agenda de Rojo 87.</dd><dt>No sirve</dt><dd>Si ya hay agenda en línea.</dd></dl>
+      <p class="hta-visto">Visto en: <a href="../cantina-real/">Cantina Real</a></p>
+    </article>
+    <article class="hta" id="h-catalogo">
+      <h4>Catálogo con ficha, filtros y comparador</h4>
+      <p>Productos con fotos, precio, filtros, favoritos y ficha completa.</p>
+      <dl><dt>Sirve</dt><dd>Tiendas y lotes con productos sueltos.</dd><dt>No sirve</dt><dd>Comida (usa carta) o servicios.</dd></dl>
+      <p class="hta-visto">Visto en: <a href="../alan-kibsaim/">Car Kings</a> · <a href="../jkj-stock/">JkJ Stock</a></p>
+    </article>
+    <article class="hta" id="h-calculadora">
+      <h4>Calculadora del giro</h4>
+      <p>La pregunta que todos hacen, resuelta: ¿cuánta pizza pido?, cochinita por kilo, presupuesto de contado, cotizador a medida.</p>
+      <dl><dt>Sirve</dt><dd>Casi todos los giros.</dd><dt>No sirve</dt><dd>Cuando no hay una pregunta de números que repitan los clientes.</dd></dl>
+      <p class="hta-visto">Visto en: <a href="../sabrosos-pizza/">Sabrosos Pizza</a> · <a href="../el-yuca/">El Yuca</a> · <a href="../micarpintero/">MiCarpintero</a></p>
+    </article>
+    <article class="hta" id="h-juego">
+      <h4>Ruleta, quiz o diccionario</h4>
+      <p>Algo para jugar en la mesa o al elegir: ruleta de salsas, quiz de qué auto te queda, diccionario de la casa.</p>
+      <dl><dt>Sirve</dt><dd>Comida, bebida y autos.</dd><dt>No sirve</dt><dd>Salud y despachos (se ve poco serio).</dd></dl>
+      <p class="hta-visto">Visto en: <a href="../crunchy-corner/">The Crunchy Corner</a> · <a href="../el-yuca/">El Yuca</a> · <a href="../alan-kibsaim/">Car Kings</a></p>
+    </article>
+    <article class="hta" id="h-sucursales">
+      <h4>Selector de sucursal</h4>
+      <p>Cada sucursal con su horario, mapa, WhatsApp y QR propios.</p>
+      <dl><dt>Sirve</dt><dd>Dos o más sucursales.</dd><dt>No sirve</dt><dd>Una sola.</dd></dl>
+      <p class="hta-visto">Visto en: <a href="../el-yuca/">El Yuca</a></p>
+    </article>
+    <article class="hta" id="h-urgencias">
+      <h4>Botón de urgencias</h4>
+      <p>Acceso directo a llamada o WhatsApp de guardia, separado de las consultas normales.</p>
+      <dl><dt>Sirve</dt><dd>Salud y despachos que atienden urgencias.</dd><dt>No sirve</dt><dd>Si no hay guardia.</dd></dl>
+      <p class="hta-visto">Visto en: <a href="../mk-abogados/">MK Abogados</a></p>
+    </article>
+    <article class="hta" id="h-tarjeta">
+      <h4>Tarjeta digital del dueño</h4>
+      <p>Página de contacto con QR para compartir en persona y guardar el contacto.</p>
+      <dl><dt>Sirve</dt><dd>Quien vende en persona: autos, despachos, oficios, salud.</dd><dt>No sirve</dt><dd>Negocios donde el cliente no trata con el dueño.</dd></dl>
+      <p class="hta-visto">Visto en: <a href="../alan-kibsaim/">Car Kings</a></p>
+    </article>
+    <article class="hta" id="h-qr">
+      <h4>Kit de QR con código de origen</h4>
+      <p>QR distintos para mesa, mostrador, bolsa, sticker e Instagram: el mensaje de WhatsApp dice de cuál llegó.</p>
+      <dl><dt>Sirve</dt><dd>Lugares con mesas, mostrador, bolsas o impresos.</dd><dt>No sirve</dt><dd>Negocios que solo atienden en línea.</dd></dl>
+      <p class="hta-visto">Visto en: <a href="../el-yuca/">El Yuca</a> · <a href="../sabrosos-pizza/">Sabrosos Pizza</a></p>
+    </article>
+    <article class="hta" id="h-impresos">
+      <h4>PDF de imprenta</h4>
+      <p>Tarjetas de mesa, posters de mostrador, volantes, stickers y parabrisas, con medidas reales y QR verificados.</p>
+      <dl><dt>Sirve</dt><dd>Quien tiene mostrador, mesas o lonas.</dd><dt>No sirve</dt><dd>Negocios solo en línea.</dd></dl>
+      <p class="hta-visto">Visto en: <a href="../el-yuca/">El Yuca</a> · <a href="../alan-kibsaim/">Car Kings</a></p>
+    </article>
+    <article class="hta" id="h-redes">
+      <h4>Kit para redes</h4>
+      <p>Posters, historias y reels generados con los datos del sitio, listos para publicar.</p>
+      <dl><dt>Sirve</dt><dd>Quien publica o quiere publicar con constancia.</dd><dt>No sirve</dt><dd>Si nadie va a subirlos.</dd></dl>
+      <p class="hta-visto">Visto en: <a href="../cantina-real/">Cantina Real</a> · <a href="../sabrosos-pizza/">Sabrosos Pizza</a></p>
+    </article>
+    <article class="hta" id="h-pwa">
+      <h4>Instalable y sin señal</h4>
+      <p>Service worker: el sitio abre aunque se caiga el internet y se instala como app.</p>
+      <dl><dt>Sirve</dt><dd>Mala señal, carta en mesa o clientes que regresan.</dd><dt>No sirve</dt><dd>Sitios que se visitan una vez.</dd></dl>
+      <p class="hta-visto">Visto en: <a href="../el-yuca/">El Yuca</a> · <a href="../sabrosos-pizza/">Sabrosos Pizza</a></p>
+    </article>
+  </div>
+  <h3 class="caja-t">Servicios LKM’r: con mensualidad</h3>
+  <p class="caja-n">Productos propios que se conectan al sitio.</p>
+  <div class="caja caja-servicio">
+    <article class="hta" id="h-rojo87">
+      <h4>Rojo 87</h4>
+      <p>La luz roja del restaurante: carta, comanda, Luz Roja, agenda y regreso.</p>
+      <dl><dt>Sirve</dt><dd>Restaurantes, bares, cafés y antros.</dd><dt>No sirve</dt><dd>Otros giros.</dd></dl>
+      <p class="hta-precio">Carta $290 · Servicio $690 · Completo $1,290 · Cadena $990 por sucursal al mes. Primer mes $20.</p>
+      <a class="hta-link" href="https://lukoffmon.github.io/LKMLPR/rojo87/">Ver Rojo 87</a>
+    </article>
+    <article class="hta" id="h-clabeo">
+      <h4>Clabeo</h4>
+      <p>Tarjeta de transferencia con tu logo: CLABE validada, botones de copiar y QR.</p>
+      <dl><dt>Sirve</dt><dd>Quien cobra por transferencia.</dd><dt>No sirve</dt><dd>Quien no recibe transferencias.</dd></dl>
+      <p class="hta-precio">Por cotizar.</p>
+      <a class="hta-link" href="../clabeo/">Ver Clabeo</a>
+    </article>
+    <article class="hta" id="h-veraspei">
+      <h4>Veraspei</h4>
+      <p>Verifica el pago contra el CEP de Banxico antes de entregar.</p>
+      <dl><dt>Sirve</dt><dd>Quien entrega después de una transferencia.</dd><dt>No sirve</dt><dd>Quien no recibe transferencias.</dd></dl>
+      <p class="hta-precio">$149 al mes sobre Clabeo · $249 con Clabeo.</p>
+      <a class="hta-link" href="../veraspei/">Ver Veraspei</a>
+    </article>
+    <article class="hta" id="h-voztrella">
+      <h4>Voztrella</h4>
+      <p>Reseñas de Google dictadas por voz desde una placa.</p>
+      <dl><dt>Sirve</dt><dd>Pocas reseñas y clientes en persona.</dd><dt>No sirve</dt><dd>Quien ya tiene muchas reseñas.</dd></dl>
+      <p class="hta-precio">$490 de alta + $190 al mes.</p>
+      <a class="hta-link" href="../voztrella/">Ver Voztrella</a>
+    </article>
+    <article class="hta" id="h-sillaviva">
+      <h4>Sillaviva</h4>
+      <p>Agenda por silla con apartado verificado y lista de espera.</p>
+      <dl><dt>Sirve</dt><dd>Barberías, uñas, spas, dentistas, tatuadores.</dd><dt>No sirve</dt><dd>Restaurantes (Rojo 87) y negocios sin citas.</dd></dl>
+      <p class="hta-precio">$290 al mes + $90 por silla extra.</p>
+      <a class="hta-link" href="../sillaviva/">Ver Sillaviva</a>
+    </article>
+    <article class="hta" id="h-vitrinalo">
+      <h4>Vitrinalo</h4>
+      <p>Catálogo que se actualiza solo, con «avísame cuando llegue» y apartado.</p>
+      <dl><dt>Sirve</dt><dd>Inventario que entra y sale.</dd><dt>No sirve</dt><dd>Catálogos fijos (basta el del sitio).</dd></dl>
+      <p class="hta-precio">$1,500 a $2,500 de alta + $290 al mes · Lotes de autos $490 al mes.</p>
+      <a class="hta-link" href="../vitrinalo/">Ver Vitrinalo</a>
+    </article>
+    <article class="hta" id="h-alumbria">
+      <h4>Alumbria</h4>
+      <p>Mide qué dicen las IA del negocio y corrige los datos falsos.</p>
+      <dl><dt>Sirve</dt><dd>Negocios que la gente compara antes de ir.</dd><dt>No sirve</dt><dd>Quien vive de clientes de paso.</dd></dl>
+      <p class="hta-precio">$1,500 + $390 al mes.</p>
+      <a class="hta-link" href="../alumbria/">Ver Alumbria</a>
+    </article>
+    <article class="hta" id="h-veladin">
+      <h4>Veladín</h4>
+      <p>Recepcionista de WhatsApp de noche: separa urgencias y reporta en la mañana.</p>
+      <dl><dt>Sirve</dt><dd>Salud, despachos y servicios con cita.</dd><dt>No sirve</dt><dd>Restaurantes (Concierge de Rojo 87).</dd></dl>
+      <p class="hta-precio">$990 al mes básico · $1,990 con IA.</p>
+      <a class="hta-link" href="../veladin/">Ver Veladín</a>
+    </article>
+  </div>
+  <!-- catalogo:fin -->
+</section>
+
+<section class="seccion" id="reglas" aria-labelledby="t-reglas">
+  <p class="kicker">Reglas de la casa</p>
+  <h2 id="t-reglas">Lo que no hacemos</h2>
+  <ul class="reglas">
+    <li>No usamos fotos de bancos de imágenes: solo fotos reales del negocio.</li>
+    <li>No publicamos precios sin carta o lista real: el sitio dice «precio en barra» o «en sucursal».</li>
+    <li>No inventamos testimonios, clientes ni cifras. Los números de ejemplo dicen que son ejemplo.</li>
+    <li>No metemos herramientas que nadie va a operar, aunque se vean bien en la propuesta.</li>
+    <li>No usamos plantillas pesadas, cookies ni analítica de terceros.</li>
+  </ul>
+</section>
+
+<section class="seccion faq" id="preguntas" aria-labelledby="t-faq">
+  <p class="kicker">Preguntas frecuentes</p>
+  <h2 id="t-faq">Lo que nos preguntan antes de empezar</h2>
+  <details><summary>¿Qué incluye un sitio de LKM’r?</summary><p>Siempre: sitio rápido y mobile first, SEO local y para IA, botones de WhatsApp con el mensaje armado y una ficha que explica qué herramientas se usaron y por qué. Lo demás depende de tu negocio.</p></details>
+  <details><summary>¿Tengo que contratar todos los servicios?</summary><p>No. Cada herramienta se marca como aplica, conviene después o no aplica, con su razón. Si algo no te sirve, no se pone.</p></details>
+  <details><summary>¿Cómo deciden qué herramientas me tocan?</summary><p>Con un diagnóstico del entorno: giro, cómo atiendes, cómo cobras, por dónde te llegan los clientes, quién opera, cómo trabajas hoy y cuánto puedes pagar al mes. Las reglas son públicas y están en esta página.</p></details>
+  <details><summary>¿Cuánto cuesta el sitio?</summary><p>El desarrollo del sitio se cotiza según lo que lleva. Los servicios con mensualidad tienen precio público en MXN, sin impuestos, y el diagnóstico suma los que aplican.</p></details>
+  <details><summary>¿Usan plantillas o WordPress?</summary><p>No. Cada sitio se hace con HTML, CSS y JavaScript sin frameworks, con fuentes propias y sin cookies ni analítica, para que cargue rápido con datos móviles.</p></details>
+  <details><summary>¿Puedo usar fotos de internet?</summary><p>No. Solo fotos reales de tu negocio. Y sin carta o lista de precios real no se publican precios: el sitio dice precio en barra o en sucursal.</p></details>
+  <details><summary>¿Y si después necesito otra herramienta?</summary><p>La ficha ya dice cuáles convienen después y por qué. Se suman sin rehacer el sitio.</p></details>
+</section>
+
+<section class="cierre" aria-labelledby="t-cierre">
+  <h2 id="t-cierre">Cuéntanos cómo trabaja tu lugar</h2>
+  <p>Con eso armamos tu ficha y tu sitio. Si ya hiciste el diagnóstico, manda el resumen desde ahí.</p>
+  <a class="boton" href="https://wa.me/524492094034?text=Hola%2C%20me%20interesa%20un%20sitio%20web%20de%20LKM%E2%80%99r%20para%20mi%20negocio" target="_blank" rel="noopener">Escribir por WhatsApp</a>
+  <p class="tel">WhatsApp 449 209 4034 · LKM’r Company · Aguascalientes, México</p>
+</section>
+
+</main>
+
+<footer class="pie">
+  <p><b>Familia LKM’r:</b> <a href="https://lukoffmon.github.io/LKMLPR/rojo87/">Rojo 87</a> · <a href="../rojo87-suite/">Rojo 87 · Suite</a> · <a href="../clabeo/">Clabeo</a> · <a href="../voztrella/">Voztrella</a> · <a href="../veraspei/">Veraspei</a> · <a href="../sillaviva/">Sillaviva</a> · <a href="../vitrinalo/">Vitrinalo</a> · <a href="../alumbria/">Alumbria</a> · <a href="../veladin/">Veladín</a></p>
+  <p><a href="../">Portafolio de LKM’r</a> · <a href="herramientas.js">Reglas del diagnóstico (herramientas.js)</a> · Sin cookies ni analítica.</p>
+</footer>
+</body>
+</html>
