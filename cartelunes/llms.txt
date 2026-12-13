@@ -1,0 +1,56 @@
+# Cartelunes
+
+> Cada lunes, toda tu semana de publicaciones lista. Sin diseñador.
+
+Cartelunes te manda cada lunes por WhatsApp 7 posters, 7 historias y 3 reels con tus promos reales, hechos a partir de los datos de tu negocio y listos para que los publiques.
+
+Sitio: https://lukoffmon.github.io/WebDesignLKM/cartelunes/
+Ciudad: Aguascalientes, México
+Empresa: LKM’r Company (https://lukoffmon.github.io/LKMLPR/)
+
+## Cómo funciona
+
+1. Nos das tus datos: Tu menú o catálogo con precios, tus promos, tus colores y tu logo. Cuando algo cambie, nos avisas por WhatsApp.
+2. Se genera tu semana: Con código, a partir de tus datos: 7 posters (4:5), 7 historias (9:16) y 3 reels, con las fechas que venden esa semana.
+3. Lunes, a tu WhatsApp: Te llegan listos para publicar. Tú los subes cuando quieras y les pones el audio de moda a los reels.
+
+## Funciones
+
+- Generado por código, sin errores de precio: Los precios salen de tus datos, no se teclean pieza por pieza. El mismo precio en el poster, la historia y el reel.
+- Calendario de fechas que venden: Quincenas, partidos, Feria de San Marcos, Buen Fin, Día de las Madres y más. Tus piezas llegan a tiempo para cada fecha.
+- Reels sin música, a propósito: Vienen sin audio para que tú les pongas la canción de moda desde Instagram o TikTok, que es lo que más se mueve.
+- Formatos listos para cada red: Poster 4:5 para el feed, historia 9:16 y reels verticales. Sin recortes raros ni texto pegado al borde.
+
+## Aviso importante
+
+Cartelunes no administra tus redes sociales. No publica por ti, no contesta mensajes ni maneja tu cuenta: te entrega el material listo para que tú lo publiques.
+
+## Precios (MXN)
+
+- Cartelunes: $590 al mes. 7 posters 4:5 cada lunes; 7 historias 9:16; 3 reels sin música; Calendario de fechas que venden.
+- Cartelunes para clientes LKM’r: $390 al mes. Lo mismo que el plan Cartelunes; Si ya usas Clabeo, Voztrella, Sillaviva, Vitrinalo u otro producto LKM’r.
+
+Precios en pesos mexicanos. Cartelunes entrega material listo para publicar; no incluye administración de redes ni pauta pagada.
+
+## Preguntas frecuentes
+
+- ¿Cómo hacer publicaciones para el Instagram de mi negocio sin diseñador?
+  Con Cartelunes nos das tus precios y promos una vez, y cada lunes te llegan por WhatsApp 7 posters, 7 historias y 3 reels listos para publicar. No necesitas diseñar nada.
+- ¿Cartelunes administra mis redes sociales?
+  No. Cartelunes no publica por ti, no contesta mensajes ni maneja tu cuenta. Te entrega el material listo y tú lo publicas.
+- ¿Qué recibo cada lunes?
+  7 posters en formato 4:5 para el feed, 7 historias en 9:16 y 3 reels verticales, todos con tus promos y precios reales, por WhatsApp.
+- ¿Por qué los reels vienen sin música?
+  Para que les pongas el audio de moda directamente en Instagram o TikTok. Así usas canciones con licencia de la plataforma y el reel aprovecha la tendencia.
+- ¿Qué fechas especiales toma en cuenta en Aguascalientes?
+  Quincenas, días de partido, la Feria de San Marcos, el Buen Fin, el Día de las Madres y otras fechas que venden. Las piezas de esa semana se adaptan a la fecha.
+- ¿Puedo cambiar mis promos o precios de una semana a otra?
+  Sí. Nos mandas el cambio por WhatsApp y las siguientes piezas salen con los datos nuevos, porque todo se genera desde tus datos.
+- ¿Cuánto cuesta el contenido para redes de un negocio en Aguascalientes con Cartelunes?
+  Cartelunes cuesta $590 al mes. Si ya eres cliente de otro producto LKM’r, cuesta $390 al mes.
+
+## Contacto
+
+- WhatsApp: +52 449 209 4034 (https://wa.me/524492094034)
+- Teléfono: +52 449 209 4034
+- Productos hermanos: Voztrella (https://lukoffmon.github.io/WebDesignLKM/voztrella/), Veraspei (https://lukoffmon.github.io/WebDesignLKM/veraspei/), Sillaviva (https://lukoffmon.github.io/WebDesignLKM/sillaviva/), Vitrinalo (https://lukoffmon.github.io/WebDesignLKM/vitrinalo/), Alumbria (https://lukoffmon.github.io/WebDesignLKM/alumbria/), Cuadrín (https://lukoffmon.github.io/WebDesignLKM/cuadrin/), Veladín (https://lukoffmon.github.io/WebDesignLKM/veladin/), Clabeo (https://lukoffmon.github.io/WebDesignLKM/clabeo/) y Rojo 87 (https://lukoffmon.github.io/LKMLPR/rojo87/)
