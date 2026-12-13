@@ -135,3 +135,14 @@ h2{font:400 clamp(1.8rem,5.4vw,2.8rem)/1.08 var(--f-serif);max-width:26ch}
   .cierre{background:#fff;border:1px solid #bbb}
   a{color:#111}
 }
+
+.estado-luz{position:relative;font-size:.84rem!important;border-radius:10px;padding:6px 9px;margin:2px 0}
+.luz .estado-luz{color:#1D1B18!important}
+.el-disponible{background:#DDF2E2}.el-asistido{background:#D9ECEE}.el-desarrollo{background:#FCEBC0}
+.hoy-r87{margin-top:20px;background:var(--tinta-2);border:1px solid var(--linea);border-radius:14px;padding:18px}
+.hoy-r87 h3{font:400 1.5rem var(--f-cartel);letter-spacing:.03em;display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.hoy-r87 h3 .estado-luz{font:700 .8rem var(--f-texto);letter-spacing:0;color:#0B0B0B}
+.hoy-r87 ul{margin:10px 0 0;padding-left:18px;color:var(--suave)}.hoy-r87 li{margin:6px 0}.hoy-r87 b{color:var(--hueso)}
+.prev{color:var(--suave);font-weight:400}
+@media print{.hoy-r87{background:#fff;border-color:#bbb}.hoy-r87 ul{color:#333}.hoy-r87 b{color:#111}}
+.hoy-r87 h3 .estado-luz b{color:#0B0B0B}

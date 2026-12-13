@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Voztrella · Placa para imprimir</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="icon" href="../img/icono.svg" type="image/svg+xml">
+<link rel="stylesheet" href="resena.css">
+<style>
+body{background:#E9E4D6}
+.barra-p{width:min(100% - 28px,640px);margin:18px auto 0;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+.barra-p p{margin:0;font-size:.9rem;color:#4A463D;max-width:42ch}
+.barra-p button{min-height:44px;padding:0 18px;border-radius:999px;border:2px solid #0B0B0B;background:#0B0B0B;color:#fff;font:700 1rem Inter,sans-serif;cursor:pointer}
+.placa{width:100mm;height:150mm;margin:18px auto 30px;background:var(--tinta);color:#fff;border-radius:6mm;padding:9mm 8mm;display:flex;flex-direction:column;align-items:center;text-align:center;position:relative;overflow:hidden;box-shadow:0 20px 40px -20px rgba(0,0,0,.5)}
+.placa::before{content:"";position:absolute;right:-22mm;top:-22mm;width:40mm;height:40mm;border-radius:50%;background:var(--c)}
+.p-marca{font:800 3.4mm Bricolage,Inter,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--c);margin:0;position:relative}
+.p-t{font:800 9.5mm/1.02 Bricolage,Inter,sans-serif;margin:4mm 0 2mm;position:relative}
+.p-s{font-size:3.8mm;color:#E6E1D4;margin:0 0 5mm;position:relative}
+.p-qr{background:#fff;border-radius:4mm;padding:3mm;width:58mm;height:58mm;position:relative}
+.p-qr svg{width:100%;height:100%;display:block}
+.p-pasos{list-style:none;padding:0;margin:5mm 0 0;font-size:3.6mm;line-height:1.35;position:relative;text-align:left}
+.p-pasos li{margin:1.2mm 0}
+.p-pasos b{display:inline-grid;place-items:center;width:5mm;height:5mm;border-radius:50%;background:var(--c);color:#0B0B0B;margin-right:1.5mm;font-size:3mm}
+.p-n{margin-top:auto;font-size:3.1mm;color:#fff;position:relative;max-width:60mm}
+@media print{@page{size:100mm 150mm;margin:0}body{background:#fff}.barra-p{display:none}.placa{margin:0;box-shadow:none;border-radius:0;-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+</style>
+</head>
+<body>
+<div class="barra-p"><p id="info">Placa de 10 × 15 cm. Imprime en tamaño real (100 %) y enmica o pon en un soporte.</p><button type="button" onclick="window.print()">Imprimir</button></div>
+<div class="placa" id="placa">
+  <p class="p-marca">Voztrella</p>
+  <p class="p-t">¿Te gustó?<br>Cuéntalo con tu voz</p>
+  <p class="p-s" id="p-nombre">Escanea y deja tu reseña de Google</p>
+  <div class="p-qr" id="qr" role="img" aria-label="Código QR para dejar tu reseña"></div>
+  <ol class="p-pasos"><li><b>1</b> Escanea con tu cámara</li><li><b>2</b> Dicta lo que te pareció</li><li><b>3</b> Publícalo tú en Google</li></ol>
+  <p class="p-n">Buena o mala, tu opinión cuenta igual.</p>
+</div>
+<script src="vendor/qrcode-generator.js"></script>
+<script>
+(function () {
+  var q = new URLSearchParams(location.search);
+  var slug = (q.get("n") || "ejemplo").replace(/[^a-z0-9-]/gi, "").toLowerCase() || "ejemplo";
+  var url = "https://lukoffmon.github.io/WebDesignLKM/voztrella/resena/?n=" + slug + "&q=placa";
+  var qr = qrcode(0, "M"); qr.addData(url); qr.make();
+  var n = qr.getModuleCount(), z = 2, t = n + z * 2, d = "";
+  for (var f = 0; f < n; f++) for (var c = 0; c < n; c++) if (qr.isDark(f, c)) d += "M" + (c + z) + " " + (f + z) + "h1v1h-1z";
+  document.getElementById("qr").innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + t + " " + t + '" shape-rendering="crispEdges"><path fill="#0B0B0B" d="' + d + '"/></svg>';
+  document.getElementById("info").textContent += " El QR abre: " + url;
+  fetch("negocios/" + slug + ".json").then(function (r) { return r.json(); }).then(function (x) {
+    document.getElementById("p-nombre").textContent = "Escanea y deja tu reseña de " + x.nombre;
+    if (x.color) document.documentElement.style.setProperty("--c", x.color);
+  }).catch(function () {});
+})();
+</script>
+</body>
+</html>
