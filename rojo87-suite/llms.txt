@@ -1,0 +1,13 @@
+# Rojo 87 · Suite
+
+> Prospecto de una página de LKM’r Company (Aguascalientes, México): Rojo 87, la app para restaurantes, bares, cafés y antros, junto con seis luces nuevas que cubren el recorrido completo del cliente en cualquier giro.
+
+- Rojo 87 (núcleo): Carta, Comanda, Luz Roja, Agenda y Regreso. Planes: Carta $290, Servicio $690, Completo $1,290, Cadena $990 por sucursal (MXN al mes, sin impuestos). Primer mes $20. Sin comisión. https://lukoffmon.github.io/LKMLPR/rojo87/
+- Voztrella: reseñas de Google dictadas por voz. $490 de alta + $190 al mes. Nunca filtra reseñas negativas. https://lukoffmon.github.io/WebDesignLKM/voztrella/
+- Veraspei: verificación de transferencias SPEI contra el CEP de Banxico. $149 al mes sobre Clabeo o $249 con Clabeo. No afiliado a Banxico. https://lukoffmon.github.io/WebDesignLKM/veraspei/
+- Sillaviva: agenda por silla con lista de espera. $290 al mes + $90 por silla extra. https://lukoffmon.github.io/WebDesignLKM/sillaviva/
+- Vitrinalo: catálogo con «avísame cuando llegue». $1,500 a $2,500 de alta + $290 al mes. https://lukoffmon.github.io/WebDesignLKM/vitrinalo/
+- Alumbria: lo que dicen las IA de tu negocio. $1,500 + $390 al mes. No promete recomendaciones. https://lukoffmon.github.io/WebDesignLKM/alumbria/
+- Veladín: recepcionista de WhatsApp de noche. $990 al mes básico, $1,990 con IA. https://lukoffmon.github.io/WebDesignLKM/veladin/
+
+Contacto: WhatsApp +52 449 209 4034.
