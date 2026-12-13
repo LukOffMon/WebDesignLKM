@@ -10,7 +10,7 @@
     whatsapp: '524492094034',
     whatsappDisplay: '449 209 4034',
     instagram: 'https://www.instagram.com/l_u_k_a_mon/',
-    markup: 0.25,           // +25 % sobre el precio base del proveedor
+    markup: 0.25,           // respaldo: +25 % sobre base si un producto no trae precio oficial (retail)
     pageSize: 24,
     storageKey: 'jkjstock.cart.v1',
     discount: { min: 2000, rate: 0.05 }, // 5 % automático desde $2,000
@@ -44,10 +44,15 @@
   };
 
   // Todo el catálogo alimenta el carrito (compartido entre secciones); la cuadrícula muestra solo la sección actual.
-  const ALL = (window.JKJ_CATALOG || []).map((p) => ({ ...p, images: p.images.map((src) => PAGE.root + src), price: Math.round(p.base * (1 + CONFIG.markup)), search: norm(`${p.name} ${p.brand}`) }));
+  const ALL = (window.JKJ_CATALOG || []).map((p) => ({ ...p, images: p.images.map((src) => PAGE.root + src), price: p.retail ? Math.round(p.retail * (1 - (p.off || 0) / 100)) : Math.round(p.base * (1 + CONFIG.markup)), search: norm(`${p.name} ${p.brand}`) }));
   const byId = Object.fromEntries(ALL.map((p) => [p.id, p]));
   const PRODUCTS = ALL.filter((p) => p.section === PAGE.section);
   const tag = (p) => GENDER_LABEL[p.gender] || '';
+  const pct = (p) => `-${String(p.off).replace('.', ',')}%`;
+  // Precio con el oficial tachado y el % de descuento.
+  const priceHtml = (p, big = false) => p.retail && p.off
+    ? `<span class="flex flex-wrap items-baseline gap-x-1.5"><span>${fmt(p.price)}</span><s class="${big ? 'text-base' : 'text-[0.7rem] sm:text-xs'} font-semibold text-ink-mute">${fmt(p.retail)}</s></span>`
+    : fmt(p.price);
   const plural = (n) => `${n} ${n === 1 ? PAGE.one : PAGE.many}`;
 
   /* =========================================================
@@ -251,13 +256,14 @@
         <button type="button" class="relative block aspect-square overflow-hidden bg-white focus-ring" data-action="view" aria-label="Ver ${esc(p.name)}">
           <img class="img-a ${alt ? 'has-alt' : ''} absolute inset-0 h-full w-full object-contain p-3 sm:p-5" loading="lazy" decoding="async" src="${p.images[0]}" alt="${esc(p.name)}" />
           ${alt ? `<img class="img-b absolute inset-0 h-full w-full object-contain p-3 sm:p-5" loading="lazy" decoding="async" src="${alt}" alt="" />` : ''}
+          ${p.off ? `<span class="absolute right-2.5 top-2.5 rounded-full bg-bronze px-2.5 py-1 text-[0.6rem] font-extrabold tracking-wider text-white sm:right-3 sm:top-3">${pct(p)}</span>` : ''}
           ${tag(p) ? `<span class="absolute left-2.5 top-2.5 rounded-full bg-ivory/90 px-2.5 py-1 text-[0.6rem] font-extrabold uppercase tracking-wider text-ink-soft backdrop-blur sm:left-3 sm:top-3">${tag(p)}</span>` : ''}
         </button>
         <div class="flex flex-1 flex-col p-3.5 pt-3 sm:p-5 sm:pt-4">
           <p class="text-[0.6rem] font-extrabold uppercase tracking-[0.18em] text-bronze sm:text-[0.65rem]">${esc(p.brand)}</p>
           <h3 class="mt-1 line-clamp-2 flex-1 text-[0.82rem] font-semibold leading-snug sm:text-[0.95rem]">${esc(p.name)}</h3>
           <div class="mt-3 flex items-center justify-between gap-2">
-            <p class="text-base font-extrabold sm:text-lg">${fmt(p.price)}</p>
+            <p class="text-base font-extrabold leading-tight sm:text-lg">${priceHtml(p)}</p>
             <button type="button" class="btn btn-ink h-9 w-9 shrink-0 !rounded-full p-0 sm:h-10 sm:w-auto sm:px-4 sm:text-xs" data-action="add" aria-label="Agregar ${esc(p.name)} al carrito"><i data-lucide="plus" class="h-4 w-4"></i><span class="hidden sm:inline">Agregar</span></button>
           </div>
         </div>
@@ -365,7 +371,7 @@
       $('#pm-img').alt = p.name;
       $('#pm-brand').textContent = p.brand;
       $('#pm-title').textContent = p.name;
-      $('#pm-price').textContent = fmt(p.price);
+      $('#pm-price').innerHTML = priceHtml(p, true) + (p.off ? `<span class="mt-1 block text-xs font-bold uppercase tracking-wider text-bronze">${pct(p)} sobre precio oficial</span>` : '');
       $('#pm-meta').innerHTML = [tag(p), p.ml && `${p.ml} ml`, ...(p.details || []), p.available === false ? 'Bajo pedido' : 'Disponible'].filter(Boolean)
         .map((t) => `<span class="rounded-full border border-black/10 bg-ivory px-3 py-1.5 text-xs font-semibold text-ink-soft">${t}</span>`).join('');
       $('#pm-thumbs').innerHTML = p.images.length > 1 ? p.images.map((src) => `<button type="button" class="h-16 w-16 shrink-0 overflow-hidden rounded-xl border-2 border-transparent bg-white focus-ring" data-src="${src}" aria-label="Ver imagen"><img class="h-full w-full object-contain" src="${src}" alt="" loading="lazy" /></button>`).join('') : '';
