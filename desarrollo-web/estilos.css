@@ -143,3 +143,7 @@ h2{font:400 clamp(1.8rem,5vw,2.6rem)/1.1 var(--f-serif);max-width:24ch}
 .pie a{color:var(--tinta)}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 .oculto-visual{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.er{display:inline-block;border-radius:999px;padding:2px 9px;font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;margin-right:4px}
+.er-disponible{background:var(--si-f);color:var(--si)}.er-asistido{background:#DCEEF0;color:#084F57}.er-desarrollo{background:var(--luego-f);color:var(--luego)}
+.res-lista .hoy{display:block;font-size:.82rem;color:#C9CDD3;margin-top:4px}
+.hta-estado{font-size:.86rem!important;border-top:1px dashed var(--linea);padding-top:8px}

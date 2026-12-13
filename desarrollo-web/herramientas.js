@@ -84,6 +84,22 @@
     { id: "veladin", tipo: "servicio", nombre: "Veladín", que: "Recepcionista de WhatsApp de noche: separa urgencias y reporta en la mañana.", sirve: "Salud, despachos y servicios con cita.", noSirve: "Restaurantes (Concierge de Rojo 87).", href: P("veladin"), precio: "$990 al mes básico · $1,990 con IA." }
   ];
 
+  /* Estado real de cada servicio (revisado contra el código, dic. 2026). disponible = se entrega hoy completo;
+     asistido = se entrega hoy con parte manual o por WhatsApp; desarrollo = no se vende todavía.
+     hoy = lo que el cliente recibe hoy; falta = lo que aún no existe. Cambiar aquí cuando avance cada producto. */
+  var ESTADOS = {
+    rojo87: { estado: "asistido", hoy: "Carta por mesa con pedidos, Luz Roja y reservas que llegan al WhatsApp del local (fase 0), y lealtad con tarjeta en Google Wallet.", falta: "Pantalla de cocina y mapa del salón en tiempo real, recordatorio automático, Apple Wallet y Concierge con IA." },
+    clabeo: { estado: "disponible", hoy: "Tarjeta de transferencia publicada con QR, PNG para WhatsApp y placa de mostrador.", falta: "Precio público." },
+    veraspei: { estado: "asistido", hoy: "Verificador que valida la CLABE y el banco, guía la consulta en el CEP de Banxico y lleva el registro para el corte de caja.", falta: "Consulta automática del CEP (Banxico no la permite desde una página)." },
+    voztrella: { estado: "disponible", hoy: "Página de reseña por voz con los datos del negocio, placa con QR para imprimir y enlace directo a Google.", falta: "Respuesta sugerida por WhatsApp y marcador vivo (los arma LKM’r a mano cada mes)." },
+    sillaviva: { estado: "desarrollo", hoy: "Mientras tanto: reserva por WhatsApp desde el sitio y anticipo con Clabeo.", falta: "Agenda en línea, lista de espera automática y recordatorios." },
+    vitrinalo: { estado: "disponible", hoy: "Catálogo web con fotos reales, filtros, apartado y «avísame» por WhatsApp; LKM’r lo actualiza cuando le mandas cambios.", falta: "Que el dueño edite el catálogo él solo." },
+    alumbria: { estado: "disponible", hoy: "Diagnóstico mensual hecho por LKM’r (preguntas a las IA) y corrección de datos: schema.org, llms.txt y perfil de Google.", falta: "Tablero automático." },
+    veladin: { estado: "asistido", hoy: "Plan básico: mensajes automáticos, respuestas rápidas y menú de WhatsApp Business configurados por LKM’r.", falta: "Agente con IA, notas de voz y reporte automático de la mañana." }
+  };
+  var ESTADO_TXT = { disponible: "Disponible", asistido: "Asistido", desarrollo: "En desarrollo" };
+  HERRAMIENTAS.forEach(function (h) { var x = ESTADOS[h.id]; if (x) { h.estadoReal = x.estado; h.hoy = x.hoy; h.falta = x.falta; } });
+
   var COMIDA = { restaurante: 1, "comida-llevar": 1 };
   var fmt = function (n) { return "$" + Math.round(n).toLocaleString("es-MX"); };
 
@@ -201,6 +217,11 @@
     HERRAMIENTAS.forEach(function (h) { if (h.tipo === "base") d[h.id] = { estado: "aplica", razon: "Va en todo sitio de LKM’r.", mes: 0, altaMin: 0, altaMax: 0 }; });
     ORDEN.forEach(function (id) {
       var r = R[id](d), x = { estado: r[0], razon: r[1], mes: r[2] || 0, altaMin: r[3] || 0, altaMax: r[4] || 0, detalle: r[5] || "" };
+      var er = ESTADOS[id];
+      if (er && er.estado === "desarrollo" && x.estado === "aplica") {
+        x.estado = "despues";
+        x.razon += " Queda para después: está en desarrollo. " + er.hoy;
+      }
       if (x.estado === "aplica" && x.mes && mensual + x.mes > tope) {
         x.estado = "despues";
         x.razon += " Queda para después: se pasa del presupuesto mensual (" + fmt(mensual) + " de " + fmt(tope) + " ya asignados).";
@@ -215,7 +236,7 @@
     if (d.clabeo.estado === "aplica") porConfirmar.push("Precio de Clabeo");
     return {
       version: VERSION, entorno: e, decision: d, mensual: mensual, altaMin: altaMin, altaMax: altaMax,
-      items: HERRAMIENTAS.slice().sort(function (a, b) { return ORDEN_TIPO[a.tipo] - ORDEN_TIPO[b.tipo]; }).map(function (h) { var x = d[h.id]; return { id: h.id, nombre: h.nombre, tipo: h.tipo, estado: x.estado, razon: x.razon, mes: x.mes, altaMin: x.altaMin, altaMax: x.altaMax, detalle: x.detalle || "" }; }),
+      items: HERRAMIENTAS.slice().sort(function (a, b) { return ORDEN_TIPO[a.tipo] - ORDEN_TIPO[b.tipo]; }).map(function (h) { var x = d[h.id]; return { id: h.id, nombre: h.nombre, tipo: h.tipo, estadoReal: h.estadoReal || "", hoy: h.hoy || "", estado: x.estado, razon: x.razon, mes: x.mes, altaMin: x.altaMin, altaMax: x.altaMax, detalle: x.detalle || "" }; }),
       porConfirmar: porConfirmar.filter(function (v, i, a) { return a.indexOf(v) === i; })
     };
   }
@@ -247,8 +268,8 @@
       var xs = r.items.filter(function (i) { return i.estado === est && i.tipo !== "base"; });
       L.push("", "## " + titulo + " (" + xs.length + ")", "");
       if (!xs.length) { L.push("Ninguna."); return; }
-      L.push(conCosto ? "| Herramienta | Tipo | Por qué | Costo |" : "| Herramienta | Tipo | Por qué |", conCosto ? "|---|---|---|---|" : "|---|---|---|");
-      xs.forEach(function (i) { L.push("| " + nombre(i) + " | " + TIPO[i.tipo] + " | " + i.razon + (conCosto ? " | " + costo(i) : "") + " |"); });
+      L.push(conCosto ? "| Herramienta | Tipo | Por qué | Costo | Hoy se entrega |" : "| Herramienta | Tipo | Por qué |", conCosto ? "|---|---|---|---|---|" : "|---|---|---|");
+      xs.forEach(function (i) { L.push("| " + nombre(i) + " | " + TIPO[i.tipo] + " | " + i.razon + (conCosto ? " | " + costo(i) + " | " + (i.estadoReal ? ESTADO_TXT[i.estadoReal] + ": " + i.hoy : "Se construye en el sitio") : "") + " |"); });
     };
     L.push("", "## Base (va en todo sitio)", "");
     r.items.filter(function (i) { return i.tipo === "base"; }).forEach(function (i) { L.push("- " + i.nombre); });
@@ -263,7 +284,7 @@
     return L.join("\n") + "\n";
   }
 
-  var api = { VERSION: VERSION, GIROS: GIROS, SN: SN, PREGUNTAS: PREGUNTAS, HERRAMIENTAS: HERRAMIENTAS, asignar: asignar, ficha: ficha, costo: costo, fmt: fmt };
+  var api = { VERSION: VERSION, ESTADOS: ESTADOS, ESTADO_TXT: ESTADO_TXT, GIROS: GIROS, SN: SN, PREGUNTAS: PREGUNTAS, HERRAMIENTAS: HERRAMIENTAS, asignar: asignar, ficha: ficha, costo: costo, fmt: fmt };
   raiz.LKMR = api;
   if (typeof module === "object" && module.exports) module.exports = api;
 })(typeof globalThis !== "undefined" ? globalThis : this);

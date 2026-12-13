@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Voztrella · Deja tu reseña con tu voz</title>
+<meta name="description" content="Dicta tu reseña de Google con tu voz, revísala y publícala tú mismo. Voztrella no guarda tu voz ni tu texto.">
+<meta name="robots" content="noindex,follow">
+<link rel="canonical" href="https://lukoffmon.github.io/WebDesignLKM/voztrella/resena/">
+<meta name="theme-color" content="#0B0B0B">
+<link rel="icon" href="../img/icono.svg" type="image/svg+xml">
+<link rel="stylesheet" href="resena.css">
+<script src="resena.js" defer></script>
+</head>
+<body>
+<main class="r" id="principal">
+  <header class="r-cab">
+    <p class="r-marca">Voztrella</p>
+    <h1 id="titulo">¿Cómo te fue?</h1>
+    <p class="r-sub" id="sub">Tu reseña ayuda a que otros encuentren este lugar.</p>
+    <p class="r-ejemplo" id="aviso-ejemplo" hidden>Negocio de ejemplo: el botón de Google no abre ninguna ficha real.</p>
+  </header>
+
+  <section class="r-paso" aria-labelledby="t1">
+    <h2 id="t1"><span>1</span> Dila con tu voz</h2>
+    <button type="button" class="r-mic" id="mic" aria-pressed="false"><span class="r-mic-ico" aria-hidden="true"></span><span id="mic-txt">Toca y habla</span></button>
+    <p class="r-nota" id="mic-nota" aria-live="polite">Cuenta qué pediste, qué te gustó y si volverías.</p>
+    <label class="r-label" for="texto">Tu reseña (puedes corregirla)</label>
+    <textarea id="texto" rows="6" placeholder="Por ejemplo: pedí los tacos de pastor, llegaron rápido y la salsa verde está buenísima."></textarea>
+    <p class="r-cuenta" id="cuenta">0 palabras</p>
+  </section>
+
+  <section class="r-paso" aria-labelledby="t2">
+    <h2 id="t2"><span>2</span> Publícala en Google</h2>
+    <p class="r-nota">Copiamos tu texto y abrimos Google. Ahí eliges tus estrellas, pegas el texto y publicas. La reseña es tuya: buena o mala, tú decides qué dice.</p>
+    <a class="r-boton" id="publicar" href="#" target="_blank" rel="noopener">Copiar y abrir Google</a>
+    <p class="r-estado" id="estado" role="status"></p>
+  </section>
+
+  <section class="r-privado" aria-labelledby="t3">
+    <h2 id="t3">¿Algo salió mal?</h2>
+    <p>Además de tu reseña, puedes contárselo directo al dueño por WhatsApp. Es opcional: el botón de Google sigue aquí para todos.</p>
+    <a class="r-boton r-boton-claro" id="privado" href="#" target="_blank" rel="noopener">Escribirle al dueño</a>
+  </section>
+
+  <footer class="r-pie">
+    <p>El dictado usa el reconocimiento de voz de tu celular o navegador. Voztrella no guarda tu voz ni tu texto: no hay cuentas ni cookies.</p>
+    <p><a href="../">Qué es Voztrella</a> · LKM’r Company · Aguascalientes, México</p>
+  </footer>
+</main>
+</body>
+</html>

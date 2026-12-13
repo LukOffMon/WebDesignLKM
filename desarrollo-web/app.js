@@ -48,7 +48,8 @@
     if (!xs.length) return "<p>Ninguna.</p>";
     return '<ul class="res-lista">' + xs.map(function (i) {
       return "<li><b>" + esc(i.nombre + (i.detalle ? " · " + i.detalle : "")) + '</b><span class="tipo">' + TIPO[i.tipo] + "</span><br>" + esc(i.razon) +
-        (conCosto && i.tipo === "servicio" ? '<span class="costo">' + esc(L.costo(i)) + "</span>" : "") + "</li>";
+        (conCosto && i.tipo === "servicio" ? '<span class="costo">' + esc(L.costo(i)) + "</span>" : "") +
+        (conCosto && i.estadoReal ? '<span class="hoy"><span class="er er-' + i.estadoReal + '">' + esc(L.ESTADO_TXT[i.estadoReal]) + "</span> Hoy: " + esc(i.hoy) + "</span>" : "") + "</li>";
     }).join("") + "</ul>";
   }
 

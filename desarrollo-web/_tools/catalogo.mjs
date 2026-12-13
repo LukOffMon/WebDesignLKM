@@ -19,6 +19,7 @@ for (const [tipo, titulo, nota] of grupos) {
     h += `    <article class="hta" id="h-${x.id}">\n      <h4>${esc(x.nombre)}</h4>\n      <p>${esc(x.que)}</p>\n`;
     if (x.sirve) h += `      <dl><dt>Sirve</dt><dd>${esc(x.sirve)}</dd><dt>No sirve</dt><dd>${esc(x.noSirve)}</dd></dl>\n`;
     if (x.precio) h += `      <p class="hta-precio">${esc(x.precio)}</p>\n`;
+    if (x.estadoReal) h += `      <p class="hta-estado"><span class="er er-${x.estadoReal}">${esc(L.ESTADO_TXT[x.estadoReal])}</span> <b>Hoy:</b> ${esc(x.hoy)} <b>Falta:</b> ${esc(x.falta)}</p>\n`;
     if (x.href) h += `      <a class="hta-link" href="${esc(x.href)}">Ver ${esc(x.nombre)}</a>\n`;
     if (x.visto) h += `      <p class="hta-visto">Visto en: ${x.visto.map(([n, u]) => (u ? `<a href="${esc(u)}">${esc(n)}</a>` : esc(n))).join(' · ')}</p>\n`;
     h += '    </article>\n';
