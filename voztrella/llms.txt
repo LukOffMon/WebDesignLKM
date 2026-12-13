@@ -1,0 +1,56 @@
+# Voztrella
+
+> Tus clientes contentos, convertidos en reseñas de Google en 10 segundos.
+
+Voztrella es una placa de mostrador con QR y un enlace: tu cliente lo abre, dicta su reseña con la voz, revisa el texto y la publica él mismo en Google.
+
+Sitio: https://lukoffmon.github.io/WebDesignLKM/voztrella/
+Ciudad: Aguascalientes, México
+Empresa: LKM’r Company (https://lukoffmon.github.io/LKMLPR/)
+
+## Cómo funciona
+
+1. Abre la placa: Tu cliente escanea el QR de la placa del mostrador o toca el enlace que le mandas por WhatsApp. No descarga nada.
+2. Dicta su reseña: Habla como le hablaría a un amigo. Voztrella convierte la voz en texto y él lo revisa y lo corrige a su gusto.
+3. La publica él mismo: Con un botón copia su texto y abre tu ficha de Google para publicarlo con su propia cuenta. Voztrella nunca publica en su nombre.
+
+## Funciones
+
+- Reseña dictada por voz: Hablar es más fácil que escribir con el pulgar. El cliente ve su texto, lo corrige y decide si lo publica.
+- Respuesta sugerida por WhatsApp: Cuando llega una reseña nueva te mandamos por WhatsApp una respuesta sugerida. Tú la cambias si quieres y la publicas desde tu perfil de Google.
+- Marcador vivo: Una pantalla para tu mostrador o tu celular con tu calificación y el avance del mes. Por ejemplo: «4.8 · 312 reseñas · +23 este mes».
+- Reporte mensual de Alumbria (opcional): En el plan con Alumbria también sabes cada mes qué dicen ChatGPT, Gemini y otras IA de tu negocio, y si repiten datos equivocados.
+
+## Aviso importante
+
+Voztrella invita a todos tus clientes a reseñar, sin filtro. Nunca filtra, oculta ni desvía las reseñas negativas: la política de Google lo prohíbe y tampoco sería honesto. Si un cliente prefiere decirte algo en privado, tiene aparte el botón «Habla con el dueño». Es una opción adicional, no un filtro: el botón para reseñar en Google está siempre visible para todos.
+
+## Precios (MXN)
+
+- Voztrella: $490 de alta + $190 al mes. Placa de mostrador con QR; Enlace para mandar por WhatsApp; Reseña dictada por voz; Respuesta sugerida por WhatsApp; Marcador vivo.
+- Voztrella + Alumbria: $390 al mes. Todo lo del plan Voztrella; Reporte mensual de Alumbria: qué dicen las IA de tu negocio; Aviso cuando una IA repite un dato falso tuyo.
+
+Precios en pesos mexicanos. Escríbenos por WhatsApp para confirmar entrega de la placa y forma de pago.
+
+## Preguntas frecuentes
+
+- ¿Cómo conseguir más reseñas en Google para mi negocio?
+  Pídela en el momento en que el cliente está contento y hazla muy fácil. Voztrella pone una placa con QR en tu mostrador: el cliente la escanea, dicta su reseña con la voz y la publica él mismo en Google en segundos.
+- ¿Es legal pedir reseñas de Google a mis clientes?
+  Sí. Google permite pedir reseñas. Lo que prohíbe es pagar u ofrecer descuentos a cambio, y pedirlas solo a los clientes contentos. Voztrella invita a todos por igual y no da incentivos.
+- ¿Voztrella filtra o esconde las reseñas negativas?
+  No. Voztrella invita a todos tus clientes y nunca filtra, oculta ni desvía las reseñas negativas, porque la política de Google lo prohíbe. El botón «Habla con el dueño» es un canal privado aparte, no un filtro.
+- ¿Mi cliente necesita descargar una app para dejar la reseña?
+  No. Solo escanea el QR o abre el enlace en su navegador. Para publicar en Google sí necesita su cuenta de Google, como cualquier reseña.
+- ¿Quién publica la reseña, el negocio o el cliente?
+  El cliente, con su propia cuenta de Google. Voztrella le ayuda a dictar y corregir su texto y le abre tu ficha, pero nunca publica en su nombre.
+- ¿Cuánto cuesta una placa QR para reseñas de Google en Aguascalientes?
+  Voztrella cuesta $490 de alta más $190 al mes. El plan con el reporte mensual de Alumbria cuesta $390 al mes.
+- ¿Puedo contestar las reseñas de Google desde WhatsApp?
+  Te mandamos por WhatsApp una respuesta sugerida para cada reseña nueva. Tú la revisas, la ajustas y la publicas desde tu Perfil de Negocio de Google.
+
+## Contacto
+
+- WhatsApp: +52 449 209 4034 (https://wa.me/524492094034)
+- Teléfono: +52 449 209 4034
+- Productos hermanos: Veraspei (https://lukoffmon.github.io/WebDesignLKM/veraspei/), Cartelunes (https://lukoffmon.github.io/WebDesignLKM/cartelunes/), Sillaviva (https://lukoffmon.github.io/WebDesignLKM/sillaviva/), Vitrinalo (https://lukoffmon.github.io/WebDesignLKM/vitrinalo/), Alumbria (https://lukoffmon.github.io/WebDesignLKM/alumbria/), Cuadrín (https://lukoffmon.github.io/WebDesignLKM/cuadrin/), Veladín (https://lukoffmon.github.io/WebDesignLKM/veladin/), Clabeo (https://lukoffmon.github.io/WebDesignLKM/clabeo/) y Rojo 87 (https://lukoffmon.github.io/LKMLPR/rojo87/)
