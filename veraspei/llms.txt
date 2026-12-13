@@ -1,0 +1,58 @@
+# Veraspei
+
+> Sabe en segundos si una transferencia es real, antes de entregar la mercancía.
+
+Veraspei revisa el comprobante que te manda tu cliente contra el CEP (Comprobante Electrónico de Pago), el servicio público de Banco de México, y te dice en verde o en rojo si esa transferencia existe.
+
+Sitio: https://lukoffmon.github.io/WebDesignLKM/veraspei/
+Ciudad: Aguascalientes, México
+Empresa: LKM’r Company (https://lukoffmon.github.io/LKMLPR/)
+
+## Cómo funciona
+
+1. Recibe el comprobante: Tu cliente te manda la captura o te dicta la clave de rastreo. Si te pagó con tu tarjeta Clabeo, tu CLABE y tu banco ya están cargados.
+2. Veraspei consulta el CEP: Con la fecha, la clave de rastreo, los bancos, tu cuenta y el monto, consulta el CEP, el servicio público de Banco de México.
+3. Verde o rojo: Verde: el CEP tiene registro de esa transferencia a tu cuenta. Rojo: no aparece (o todavía no). En rojo, no entregues aún.
+
+## Funciones
+
+- Verde o rojo en segundos: Una respuesta que se entiende de un vistazo, aunque tengas la fila enfrente. Sin abrir tu banca ni buscar entre movimientos.
+- Registro para el corte de caja: Cada pago verificado queda anotado con hora, monto y clave de rastreo. Al cerrar, sabes cuánto entró por transferencia.
+- Se integra con tu tarjeta Clabeo: Veraspei es una extensión de Clabeo: tu CLABE y tu banco ya están en tu tarjeta, así que solo capturas clave de rastreo y monto.
+- Te dice qué hacer si sale rojo: Esperar unos minutos, pedir la clave de rastreo correcta o revisar si fue un pago del mismo banco, que a veces no pasa por SPEI.
+
+## Aviso importante
+
+Veraspei no está afiliado a Banco de México ni lo representa. Solo consulta el CEP, un servicio público que Banxico ofrece a cualquier persona. Ninguna herramienta detecta el 100 % de los fraudes: Veraspei te ayuda a reducir el riesgo, no lo elimina. Si algo no cuadra, espera a ver el dinero en tu cuenta.
+
+Veraspei no está afiliado a Banco de México. CEP es el servicio público de Comprobante Electrónico de Pago de Banxico.
+
+## Precios (MXN)
+
+- Veraspei sobre Clabeo: $149 al mes. Para quien ya tiene su tarjeta Clabeo; Verificación contra el CEP; Registro para el corte de caja.
+- Veraspei con Clabeo incluido: $249 al mes. Tu tarjeta de transferencia Clabeo con tu logo; Verificación contra el CEP; Registro para el corte de caja.
+
+Precios en pesos mexicanos. La consulta al CEP de Banxico es gratuita; lo que pagas es la herramienta, el registro y el soporte.
+
+## Preguntas frecuentes
+
+- ¿Cómo saber si una transferencia SPEI es real?
+  Consulta el CEP (Comprobante Electrónico de Pago) de Banco de México con la fecha, la clave de rastreo, los bancos, la cuenta y el monto. Si existe, la transferencia se hizo. Veraspei hace esa consulta por ti y te responde en verde o rojo.
+- ¿Qué es el CEP de Banxico?
+  Es el Comprobante Electrónico de Pago: un servicio público de Banco de México para consultar si una transferencia SPEI se liquidó. Cualquier persona puede consultarlo con los datos de la operación.
+- ¿Veraspei es de Banco de México?
+  No. Veraspei es un producto de LKM’r Company y no está afiliado a Banco de México ni lo representa. Solo consulta el CEP, que es un servicio público.
+- ¿Veraspei detecta todos los comprobantes falsos?
+  No. Ninguna herramienta detecta el 100 % de los fraudes. Veraspei reduce mucho el riesgo de entregar sin cobrar, pero si algo no cuadra, espera a ver el dinero en tu cuenta.
+- ¿Por qué el CEP no encuentra una transferencia que sí me hicieron?
+  Puede tardar unos minutos en aparecer, puede haber un dato mal capturado (la clave de rastreo o el monto) o puede ser un pago entre cuentas del mismo banco, que a veces no pasa por SPEI. En esos casos, revisa tu banca.
+- ¿Necesito Clabeo para usar Veraspei?
+  Veraspei funciona como extensión de Clabeo. Si ya tienes tu tarjeta Clabeo cuesta $149 al mes; si no, el plan de $249 al mes incluye las dos.
+- ¿Cuánto cuesta verificar transferencias SPEI para mi negocio en Aguascalientes?
+  Veraspei cuesta $149 al mes sobre Clabeo, o $249 al mes con Clabeo incluido. No cobramos por cada consulta.
+
+## Contacto
+
+- WhatsApp: +52 449 209 4034 (https://wa.me/524492094034)
+- Teléfono: +52 449 209 4034
+- Productos hermanos: Voztrella (https://lukoffmon.github.io/WebDesignLKM/voztrella/), Cartelunes (https://lukoffmon.github.io/WebDesignLKM/cartelunes/), Sillaviva (https://lukoffmon.github.io/WebDesignLKM/sillaviva/), Vitrinalo (https://lukoffmon.github.io/WebDesignLKM/vitrinalo/), Alumbria (https://lukoffmon.github.io/WebDesignLKM/alumbria/), Cuadrín (https://lukoffmon.github.io/WebDesignLKM/cuadrin/), Veladín (https://lukoffmon.github.io/WebDesignLKM/veladin/), Clabeo (https://lukoffmon.github.io/WebDesignLKM/clabeo/) y Rojo 87 (https://lukoffmon.github.io/LKMLPR/rojo87/)

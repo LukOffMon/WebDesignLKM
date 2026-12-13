@@ -1,0 +1,56 @@
+# Alumbria
+
+> Descubre qué le dice la inteligencia artificial a tus clientes sobre tu negocio.
+
+Alumbria pregunta cada mes a ChatGPT, Gemini, Claude y Perplexity lo que buscarían tus clientes, mide si apareces, en qué lugar y qué datos falsos dicen de ti, y después los corrige en las fuentes que esas IA leen.
+
+Sitio: https://lukoffmon.github.io/WebDesignLKM/alumbria/
+Ciudad: Aguascalientes, México
+Empresa: LKM’r Company (https://lukoffmon.github.io/LKMLPR/)
+
+## Cómo funciona
+
+1. Preguntamos como tus clientes: Cada mes hacemos a ChatGPT, Gemini, Claude y Perplexity las preguntas que harían tus clientes: «mejor dentista en Aguascalientes», «taquería abierta ahorita».
+2. Medimos y detectamos: Si apareces, en qué lugar, junto a quién y qué datos falsos dicen de ti: horario, dirección, teléfono, precios o servicios.
+3. Corregimos la fuente: Datos estructurados de schema.org, un llms.txt, tu perfil de Google completo y los mismos datos en todos lados, para que la IA lea lo correcto.
+
+## Funciones
+
+- Detección de datos falsos: «La IA dice que cierras a las 6.» Te decimos qué dato está mal, en qué IA y qué pregunta lo provocó, para corregirlo donde nace.
+- Índice público mensual: «Lo que la IA recomienda en Aguascalientes»: un resumen por giro de qué negocios mencionan las IA cada mes. Información pública y abierta.
+- Corrección técnica incluida: Datos estructurados de schema.org en tu sitio, un archivo llms.txt con tus datos verificados y tu perfil de Google completo y consistente.
+- Un reporte que se entiende: Sin tecnicismos: dónde apareces, qué está mal y qué hicimos. Si ya tienes Voztrella, el reporte puede venir en el mismo plan.
+
+## Aviso importante
+
+Alumbria no promete que la IA te recomiende. Nadie controla lo que responden ChatGPT, Gemini, Claude o Perplexity. Lo que sí prometemos es medir cada mes qué dicen de tu negocio y corregir los datos falsos en las fuentes que esas IA leen.
+
+## Precios (MXN)
+
+- Diagnóstico y corrección: $1,500 pago único. Primer reporte en las 4 IA; Lista de datos falsos; schema.org y llms.txt; Perfil de Google completo y datos consistentes.
+- Monitoreo mensual: $390 al mes. Reporte cada mes en ChatGPT, Gemini, Claude y Perplexity; Aviso cuando aparece un dato falso nuevo; Ajustes técnicos cuando hagan falta.
+
+Precios en pesos mexicanos. Alumbria no garantiza recomendaciones de ninguna IA: mide y corrige datos.
+
+## Preguntas frecuentes
+
+- ¿Cómo aparecer en las respuestas de ChatGPT con mi negocio?
+  Nadie puede garantizarlo, pero sí puedes darle a la IA datos correctos y fáciles de leer: perfil de Google completo, datos estructurados de schema.org, un llms.txt y la misma información en todos lados. Alumbria hace eso y mide el resultado cada mes.
+- ¿Alumbria garantiza que la IA recomiende mi negocio?
+  No. Nadie controla lo que responden ChatGPT, Gemini, Claude o Perplexity. Alumbria promete medir qué dicen de ti y corregir los datos falsos en las fuentes que leen.
+- ¿Qué hago si ChatGPT dice datos falsos de mi negocio?
+  Corrige la información en su origen: tu perfil de Google, tu sitio web con datos estructurados, tus redes y directorios. Alumbria detecta el dato falso, te dice de dónde viene y lo corrige.
+- ¿Qué es un archivo llms.txt y le sirve a mi negocio?
+  Es un archivo de texto en tu sitio web con tus datos clave escritos para que los lean los modelos de IA: qué haces, horario, dirección, precios y contacto. Ayuda a que lean datos correctos.
+- ¿Qué son los datos estructurados de schema.org?
+  Son etiquetas ocultas en tu sitio web que le dicen a Google y a las IA, en un formato estándar, quién eres, dónde estás, a qué hora abres y qué vendes.
+- ¿Cuánto cuesta Alumbria en Aguascalientes?
+  El diagnóstico y la corrección cuestan $1,500 en un solo pago, y el monitoreo mensual cuesta $390 al mes.
+- ¿Qué es el índice «Lo que la IA recomienda en Aguascalientes»?
+  Es un resumen público que Alumbria publica cada mes con los negocios que más mencionan las IA en Aguascalientes, por giro. Sirve para ver cómo se mueve tu giro.
+
+## Contacto
+
+- WhatsApp: +52 449 209 4034 (https://wa.me/524492094034)
+- Teléfono: +52 449 209 4034
+- Productos hermanos: Voztrella (https://lukoffmon.github.io/WebDesignLKM/voztrella/), Veraspei (https://lukoffmon.github.io/WebDesignLKM/veraspei/), Cartelunes (https://lukoffmon.github.io/WebDesignLKM/cartelunes/), Sillaviva (https://lukoffmon.github.io/WebDesignLKM/sillaviva/), Vitrinalo (https://lukoffmon.github.io/WebDesignLKM/vitrinalo/), Cuadrín (https://lukoffmon.github.io/WebDesignLKM/cuadrin/), Veladín (https://lukoffmon.github.io/WebDesignLKM/veladin/), Clabeo (https://lukoffmon.github.io/WebDesignLKM/clabeo/) y Rojo 87 (https://lukoffmon.github.io/LKMLPR/rojo87/)

@@ -1,0 +1,54 @@
+# Veladín
+
+> Tu recepcionista de WhatsApp para cuando nadie puede contestar.
+
+Veladín contesta el WhatsApp de tu consultorio, veterinaria, clínica de fisioterapia o despacho cuando nadie puede: distingue urgencias de preguntas, agenda la cita, cobra el apartado y cada mañana te dice qué pasó.
+
+Sitio: https://lukoffmon.github.io/WebDesignLKM/veladin/
+Ciudad: Aguascalientes, México
+Empresa: LKM’r Company (https://lukoffmon.github.io/LKMLPR/)
+
+## Cómo funciona
+
+1. Configuramos tus datos: Servicios, precios, horarios, qué cuenta como urgencia en tu giro y a quién hay que avisar.
+2. Contesta cuando tú no puedes: Fuera de horario o cuando estás ocupado: responde preguntas, agenda con Sillaviva, cobra el apartado con Clabeo y separa las urgencias.
+3. Te reporta cada mañana: «Anoche: 9 mensajes, 5 citas, 1 urgencia.» Con la lista de lo que necesita tu respuesta personal.
+
+## Funciones
+
+- Distingue urgencias de preguntas: Un «me duele mucho» o «mi perro no respira bien» no se queda en la fila: se marca como urgencia y se avisa a la persona de guardia que tú elijas.
+- Agenda y cobra el apartado: Agenda la cita en Sillaviva y cobra el apartado con tu tarjeta Clabeo, sin que tú toques el teléfono.
+- Entiende notas de voz: Mucha gente manda audios. En el plan con IA, Veladín los entiende y contesta igual que a un mensaje escrito.
+- Reporte cada mañana: Un resumen corto al empezar tu día: mensajes, citas agendadas, urgencias y pendientes que te tocan a ti.
+
+## Aviso importante
+
+Veladín no da diagnósticos ni consejos médicos, veterinarios o legales. Contesta dudas de agenda, precios y horarios, y ante una urgencia avisa a la persona que tú indiques y recomienda llamar al 911 si hay riesgo.
+
+## Precios (MXN)
+
+- Veladín básico: $990 al mes. Respuestas con menú: horarios, precios, ubicación; Agenda con Sillaviva y apartado con Clabeo; Urgencias por palabras clave, con aviso a tu guardia; Reporte cada mañana.
+- Veladín con IA: $1,990 al mes. Todo lo del básico; Entiende mensajes escritos con sus propias palabras; Entiende notas de voz; Respuestas más naturales, con tus datos.
+
+Precios en pesos mexicanos. Veladín no sustituye la atención de un profesional ni da diagnósticos.
+
+## Preguntas frecuentes
+
+- ¿Cómo contestar el WhatsApp de mi consultorio fuera de horario?
+  Con una recepcionista virtual como Veladín: contesta dudas de horarios y precios, agenda citas, cobra el apartado, separa las urgencias y cada mañana te manda un resumen.
+- ¿Cómo distingue Veladín una urgencia de una pregunta?
+  Configuramos contigo qué cuenta como urgencia en tu giro (dolor fuerte, sangrado, un animal que no respira bien). Cuando aparece, Veladín la marca y avisa a la persona de guardia que tú elijas.
+- ¿Veladín da consejos médicos o diagnósticos?
+  No. Veladín solo atiende agenda, precios, horarios y avisos. Ante una urgencia avisa a tu guardia y recomienda llamar al 911 si hay riesgo.
+- ¿Veladín entiende notas de voz de WhatsApp?
+  Sí, en el plan con IA. El plan básico funciona con menú de opciones y mensajes escritos.
+- ¿Puede agendar citas y cobrar el anticipo?
+  Sí. Agenda la cita en Sillaviva y cobra el apartado con tu tarjeta de transferencia Clabeo.
+- ¿Cuánto cuesta un chatbot de WhatsApp para un consultorio en Aguascalientes?
+  Veladín cuesta $990 al mes en la fase básica y $1,990 al mes con IA, que entiende texto libre y notas de voz.
+
+## Contacto
+
+- WhatsApp: +52 449 209 4034 (https://wa.me/524492094034)
+- Teléfono: +52 449 209 4034
+- Productos hermanos: Voztrella (https://lukoffmon.github.io/WebDesignLKM/voztrella/), Veraspei (https://lukoffmon.github.io/WebDesignLKM/veraspei/), Cartelunes (https://lukoffmon.github.io/WebDesignLKM/cartelunes/), Sillaviva (https://lukoffmon.github.io/WebDesignLKM/sillaviva/), Vitrinalo (https://lukoffmon.github.io/WebDesignLKM/vitrinalo/), Alumbria (https://lukoffmon.github.io/WebDesignLKM/alumbria/), Cuadrín (https://lukoffmon.github.io/WebDesignLKM/cuadrin/), Clabeo (https://lukoffmon.github.io/WebDesignLKM/clabeo/) y Rojo 87 (https://lukoffmon.github.io/LKMLPR/rojo87/)

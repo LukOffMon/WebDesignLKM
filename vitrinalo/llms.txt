@@ -1,0 +1,50 @@
+# Vitrinalo
+
+> Tu catálogo vende mientras tú duermes.
+
+Vitrinalo es tu catálogo en línea con precios, existencias y apartado por WhatsApp: tus clientes eligen por presupuesto, comparan, apartan con anticipo o piden que les avises cuando llegue, aunque sea de madrugada.
+
+Sitio: https://lukoffmon.github.io/WebDesignLKM/vitrinalo/
+Ciudad: Aguascalientes, México
+Empresa: LKM’r Company (https://lukoffmon.github.io/LKMLPR/)
+
+## Cómo funciona
+
+1. Subimos tu catálogo: Fotos, precios, existencias y detalles de cada producto. Lo dejamos con tus colores y tu WhatsApp.
+2. Lo compartes: Enlace para tu bio, tus estados y tus anuncios, y un QR para tu local o tus lonas.
+3. Vende mientras duermes: Tu cliente filtra por presupuesto, compara, aparta con anticipo o pide aviso de llegada. Tú te enteras por WhatsApp.
+
+## Funciones
+
+- «Avísame cuando llegue»: Si un producto está agotado, el cliente deja su aviso. Cuando vuelve a haber, le llega un WhatsApp y la venta regresa.
+- Apartado con anticipo verificado: El cliente aparta con una transferencia a tu tarjeta Clabeo, verificada con Veraspei. Apartados serios, no «ahorita paso».
+- Un reel automático por producto: Cada producto nuevo trae su video vertical con foto, precio y datos clave, listo para tus estados y tus redes.
+- Comparador y «elige por presupuesto»: Tu cliente dice cuánto quiere gastar y ve solo lo que le alcanza. Puede comparar dos o tres productos lado a lado.
+
+## Precios (MXN)
+
+- Vitrinalo: $1,500 a $2,500 de alta + $290 al mes. Para perfumerías, boutiques, celulares y muebles; El alta depende del tamaño de tu catálogo; «Avísame cuando llegue», apartado y comparador; Un reel automático por producto.
+- Vitrinalo para lotes de autos: $490 al mes. Ficha por auto con galería, papeles y kilometraje; Elige por presupuesto, comparador y prueba de manejo por WhatsApp; Apartado con anticipo verificado; El alta te la cotizamos según tu inventario.
+
+Precios en pesos mexicanos. El apartado con anticipo verificado usa Clabeo y Veraspei.
+
+## Preguntas frecuentes
+
+- ¿Cómo hacer un catálogo en línea para vender por WhatsApp?
+  Con Vitrinalo subimos tus productos con fotos, precios y existencias, y te damos un enlace y un QR. Tus clientes eligen, comparan y apartan, y el pedido te llega por WhatsApp.
+- ¿Vitrinalo cobra comisión por cada venta?
+  No. Pagas un alta única y una mensualidad fija. Lo que vendes es tuyo.
+- ¿Cómo funciona el botón «avísame cuando llegue»?
+  Cuando un producto está agotado, el cliente deja su aviso. En cuanto vuelve a haber existencias, recibe un WhatsApp para que no se le escape.
+- ¿Cómo aparta un cliente un producto con anticipo?
+  Paga un anticipo por transferencia a tu tarjeta Clabeo y Veraspei verifica que la transferencia exista antes de confirmar el apartado.
+- ¿Sirve Vitrinalo para un lote de autos seminuevos en Aguascalientes?
+  Sí. Hay un plan para lotes de autos de $490 al mes, con ficha por auto, galería, papeles, comparador, «elige por presupuesto» y apartado.
+- ¿Cuánto cuesta un catálogo digital para mi negocio en Aguascalientes?
+  Vitrinalo cuesta de $1,500 a $2,500 de alta, según el tamaño del catálogo, más $290 al mes. Para lotes de autos son $490 al mes.
+
+## Contacto
+
+- WhatsApp: +52 449 209 4034 (https://wa.me/524492094034)
+- Teléfono: +52 449 209 4034
+- Productos hermanos: Voztrella (https://lukoffmon.github.io/WebDesignLKM/voztrella/), Veraspei (https://lukoffmon.github.io/WebDesignLKM/veraspei/), Cartelunes (https://lukoffmon.github.io/WebDesignLKM/cartelunes/), Sillaviva (https://lukoffmon.github.io/WebDesignLKM/sillaviva/), Alumbria (https://lukoffmon.github.io/WebDesignLKM/alumbria/), Cuadrín (https://lukoffmon.github.io/WebDesignLKM/cuadrin/), Veladín (https://lukoffmon.github.io/WebDesignLKM/veladin/), Clabeo (https://lukoffmon.github.io/WebDesignLKM/clabeo/) y Rojo 87 (https://lukoffmon.github.io/LKMLPR/rojo87/)
