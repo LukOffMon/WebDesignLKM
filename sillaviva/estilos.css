@@ -170,3 +170,14 @@ button.sv-slot:hover{background:#F6F3FF}
 .sv-log{max-height:240px;overflow:auto;margin-bottom:14px}
 .sv-log li{margin-top:6px;color:#1B1530}
 
+
+.estado-hoy .eh-chip{display:inline-block;border-radius:999px;padding:4px 12px;font-size:.78rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;margin:0 0 14px}
+.eh-disponible{background:#E3F4E6;color:#1B6E34}.eh-asistido{background:#DCEEF0;color:#084F57}.eh-desarrollo{background:#FFF0C9;color:#7A4E00}
+.eh-grid{display:grid;gap:12px}
+@media (min-width:760px){.eh-grid{grid-template-columns:repeat(3,1fr)}}
+.eh-grid>div{background:var(--tarjeta);border:1px solid var(--linea);border-radius:var(--radio,16px);padding:18px}
+.eh-grid h3{font-size:1.05rem;margin:0 0 6px}
+.eh-grid p,.eh-grid ul{margin:0;color:var(--suave)}
+.eh-grid ul{padding-left:18px}
+.eh-nota{margin-top:14px;color:var(--suave)}
+.eh-nota a{color:var(--enlace);font-weight:700}

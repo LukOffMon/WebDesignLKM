@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Veraspei · Verificar una transferencia</title>
+<meta name="description" content="Revisa una transferencia SPEI antes de entregar: valida los datos, consulta el CEP de Banxico y lleva el registro para tu corte de caja.">
+<meta name="robots" content="noindex,follow">
+<link rel="canonical" href="https://lukoffmon.github.io/WebDesignLKM/veraspei/verificar/">
+<meta name="theme-color" content="#00A86B">
+<link rel="icon" href="../img/icono.svg" type="image/svg+xml">
+<link rel="stylesheet" href="verificar.css">
+<script type="module" src="verificar.js"></script>
+</head>
+<body>
+<header class="v-cab">
+  <p class="v-marca">Veraspei</p>
+  <h1>Verifica antes de entregar</h1>
+  <p>Revisa los datos del comprobante, consulta el CEP de Banxico y guarda el resultado para tu corte de caja.</p>
+  <p class="v-aviso">Veraspei no está afiliado a Banco de México. El CEP es el servicio público con el que cualquiera puede revisar un pago SPEI. Ninguna herramienta detecta el 100 % de los fraudes.</p>
+</header>
+
+<main class="v" id="principal">
+  <section class="v-caja" aria-labelledby="t-cuenta">
+    <h2 id="t-cuenta">Tu cuenta (se pide una vez)</h2>
+    <div class="v-campo"><label for="mi-clabe">Tu CLABE, donde recibes los pagos</label>
+      <input id="mi-clabe" inputmode="numeric" autocomplete="off" maxlength="22" placeholder="18 dígitos">
+      <p class="v-msg" id="mi-clabe-msg" aria-live="polite"></p></div>
+    <div class="v-campo"><label for="mi-nombre">Nombre del titular (como aparece en el banco)</label>
+      <input id="mi-nombre" autocomplete="off" placeholder="Opcional"></div>
+  </section>
+
+  <section class="v-caja" aria-labelledby="t-pago">
+    <h2 id="t-pago">1 · Datos del comprobante</h2>
+    <div class="v-dos">
+      <div class="v-campo"><label for="monto">Monto</label><input id="monto" inputmode="decimal" placeholder="$0.00" autocomplete="off"></div>
+      <div class="v-campo"><label for="fecha">Fecha de la transferencia</label><input id="fecha" type="date"></div>
+    </div>
+    <div class="v-campo"><label for="rastreo">Clave de rastreo</label><input id="rastreo" autocomplete="off" maxlength="30" placeholder="Viene en el comprobante"><p class="v-msg">Si el comprobante no trae clave de rastreo, pide el número de referencia.</p></div>
+    <div class="v-campo"><label for="emisor">Banco desde el que te pagaron</label><select id="emisor"></select></div>
+    <fieldset class="v-revisa"><legend>Revisa en el comprobante</legend>
+      <label><input type="checkbox" id="c1"> La CLABE o cuenta de destino es la tuya</label>
+      <label><input type="checkbox" id="c2"> El nombre del beneficiario es el tuyo</label>
+      <label><input type="checkbox" id="c3"> El monto coincide con lo que cobras</label>
+      <label><input type="checkbox" id="c4"> La fecha y la hora son de hoy, de hace unos minutos</label>
+    </fieldset>
+    <div class="v-alertas" id="alertas" aria-live="polite"></div>
+  </section>
+
+  <section class="v-caja" aria-labelledby="t-cep">
+    <h2 id="t-cep">2 · Consulta en el CEP de Banxico</h2>
+    <ol class="v-pasos">
+      <li>Toca <b>Copiar datos</b> y luego <b>Abrir el CEP</b>.</li>
+      <li>En el CEP llena: fecha, «Clave de rastreo», banco emisor, banco receptor (<span id="receptor">tu banco</span>), tu cuenta y el monto.</li>
+      <li>Si te deja descargar el comprobante, el pago existe. Si dice que no lo encuentra, todavía no lo entregues.</li>
+    </ol>
+    <div class="v-botones">
+      <button type="button" class="v-boton v-boton-claro" id="copiar">Copiar datos</button>
+      <a class="v-boton v-boton-claro" href="https://www.banxico.org.mx/cep/" target="_blank" rel="noopener">Abrir el CEP</a>
+    </div>
+    <pre class="v-datos" id="datos" aria-label="Datos para el CEP"></pre>
+  </section>
+
+  <section class="v-caja" aria-labelledby="t-res">
+    <h2 id="t-res">3 · ¿Qué dijo el CEP?</h2>
+    <div class="v-botones">
+      <button type="button" class="v-boton v-si" id="si">Sí aparece: entregar</button>
+      <button type="button" class="v-boton v-no" id="no">No aparece: no entregar</button>
+    </div>
+    <p class="v-estado" id="estado" role="status"></p>
+  </section>
+
+  <section class="v-caja" aria-labelledby="t-reg">
+    <h2 id="t-reg">Registro para tu corte de caja</h2>
+    <div class="v-tabla"><table><caption class="v-oculto">Pagos revisados</caption>
+      <thead><tr><th scope="col">Hora</th><th scope="col">Clave</th><th scope="col">Monto</th><th scope="col">Resultado</th></tr></thead>
+      <tbody id="filas"></tbody></table></div>
+    <p class="v-total" id="total"></p>
+    <div class="v-botones">
+      <button type="button" class="v-boton v-boton-claro" id="csv">Descargar CSV</button>
+      <button type="button" class="v-boton v-boton-claro" id="borrar">Borrar el registro</button>
+    </div>
+    <p class="v-msg">El registro se guarda solo en este celular o computadora. No se envía a ningún lado.</p>
+  </section>
+</main>
+<footer class="v-pie"><p><a href="../">Qué es Veraspei</a> · <a href="../../clabeo/">Clabeo</a> · LKM’r Company · Aguascalientes, México</p></footer>
+</body>
+</html>
