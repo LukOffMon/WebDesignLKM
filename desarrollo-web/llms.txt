@@ -1,0 +1,28 @@
+# Desarrollo web LKM’r
+
+> Cómo hace sitios web LKM’r Company (Aguascalientes, México): primero entiende el entorno de cada negocio (cómo atiende, cómo cobra, por dónde le llegan los clientes, quién opera, cómo trabaja hoy y su presupuesto) y después asigna qué herramientas aplican, cuáles conviene dejar para después y cuáles no, con su razón. Cada cliente recibe una ficha con lo que se usó y por qué.
+
+## Base de todo sitio
+- HTML, CSS y JS sin frameworks, mobile first, sin cookies ni analítica.
+- SEO local y para IA: JSON-LD, sitemap, IndexNow, llms.txt.
+- Botones de WhatsApp con el mensaje armado.
+- Ficha de herramientas y propuesta para el dueño.
+
+## Herramientas del sitio (incluidas cuando aplican)
+Carta o lista de precios, carrito con ticket de WhatsApp, pedido en grupo, «Mi orden» y cuenta dividida, promo de cada día, reserva por WhatsApp, catálogo con ficha y comparador, calculadora del giro, ruleta o quiz, selector de sucursal, botón de urgencias, tarjeta digital, kit de QR con código de origen, PDF de imprenta, kit para redes, sitio instalable y sin señal.
+
+## Servicios con mensualidad (MXN, sin impuestos)
+- Rojo 87 (restaurantes): Carta $290, Servicio $690, Completo $1,290, Cadena $990 por sucursal. https://lukoffmon.github.io/LKMLPR/rojo87/
+- Clabeo (tarjeta de transferencia): por cotizar. https://lukoffmon.github.io/WebDesignLKM/clabeo/
+- Veraspei (verifica SPEI con el CEP): $149 sobre Clabeo. https://lukoffmon.github.io/WebDesignLKM/veraspei/
+- Voztrella (reseñas por voz): $490 de alta + $190. https://lukoffmon.github.io/WebDesignLKM/voztrella/
+- Sillaviva (agenda por silla): $290 + $90 por silla extra. https://lukoffmon.github.io/WebDesignLKM/sillaviva/
+- Vitrinalo (catálogo que se actualiza): $1,500 a $2,500 de alta + $290; lotes de autos $490. https://lukoffmon.github.io/WebDesignLKM/vitrinalo/
+- Alumbria (lo que dicen las IA): $1,500 + $390. https://lukoffmon.github.io/WebDesignLKM/alumbria/
+- Veladín (WhatsApp de noche): $990 básico, $1,990 con IA. https://lukoffmon.github.io/WebDesignLKM/veladin/
+
+## Reglas
+Solo fotos reales. Sin precios sin carta real. Sin testimonios ni cifras inventadas. No se ponen herramientas que nadie va a operar. El desarrollo del sitio se cotiza según lo que lleva.
+
+Las reglas del diagnóstico son públicas: https://lukoffmon.github.io/WebDesignLKM/desarrollo-web/herramientas.js
+Contacto: WhatsApp +52 449 209 4034.
