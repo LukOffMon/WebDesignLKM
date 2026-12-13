@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Veraspei · Verifica transferencias SPEI en segundos</title>
+<meta name="description" content="Veraspei verifica comprobantes de transferencia SPEI con el CEP público de Banxico antes de entregar tu mercancía. Para negocios de Aguascalientes, México.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://lukoffmon.github.io/WebDesignLKM/veraspei/">
+<meta name="theme-color" content="#F7F3EA">
+<meta name="author" content="LKM’r Company">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_MX">
+<meta property="og:site_name" content="Veraspei">
+<meta property="og:title" content="Veraspei · Verifica transferencias SPEI en segundos">
+<meta property="og:description" content="Verde o rojo en segundos: Veraspei consulta el CEP público de Banco de México para saber si una transferencia es real. Extensión de Clabeo.">
+<meta property="og:url" content="https://lukoffmon.github.io/WebDesignLKM/veraspei/">
+<meta property="og:image" content="https://lukoffmon.github.io/WebDesignLKM/veraspei/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Veraspei: Sabe en segundos si una transferencia es real, antes de entregar la mercancía.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Veraspei · Verifica transferencias SPEI en segundos">
+<meta name="twitter:description" content="Verde o rojo en segundos: Veraspei consulta el CEP público de Banco de México para saber si una transferencia es real. Extensión de Clabeo.">
+<meta name="twitter:image" content="https://lukoffmon.github.io/WebDesignLKM/veraspei/img/og.png">
+<link rel="icon" href="img/icono.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/inter-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="estilos.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Organization",
+   "@id": "https://lukoffmon.github.io/WebDesignLKM/veraspei/#lkmr",
+   "name": "LKM’r Company",
+   "url": "https://lukoffmon.github.io/LKMLPR/",
+   "telephone": "+524492094034",
+   "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "Aguascalientes",
+    "addressRegion": "Aguascalientes",
+    "addressCountry": "MX"
+   }
+  },
+  {
+   "@type": "WebSite",
+   "@id": "https://lukoffmon.github.io/WebDesignLKM/veraspei/#sitio",
+   "name": "Veraspei",
+   "url": "https://lukoffmon.github.io/WebDesignLKM/veraspei/",
+   "inLanguage": "es-MX",
+   "publisher": {
+    "@id": "https://lukoffmon.github.io/WebDesignLKM/veraspei/#lkmr"
+   }
+  },
+  {
+   "@type": "SoftwareApplication",
+   "@id": "https://lukoffmon.github.io/WebDesignLKM/veraspei/#producto",
+   "name": "Veraspei",
+   "description": "Extensión de Clabeo que verifica comprobantes de transferencia SPEI consultando el CEP público de Banco de México, con respuesta verde o roja y registro para el corte de caja. No está afiliado a Banco de México.",
+   "url": "https://lukoffmon.github.io/WebDesignLKM/veraspei/",
+   "image": "https://lukoffmon.github.io/WebDesignLKM/veraspei/img/og.png",
+   "inLanguage": "es-MX",
+   "areaServed": "Aguascalientes, México",
+   "offers": [
+    {
+     "@type": "Offer",
+     "name": "Veraspei sobre Clabeo",
+     "priceCurrency": "MXN",
+     "availability": "https://schema.org/InStock",
+     "areaServed": "Aguascalientes, México",
+     "price": "149",
+     "priceSpecification": {
+      "@type": "UnitPriceSpecification",
+      "price": "149",
+      "priceCurrency": "MXN",
+      "unitText": "mes",
+      "billingDuration": "P1M"
+     }
+    },
+    {
+     "@type": "Offer",
+     "name": "Veraspei con Clabeo incluido",
+     "priceCurrency": "MXN",
+     "availability": "https://schema.org/InStock",
+     "areaServed": "Aguascalientes, México",
+     "price": "249",
+     "priceSpecification": {
+      "@type": "UnitPriceSpecification",
+      "price": "249",
+      "priceCurrency": "MXN",
+      "unitText": "mes",
+      "billingDuration": "P1M"
+     }
+    }
+   ],
+   "applicationCategory": "FinanceApplication",
+   "operatingSystem": "Web",
+   "publisher": {
+    "@id": "https://lukoffmon.github.io/WebDesignLKM/veraspei/#lkmr"
+   }
+  },
+  {
+   "@type": "FAQPage",
+   "@id": "https://lukoffmon.github.io/WebDesignLKM/veraspei/#preguntas",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "¿Cómo saber si una transferencia SPEI es real?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Consulta el CEP (Comprobante Electrónico de Pago) de Banco de México con la fecha, la clave de rastreo, los bancos, la cuenta y el monto. Si existe, la transferencia se hizo. Veraspei hace esa consulta por ti y te responde en verde o rojo."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "¿Qué es el CEP de Banxico?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Es el Comprobante Electrónico de Pago: un servicio público de Banco de México para consultar si una transferencia SPEI se liquidó. Cualquier persona puede consultarlo con los datos de la operación."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "¿Veraspei es de Banco de México?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No. Veraspei es un producto de LKM’r Company y no está afiliado a Banco de México ni lo representa. Solo consulta el CEP, que es un servicio público."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "¿Veraspei detecta todos los comprobantes falsos?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No. Ninguna herramienta detecta el 100 % de los fraudes. Veraspei reduce mucho el riesgo de entregar sin cobrar, pero si algo no cuadra, espera a ver el dinero en tu cuenta."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "¿Por qué el CEP no encuentra una transferencia que sí me hicieron?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Puede tardar unos minutos en aparecer, puede haber un dato mal capturado (la clave de rastreo o el monto) o puede ser un pago entre cuentas del mismo banco, que a veces no pasa por SPEI. En esos casos, revisa tu banca."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "¿Necesito Clabeo para usar Veraspei?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Veraspei funciona como extensión de Clabeo. Si ya tienes tu tarjeta Clabeo cuesta $149 al mes; si no, el plan de $249 al mes incluye las dos."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "¿Cuánto cuesta verificar transferencias SPEI para mi negocio en Aguascalientes?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Veraspei cuesta $149 al mes sobre Clabeo, o $249 al mes con Clabeo incluido. No cobramos por cada consulta."
+     }
+    }
+   ]
+  }
+ ]
+}
+</script>
+<script src="app.js" defer></script>
+</head>
+<body>
+<a class="saltar" href="#principal">Saltar al contenido</a>
+<header class="barra">
+  <a class="marca" href="#inicio" aria-label="Veraspei, inicio">
+    <img src="img/icono.svg" width="36" height="36" alt="">
+    <span>Veraspei</span>
+  </a>
+  <nav aria-label="Secciones">
+    <a href="#como">Cómo funciona</a>
+    <a href="#demo">Demo</a>
+    <a href="#precios">Precios</a>
+    <a href="#preguntas">Preguntas</a>
+  </nav>
+  <a class="boton boton-wa boton-chico" href="https://wa.me/524492094034?text=Hola%2C%20me%20interesa%20Veraspei%20para%20mi%20negocio" target="_blank" rel="noopener"><svg class="ico-wa" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.5l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.4.8 3.2.6.5-.1 1.5-.6 1.8-1.2s.2-1.1.1-1.2-.2-.2-.5-.3Z"/></svg><span>WhatsApp</span></a>
+</header>
+
+<main id="principal">
+
+<section class="heroe" id="inicio" aria-labelledby="t-inicio">
+  <div class="heroe-texto">
+    <h1 id="t-inicio"><span class="h1-nombre">Veraspei</span> <span class="h1-promesa">Sabe en segundos si una transferencia es real, antes de entregar la mercancía.</span></h1>
+    <p class="lead">Veraspei revisa el comprobante que te manda tu cliente contra el CEP (Comprobante Electrónico de Pago), el servicio público de Banco de México, y te dice en verde o en rojo si esa transferencia existe.</p>
+    <div class="acciones">
+      <a class="boton boton-wa " href="https://wa.me/524492094034?text=Hola%2C%20me%20interesa%20Veraspei%20para%20mi%20negocio" target="_blank" rel="noopener"><svg class="ico-wa" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.5l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.4.8 3.2.6.5-.1 1.5-.6 1.8-1.2s.2-1.1.1-1.2-.2-.2-.5-.3Z"/></svg><span>Quiero Veraspei</span></a>
+      <a class="boton boton-claro" href="#demo">Probar la demo</a>
+    </div>
+    <ul class="puntos"><li>Funciona como extensión de Clabeo</li><li>Registro para tu corte de caja</li><li>No está afiliado a Banxico</li></ul>
+  </div>
+  <div class="heroe-arte" aria-hidden="true">
+    <div class="vs-arte">
+      <div class="vs-carta vs-rojo"><span class="vs-sello">✕</span><b>No encontrada</b><span>Clave de rastreo sin registro</span></div>
+      <div class="vs-carta vs-verde">
+        <span class="vs-ej">Ejemplo con datos ficticios</span>
+        <span class="vs-sello">✓</span>
+        <b>Transferencia encontrada</b>
+        <dl><dt>Monto</dt><dd>$1,250.00</dd><dt>De</dt><dd>BBVA México</dd><dt>A</dt><dd>Banorte</dd><dt>Consulta</dt><dd>CEP · 3 s</dd></dl>
+      </div>
+    </div></div>
+</section>
+
+<section class="seccion" id="problema" aria-labelledby="t-problema">
+  <p class="antetitulo">El problema</p>
+  <h2 id="t-problema">Un comprobante se ve igual sea real o falso</h2>
+  <ul class="cifras">
+    <li><b>1 captura</b><span>Es lo único que necesita alguien para fingir un pago. Una imagen editada o reciclada se ve igual que una real en la pantalla de un celular.</span></li>
+    <li><b>30 s</b><span>Lo que tardas en entregar la mercancía. Si el pago no existe, te enteras hasta que revisas tu banca en línea, a veces horas después.</span></li>
+    <li><b>2 apps</b><span>Tu banca en línea y WhatsApp, saltando de una a otra en hora pico para confirmar cada pago mientras la fila crece.</span></li>
+  </ul>
+  <p class="nota">Ejemplos de la situación de un mostrador, no estadísticas.</p>
+</section>
+
+<section class="seccion" id="como" aria-labelledby="t-como">
+  <p class="antetitulo">Cómo funciona</p>
+  <h2 id="t-como">Del comprobante a la respuesta, en 3 pasos</h2>
+  <ol class="pasos">
+    <li><b>Recibe el comprobante</b><span>Tu cliente te manda la captura o te dicta la clave de rastreo. Si te pagó con tu tarjeta Clabeo, tu CLABE y tu banco ya están cargados.</span></li>
+    <li><b>Veraspei consulta el CEP</b><span>Con la fecha, la clave de rastreo, los bancos, tu cuenta y el monto, consulta el CEP, el servicio público de Banco de México.</span></li>
+    <li><b>Verde o rojo</b><span>Verde: el CEP tiene registro de esa transferencia a tu cuenta. Rojo: no aparece (o todavía no). En rojo, no entregues aún.</span></li>
+  </ol>
+</section>
+
+<section class="seccion" id="unico" aria-labelledby="t-unico">
+  <p class="antetitulo">Lo que nadie más te da</p>
+  <h2 id="t-unico">Pensado para el mostrador, no para el contador</h2>
+  <div class="unicos">
+    <article class="unico"><h3>Verde o rojo en segundos</h3><p>Una respuesta que se entiende de un vistazo, aunque tengas la fila enfrente. Sin abrir tu banca ni buscar entre movimientos.</p></article>
+    <article class="unico"><h3>Registro para el corte de caja</h3><p>Cada pago verificado queda anotado con hora, monto y clave de rastreo. Al cerrar, sabes cuánto entró por transferencia.</p></article>
+    <article class="unico"><h3>Se integra con tu tarjeta Clabeo</h3><p>Veraspei es una extensión de <a href="../clabeo/">Clabeo</a>: tu CLABE y tu banco ya están en tu tarjeta, así que solo capturas clave de rastreo y monto.</p></article>
+    <article class="unico"><h3>Te dice qué hacer si sale rojo</h3><p>Esperar unos minutos, pedir la clave de rastreo correcta o revisar si fue un pago del mismo banco, que a veces no pasa por SPEI.</p></article>
+  </div>
+  <div class="aviso" role="note"><b>Veraspei no está afiliado a Banco de México ni lo representa.</b> Solo consulta el CEP, un servicio público que Banxico ofrece a cualquier persona. Ninguna herramienta detecta el 100 % de los fraudes: Veraspei te ayuda a reducir el riesgo, no lo elimina. Si algo no cuadra, espera a ver el dinero en tu cuenta.</div>
+</section>
+
+<section class="seccion demo" id="demo" aria-labelledby="t-demo">
+  <p class="antetitulo">Demo interactiva</p>
+  <h2 id="t-demo">Verifica un comprobante de ejemplo</h2>
+  <p class="intro">Carga uno de los dos casos y toca «Verificar». También puedes cambiar un dato (por ejemplo, el monto) para ver qué pasa.</p>
+  <div class="demo-caja">
+
+    <div class="vs-demo">
+      <div class="vs-casos" role="group" aria-label="Casos de ejemplo">
+        <button type="button" class="boton boton-claro boton-chico" data-caso="a">Caso A: transferencia real (ficticia)</button>
+        <button type="button" class="boton boton-claro boton-chico" data-caso="b">Caso B: comprobante falso</button>
+      </div>
+      <form id="vs-form" class="vs-form" novalidate>
+        <div class="vs-campo"><label for="vs-fecha">Fecha de la operación</label><input id="vs-fecha" type="date" required></div>
+        <div class="vs-campo"><label for="vs-clave">Clave de rastreo</label><input id="vs-clave" type="text" autocomplete="off" spellcheck="false" required></div>
+        <div class="vs-campo"><label for="vs-emisor">Banco que envía</label><select id="vs-emisor"><option>BBVA México</option><option>Banorte</option><option>Santander</option><option>Banamex</option><option>HSBC</option><option>Banco Azteca</option><option>Nu México</option><option>Mercado Pago</option></select></div>
+        <div class="vs-campo"><label for="vs-receptor">Banco que recibe (el tuyo)</label><select id="vs-receptor"><option>Banorte</option><option>BBVA México</option><option>Santander</option><option>Banamex</option><option>HSBC</option><option>Banco Azteca</option><option>Nu México</option><option>Mercado Pago</option></select></div>
+        <div class="vs-campo"><label for="vs-cuenta">Tu CLABE (ficticia en la demo)</label><input id="vs-cuenta" type="text" inputmode="numeric" maxlength="18" required></div>
+        <div class="vs-campo"><label for="vs-monto">Monto</label><input id="vs-monto" type="number" inputmode="decimal" min="0" step="0.01" required></div>
+        <button type="submit" class="boton vs-verificar">Verificar</button>
+      </form>
+      <div id="vs-res" class="vs-res" aria-live="polite"><p class="vs-vacio">Aquí aparece el resultado.</p></div>
+      <div class="vs-registro">
+        <h3>Registro del día <span class="vs-mini">(corte de caja)</span></h3>
+        <div class="vs-tabla-caja">
+        <table><thead><tr><th scope="col">Hora</th><th scope="col">Clave</th><th scope="col">Monto</th><th scope="col">Estado</th></tr></thead><tbody id="vs-filas"><tr><td colspan="4">Sin pagos todavía.</td></tr></tbody></table>
+        </div>
+        <p class="vs-total">Total verificado: <b id="vs-total">$0.00</b></p>
+      </div>
+    </div>
+  </div>
+  <p class="nota"><b>Esta demo es simulada:</b> no consulta a Banco de México ni a ningún banco. Los datos de los dos casos son ficticios y el resultado se calcula en tu navegador.</p>
+</section>
+
+<section class="seccion" id="calculadora" aria-labelledby="t-calc">
+  <p class="antetitulo">Calculadora</p>
+  <h2 id="t-calc">¿Cuánto te cuesta no tenerlo?</h2>
+  <p class="intro">Pon tus números: cuántos pagos recibes por transferencia y cuánto tiempo te lleva revisarlos hoy.</p>
+  <form class="calc" data-calc onsubmit="return false">
+    <div class="calc-campos">
+      <div class="campo">
+        <label for="c-pagos">Pagos por transferencia al mes</label>
+        <div class="campo-fila">
+          <input type="range" id="c-pagos" name="pagos" min="10" max="2000" step="10" value="300" data-unit="" data-pre="">
+          <output for="c-pagos" id="o-pagos">300</output>
+        </div>
+      </div>
+      <div class="campo">
+        <label for="c-ticket">Monto promedio de cada pago</label>
+        <div class="campo-fila">
+          <input type="range" id="c-ticket" name="ticket" min="100" max="10000" step="50" value="600" data-unit="" data-pre="$">
+          <output for="c-ticket" id="o-ticket">$600</output>
+        </div>
+      </div>
+      <div class="campo">
+        <label for="c-falsos">Comprobantes falsos al año (tu estimado)</label>
+        <div class="campo-fila">
+          <input type="range" id="c-falsos" name="falsos" min="0" max="24" step="1" value="2" data-unit="" data-pre="">
+          <output for="c-falsos" id="o-falsos">2</output>
+        </div>
+      </div>
+      <div class="campo">
+        <label for="c-min">Minutos que tardas en revisar cada pago en tu banca</label>
+        <div class="campo-fila">
+          <input type="range" id="c-min" name="min" min="0" max="5" step="0.5" value="1" data-unit=" min" data-pre="">
+          <output for="c-min" id="o-min">1 min</output>
+        </div>
+      </div>
+      <div class="campo">
+        <label for="c-hora">Lo que vale una hora de tu tiempo</label>
+        <div class="campo-fila">
+          <input type="range" id="c-hora" name="hora" min="50" max="500" step="10" value="100" data-unit="" data-pre="$">
+          <output for="c-hora" id="o-hora">$100</output>
+        </div>
+      </div>
+    </div>
+    <div class="calc-resultado" aria-live="polite" data-calc-out></div>
+  </form>
+  <p class="nota">Es una estimación con tus propios números. Veraspei no garantiza detectar todos los fraudes; ayuda a reducir el riesgo.</p>
+</section>
+
+<section class="seccion" id="precios" aria-labelledby="t-precios">
+  <p class="antetitulo">Precios</p>
+  <h2 id="t-precios">Dos formas de tenerlo</h2>
+  <div class="planes">
+    <article class="plan">
+      
+      <h3>Veraspei sobre Clabeo</h3>
+      <p class="plan-precio">$149 <small>al mes</small></p>
+      <ul><li>Para quien ya tiene su tarjeta Clabeo</li><li>Verificación contra el CEP</li><li>Registro para el corte de caja</li></ul>
+      <a class="boton boton-wa boton-plan" href="https://wa.me/524492094034?text=Hola%2C%20me%20interesa%20Veraspei%20para%20mi%20negocio" target="_blank" rel="noopener"><svg class="ico-wa" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.5l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.4.8 3.2.6.5-.1 1.5-.6 1.8-1.2s.2-1.1.1-1.2-.2-.2-.5-.3Z"/></svg><span>Agregar Veraspei</span></a>
+    </article>
+    <article class="plan plan-destacado">
+      <p class="plan-etiqueta">Todo en uno</p>
+      <h3>Veraspei con Clabeo incluido</h3>
+      <p class="plan-precio">$249 <small>al mes</small></p>
+      <ul><li>Tu tarjeta de transferencia Clabeo con tu logo</li><li>Verificación contra el CEP</li><li>Registro para el corte de caja</li></ul>
+      <a class="boton boton-wa boton-plan" href="https://wa.me/524492094034?text=Hola%2C%20me%20interesa%20Veraspei%20para%20mi%20negocio" target="_blank" rel="noopener"><svg class="ico-wa" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.5l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.4.8 3.2.6.5-.1 1.5-.6 1.8-1.2s.2-1.1.1-1.2-.2-.2-.5-.3Z"/></svg><span>Quiero los dos</span></a>
+    </article>
+  </div>
+  <p class="nota">Precios en pesos mexicanos. La consulta al CEP de Banxico es gratuita; lo que pagas es la herramienta, el registro y el soporte.</p>
+</section>
+
+<section class="seccion" id="preguntas" aria-labelledby="t-preguntas">
+  <p class="antetitulo">Preguntas frecuentes</p>
+  <h2 id="t-preguntas">Lo que nos preguntan de Veraspei</h2>
+  <div class="faq">
+    <details><summary>¿Cómo saber si una transferencia SPEI es real?</summary><p>Consulta el CEP (Comprobante Electrónico de Pago) de Banco de México con la fecha, la clave de rastreo, los bancos, la cuenta y el monto. Si existe, la transferencia se hizo. Veraspei hace esa consulta por ti y te responde en verde o rojo.</p></details>
+    <details><summary>¿Qué es el CEP de Banxico?</summary><p>Es el Comprobante Electrónico de Pago: un servicio público de Banco de México para consultar si una transferencia SPEI se liquidó. Cualquier persona puede consultarlo con los datos de la operación.</p></details>
+    <details><summary>¿Veraspei es de Banco de México?</summary><p>No. Veraspei es un producto de LKM’r Company y no está afiliado a Banco de México ni lo representa. Solo consulta el CEP, que es un servicio público.</p></details>
+    <details><summary>¿Veraspei detecta todos los comprobantes falsos?</summary><p>No. Ninguna herramienta detecta el 100 % de los fraudes. Veraspei reduce mucho el riesgo de entregar sin cobrar, pero si algo no cuadra, espera a ver el dinero en tu cuenta.</p></details>
+    <details><summary>¿Por qué el CEP no encuentra una transferencia que sí me hicieron?</summary><p>Puede tardar unos minutos en aparecer, puede haber un dato mal capturado (la clave de rastreo o el monto) o puede ser un pago entre cuentas del mismo banco, que a veces no pasa por SPEI. En esos casos, revisa tu banca.</p></details>
+    <details><summary>¿Necesito Clabeo para usar Veraspei?</summary><p>Veraspei funciona como extensión de Clabeo. Si ya tienes tu tarjeta Clabeo cuesta $149 al mes; si no, el plan de $249 al mes incluye las dos.</p></details>
+    <details><summary>¿Cuánto cuesta verificar transferencias SPEI para mi negocio en Aguascalientes?</summary><p>Veraspei cuesta $149 al mes sobre Clabeo, o $249 al mes con Clabeo incluido. No cobramos por cada consulta.</p></details>
+  </div>
+</section>
+
+<section class="cta-final" aria-labelledby="t-cta">
+  <h2 id="t-cta">Que ninguna captura te gane la mercancía</h2>
+  <p>Escríbenos y lo dejamos listo con tu tarjeta Clabeo. Te atienden personas de LKM’r, en Aguascalientes.</p>
+  <a class="boton boton-wa " href="https://wa.me/524492094034?text=Hola%2C%20me%20interesa%20Veraspei%20para%20mi%20negocio" target="_blank" rel="noopener"><svg class="ico-wa" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.5l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.4.8 3.2.6.5-.1 1.5-.6 1.8-1.2s.2-1.1.1-1.2-.2-.2-.5-.3Z"/></svg><span>Hablar de Veraspei por WhatsApp</span></a>
+  <p class="cta-tel">WhatsApp 449 209 4034 · Aguascalientes, México</p>
+</section>
+
+</main>
+
+<footer class="pie">
+  <div class="pie-marca">
+    <p><b>Veraspei</b> es un producto de <a href="https://lukoffmon.github.io/LKMLPR/">LKM’r Company</a>, Aguascalientes, México.</p>
+    <p>WhatsApp: <a href="https://wa.me/524492094034?text=Hola%2C%20me%20interesa%20Veraspei%20para%20mi%20negocio" target="_blank" rel="noopener">449 209 4034</a></p>
+    <p class="pie-nota">Veraspei no está afiliado a Banco de México. CEP es el servicio público de Comprobante Electrónico de Pago de Banxico.</p>
+  </div>
+  <nav class="familia" aria-labelledby="t-familia">
+    <h2 id="t-familia">Familia LKM’r</h2>
+    <ul>
+<li><a href="../voztrella/"><b>Voztrella</b><span>Reseñas de Google dictadas por voz</span></a></li>
+<li><a href="../cartelunes/"><b>Cartelunes</b><span>Tu semana de publicaciones, cada lunes</span></a></li>
+<li><a href="../sillaviva/"><b>Sillaviva</b><span>La agenda sin sillas vacías</span></a></li>
+<li><a href="../vitrinalo/"><b>Vitrinalo</b><span>El catálogo que vende solo</span></a></li>
+<li><a href="../alumbria/"><b>Alumbria</b><span>Lo que la IA dice de tu negocio</span></a></li>
+<li><a href="../cuadrin/"><b>Cuadrín</b><span>Lealtad compartida del barrio</span></a></li>
+<li><a href="../veladin/"><b>Veladín</b><span>Recepcionista de WhatsApp de noche</span></a></li>
+<li><a href="../clabeo/"><b>Clabeo</b><span>Tarjetas de transferencia con tu logo</span></a></li>
+<li><a href="https://lukoffmon.github.io/LKMLPR/rojo87/"><b>Rojo 87</b><span>Plataforma para restaurantes</span></a></li>
+    </ul>
+    <p><a href="../">Ver el portafolio completo de LKM’r</a></p>
+  </nav>
+  <p class="pie-fin">© <span data-anio>2026</span> LKM’r Company. Sin cookies ni analítica.</p>
+</footer>
+</body>
+</html>
