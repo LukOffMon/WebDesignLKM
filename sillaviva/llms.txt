@@ -1,0 +1,50 @@
+# Sillaviva
+
+> La agenda que no deja sillas vacías.
+
+Sillaviva es la agenda en línea para barberías, uñas, pestañas, spas, dentistas y tatuadores: tus clientes apartan con una transferencia verificada y, si alguien cancela, la lista de espera llena la silla.
+
+Sitio: https://lukoffmon.github.io/WebDesignLKM/sillaviva/
+Ciudad: Aguascalientes, México
+Empresa: LKM’r Company (https://lukoffmon.github.io/LKMLPR/)
+
+## Cómo funciona
+
+1. Tu cliente aparta: Desde tu enlace elige servicio, persona y hora, y aparta con una transferencia que se verifica con Clabeo y Veraspei.
+2. Le recordamos un día antes: Por WhatsApp, con botones para confirmar o cancelar. Si no puede venir, te enteras con tiempo.
+3. Si cancela, la silla se vuelve a llenar: La lista de espera relámpago le ofrece el lugar al siguiente. El primero que acepta, se lo queda.
+
+## Funciones
+
+- Apartado con transferencia verificada: El cliente aparta con un anticipo por transferencia y Veraspei lo verifica en el CEP antes de confirmar. Menos «ahorita te paso el comprobante».
+- Lista de espera relámpago: Cada cita cancelada se ofrece al siguiente de la lista, según el día y la hora que le acomodan, hasta que alguien la toma.
+- «Lo de siempre» en un toque: Tu cliente frecuente repite su servicio, con la misma persona y a su hora favorita, sin volver a escoger todo.
+- Recordatorio un día antes: Un mensaje de WhatsApp con su hora, la dirección y un botón para cancelar a tiempo si algo se le atraviesa.
+
+## Precios (MXN)
+
+- Sillaviva: $290 al mes. 1 silla o agenda; Enlace para reservar; Lista de espera relámpago; «Lo de siempre» y recordatorio un día antes.
+- Silla adicional: +$90 al mes por silla. Cada barbero, manicurista o consultorio extra; Ejemplo: 3 sillas = $290 + $90 + $90 = $470 al mes.
+
+Precios en pesos mexicanos. El apartado con transferencia verificada usa Clabeo y Veraspei.
+
+## Preguntas frecuentes
+
+- ¿Cómo evitar que los clientes no lleguen a su cita?
+  Pide un apartado, manda un recordatorio un día antes y ten lista de espera para las cancelaciones. Sillaviva hace las tres cosas: apartado con transferencia verificada, recordatorio por WhatsApp y lista de espera relámpago.
+- ¿Qué agenda en línea sirve para una barbería en Aguascalientes?
+  Sillaviva está hecha para barberías, uñas, pestañas, spas, dentistas y tatuadores de Aguascalientes: tus clientes reservan desde un enlace y tú ves todo en tu agenda.
+- ¿Cómo funciona la lista de espera de Sillaviva?
+  Cuando alguien cancela, Sillaviva le ofrece el lugar a la siguiente persona de la lista a la que le acomoda ese día y hora. Si no lo toma, pasa a la siguiente, hasta que alguien lo acepta.
+- ¿Puedo pedir un anticipo para apartar la cita?
+  Sí, tú decides si pides apartado y de cuánto. El cliente lo paga por transferencia a tu tarjeta Clabeo y Veraspei verifica la transferencia antes de confirmar la cita.
+- ¿Mis clientes necesitan descargar una app para agendar?
+  No. Reservan desde un enlace en el navegador de su teléfono, y los recordatorios les llegan por WhatsApp.
+- ¿Cuánto cuesta Sillaviva?
+  Sillaviva cuesta $290 al mes con una silla, más $90 al mes por cada silla adicional. Por ejemplo, 3 sillas cuestan $470 al mes.
+
+## Contacto
+
+- WhatsApp: +52 449 209 4034 (https://wa.me/524492094034)
+- Teléfono: +52 449 209 4034
+- Productos hermanos: Voztrella (https://lukoffmon.github.io/WebDesignLKM/voztrella/), Veraspei (https://lukoffmon.github.io/WebDesignLKM/veraspei/), Cartelunes (https://lukoffmon.github.io/WebDesignLKM/cartelunes/), Vitrinalo (https://lukoffmon.github.io/WebDesignLKM/vitrinalo/), Alumbria (https://lukoffmon.github.io/WebDesignLKM/alumbria/), Cuadrín (https://lukoffmon.github.io/WebDesignLKM/cuadrin/), Veladín (https://lukoffmon.github.io/WebDesignLKM/veladin/), Clabeo (https://lukoffmon.github.io/WebDesignLKM/clabeo/) y Rojo 87 (https://lukoffmon.github.io/LKMLPR/rojo87/)
