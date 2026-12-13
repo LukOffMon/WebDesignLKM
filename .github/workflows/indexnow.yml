@@ -1,0 +1,52 @@
+# Avisa a Bing, DuckDuckGo, Yahoo, Ecosia y demás buscadores de IndexNow
+# cada vez que se publica el sitio (push a gh-pages).
+# La clave es pública por diseño: el archivo aae9356e115a04c73543368ed743fc33.txt en la raíz del sitio
+# prueba que somos los dueños. No es un secreto.
+name: IndexNow
+
+on:
+  push:
+    branches: [gh-pages]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: indexnow
+  cancel-in-progress: true
+
+jobs:
+  avisar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      HOST: lukoffmon.github.io
+      BASE: https://lukoffmon.github.io/WebDesignLKM
+      KEY: aae9356e115a04c73543368ed743fc33
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Esperar a que GitHub Pages publique la versión nueva
+        run: |
+          esperado=$(md5sum sitemap.xml | cut -d' ' -f1)
+          for i in $(seq 1 40); do
+            publicado=$(curl -fsSL "$BASE/sitemap.xml?n=$i" | md5sum | cut -d' ' -f1 || true)
+            clave=$(curl -fsSL "$BASE/$KEY.txt?n=$i" || true)
+            if [ "$publicado" = "$esperado" ] && [ "$clave" = "$KEY" ]; then echo "Publicado."; exit 0; fi
+            echo "Aún no ($i/40)…"; sleep 15
+          done
+          echo "::warning::GitHub Pages tardó demasiado; se avisa de todos modos."
+
+      - name: Enviar las direcciones del sitemap a IndexNow
+        run: |
+          urls=$(grep -o '<loc>[^<]*</loc>' sitemap.xml | sed -e 's#<loc>##' -e 's#</loc>##')
+          echo "$urls"
+          cuerpo=$(jq -n --arg host "$HOST" --arg key "$KEY" --arg loc "$BASE/$KEY.txt" \
+            --argjson lista "$(printf '%s\n' $urls | jq -R . | jq -s .)" \
+            '{host: $host, key: $key, keyLocation: $loc, urlList: $lista}')
+          codigo=$(curl -s -o respuesta.txt -w '%{http_code}' -X POST 'https://api.indexnow.org/indexnow' \
+            -H 'Content-Type: application/json; charset=utf-8' -d "$cuerpo")
+          echo "IndexNow respondió $codigo"; cat respuesta.txt || true
+          # 200 = recibido; 202 = recibido, validando la clave
+          case "$codigo" in 200|202) ;; *) exit 1 ;; esac
