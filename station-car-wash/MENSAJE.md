@@ -13,29 +13,42 @@ Sitio (vista previa, `noindex`): https://lukoffmon.github.io/WebDesignLKM/statio
 
 > Aquí está: https://lukoffmon.github.io/WebDesignLKM/station-car-wash/
 > Lo que tiene:
-> • Botón «¿Hay lugar?»: el cliente elige vehículo, servicio, día, hora y si espera o lo deja, y le llega a usted el mensaje ya armado.
+> • Sus paquetes y precios 2026 por tamaño, igual que en la pared.
+> • «Ya estoy aquí»: el cliente en el local confirma su ubicación, se conecta al Wi‑Fi y el sitio le dice qué paquete le conviene según lo que quiere, con precio. Lo enseña en caja.
+> • Botón «¿Hay lugar?»: el cliente elige tamaño, paquete, día, hora y si espera o lo deja, y le llega a usted el mensaje ya armado con el total.
 > • «Abierto / Cerrado» en vivo con su horario real.
 > • Un juego para «lavar» un auto en pixel art: hace que la gente se quede y comparta.
 > • Mapa, Cómo llegar (Google Maps y Waze) y preguntas frecuentes.
 > • Se instala como app en el celular.
-> Antes de publicarlo en Google necesito que me confirme 3 cosas (abajo).
+> Antes de publicarlo en Google necesito que me confirme unas cosas de la lista (abajo).
 
 ## Datos a confirmar con Zetina antes de quitar el `noindex`
 
-- [ ] **Servicios y qué incluye cada uno**: en el sitio van Básico (exterior a mano, vidrios, rines y llantas), Completo (+ aspirado, tablero y puertas) y Detallado. Son supuestos de propuesta: corregir con lo real.
-- [ ] **Precios**: hoy el sitio no muestra precios y cotiza por WhatsApp. Si quiere cifras «desde», pedir la tabla por tamaño (auto / SUV / pickup).
-- [ ] **Extras**: encerado, vestiduras, lavado de motor: ¿cuáles hace?
-- [ ] **Tarjeta Station (lealtad, Rojo 87)**: marcada «Próximamente». Definir la recompensa del sello 6 (por ejemplo, un lavado básico) o quitarla.
-- [ ] **Formas de pago** (las reseñas mencionan «tarjeta»): para agregarlo a preguntas frecuentes.
-- [ ] **Fotos reales con permiso** de sus 72 fotos de Google o propias, para la galería de antes y después.
-- [ ] Permiso para usar el **logo** (ya está en el sitio porque es para su propuesta).
+Ya están en el sitio la lista de precios 2026, los 8 paquetes y los servicios especiales (fotos del local, 15 dic. 2026). Falta confirmar:
+
+- [ ] **Plus y Premium Exterior incluyen aspirado.** El tablero «Paquetes» no lo anota (sí en 3 y 4), pero su precio es Paquete 3 + cera. El asesor lo da por incluido.
+- [ ] **«Cera básica» (Plus Exterior) = «Cera exprés»** de la lista. El asesor las trata igual.
+- [ ] **Qué entra en cada tamaño** (SUV chica, SUV mediana, Grande, XL): el sitio dice «te lo confirman en caja». Si nos da ejemplos, los ponemos.
+- [ ] **Precios con centavos**: con tarjeta o transferencia el sitio muestra precio × 1.16 (ej. $90 → $104.40). ¿Así cobran?
+- [ ] **Wi‑Fi**: el sitio muestra la red `INFINITUM27FE` y su contraseña solo a quien confirma ubicación en Station. Pedirle permiso y sugerir una **red de invitados** en el módem; si cambia la contraseña, hay que actualizar el sitio.
+- [ ] **Tarjetas de mesa nuevas** (`entrega/imprimibles.pdf`): reemplazan la tarjeta de Wi‑Fi actual y llevan al cliente a «Ya estoy aquí». También póster de caja y colgante de espejo.
+- [ ] **Tarjeta Station (lealtad)**: definir la recompensa del sello 6 o quitarla.
+- [ ] **Fotos reales con permiso** para el antes y después.
+- [ ] Permiso para usar el **logo**.
+
+## Lo que se le ofrece aparte (servicios)
+
+- **Clabeo**: tarjeta de transferencia con QR para caja (cobran por transferencia). Precio por cotizar.
+- **Veraspei**: verificar transferencias en el CEP de Banxico antes de entregar el auto. $149 al mes.
+- **Alumbria**: $1,500 de alta + $390 al mes, ya con el sitio publicado.
 
 ## Al cerrar trato
 
 1. Quitar `<meta name="robots" content="noindex" />` en `index.html` y la franja «Vista previa».
 2. Agregar la URL a `sitemap.xml`.
 3. Pedirle que ponga el enlace en su ficha de Google Maps («Añadir sitio web»; hoy no tiene).
-4. Ofrecer Alumbria (aplica en la ficha: sus clientes comparan antes de ir): $1,500 de alta + $390 al mes. Mejor ya con el sitio publicado.
+4. Imprimir `entrega/imprimibles.pdf` y poner las tarjetas en las mesas.
+5. Ofrecer Clabeo, Veraspei y Alumbria (ver arriba).
 
 ## Notas de visita
 
