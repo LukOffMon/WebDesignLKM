@@ -1,4 +1,4 @@
-/* Station Car Wash · interactividad */
+/* Station Car Wash · interactividad (precios de data.js) */
 (function () {
   "use strict";
   var PC = window.PixelCars;
@@ -43,8 +43,9 @@
   }
 
   /* ================= sonido (Web Audio, solo tras un toque) ================= */
-  var AC = null, soundOn = store("sound") !== false;
-  function ac() { if (!soundOn) return null; if (!AC) { var C = window.AudioContext || window.webkitAudioContext; if (!C) return null; AC = new C(); } if (AC.state === "suspended") AC.resume(); return AC; }
+  var AC = null, soundOn = store("sound") !== false, touched = false;
+  ["pointerdown", "keydown"].forEach(function (n) { window.addEventListener(n, function () { touched = true; }, { capture: true, once: true }); });
+  function ac() { if (!soundOn || !touched) return null; if (!AC) { var C = window.AudioContext || window.webkitAudioContext; if (!C) return null; AC = new C(); } if (AC.state === "suspended") AC.resume(); return AC; }
   function tone(freq, dur, type, vol, slide, delay) {
     var a = ac(); if (!a) return;
     var t = a.currentTime + (delay || 0), o = a.createOscillator(), g = a.createGain();
@@ -437,18 +438,324 @@
     }
   }
 
+  /* ================= datos reales: tamaños y dinero ================= */
+  var D = window.SCW, SZ = D.SIZES;
+  function mx(n) { return "$" + (Math.round(n * 100) / 100).toLocaleString("es-MX", { minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2 }); }
+  function withIva(n) { return Math.round(n * (1 + D.IVA) * 100) / 100; }
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+  function extra(id) { return D.EXTRAS.filter(function (e) { return e.id === id; })[0]; }
+  function extraPrice(id, s, qty) { var e = extra(id); return e.each ? e.each * (qty || 1) : e.price[s]; }
+  function pack(n) { return D.PACKS[n - 1]; }
+
+  // un solo tamaño para todo el sitio (precios, asesor y reserva)
+  var size = Math.max(0, SZ.map(function (s) { return s.id; }).indexOf(store("size"))), sizeSubs = [];
+  function onSize(f) { sizeSubs.push(f); }
+  function setSize(i) {
+    size = i; store("size", SZ[i].id);
+    $$("[data-sizes] input").forEach(function (inp) { inp.checked = +inp.value === i; });
+    $$("[data-size-name]").forEach(function (el) { el.textContent = SZ[i].label; });
+    sizeSubs.forEach(function (f) { f(); });
+  }
+  function buildSizes() {
+    $$("[data-sizes]").forEach(function (box) {
+      var nm = "size-" + box.dataset.sizes;
+      box.innerHTML = SZ.map(function (s, i) {
+        return '<label class="size"><input type="radio" name="' + nm + '" value="' + i + '"' + (i === size ? " checked" : "") + ' /><span><i class="bars b' + (i + 1) + '" aria-hidden="true"><b></b><b></b><b></b><b></b><b></b></i><b class="size-l">' + s.label + '</b><small>' + s.sign + "</small></span></label>";
+      }).join("");
+      box.addEventListener("change", function (e) { if (e.target.name === nm) { setSize(+e.target.value); sfx("pop", 60); } });
+    });
+    $$("[data-size-name]").forEach(function (el) { el.textContent = SZ[size].label; });
+  }
+
+  /* ================= de dónde llegó (QR impresos) ================= */
+  var ORIGENES = { me: "tarjeta de mesa", ca: "caja", es: "colgante del espejo" };
+  var params = new URLSearchParams(location.search), origen = ORIGENES[params.get("q")] || "";
+  try { if (origen) sessionStorage.setItem("scw-origen", origen); else origen = sessionStorage.getItem("scw-origen") || ""; } catch (e) {}
+
+  /* ================= paquetes y precios ================= */
+  function Prices() {
+    var box = $("#packs"), alc = $("#alc");
+    var TIER = { 1: "lav", 2: "lav", 3: "lav", 4: "lav", 5: "ext", 6: "ext", 7: "int", 8: "int" };
+    var TIER_T = { lav: "Lavado", ext: "Exterior + cera", int: "Interior a fondo" };
+    function paint(first) {
+      box.innerHTML = D.PACKS.map(function (p) {
+        return '<article class="pack t-' + TIER[p.n] + '"><header><span class="pack-n pix">' + p.n + '</span><span class="pack-t pix">' + TIER_T[TIER[p.n]] + "</span></header>" +
+          "<h3>" + p.name + "</h3><ul>" + p.items.map(function (it) { return "<li>" + D.ITEMS[it] + "</li>"; }).join("") + "</ul>" +
+          '<p class="pack-p"><b class="' + (first ? "" : "bump") + '">' + mx(p.price[size]) + '</b><small>' + SZ[size].label + "</small></p>" +
+          '<button class="btn btn-line" type="button" data-pick-pack="' + p.n + '">Lo quiero</button></article>';
+      }).join("");
+      alc.innerHTML = D.EXTRAS.map(function (e) {
+        return "<tr><th scope=\"row\">" + e.name + "</th><td>" + (e.each ? mx(e.each) + " <small>" + e.unit + "</small>" : mx(e.price[size])) + "</td></tr>";
+      }).join("") + D.QUOTE.map(function (q) { return '<tr class="quote"><th scope="row">' + q + "</th><td>Cotiza sin compromiso</td></tr>"; }).join("");
+    }
+    $("#special").innerHTML = D.SPECIAL.map(function (s) { return "<li>" + esc(s) + "</li>"; }).join("");
+    box.addEventListener("click", function (e) {
+      var b = e.target.closest("[data-pick-pack]"); if (!b) return;
+      var r = $('#svc input[value="' + b.dataset.pickPack + '"]'); if (r) { r.checked = true; r.dispatchEvent(new Event("change", { bubbles: true })); }
+      sfx("pop"); $("#reservar").scrollIntoView({ behavior: REDUCED ? "auto" : "smooth" });
+    });
+    paint(true); onSize(function () { paint(false); });
+  }
+
+  /* ================= motor: ¿qué paquete conviene? ================= */
+  // Cubre: el paquete ya trae el servicio pedido (o uno mejor)
+  function covers(items, it) {
+    if (items.indexOf(it) >= 0) return true;
+    // la limpieza interior básica incluye aspirado: Plus/Premium Exterior cuestan lo mismo que Paquete 3 + cera (por confirmar con Station)
+    if (it === "asp") return items.indexOf("aspp") >= 0 || items.indexOf("intb") >= 0 || items.indexOf("int") >= 0;
+    if (it === "intb") return items.indexOf("int") >= 0;
+    var m = /^cera(\d)$/.exec(it);
+    if (m) return items.some(function (x) { var k = /^cera(\d)$/.exec(x); return k && +k[1] >= +m[1]; });
+    return false;
+  }
+  // Lo que no trae el paquete se suma suelto; si no se vende suelto, ese paquete no sirve
+  function loose(it) {
+    return { asp: ["aspp", "Aspirado profundo"], aspp: ["aspp", "Aspirado profundo"], cera1: ["cera2", "Cera exprés"], cera2: ["cera2", "Cera exprés"], cera3: ["cera3", "Cera premium"], cera4: ["cera4", "Sellador cerámico"], plas: ["plas", "Hidratación en plásticos"], piel: ["piel", "Hidratación en piel"] }[it] || null;
+  }
+  function wants(f) {
+    var w = { req: ["ext"], fixed: [], quote: [] }, cera = +f.cera.value, int = +f.int.value, lodo = +f.lodo.value;
+    if (cera) w.req.push("cera" + cera);
+    if (int === 1) w.req.push("asp", "intb");
+    if (int === 2) w.req.push("aspp", "intb");
+    if (int === 3) w.req.push("aspp", "int");
+    if (int === 4) w.quote.push("Lavado interior a profundidad");
+    if (f.plas.checked) w.req.push("plas");
+    if (f.piel.checked) w.req.push("piel");
+    if (lodo) w.fixed.push({ id: lodo === 2 ? "xlodo" : "lodo", qty: 1 });
+    if (f.motor.checked) w.fixed.push({ id: "motor", qty: 1 });
+    ["faro", "parabrisas", "lateral"].forEach(function (k) { var q = Math.max(0, Math.min(+f[k].max, Math.round(+f[k].value || 0))); if (q) w.fixed.push({ id: k, qty: q }); });
+    if (f.pintura.checked) w.quote.push("Descontaminación de pintura");
+    if (f.pulido.checked) w.quote.push("Pulido, abrillantado y encerado");
+    return w;
+  }
+  function option(p, w, s) {
+    var lines = [{ name: p.name, price: p.price[s], pack: true }], dup = {};
+    for (var i = 0; i < w.req.length; i++) {
+      var it = w.req[i]; if (covers(p.items, it)) continue;
+      var l = loose(it); if (!l) return null;
+      if (dup[l[0]]) continue; dup[l[0]] = 1;
+      // si ya va un servicio suelto mejor (p. ej. aspirado profundo), no se repite
+      lines.push({ id: l[0], name: l[1] + (it === "cera1" ? " (en lugar de cera líquida)" : ""), price: extraPrice(l[0], s) });
+    }
+    w.fixed.forEach(function (x) { var e = extra(x.id); lines.push({ id: x.id, name: e.name + (x.qty > 1 ? " × " + x.qty : ""), price: extraPrice(x.id, s, x.qty) }); });
+    var total = lines.reduce(function (a, l) { return a + l.price; }, 0);
+    var bonus = p.items.filter(function (it) { return !w.req.some(function (r) { return r === it || covers([it], r); }); });
+    return { pack: p, lines: lines, total: total, bonus: bonus, quote: w.quote, has: p.items.length + lines.length };
+  }
+  // lo que trae de más un paquete frente a otro, sin contar lo que ya pediste (o algo mejor)
+  function gain(o, best, w) {
+    return o.pack.items.filter(function (it) { return !covers(best.pack.items, it) && !w.req.some(function (r) { return covers([r], it); }); });
+  }
+  function advise(w, s, forced) {
+    var opts = D.PACKS.map(function (p) { return option(p, w, s); }).filter(Boolean);
+    opts.sort(function (a, b) { return a.total - b.total || a.lines.length - b.lines.length || b.bonus.length - a.bonus.length || a.pack.n - b.pack.n; });
+    var best = forced ? opts.filter(function (o) { return o.pack.n === forced; })[0] || opts[0] : opts[0];
+    // ¿por poco más hay un paquete que trae más cosas?
+    var up = opts.filter(function (o) {
+      return o !== best && o.total > best.total && o.total - best.total <= Math.max(80, best.total * 0.3) &&
+        o.lines.length <= best.lines.length && best.pack.items.every(function (it) { return covers(o.pack.items, it); }) && gain(o, best, w).length;
+    })[0] || null;
+    return { best: best, up: forced ? null : up, cheapest: opts[0] };
+  }
+
+  /* ================= ya estoy aquí: ubicación, wi-fi y asesor ================= */
+  var STATION = { lat: 21.9274908, lng: -102.3051997 }, RADIUS = 120, HERE_TTL = 3 * 3600 * 1000;
+  // La contraseña no va en texto plano en el código. Es una cortesía, no seguridad: el alcance real es el de la señal.
+  var WIFI = { ssid: "INFINITUM27FE", x: "Lgw+ITUbKQ9pKQ==", k: "Valle-de-las-Trojes-720" };
+  function wifiPass() { var b = atob(WIFI.x), s = ""; for (var i = 0; i < b.length; i++) s += String.fromCharCode(b.charCodeAt(i) ^ WIFI.k.charCodeAt(i % WIFI.k.length)); return s; }
+  function meters(a, b) {
+    var R = 6371000, r = Math.PI / 180, dl = (b.lat - a.lat) * r, dg = (b.lng - a.lng) * r;
+    var h = Math.sin(dl / 2) * Math.sin(dl / 2) + Math.cos(a.lat * r) * Math.cos(b.lat * r) * Math.sin(dg / 2) * Math.sin(dg / 2);
+    return 2 * R * Math.asin(Math.sqrt(h));
+  }
+  function fmtDist(m) { return m < 1000 ? Math.round(m / 10) * 10 + " m" : (m < 10000 ? (m / 1000).toFixed(1) : Math.round(m / 1000)) + " km"; }
+  var OS = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1) ? "ios" : /Android/i.test(navigator.userAgent) ? "android" : "otro";
+
+  function Here() {
+    var gate = $("#gate"), lock = $("#gate-lock"), open = $("#gate-open"), msgEl = $("#gate-msg"), far = $("#gate-far");
+    var form = $("#adv"), pickEl = $("#pick"), mode = "locked", forced = 0, last = null, busy = false;
+
+    function msg(t, kind) { msgEl.innerHTML = t; msgEl.className = "gate-msg" + (kind ? " " + kind : ""); }
+    function unlock(m) {
+      mode = m; gate.dataset.state = m; lock.hidden = m === "here"; open.hidden = false;
+      if (m === "here") { lock.hidden = true; } else { lock.hidden = false; lock.classList.add("compact"); }
+      $("#welcome").innerHTML = m === "here"
+        ? '<span class="ok" aria-hidden="true">✓</span> <b>Estás en Station.</b> ¡Bienvenido! Conéctate y arma tu lavado.'
+        : '<span class="demo" aria-hidden="true">👀</span> <b>Modo demostración.</b> El asesor funciona igual; el Wi‑Fi solo se muestra dentro de Station.';
+      $("#wifi-on").hidden = m !== "here"; $("#wifi-off").hidden = m === "here";
+      if (m === "here") { paintWifi(); dockHere(); toast(); }
+      advise_();
+    }
+    function locate(fromUser) {
+      if (busy) return;
+      if (!("geolocation" in navigator) || !window.isSecureContext) { msg("Tu navegador no comparte la ubicación. Pide la contraseña del Wi‑Fi en caja o usa el QR de tu mesa.", "warn"); return; }
+      busy = true; gate.classList.add("checking"); far.hidden = true;
+      msg('<span class="spin" aria-hidden="true"></span> Buscando tu ubicación…');
+      navigator.geolocation.getCurrentPosition(function (pos) {
+        busy = false; gate.classList.remove("checking");
+        var c = pos.coords, d = meters(STATION, { lat: c.latitude, lng: c.longitude }), acc = c.accuracy || 0;
+        if (d - Math.min(acc, 100) <= RADIUS) {
+          store("here", Date.now()); msg(""); sfx("chime"); unlock("here");
+          var w = $("#welcome"); if (fromUser) { w.focus({ preventScroll: true }); }
+          return;
+        }
+        if (!fromUser) { msg(""); return; }
+        if (acc > 1000 && d < 20000) { msg("Tu ubicación salió imprecisa (±" + fmtDist(acc) + "). Activa la <b>ubicación precisa</b> y vuelve a intentar.", "warn"); return; }
+        msg("Estás a <b>" + fmtDist(d) + "</b> de Station. Esto se abre cuando llegues.", "warn"); far.hidden = false;
+      }, function (err) {
+        busy = false; gate.classList.remove("checking");
+        if (err.code === 1) {
+          msg("No diste permiso de ubicación. " + (OS === "ios"
+            ? "En iPhone: <b>Ajustes › Privacidad › Localización › Safari</b> (o tu navegador) › «Preguntar» o «Al usar la app», y vuelve a tocar el botón."
+            : "Toca el candado junto a la dirección › <b>Permisos › Ubicación › Permitir</b>, y vuelve a tocar el botón.") + " También puedes pedir la contraseña en caja.", "warn");
+        } else msg("No pudimos obtener tu ubicación. Revisa que el GPS esté prendido y vuelve a intentar.", "warn");
+      }, { enableHighAccuracy: true, timeout: 15000, maximumAge: 60000 });
+    }
+
+    // Wi-Fi
+    function paintWifi() {
+      var steps = {
+        ios: ["Toca <b>Copiar contraseña</b>.", "Abre <b>Ajustes › Wi‑Fi</b>.", "Elige <b>" + WIFI.ssid + "</b>, mantén presionado el campo y toca <b>Pegar</b>.", "Toca <b>Conectarse</b> y regresa aquí."],
+        android: ["Toca <b>Copiar contraseña</b>.", "Baja la barra de notificaciones y mantén presionado <b>Wi‑Fi</b>.", "Elige <b>" + WIFI.ssid + "</b> y pega la contraseña.", "Toca <b>Conectar</b> y regresa aquí."],
+        otro: ["Copia la contraseña.", "Abre la configuración de Wi‑Fi.", "Elige <b>" + WIFI.ssid + "</b> y pega la contraseña."]
+      }[OS];
+      $("#wifi-steps").innerHTML = steps.map(function (s) { return "<li>" + s + "</li>"; }).join("");
+    }
+    var shown = false;
+    $("[data-show-pass]").addEventListener("click", function () {
+      if (mode !== "here") return; shown = !shown;
+      $("#wifi-pass").textContent = shown ? wifiPass() : "••••••••••"; this.textContent = shown ? "Ocultar" : "Ver"; this.setAttribute("aria-pressed", shown);
+    });
+    $("[data-copy-pass]").addEventListener("click", function () {
+      if (mode !== "here") return;
+      var p = wifiPass(), done = function () { $("#copied").textContent = "✓ Copiada. Ahora abre tu Wi‑Fi y pégala."; sfx("chime"); };
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(p).then(done, fallback); else fallback();
+      function fallback() { var t = document.createElement("textarea"); t.value = p; t.setAttribute("readonly", ""); t.style.cssText = "position:fixed;opacity:0"; document.body.appendChild(t); t.select(); try { document.execCommand("copy"); done(); } catch (e) { $("#copied").textContent = "Mantén presionada la contraseña para copiarla."; } t.remove(); if (!shown) $("[data-show-pass]").click(); }
+    });
+    $(".wifi-qr-box").addEventListener("toggle", function () {
+      if (!this.open || mode !== "here" || $("#wifi-qr").firstChild) return;
+      loadScript("vendor/qrcode-generator.js", function () {
+        var q = window.qrcode(0, "M"); q.addData("WIFI:S:" + WIFI.ssid + ";T:WPA;P:" + wifiPass() + ";H:false;;"); q.make();
+        $("#wifi-qr").innerHTML = qrSvg(q, "Código QR para conectarse a la red " + WIFI.ssid);
+      });
+    });
+
+    // asesor
+    function advise_() {
+      var w = wants(form), r = advise(w, size, forced), b = r.best; last = { w: w, r: r };
+      var p = b.pack, bonus = b.bonus.length ? '<p class="pick-bonus">Además trae: ' + b.bonus.map(function (i) { return D.ITEMS[i]; }).join(" · ") + "</p>" : "";
+      var html = '<div class="pick-head"><span class="pick-n pix">' + p.n + '</span><div><small>' + (forced ? "Elegiste" : "Te conviene") + "</small><b>" + p.name + "</b><span>para " + SZ[size].long + "</span></div></div>" +
+        '<ul class="pick-lines">' + b.lines.map(function (l, i) {
+          return "<li" + (l.pack ? ' class="main"' : "") + "><span>" + (i ? "+ " : "") + esc(l.name) + (l.pack ? "<small>" + p.items.map(function (it) { return D.ITEMS[it]; }).join(" · ") + "</small>" : "") + "</span><b>" + mx(l.price) + "</b></li>";
+        }).join("") + "</ul>" + bonus +
+        '<div class="pick-total"><span>Total en efectivo</span><b class="bump">' + mx(b.total) + '</b></div><p class="pick-iva">Con tarjeta o transferencia: <b>' + mx(withIva(b.total)) + "</b> (con IVA)</p>" +
+        (b.quote.length ? '<p class="pick-quote">Se cotiza en caja: ' + b.quote.join(" · ") + "</p>" : "") +
+        (r.up ? '<div class="pick-up"><p><span aria-hidden="true">💡</span> Por <b>' + mx(r.up.total - b.total) + " más</b>: " + r.up.pack.name + ". Además trae " + gain(r.up, b, w).map(function (i) { return D.ITEMS[i].toLowerCase(); }).join(", ") + '.</p><button class="mini" type="button" data-force="' + r.up.pack.n + '">Ver ese</button></div>' : "") +
+        (forced ? '<p class="pick-back"><button class="linkish" type="button" data-force="0">Volver a la recomendación (' + r.cheapest.pack.name + " · " + mx(r.cheapest.total) + ")</button></p>" : "") +
+        '<div class="pick-actions"><button class="btn btn-red" type="button" data-ticket>Mostrar en caja</button><a class="btn btn-wa" target="_blank" rel="noopener" href="' + waHref(b) + '" data-sfx="pop">Mandar por WhatsApp</a></div>';
+      pickEl.innerHTML = html;
+      $("#pick-bar").innerHTML = '<span class="pix">' + p.n + "</span><span>" + (forced ? "Elegiste " : "Te conviene ") + p.name + "</span><b>" + mx(b.total) + "</b>";
+    }
+    function lines(b) {
+      return b.lines.map(function (l) { return (l.pack ? "" : "+ ") + l.name + " " + mx(l.price); });
+    }
+    function waHref(b) {
+      var L = ["¡Hola Station Car Wash! 👋 " + (mode === "here" ? "Ya estoy aquí." : "Voy para allá."), "", "🚗 " + SZ[size].long].concat(lines(b));
+      L.push("💵 Total: " + mx(b.total) + " en efectivo");
+      if (b.quote.length) L.push("💬 Cotizar: " + b.quote.join(", "));
+      if (origen) L.push("Llegué por: " + origen);
+      return "https://wa.me/" + WA + "?text=" + encodeURIComponent(L.join("\n"));
+    }
+    form.addEventListener("change", function (e) { if (e.target.name && e.target.name.indexOf("size-") !== 0) { forced = 0; sfx("pop", 60); } advise_(); });
+    form.addEventListener("input", function (e) { if (e.target.type === "number") { forced = 0; advise_(); } });
+    form.addEventListener("submit", function (e) { e.preventDefault(); });
+    // botones − / + en los contadores
+    $$(".stepper", form).forEach(function (st) {
+      var inp = $("input", st);
+      ["−", "+"].forEach(function (s, i) {
+        var b = document.createElement("button"); b.type = "button"; b.className = "step"; b.textContent = s;
+        b.setAttribute("aria-label", (i ? "Más " : "Menos ") + $("span", st).firstChild.textContent.trim().toLowerCase());
+        b.addEventListener("click", function () { var v = Math.max(+inp.min, Math.min(+inp.max, (+inp.value || 0) + (i ? 1 : -1))); if (v !== +inp.value) { inp.value = v; forced = 0; sfx("pop"); advise_(); } });
+        if (i) st.appendChild(b); else st.insertBefore(b, inp);
+      });
+    });
+    var PRESETS = {
+      fuera: { cera: 0, int: 0 }, ambos: { cera: 0, int: 1 }, brillo: { cera: 2, int: 1 }, nuevo: { cera: 1, int: 3, plas: 1, piel: 1 }
+    };
+    $$("[data-preset]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        var P = PRESETS[b.dataset.preset];
+        form.cera.value = P.cera; form.int.value = P.int; form.plas.checked = !!P.plas; form.piel.checked = !!P.piel;
+        $$(".preset", form).forEach(function (x) { x.classList.toggle("on", x === b); });
+        forced = 0; sfx("pop"); advise_();
+      });
+    });
+    pickEl.addEventListener("click", function (e) {
+      var f = e.target.closest("[data-force]"); if (f) { forced = +f.dataset.force; sfx("pop"); advise_(); return; }
+      if (e.target.closest("[data-ticket]")) ticket(last.r.best);
+    });
+    onSize(advise_);
+
+    function ticket(b) {
+      var d = $("#ticket");
+      $("#ticket-body").innerHTML = '<p class="t-size">' + SZ[size].long + '</p><p class="t-n" id="t-title">' + (b.pack.n <= 4 ? "Paquete " + b.pack.n : b.pack.name) + "</p>" +
+        '<ul class="t-lines">' + b.lines.map(function (l, i) { return "<li><span>" + (i ? "+ " : "") + esc(l.name) + "</span><b>" + mx(l.price) + "</b></li>"; }).join("") + "</ul>" +
+        '<p class="t-total"><span>Total en efectivo</span><b>' + mx(b.total) + '</b></p><p class="t-iva">Tarjeta o transferencia: ' + mx(withIva(b.total)) + "</p>" +
+        (b.quote.length ? '<p class="t-quote">Cotizar: ' + b.quote.join(" · ") + "</p>" : "");
+      if (d.showModal) d.showModal(); else d.setAttribute("open", ""); sfx("chime");
+    }
+
+    // botones de ubicación y demostración
+    $$("[data-locate]").forEach(function (b) { b.addEventListener("click", function () { sfx("pop"); locate(true); }); });
+    $("[data-demo]").addEventListener("click", function () { sfx("pop"); unlock("demo"); $("#welcome").focus({ preventScroll: true }); $("#gate-open").scrollIntoView({ behavior: REDUCED ? "auto" : "smooth", block: "start" }); });
+
+    // ¿ya lo confirmó hace poco? ¿ya dio permiso? ¿llegó por el QR de la mesa?
+    var recent = store("here"); if (recent && Date.now() - recent < HERE_TTL) unlock("here");
+    else {
+      if (params.get("q") === "me") {
+        setTimeout(function () { $("#aqui").scrollIntoView({ behavior: "auto" }); locate(true); }, 300);
+      } else if (navigator.permissions && navigator.permissions.query) {
+        navigator.permissions.query({ name: "geolocation" }).then(function (st) { if (st.state === "granted") locate(false); }).catch(function () {});
+      }
+    }
+    return { isHere: function () { return mode === "here"; } };
+  }
+  function dockHere() {
+    var a = $('[data-dock="a"]'), b = $('[data-dock="b"]');
+    a.href = "#wifi"; a.innerHTML = '<span aria-hidden="true">📶</span>Wi‑Fi';
+    b.href = "#adv"; b.innerHTML = '<span aria-hidden="true">🧾</span>Mi paquete';
+  }
+  function toast() {
+    var t = $("#here-toast"); if (!t || params.get("q") === "me" || store("toast-off") === new Date().toDateString()) return;
+    if ("IntersectionObserver" in window) new IntersectionObserver(function (es) { if (es[0].isIntersecting) t.hidden = true; }).observe($("#aqui"));
+    var sec = $("#aqui"), r = sec.getBoundingClientRect(); if (r.top < innerHeight && r.bottom > 0) return;
+    t.hidden = false; t.addEventListener("click", function () { t.hidden = true; store("toast-off", new Date().toDateString()); });
+    setTimeout(function () { t.hidden = true; }, 9000);
+  }
+  function loadScript(src, cb) {
+    if (loadScript[src]) { if (window.qrcode) cb(); return; } loadScript[src] = 1;
+    var s = document.createElement("script"); s.src = src; s.onload = cb; document.head.appendChild(s);
+  }
+  function qrSvg(q, label) {
+    var n = q.getModuleCount(), m = 4, d = "";
+    for (var r = 0; r < n; r++) for (var c = 0; c < n; c++) if (q.isDark(r, c)) d += "M" + (c + m) + " " + (r + m) + "h1v1h-1z";
+    return '<svg viewBox="0 0 ' + (n + 2 * m) + " " + (n + 2 * m) + '" role="img" aria-label="' + esc(label) + '" shape-rendering="crispEdges"><rect width="100%" height="100%" fill="#fff"/><path d="' + d + '" fill="#0a1630"/></svg>';
+  }
+
   /* ================= reservar / preguntar disponibilidad ================= */
   function Booking(game) {
-    var veh = $("#veh"), days = $("#days"), hour = $("#hour"), msg = $("#msg"), send = $("#wa-send");
-    var VEH = [["hatch", "Auto compacto"], ["sedan", "Sedán"], ["suv", "SUV / Camioneta"], ["pickup", "Pickup / Camioneta grande"], ["sport", "Deportivo"]];
-    var vehColor = null;
-    VEH.forEach(function (v, i) {
-      var lab = document.createElement("label"); lab.className = "chip";
-      lab.innerHTML = '<input type="radio" name="veh" value="' + v[0] + '"' + (i === 1 ? " checked" : "") + " /><span></span>";
-      var c = PC.render(v[0], "#c9d2dc", 0), cv = document.createElement("canvas"); cv.width = c.width; cv.height = c.height; cv.className = "pixel"; cv.setAttribute("aria-hidden", "true"); cv.getContext("2d").drawImage(c, 0, 0);
-      var s = lab.querySelector("span"); s.appendChild(cv); s.appendChild(document.createTextNode(v[1]));
-      veh.appendChild(lab);
-    });
+    var svc = $("#svc"), ex = $("#book-extras"), days = $("#days"), hour = $("#hour"), msg = $("#msg"), send = $("#wa-send"), tot = $("#book-total");
+    var EXTRA_IDS = [["aspp", 1], ["motor", 1], ["faro", 2], ["plas", 1], ["piel", 1], ["cera2", 1], ["cera3", 1], ["cera4", 1]];
+    var vehColor = null, sel = +store("pack") || 3, exSel = {};
+    function paintChoices() {
+      svc.innerHTML = D.PACKS.map(function (p) {
+        return '<label class="chip pack-chip"><input type="radio" name="svc" value="' + p.n + '"' + (p.n === sel ? " checked" : "") + ' /><span><i class="pix">' + p.n + "</i>" + p.name + "<em>" + mx(p.price[size]) + "</em></span></label>";
+      }).join("");
+      ex.innerHTML = EXTRA_IDS.map(function (x) {
+        var e = extra(x[0]), nm = x[0] === "faro" ? "Pulido de faros (los 2)" : e.name;
+        return '<label class="chip chip-s"><input type="checkbox" name="extra" value="' + x[0] + '"' + (exSel[x[0]] ? " checked" : "") + " /><span>+ " + nm + " <em>" + mx(extraPrice(x[0], size, x[1])) + "</em></span></label>";
+      }).join("");
+    }
     function buildDays() {
       var n = mxNow(), html = "";
       for (var i = 0; i < 7; i++) {
@@ -472,31 +779,35 @@
       if (prev && opts.some(function (o) { return o[1] === prev; })) hour.value = prev;
     }
     function compose() {
-      var f = $("#book"), v = $("input[name=veh]:checked", f), vt = VEH.filter(function (x) { return x[0] === v.value; })[0][1];
-      var svc = $("input[name=svc]:checked", f).value, ex = $$("input[name=extra]:checked", f).map(function (x) { return x.value; });
+      var f = $("#book"), p = pack(sel), total = p.price[size];
+      var exs = EXTRA_IDS.filter(function (x) { return exSel[x[0]]; }).map(function (x) { var pr = extraPrice(x[0], size, x[1]); total += pr; return (x[0] === "faro" ? "Pulido de faros (los 2)" : extra(x[0]).name) + " " + mx(pr); });
       var day = $("input[name=day]:checked", f), mode = $("input[name=mode]:checked", f).value, name = $("#name").value.trim();
-      var lines = ["¡Hola Station Car Wash! 👋 ¿Hay lugar?", "", "🚗 Vehículo: " + vt + (vehColor && vehColor.key === v.value ? " (" + vehColor.color + ")" : ""), "🧽 Servicio: " + svc];
-      if (ex.length) lines.push("➕ Extras: " + ex.join(", ") + " (si hay)");
+      var lines = ["¡Hola Station Car Wash! 👋 ¿Hay lugar?", "", "🚗 Vehículo: " + SZ[size].long + (vehColor ? " (" + vehColor + ")" : ""), "🧽 " + p.name + " (" + p.items.map(function (i) { return D.ITEMS[i].toLowerCase(); }).join(", ") + ") " + mx(p.price[size])];
+      if (exs.length) lines.push("➕ " + exs.join(" · "));
+      lines.push("💵 Total aprox.: " + mx(total) + " en efectivo");
       lines.push("📅 Cuándo: " + (day ? day.value : "Por confirmar") + " · " + (hour.value || "por confirmar"));
       lines.push("⏱️ " + mode);
       if (name) lines.push("🙋 Soy " + name);
-      lines.push("", "¿Cuánto sería y a qué hora me toca?");
+      if (origen) lines.push("Llegué por: " + origen);
+      lines.push("", "¿A qué hora me toca?");
       var text = lines.join("\n");
       msg.textContent = text;
+      tot.innerHTML = "<span>Total en efectivo</span><b>" + mx(total) + "</b><small>Con tarjeta o transferencia: " + mx(withIva(total)) + "</small>";
       send.href = "https://wa.me/" + WA + "?text=" + encodeURIComponent(text);
     }
-    buildDays(); buildHours(); compose();
-    $("#book").addEventListener("change", function (e) { if (e.target.name === "day") buildHours(); if (e.target.name !== "day") sfx("pop", 60); compose(); });
+    paintChoices(); buildDays(); buildHours(); compose();
+    $("#book").addEventListener("change", function (e) {
+      if (e.target.name === "svc") { sel = +e.target.value; store("pack", sel); }
+      if (e.target.name === "extra") exSel[e.target.value] = e.target.checked;
+      if (e.target.name === "day") buildHours(); else sfx("pop", 60);
+      compose();
+    });
     $("#name").addEventListener("input", compose);
     $("#book").addEventListener("submit", function (e) { e.preventDefault(); });
-    $$("[data-pick-service]").forEach(function (b) {
-      b.addEventListener("click", function () {
-        var r = $('input[name=svc][value="' + b.dataset.pickService + '"]'); if (r) r.checked = true; compose(); sfx("pop");
-        $("#reservar").scrollIntoView({ behavior: REDUCED ? "auto" : "smooth" });
-      });
-    });
+    onSize(function () { paintChoices(); compose(); });
     $("[data-take-car]").addEventListener("click", function () {
-      var g = game.get(), r = $('input[name=veh][value="' + g.key + '"]'); if (r) r.checked = true; vehColor = g; compose();
+      var g = game.get(), map = { hatch: 0, sedan: 0, sport: 0, suv: 2, pickup: 3 };
+      vehColor = g.color; setSize(map[g.key] || 0);
     });
     setInterval(function () { buildHours(); compose(); }, 60000);
   }
@@ -587,6 +898,9 @@
     var pv = $("#preview"); if (store("preview-off")) pv.remove(); else $("[data-close-preview]").addEventListener("click", function () { store("preview-off", true); pv.remove(); });
 
     var scene = Scene($("#scene")); onVisible($("#scene"), scene);
+    buildSizes();
+    Prices();
+    Here();
     var game = Scrub($("#scrub"));
     BeforeAfter();
     Booking(game);
@@ -596,7 +910,7 @@
 
     if ("IntersectionObserver" in window && !REDUCED) {
       var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }); }, { threshold: 0.12 });
-      $$(".sec-head, .card, blockquote, .stamp-card, .facts li, .faq details").forEach(function (el) { el.classList.add("reveal"); io.observe(el); });
+      $$(".sec-head, .pack, blockquote, .stamp-card, .facts li, .faq details").forEach(function (el) { el.classList.add("reveal"); io.observe(el); });
     }
     // app instalable
     var mapBtn = $("[data-map]");
