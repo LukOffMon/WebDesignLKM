@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Propuesta · Sitio y tarjeta digital para Don Mostacho Barber Shop</title>
+<meta name="description" content="Propuesta de LKM’r para Don Mostacho Barber Shop: sitio con agenda por WhatsApp, tarjeta digital con QR y kit para imprimir.">
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://lukoffmon.github.io/WebDesignLKM/don-mostacho/propuesta/">
+<meta name="theme-color" content="#1d1f24">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="es_MX">
+<meta property="og:title" content="Propuesta para Don Mostacho Barber Shop">
+<meta property="og:description" content="Sitio con agenda por WhatsApp, tarjeta digital con QR y kit para imprimir.">
+<meta property="og:url" content="https://lukoffmon.github.io/WebDesignLKM/don-mostacho/propuesta/">
+<meta property="og:image" content="https://lukoffmon.github.io/WebDesignLKM/don-mostacho/img/og.jpg">
+<link rel="icon" href="../img/icon.svg" type="image/svg+xml">
+<script type="application/ld+json">
+{ "@context": "https://schema.org", "@type": "WebPage", "name": "Propuesta para Don Mostacho Barber Shop", "inLanguage": "es-MX",
+  "url": "https://lukoffmon.github.io/WebDesignLKM/don-mostacho/propuesta/",
+  "publisher": { "@type": "Organization", "name": "LKM’r Company", "url": "https://lukoffmon.github.io/LKMLPR/" },
+  "about": { "@id": "https://lukoffmon.github.io/WebDesignLKM/don-mostacho/#barberia" } }
+</script>
+<style>
+@font-face { font-family: "Bricolage"; src: url(../fonts/bricolage-grotesque-latin-400-normal.woff2) format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Bricolage"; src: url(../fonts/bricolage-grotesque-latin-800-normal.woff2) format("woff2"); font-weight: 800; font-display: swap; }
+@font-face { font-family: "Rye"; src: url(../fonts/rye-latin-400-normal.woff2) format("woff2"); font-display: swap; }
+:root { --carbon: #1d1f24; --crema: #f6f2e9; --papel: #fbf8f1; --tinta: #151a2c; --mute: #5d6170; --rojo: #d4202c; --azul: #1f45b5; --wa: #128c4a; --linea: rgba(21, 26, 44, .14);
+  --rayas: repeating-linear-gradient(-45deg, var(--rojo) 0 14px, var(--papel) 14px 24px, var(--azul) 24px 38px, var(--papel) 38px 48px); }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: var(--crema); color: var(--tinta); font-family: "Bricolage", system-ui, sans-serif; line-height: 1.55; -webkit-font-smoothing: antialiased; }
+a { color: var(--azul); }
+.banda { height: 14px; background: var(--rayas); }
+header { background: var(--carbon); color: var(--crema); }
+header .in { max-width: 860px; margin: 0 auto; padding: 46px 20px 44px; }
+.eyebrow { font-size: .74rem; font-weight: 800; letter-spacing: .22em; text-transform: uppercase; color: var(--rojo); }
+header .eyebrow { color: #ffb4b8; }
+h1 { font-size: clamp(2.2rem, 9vw, 4rem); line-height: .98; letter-spacing: -.03em; margin: 12px 0 16px; }
+h1 span { display: block; font-family: "Rye", serif; font-weight: 400; font-size: .5em; color: #a7774f; letter-spacing: 0; margin-bottom: 6px; }
+.lead { font-size: 1.15rem; max-width: 58ch; color: #dcd7cc; }
+.cta { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+.btn { display: inline-flex; align-items: center; min-height: 50px; padding: 0 20px; border-radius: 999px; font-weight: 800; text-decoration: none; }
+.btn--r { background: var(--rojo); color: #fff; }
+.btn--o { color: var(--crema); box-shadow: inset 0 0 0 2px rgba(255, 255, 255, .35); }
+main { max-width: 860px; margin: 0 auto; padding: 10px 20px 70px; }
+h2 { font-size: clamp(1.6rem, 6vw, 2.3rem); line-height: 1.05; letter-spacing: -.02em; margin: 56px 0 14px; }
+h2 small { display: block; font-size: .78rem; letter-spacing: .2em; color: var(--rojo); margin-bottom: 8px; text-transform: uppercase; }
+h3 { font-size: 1.1rem; margin: 0 0 4px; }
+p, li { color: #33384a; }
+main > p { margin-bottom: .8em; }
+ul { padding-left: 20px; display: grid; gap: 6px; }
+.cards { display: grid; gap: 10px; margin-top: 12px; }
+@media (min-width: 700px) { .cards { grid-template-columns: 1fr 1fr; } }
+.c { position: relative; padding: 18px 18px 18px 26px; border-radius: 16px; background: var(--papel); border: 1px solid var(--linea); overflow: hidden; }
+.c::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 7px; background: var(--rayas); }
+.c p { font-size: .95rem; margin: 0; }
+.flujo { display: grid; gap: 8px; margin-top: 14px; }
+.flujo div { padding: 12px 16px; border-radius: 12px; background: #fff; border: 1px solid var(--linea); font-weight: 700; }
+.flujo div::after { content: " ↓"; color: var(--rojo); }
+.flujo div:last-child::after { content: ""; }
+.msg { white-space: pre-wrap; padding: 18px; border-radius: 16px; background: #e8f6ec; border: 1px solid #9ad3ae; color: #143522; font-size: .95rem; margin-top: 12px; }
+table { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: .94rem; background: var(--papel); border-radius: 14px; overflow: hidden; }
+th, td { text-align: left; padding: 12px 14px; border-bottom: 1px solid var(--linea); vertical-align: top; }
+th { background: var(--carbon); color: var(--crema); font-size: .82rem; letter-spacing: .06em; }
+.tag { display: inline-block; font-size: .72rem; font-weight: 800; padding: 2px 8px; border-radius: 999px; background: #e3e7f6; color: var(--azul); white-space: nowrap; }
+.tag--ok { background: #e3f4e9; color: var(--wa); }
+.check { list-style: none; padding: 0; }
+.check li::before { content: "☐ "; color: var(--rojo); font-weight: 800; }
+.cierre { margin-top: 48px; padding: 24px; border-radius: 18px; background: var(--carbon); color: var(--crema); }
+.cierre p { color: #dcd7cc; }
+.cierre .btn { margin-top: 12px; background: var(--wa); color: #fff; }
+.nota { font-size: .84rem; color: var(--mute); margin-top: 10px; }
+</style>
+</head>
+<body>
+<div class="banda"></div>
+<header><div class="in">
+  <p class="eyebrow">Propuesta LKM’r · diciembre 2026</p>
+  <h1><span>Don Mostacho</span>Que te aparten la silla desde el celular.</h1>
+  <p class="lead">Un sitio con agenda que le manda a tu WhatsApp la cita ya escrita (servicio, día, hora y nombre), una tarjeta digital con QR para los que solo quieren tus datos, y el kit para imprimir. Con el poste de barbería y tu bigote en todo.</p>
+  <div class="cta">
+    <a class="btn btn--r" href="../">Abrir el sitio</a>
+    <a class="btn btn--o" href="../tarjeta/">Tarjeta digital</a>
+    <a class="btn btn--o" href="../entrega/imprimibles.pdf">Kit para imprimir (PDF)</a>
+  </div>
+</div></header>
+<div class="banda"></div>
+
+<main>
+  <h2><small>01 · Lo que vimos</small>Tu barbería ya trabaja por WhatsApp</h2>
+  <p>Tu tarjeta de presentación lo dice todo: el contacto es el WhatsApp 449 311 29 91, y los servicios son barba, cabello, mascarilla y corte para niños, con wifi y venta de productos. Además trae un cupón por una mascarilla gratis. La fachada se reconoce desde la calle por el letrero de madera y el poste girando.</p>
+  <p>Lo que falta es que el cliente pueda <b>pedir su hora sin llamar</b> y que te llegue el mensaje ordenado, sin el «¿a qué hora tienes?» de ida y vuelta.</p>
+
+  <h2><small>02 · El sitio</small>Qué hace, explicado fácil</h2>
+  <div class="cards">
+    <div class="c"><h3>Agenda por WhatsApp</h3><p>El cliente elige servicio (o varios), día y hora, y escribe su nombre. Se arma un «boleto» y se abre tu WhatsApp con el mensaje listo. Tú contestas sí o le propones otra hora.</p></div>
+    <div class="c"><h3>¿Hay lugar ahorita?</h3><p>Para el que viene sin cita: te avisa en cuánto llega («en 20 min», «ya estoy afuera») y te pregunta cuántos van antes.</p></div>
+    <div class="c"><h3>¿Cuándo te toca el siguiente corte?</h3><p>El cliente pone su último corte y cada cuánto se corta; le dice la fecha, se la guarda en su calendario o la agenda de una vez. Así regresa.</p></div>
+    <div class="c"><h3>Busca el poste</h3><p>Tu foto de la fachada, dirección, botones de Google Maps y Waze, y «¿cómo llego?» por WhatsApp.</p></div>
+    <div class="c"><h3>El cupón de tu tarjeta</h3><p>El sitio explica el cupón de mascarilla gratis y el cliente puede marcar que lo trae; te llega en el mensaje.</p></div>
+    <div class="c"><h3>Se instala como app</h3><p>Abre rápido, funciona aunque falle la señal y se queda en el celular del cliente. Sin cookies ni rastreo.</p></div>
+  </div>
+
+  <h3 style="margin-top:26px">Así te llega una cita</h3>
+  <div class="flujo"><div>Escanea el QR del espejo o abre el enlace</div><div>Elige «Corte + Barba», jueves, 5:30 p. m.</div><div>Toca «Preguntar si está libre»</div><div>Te llega esto a tu WhatsApp</div></div>
+  <div class="msg">Hola Don Mostacho 👋 ¿Tienen lugar para mí?
+
+✂️ Corte de cabello + Barba
+📅 jueves, 17 de diciembre
+🕐 5:30 p. m.
+👤 A nombre de: Luis
+🎟️ Traigo la tarjeta con el cupón de mascarilla gratis.
+
+— Lo mandé desde el sitio de Don Mostacho (llegué por el QR del espejo).</div>
+  <p class="nota">Cada mensaje dice de dónde llegó el cliente (espejo, tarjeta, sticker, Instagram), así sabes qué te está trayendo gente. La cita queda cuando tú contestas: el sitio no aparta solo, para que nunca se te encimen dos personas.</p>
+
+  <h2><small>03 · Tarjeta digital</small>Tus datos en un QR</h2>
+  <p>Para quien no necesita todo el sitio: una tarjeta en el celular que se ve igual que tu tarjeta impresa (con las franjas de correo aéreo) y trae lo básico: WhatsApp, agendar cita, cómo llegar, llamar, <b>guardar contacto</b> y compartir. Al tocarla se voltea y enseña su QR, para pasarla en persona.</p>
+  <ul>
+    <li><b>Reverso de tu tarjeta impresa:</b> el QR abre la tarjeta digital.</li>
+    <li><b>Póster del espejo:</b> «¿Te gustó tu corte? Aparta el siguiente», con QR directo a la agenda.</li>
+    <li><b>Stickers redondos</b> para la puerta o la caja.</li>
+  </ul>
+  <p class="nota">Todo viene en el PDF tamaño carta: póster, 10 tarjetas de 9 × 5 cm (frente y reverso) y 12 stickers de 6.5 cm. Los QR están probados.</p>
+
+  <h2><small>04 · El día a día</small>Qué tienes que hacer tú</h2>
+  <ul>
+    <li><b>Contestar tu WhatsApp como siempre.</b> La diferencia es que el mensaje ya llega con servicio, día, hora y nombre.</li>
+    <li>Si cambias horario o servicios, me mandas un mensaje y lo actualizo.</li>
+    <li>Nada que instalar, ninguna contraseña, sin comisión por cita.</li>
+  </ul>
+
+  <h2><small>05 · Más adelante</small>Lo que no metimos (y por qué)</h2>
+  <table>
+    <tr><th>Herramienta</th><th>Para qué</th><th>Estado</th></tr>
+    <tr><td><b>Sillaviva</b><br><small>$290 al mes + $90 por silla extra</small></td><td>Agenda en línea por silla: el cliente ve los huecos libres de verdad, aparta con anticipo y hay lista de espera para las cancelaciones.</td><td><span class="tag">En desarrollo</span><br><small>No te la cobramos hasta que exista. Mientras, la agenda por WhatsApp hace el trabajo.</small></td></tr>
+    <tr><td><b>Clabeo</b><br><small>Por cotizar</small></td><td>Tarjeta de transferencia con tu logo, por si quieres cobrar anticipo o te pagan por transferencia.</td><td><span class="tag tag--ok">Disponible</span><br><small>Solo si cobras por transferencia.</small></td></tr>
+    <tr><td><b>Catálogo de productos</b></td><td>Los productos que vendes, con foto.</td><td><small>Cuando nos pases la lista y fotos reales.</small></td></tr>
+  </table>
+
+  <h2><small>06 · Para ti</small>Lo que falta confirmar</h2>
+  <ul class="check">
+    <li><b>Tu horario real</b> de cada día. Hoy el sitio usa uno de ejemplo y lo dice.</li>
+    <li>La <b>dirección exacta</b> o tu pin de Google Maps (tomamos Prol. Gral. Ignacio Zaragoza 324, Valle de las Trojes, de un directorio).</li>
+    <li>¿Cuántas sillas y barberos trabajan? Si quieres, el cliente puede elegir barbero.</li>
+    <li>¿Quieres publicar precios? Si nos das la lista, la ponemos; si no, se queda «precio en barbería».</li>
+    <li>Tu usuario de <b>Instagram</b>, para el botón y el QR de la bio.</li>
+    <li>¿Sigue vigente el cupón de mascarilla gratis y tiene condiciones?</li>
+    <li>Fotos de adentro (sillas, productos), para la galería.</li>
+    <li>Permiso para usar tu logo: lo redibujamos para la propuesta.</li>
+  </ul>
+
+  <div class="cierre">
+    <p class="eyebrow" style="color:#ffb4b8">Siguiente paso</p>
+    <p>Revísalo en tu celular. Si te late, nos pasas los datos de arriba y lo dejamos publicado con tu horario real, para que lo pongas en tu Google Maps, tu Instagram y el espejo.</p>
+    <a class="btn" href="https://wa.me/524492094034?text=Hola%20LKM%E2%80%99r%2C%20vi%20la%20propuesta%20para%20Don%20Mostacho">Hablar con LKM’r · 449 209 4034</a>
+  </div>
+  <p class="nota">Propuesta hecha por LKM’r con la tarjeta de presentación y la foto de la fachada de Don Mostacho (diciembre 2026). Precios de servicios en MXN, sin impuestos; el desarrollo del sitio se cotiza aparte.</p>
+</main>
+<div class="banda"></div>
+</body>
+</html>
