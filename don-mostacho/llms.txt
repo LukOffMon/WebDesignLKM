@@ -1,0 +1,13 @@
+# Don Mostacho Barber Shop
+
+> Barbería en Aguascalientes, México. Corte de cabello, barba, mascarilla y corte para niños; wifi y venta de productos. Citas por WhatsApp: 449 311 29 91.
+
+- Dirección: Prol. Gral. Ignacio Zaragoza 324, Valle de las Trojes, 20115 Aguascalientes, Ags. (por confirmar con la barbería)
+- Precios: se dan en la barbería o por WhatsApp; no hay lista publicada.
+- Horario: por confirmar con la barbería.
+- Promoción impresa en su tarjeta: cupón por una mascarilla gratis.
+
+## Páginas
+
+- [Sitio y agenda](https://lukoffmon.github.io/WebDesignLKM/don-mostacho/): servicios, agenda por WhatsApp, ubicación y preguntas.
+- [Tarjeta digital](https://lukoffmon.github.io/WebDesignLKM/don-mostacho/tarjeta/): contacto, agendar y cómo llegar.

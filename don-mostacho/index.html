@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Don Mostacho Barber Shop · Barbería en Aguascalientes · Agenda por WhatsApp</title>
+<meta name="description" content="Barbería Don Mostacho en Valle de las Trojes, Aguascalientes: corte de cabello, barba, mascarilla y corte para niños. Elige día y hora y pregunta disponibilidad por WhatsApp al 449 311 29 91.">
+<meta name="robots" content="noindex"><!-- quitar al cerrar trato con Don Mostacho -->
+<link rel="canonical" href="https://lukoffmon.github.io/WebDesignLKM/don-mostacho/">
+<meta name="theme-color" content="#1d1f24">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_MX">
+<meta property="og:site_name" content="Don Mostacho Barber Shop">
+<meta property="og:title" content="Don Mostacho Barber Shop · Agenda tu corte por WhatsApp">
+<meta property="og:description" content="Corte, barba, mascarilla y corte para niños en Aguascalientes. Elige día y hora y pregunta si hay lugar.">
+<meta property="og:url" content="https://lukoffmon.github.io/WebDesignLKM/don-mostacho/">
+<meta property="og:image" content="https://lukoffmon.github.io/WebDesignLKM/don-mostacho/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="img/icon-180.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="preload" href="fonts/bricolage-grotesque-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/rye-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css">
+<script>try{if(sessionStorage.getItem("dm-intro")||matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("sin-intro")}catch(e){}</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "HairSalon",
+  "@id": "https://lukoffmon.github.io/WebDesignLKM/don-mostacho/#barberia",
+  "name": "Don Mostacho Barber Shop",
+  "alternateName": "Barbería Don Mostacho",
+  "description": "Barbería en Aguascalientes: corte de cabello, barba, mascarilla y corte para niños. Wifi y venta de productos.",
+  "url": "https://lukoffmon.github.io/WebDesignLKM/don-mostacho/",
+  "image": "https://lukoffmon.github.io/WebDesignLKM/don-mostacho/img/fachada.jpg",
+  "logo": "https://lukoffmon.github.io/WebDesignLKM/don-mostacho/img/icon.svg",
+  "telephone": "+52 449 311 2991",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "Prol. Gral. Ignacio Zaragoza 324, Valle de las Trojes",
+    "addressLocality": "Aguascalientes",
+    "addressRegion": "Ags.",
+    "postalCode": "20115",
+    "addressCountry": "MX"
+  },
+  "amenityFeature": [
+    { "@type": "LocationFeatureSpecification", "name": "Wifi", "value": true }
+  ],
+  "hasOfferCatalog": {
+    "@type": "OfferCatalog",
+    "name": "Servicios",
+    "itemListElement": [
+      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Corte de cabello" } },
+      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Barba" } },
+      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Mascarilla" } },
+      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Corte para niños" } },
+      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Venta de productos para cabello y barba" } }
+    ]
+  },
+  "potentialAction": {
+    "@type": "ReserveAction",
+    "target": "https://lukoffmon.github.io/WebDesignLKM/don-mostacho/#agenda",
+    "name": "Pedir cita por WhatsApp"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    { "@type": "Question", "name": "¿Cómo agendo una cita en Don Mostacho?", "acceptedAnswer": { "@type": "Answer", "text": "En la sección Agenda eliges servicio, día y hora; el sitio arma el mensaje y lo mandas al WhatsApp de la barbería (449 311 29 91). La cita queda cuando la barbería te confirma." } },
+    { "@type": "Question", "name": "¿Cortan a niños?", "acceptedAnswer": { "@type": "Answer", "text": "Sí, hay corte para niños." } },
+    { "@type": "Question", "name": "¿Cuánto cuesta un corte?", "acceptedAnswer": { "@type": "Answer", "text": "Los precios se dan en la barbería o por WhatsApp." } },
+    { "@type": "Question", "name": "¿Hay wifi?", "acceptedAnswer": { "@type": "Answer", "text": "Sí, hay wifi mientras esperas." } }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#agenda">Ir a la agenda</a>
+
+<!-- Pantalla de carga: el poste gira y el bigote se dibuja -->
+<div class="intro" id="intro" aria-hidden="true">
+  <div class="intro__in">
+    <div class="poste poste--xl"><i class="poste__bola"></i><i class="poste__tapa"></i><span class="poste__vidrio"><span class="poste__rayas"></span></span><i class="poste__tapa"></i></div>
+    <svg class="intro__bigote" viewBox="0 0 200 80"><use href="#bigote"/></svg>
+    <p class="intro__txt">Don Mostacho</p>
+  </div>
+</div>
+
+<!-- Poste de avance: se llena y gira más rápido mientras bajas -->
+<div class="avance" aria-hidden="true"><span class="avance__vidrio"><span class="poste__rayas" id="avanceRayas"></span></span></div>
+
+<div class="previa">Vista previa · propuesta de LKM’r para Don Mostacho</div>
+
+<header class="top" id="top">
+  <a class="marca" href="#inicio" aria-label="Don Mostacho, inicio">
+    <svg class="marca__sello" viewBox="0 0 120 120" aria-hidden="true"><use href="#sello"/></svg>
+    <span>Don Mostacho<small>Barber Shop</small></span>
+  </a>
+  <nav class="nav" aria-label="Secciones">
+    <a href="#servicios">Servicios</a>
+    <a href="#agenda">Agenda</a>
+    <a href="#ubicacion">Ubicación</a>
+  </nav>
+  <a class="btn btn--wa btn--sm" id="waTop" href="https://wa.me/524493112991" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg><span>WhatsApp</span></a>
+</header>
+
+<main id="inicio">
+  <!-- Portada -->
+  <section class="hero">
+    <picture class="hero__foto">
+      <source type="image/webp" srcset="img/fachada-720.webp 720w, img/fachada.webp 1200w" sizes="(min-width: 900px) 50vw, 100vw">
+      <img src="img/fachada-720.jpg" srcset="img/fachada-720.jpg 720w, img/fachada.jpg 1200w" sizes="(min-width: 900px) 50vw, 100vw" width="720" height="960" alt="Fachada de Don Mostacho: letras negras sobre madera, ventanal y el poste de barbería rojo, blanco y azul junto a la puerta." fetchpriority="high">
+    </picture>
+    <div class="hero__txt">
+      <p class="eyebrow"><span class="punto"></span> Barbería · Aguascalientes</p>
+      <h1 class="hero__h1"><span class="rye">Don</span> Mostacho</h1>
+      <button class="hero__bigote" id="bigoteHero" type="button" aria-label="Retorcer el bigote">
+        <svg viewBox="0 0 200 80" aria-hidden="true"><use href="#bigote"/></svg>
+      </button>
+      <p class="hero__lead">Corte, barba y mascarilla con el poste girando en la puerta. Elige tu hora aquí y pregúntale a la barbería si está libre, directo a su WhatsApp.</p>
+      <div class="hero__cta">
+        <a class="btn btn--rojo" href="#agenda">Agenda tu cita</a>
+        <a class="btn btn--linea" href="#ahorita">¿Hay lugar ahorita?</a>
+      </div>
+      <ul class="hero__chips" aria-label="Lo que hay">
+        <li>Corte para niños</li><li>Wifi</li><li>Venta de productos</li>
+      </ul>
+    </div>
+    <div class="poste poste--hero" aria-hidden="true"><i class="poste__bola"></i><i class="poste__tapa"></i><span class="poste__vidrio"><span class="poste__rayas"></span></span><i class="poste__tapa"></i></div>
+  </section>
+
+  <div class="correo" aria-hidden="true"></div>
+
+  <!-- Servicios -->
+  <section class="sec" id="servicios" aria-labelledby="servH">
+    <header class="sec__head">
+      <p class="eyebrow">El menú de la silla</p>
+      <h2 id="servH">Servicios</h2>
+      <p class="sec__sub">Los de la tarjeta de la barbería. El precio te lo dan en la barbería o por WhatsApp.</p>
+    </header>
+    <div class="servicios" id="listaServicios"></div>
+    <ul class="extras" id="listaExtras"></ul>
+  </section>
+
+  <!-- Cupón de la tarjeta -->
+  <section class="cupon-wrap" aria-labelledby="cupH">
+    <div class="cupon">
+      <div class="cupon__corte" aria-hidden="true"></div>
+      <div class="cupon__body">
+        <p class="eyebrow">¿Tienes la tarjeta de Don Mostacho?</p>
+        <h2 id="cupH">Vale por <span>una mascarilla gratis</span></h2>
+        <p>Así viene impreso en la tarjeta de presentación de la barbería. Llévala el día de tu cita; si la traes, márcalo en la agenda y la barbería ya lo sabe desde tu mensaje.</p>
+      </div>
+      <svg class="cupon__tijeras" viewBox="0 0 64 64" aria-hidden="true"><use href="#i-tijeras"/></svg>
+    </div>
+  </section>
+
+  <!-- Agenda -->
+  <section class="sec sec--agenda" id="agenda" aria-labelledby="agH">
+    <header class="sec__head">
+      <p class="eyebrow">Agenda · por WhatsApp</p>
+      <h2 id="agH">Aparta tu silla</h2>
+      <p class="sec__sub">Elige qué te vas a hacer, el día y la hora. Te armamos el mensaje para el WhatsApp de la barbería; <strong>tu cita queda cuando te contestan que sí</strong>.</p>
+    </header>
+
+    <div class="agenda">
+      <form class="agenda__form" id="formAgenda" novalidate>
+        <fieldset class="paso">
+          <legend><b>1</b> ¿Qué te vas a hacer?</legend>
+          <div class="opciones" id="agServicios"></div>
+        </fieldset>
+
+        <fieldset class="paso">
+          <legend><b>2</b> ¿Qué día?</legend>
+          <div class="dias" id="agDias" role="radiogroup" aria-label="Día"></div>
+        </fieldset>
+
+        <fieldset class="paso">
+          <legend><b>3</b> ¿A qué hora?</legend>
+          <div class="horas" id="agHoras" role="radiogroup" aria-label="Hora"></div>
+          <p class="nota" id="agHorarioNota"></p>
+          <label class="check"><input type="checkbox" id="agFlexible"> <span>Si esa hora no se puede, me acomoda otra el mismo día</span></label>
+        </fieldset>
+
+        <fieldset class="paso">
+          <legend><b>4</b> ¿A nombre de quién?</legend>
+          <label class="campo"><span>Tu nombre</span><input id="agNombre" name="nombre" autocomplete="given-name" maxlength="40" placeholder="Ej. Luis"></label>
+          <label class="campo"><span>Algo que debamos saber <em>(opcional)</em></span><input id="agNota" name="nota" maxlength="120" placeholder="Ej. traigo foto del corte · vengo con mi hijo"></label>
+          <label class="check"><input type="checkbox" id="agCupon"> <span>Traigo la tarjeta con el cupón de mascarilla gratis</span></label>
+        </fieldset>
+      </form>
+
+      <!-- Boleto que se va armando -->
+      <aside class="boleto" aria-live="polite">
+        <div class="boleto__poste" aria-hidden="true"><span class="poste__rayas"></span></div>
+        <div class="boleto__in">
+          <div class="boleto__top">
+            <svg class="boleto__sello" viewBox="0 0 120 120" aria-hidden="true"><use href="#sello"/></svg>
+            <div><p class="boleto__k">Turno para</p><p class="boleto__nombre" id="bNombre">Tu nombre</p></div>
+          </div>
+          <dl class="boleto__datos">
+            <div><dt>Servicio</dt><dd id="bServ">Elige uno</dd></div>
+            <div><dt>Día</dt><dd id="bDia">—</dd></div>
+            <div><dt>Hora</dt><dd id="bHora">—</dd></div>
+          </dl>
+          <p class="boleto__cupon" id="bCupon" hidden>+ Cupón: mascarilla gratis</p>
+          <button class="btn btn--wa btn--full" id="agEnviar" type="button" disabled><svg aria-hidden="true"><use href="#i-wa"/></svg><span>Preguntar si está libre</span></button>
+          <p class="boleto__falta" id="agFalta">Falta: servicio, día y hora.</p>
+        </div>
+      </aside>
+    </div>
+
+    <!-- Después de mandar -->
+    <div class="enviado" id="enviado" hidden>
+      <p class="eyebrow">Tu solicitud</p>
+      <p class="enviado__txt" id="enviadoTxt"></p>
+      <div class="enviado__acc">
+        <button class="btn btn--linea" id="agIcs" type="button">Guardar en mi calendario</button>
+        <button class="btn btn--linea" id="agOtra" type="button">Pedir otra hora</button>
+      </div>
+      <p class="nota">Guárdala cuando la barbería te confirme. No se aparta hasta que te contesten.</p>
+    </div>
+  </section>
+
+  <!-- ¿Hay lugar ahorita? -->
+  <section class="sec sec--ahorita" id="ahorita" aria-labelledby="ahH">
+    <div class="ahorita">
+      <div class="ahorita__luz" aria-hidden="true"><div class="poste poste--mini"><i class="poste__bola"></i><i class="poste__tapa"></i><span class="poste__vidrio"><span class="poste__rayas"></span></span><i class="poste__tapa"></i></div></div>
+      <div>
+        <p class="eyebrow">Sin cita</p>
+        <h2 id="ahH">¿Hay lugar ahorita?</h2>
+        <p>Antes de salir de tu casa, pregunta cuántos van antes que tú. Dinos en cuánto llegas:</p>
+        <div class="chips" id="ahChips" role="group" aria-label="En cuánto llegas">
+          <button type="button" data-min="10">En 10 min</button>
+          <button type="button" data-min="20">En 20 min</button>
+          <button type="button" data-min="40">En 40 min</button>
+          <button type="button" data-min="0">Ya estoy afuera</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="correo" aria-hidden="true"></div>
+
+  <!-- Siguiente corte -->
+  <section class="sec" id="siguiente" aria-labelledby="sigH">
+    <header class="sec__head">
+      <p class="eyebrow">Para que no se te pase</p>
+      <h2 id="sigH">¿Cuándo te toca el siguiente corte?</h2>
+      <p class="sec__sub">Dinos cuándo fue el último y cada cuánto te gusta cortarte. Lo apuntas en tu calendario o lo agendas de una vez.</p>
+    </header>
+    <div class="sig">
+      <label class="campo"><span>Mi último corte fue</span><input type="date" id="sigFecha"></label>
+      <div class="campo"><span>Me corto cada</span>
+        <div class="chips" id="sigCada" role="radiogroup" aria-label="Cada cuánto te cortas">
+          <button type="button" role="radio" aria-checked="false" data-sem="2">2 semanas</button>
+          <button type="button" role="radio" aria-checked="true" data-sem="3">3 semanas</button>
+          <button type="button" role="radio" aria-checked="false" data-sem="4">4 semanas</button>
+          <button type="button" role="radio" aria-checked="false" data-sem="6">6 semanas</button>
+        </div>
+      </div>
+      <div class="sig__res">
+        <div class="sig__cal" aria-hidden="true"><span id="sigMes">ENE</span><b id="sigDia">1</b></div>
+        <div>
+          <p class="sig__k">Te toca el</p>
+          <p class="sig__fecha" id="sigTxt">—</p>
+          <div class="sig__acc">
+            <button class="btn btn--rojo btn--sm" id="sigAgendar" type="button">Agendar ese día</button>
+            <button class="btn btn--linea btn--sm" id="sigIcs" type="button">Recordármelo</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Ubicación -->
+  <section class="sec sec--oscura" id="ubicacion" aria-labelledby="ubH">
+    <header class="sec__head">
+      <p class="eyebrow">Dónde estamos</p>
+      <h2 id="ubH">Busca el poste</h2>
+    </header>
+    <div class="ubica">
+      <figure class="ubica__foto">
+        <img src="img/fachada-720.jpg" width="720" height="960" loading="lazy" alt="La fachada de Don Mostacho desde la banqueta, con la banca para esperar.">
+        <figcaption id="ubRef"></figcaption>
+      </figure>
+      <div class="ubica__txt">
+        <p class="ubica__dir" id="ubDir"></p>
+        <div class="ubica__acc">
+          <a class="btn btn--rojo" id="ubMaps" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=Don%20Mostacho%20Barber%20Shop%20Aguascalientes">Abrir en Google Maps</a>
+          <a class="btn btn--linea btn--claro" id="ubWaze" target="_blank" rel="noopener" href="https://waze.com/ul?q=Don%20Mostacho%20Barber%20Shop%20Aguascalientes">Waze</a>
+          <a class="btn btn--linea btn--claro" id="ubComo" target="_blank" rel="noopener" href="https://wa.me/524493112991">¿Cómo llego? por WhatsApp</a>
+        </div>
+        <div class="horario">
+          <h3>Horario</h3>
+          <ul id="ubHorario"></ul>
+          <p class="nota" id="ubHorarioNota"></p>
+        </div>
+        <p class="ubica__tel">WhatsApp y teléfono: <a id="ubTel" href="tel:+524493112991">449 311 29 91</a></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Preguntas -->
+  <section class="sec" id="preguntas" aria-labelledby="faqH">
+    <header class="sec__head"><p class="eyebrow">Lo que todos preguntan</p><h2 id="faqH">Preguntas</h2></header>
+    <div class="faq">
+      <details><summary>¿Cómo aparto mi cita?</summary><p>En <a href="#agenda">Agenda</a> eliges servicio, día y hora y tocas «Preguntar si está libre». Se abre WhatsApp con el mensaje ya escrito para la barbería. Tu cita queda cuando te contestan que sí.</p></details>
+      <details><summary>¿Puedo llegar sin cita?</summary><p>Pregunta primero en <a href="#ahorita">¿Hay lugar ahorita?</a>: le dices a la barbería en cuánto llegas y te dicen cuántos van antes que tú.</p></details>
+      <details><summary>¿Cortan a niños?</summary><p>Sí, hay corte para niños. Si vienen juntos, márcalos los dos en la misma solicitud.</p></details>
+      <details><summary>¿Cuánto cuesta?</summary><p>Los precios te los dan en la barbería o por <a href="https://wa.me/524493112991?text=Hola%20Don%20Mostacho%2C%20%C2%BFcu%C3%A1nto%20cuesta%20el%20corte%3F" target="_blank" rel="noopener">WhatsApp</a>.</p></details>
+      <details><summary>¿Qué es el cupón de la tarjeta?</summary><p>La tarjeta de presentación de Don Mostacho trae un cupón por una mascarilla gratis. Llévala el día de tu cita.</p></details>
+      <details><summary>¿Hay wifi?</summary><p>Sí, para que esperes tu turno conectado.</p></details>
+    </div>
+  </section>
+</main>
+
+<footer class="pie">
+  <div class="correo correo--fino" aria-hidden="true"></div>
+  <div class="pie__in">
+    <svg class="pie__sello" viewBox="0 0 120 120" aria-hidden="true"><use href="#sello"/></svg>
+    <p><strong>Don Mostacho Barber Shop</strong><br>Aguascalientes, Ags.</p>
+    <p class="pie__links"><a href="tarjeta/">Tarjeta digital</a> · <a id="pieIg" href="#" hidden>Instagram</a> <a href="#agenda">Agenda</a></p>
+    <p class="pie__lkm">Sitio de <a href="https://lukoffmon.github.io/LKMLPR/">LKM’r</a> · Sin cookies ni rastreo. Tu última solicitud se guarda solo en tu celular.</p>
+  </div>
+</footer>
+
+<!-- Botón flotante -->
+<a class="flota" id="flota" href="#agenda" aria-label="Agenda tu cita"><svg aria-hidden="true"><use href="#i-tijeras"/></svg><span>Agendar</span></a>
+
+<!-- Íconos y logo -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <path id="bigote" d="M100,30 C108,14 128,10 146,22 C158,30 164,44 180,42 C190,41 194,32 190,24 C196,36 192,54 174,58 C150,62 128,50 112,48 C106,47 102,50 100,54 C98,50 94,47 88,48 C72,50 50,62 26,58 C8,54 4,36 10,24 C6,32 10,41 20,42 C36,44 42,30 54,22 C72,10 92,14 100,30Z"/>
+    <path id="arcoArriba" d="M22,60 A38,38 0 0 1 98,60"/>
+    <path id="arcoAbajo" d="M14,60 A46,46 0 0 0 106,60"/>
+  </defs>
+  <symbol id="sello" viewBox="0 0 120 120">
+    <circle cx="60" cy="60" r="57" fill="#fbf8f1" stroke="currentColor" stroke-width="3"/>
+    <circle cx="60" cy="60" r="51" fill="none" stroke="currentColor" stroke-width="1.5"/>
+    <text font-family="Rye, serif" font-size="11" fill="currentColor" letter-spacing="1"><textPath href="#arcoArriba" startOffset="50%" text-anchor="middle">DON MOSTACHO</textPath></text>
+    <text font-family="Rye, serif" font-size="9.5" fill="currentColor" letter-spacing="1"><textPath href="#arcoAbajo" startOffset="50%" text-anchor="middle">BARBER SHOP</textPath></text>
+    <g transform="translate(60 36)"><rect x="-6" y="-6" width="12" height="9" rx="1" fill="currentColor"/><rect x="-9" y="3" width="18" height="2.4" rx="1" fill="currentColor"/></g>
+    <use href="#bigote" transform="translate(23 42) scale(.37)" fill="currentColor"/>
+  </symbol>
+  <symbol id="i-wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.2c0-.2-.2-.2-.5-.4z"/></symbol>
+  <symbol id="i-tijeras" viewBox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"><circle cx="14" cy="46" r="8"/><circle cx="14" cy="18" r="8"/><path d="M20 41 58 14M20 23l38 27"/></g></symbol>
+  <symbol id="i-navaja" viewBox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M8 40h22l26-22-6-6L28 28"/><path d="M30 40 8 56"/><circle cx="34" cy="31" r="2" fill="currentColor"/></g></symbol>
+  <symbol id="i-mascarilla" viewBox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"><path d="M32 6c-13 0-21 10-21 24 0 15 9 28 21 28s21-13 21-28C53 16 45 6 32 6z"/><path d="M22 27h6M36 27h6"/><path d="M25 42c4 3 10 3 14 0"/></g><g fill="currentColor" opacity=".25"><circle cx="20" cy="36" r="4"/><circle cx="44" cy="36" r="4"/></g></symbol>
+  <symbol id="i-nino" viewBox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"><circle cx="32" cy="30" r="16"/><path d="M18 24c4-10 22-12 28 0"/><path d="M26 34h0M38 34h0" stroke-width="5"/><path d="M26 41c4 3 8 3 12 0"/><path d="M20 58c2-6 7-8 12-8s10 2 12 8"/></g></symbol>
+  <symbol id="i-wifi" viewBox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"><path d="M8 26a34 34 0 0 1 48 0M16 34a22 22 0 0 1 32 0M24 42a10 10 0 0 1 16 0"/></g><circle cx="32" cy="50" r="4" fill="currentColor"/></symbol>
+  <symbol id="i-producto" viewBox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round"><path d="M22 20h20v36H22z"/><path d="M26 20v-8h12v8M28 6h8"/><path d="M22 32h20"/></g></symbol>
+  <symbol id="i-banca" viewBox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"><path d="M8 30h48M8 22h48M10 38h44M14 38v16M50 38v16M14 22v16M50 22v16"/></g></symbol>
+</svg>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
