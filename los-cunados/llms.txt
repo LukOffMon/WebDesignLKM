@@ -1,0 +1,6 @@
+# Taquería Los Cuñados
+
+> Taquería en Aguascalientes, México. Tacos desde $20 (pastor, suadero, chorizo, cabeza, maciza, cachete, bistec, tripa, lengua, asada), tortas sin y con queso, quesadillas, sincronizadas, burritos, platos, postres y bebidas.
+
+- [Sitio y carta con precios](https://lukoffmon.github.io/WebDesignLKM/los-cunados/): precios de la carta de pared (diciembre de 2026); el precio final es el del mostrador.
+- Sucursales: Constitución y Zaragoza, Aguascalientes.
