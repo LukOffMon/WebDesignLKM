@@ -81,7 +81,7 @@
     I: ["###", ".#.", ".#.", ".#.", "###"], L: ["#..", "#..", "#..", "#..", "###"], N: ["#..#", "##.#", "#.##", "#..#", "#..#"],
     O: [".#.", "#.#", "#.#", "#.#", ".#."], P: ["##.", "#.#", "##.", "#..", "#.."], R: ["##.", "#.#", "##.", "#.#", "#.#"],
     S: [".##", "#..", ".#.", "..#", "##."], T: ["###", ".#.", ".#.", ".#.", ".#."], W: ["#...#", "#...#", "#.#.#", "#.#.#", ".#.#."],
-    U: ["#.#", "#.#", "#.#", "#.#", "###"], "!": ["#", "#", "#", ".", "#"], " ": ["..", "..", "..", "..", ".."]
+    U: ["#.#", "#.#", "#.#", "#.#", "###"], J: ["..#", "..#", "..#", "#.#", ".#."], G: [".##", "#..", "#.#", "#.#", ".##"], "!": ["#", "#", "#", ".", "#"], " ": ["..", "..", "..", "..", ".."]
   };
   function textW(str, s) { s = s || 1; var w = 0; for (var i = 0; i < str.length; i++) w += ((FONT[str[i]] || FONT[" "])[0].length + 1) * s; return w - s; }
   function pixText(ctx, str, x, y, color, s, shadow) {
@@ -401,6 +401,178 @@
     $("[data-redirty]").addEventListener("click", function () { sfx("pop"); setup(); });
     setup();
     return { get: function () { return { key: key, color: colorName }; } };
+  }
+
+  /* ================= túnel automático: 50 autos al azar, sucios → limpios ================= */
+  var SHADES = {
+    rojo: "#c8202b", marino: "#1d3a7a", negro: "#22252e", blanco: "#e9edf2", plata: "#9aa4b1", turquesa: "#1fa7b8",
+    amarillo: "#f2b705", militar: "#4d5a3a", naranja: "#e2641b", vino: "#7a1f2b", "azul rey": "#2557c9", verde: "#2f8f4e",
+    "gris oxford": "#4a4f5a", arena: "#c9b28a", morado: "#5b3a8c", cobre: "#b0643a", celeste: "#7cc3e8", grafito: "#33363d",
+    "champaña": "#d8c7a0", "verde menta": "#6fcfa8"
+  };
+  var LEVELS = [
+    { id: "polvo", name: "Polvo de la semana" }, { id: "lodo", name: "Lodo" },
+    { id: "pesado", name: "Lodo pesado" }, { id: "lodazal", name: "Lodazal de rancho" }
+  ];
+  var EXTRA_N = { tint: "polarizado", two: "techo bicolor", stripe: "franja", box: "portaequipaje", wing: "alerón" };
+  function makeVariants(n) {
+    var R = PC.rng(2026), keys = Object.keys(PC.MODELS), cols = Object.keys(SHADES), seen = {}, out = [], tries = 0;
+    while (out.length < n && tries++ < 5000) {
+      var model = keys[Math.floor(R() * keys.length)], color = cols[Math.floor(R() * cols.length)], ex = [];
+      ["tint", "two", "stripe", "box", "wing"].forEach(function (e) {
+        if (e === "box" && (model === "sport" || model === "pickup")) return;
+        if (e === "wing" && model !== "hatch" && model !== "sedan") return;
+        if (R() < (e === "tint" ? 0.45 : 0.22)) ex.push(e);
+      });
+      if (ex.length > 2) ex.length = 2;
+      var id = model + color + ex.join(); if (seen[id]) continue; seen[id] = 1;
+      var acc = cols[Math.floor(R() * cols.length)]; if (acc === color) acc = color === "blanco" ? "negro" : "blanco";
+      out.push({ n: out.length + 1, model: model, color: color, ex: ex, acc: acc, level: Math.floor(R() * 4), seed: 100 + out.length * 7 });
+    }
+    return out;
+  }
+  var TOP = 6; // margen arriba para portaequipaje y alerón
+  var vcache = {};
+  function variantCanvas(v, frame) {
+    var id = v.n + "-" + (frame & 3); if (vcache[id]) return vcache[id];
+    var L = PC.layout(v.model), m = L.m, W = L.W, H = L.H;
+    var cv = document.createElement("canvas"); cv.width = W; cv.height = H + TOP;
+    var c = cv.getContext("2d"); c.drawImage(PC.render(v.model, SHADES[v.color], frame, SHADES[v.acc]), 0, TOP);
+    var img = c.getImageData(0, TOP, W, H), d = img.data, ac = hexRgb(SHADES[v.acc]);
+    var roof = hexRgb(v.color === "negro" || v.color === "grafito" ? "#e9edf2" : "#1b1e26");
+    for (var y = 0; y < H; y++) for (var x = 0; x < W; x++) {
+      var g = L.g[y * W + x], k = (y * W + x) * 4;
+      if (g === 2 && v.ex.indexOf("tint") > -1) { d[k] = d[k] * 0.35; d[k + 1] = d[k + 1] * 0.38; d[k + 2] = d[k + 2] * 0.45; }
+      if (g === 1 && v.ex.indexOf("two") > -1 && y <= L.top(x) + 2 && y < m.belt) { var s = ((x + y) & 1) ? 1.25 : 1; d[k] = Math.min(255, roof[0] * s); d[k + 1] = Math.min(255, roof[1] * s); d[k + 2] = Math.min(255, roof[2] * s); }
+      if (g === 1 && v.ex.indexOf("stripe") > -1 && !m.stripe && (y === m.belt + 3 || y === m.belt + 4)) { var f = y === m.belt + 3 ? 1 : 0.7; d[k] = ac[0] * f; d[k + 1] = ac[1] * f; d[k + 2] = ac[2] * f; }
+    }
+    c.putImageData(img, 0, TOP);
+    var x0, x1, ty;
+    if (v.ex.indexOf("box") > -1) { // portaequipaje sobre el techo
+      ty = TOP + L.top(Math.round(W * 0.45)); x0 = Math.round(W * 0.28); x1 = Math.round(W * 0.62);
+      px(c, x0, ty - 5, x1 - x0, 4, "#1b1e26"); px(c, x0 + 1, ty - 5, x1 - x0 - 2, 1, "#5d6475"); px(c, x0 + 3, ty - 1, 1, 1, "#5d6475"); px(c, x1 - 4, ty - 1, 1, 1, "#5d6475");
+    }
+    if (v.ex.indexOf("wing") > -1) { // alerón trasero
+      ty = TOP + L.top(3); px(c, 1, ty - 3, 9, 2, "#1b1e26"); px(c, 3, ty - 1, 1, 2, "#1b1e26"); px(c, 7, ty - 1, 1, 2, "#1b1e26"); px(c, 1, ty - 3, 9, 1, SHADES[v.acc]);
+    }
+    vcache[id] = cv; return cv;
+  }
+  function hexRgb(h) { h = h.replace("#", ""); return [parseInt(h.slice(0, 2), 16), parseInt(h.slice(2, 4), 16), parseInt(h.slice(4, 6), 16)]; }
+  function levelMask(v) {
+    var L = PC.layout(v.model), mask = PC.dirtMask(v.model, v.seed), solid = PC.solid(v.model), R = PC.rng(v.seed * 3);
+    for (var i = 0; i < mask.length; i++) {
+      var x = i % L.W, y = Math.floor(i / L.W), s = solid(x, y), lv = mask[i];
+      if (v.level === 0) lv = lv && R() < 0.75 ? 1 : (s && R() < 0.12 ? 1 : 0);
+      else if (v.level === 2) lv = s && (lv || R() < 0.3) ? Math.min(3, lv + 1) : lv;
+      else if (v.level === 3) lv = s ? Math.min(3, Math.max(lv + 1, R() < 0.85 ? 2 : 1)) : lv;
+      mask[i] = lv;
+    }
+    return mask;
+  }
+
+  function AutoShow(canvas) {
+    var ctx = canvas.getContext("2d"), LW = 120, LH = 58, FLOOR = LH - 8;
+    canvas.width = LW; canvas.height = LH; ctx.imageSmoothingEnabled = false;
+    var VARS = makeVariants(50), order = [], oi = 0, washed = 0;
+    var car, L, mask, foam, wet, initial, img, dcv = document.createElement("canvas"), parts = [], t = 0, phase = "in", pt = 0, x = 0, running = false, last = 0, raf = 0;
+    var D_ = { in: 1.3, look: 0.7, soap: 1.6, gap: 0.3, rinse: 1.6, shine: 1.5, out: 1.1 }, SEQ = ["in", "look", "soap", "gap", "rinse", "shine", "out"];
+    var cap = $("#show-cap"), lvlEl = $("#show-lvl"), bar = $("#show-bar"), mtxt = $("#show-txt"), cnt = $("#show-count");
+    function shuffle() { order = VARS.slice(); for (var i = order.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), tmp = order[i]; order[i] = order[j]; order[j] = tmp; } oi = 0; }
+    function next() {
+      if (oi >= order.length) shuffle();
+      car = order[oi++]; L = PC.layout(car.model); mask = levelMask(car); foam = new Uint8Array(mask.length); wet = new Float32Array(mask.length);
+      initial = Math.max(1, count()); img = ctx.createImageData(L.W, L.H); dcv.width = L.W; dcv.height = L.H;
+      phase = "in"; pt = 0; parts = [];
+      var m = PC.MODELS[car.model];
+      cap.textContent = "Auto " + car.n + " de 50 · " + m.name + " " + car.color + (car.ex.length ? " · " + car.ex.map(function (e) { return EXTRA_N[e]; }).join(" · ") : "");
+      lvlEl.textContent = LEVELS[car.level].name; lvlEl.dataset.lv = car.level;
+      rebuild(); meter();
+    }
+    function count() { var n = 0; for (var i = 0; i < mask.length; i++) if (mask[i]) n++; return n; }
+    function meter() {
+      var pct = Math.round(count() / initial * 100);
+      bar.style.width = pct + "%"; mtxt.textContent = pct > 0 ? "Suciedad: " + pct + "%" : "¡Rechinando de limpio!";
+    }
+    function rebuild() {
+      var d = img.data;
+      for (var i = 0; i < mask.length; i++) {
+        var k = i * 4, px_ = i % L.W, py = Math.floor(i / L.W);
+        if (foam[i]) { var f = ((px_ + py) & 1) ? [244, 251, 255, 245] : [200, 232, 245, 235]; d[k] = f[0]; d[k + 1] = f[1]; d[k + 2] = f[2]; d[k + 3] = f[3]; }
+        else if (mask[i]) { var c = PC.DIRT[mask[i]], j = (i % 7 === 0) ? 18 : 0; d[k] = c[0] - j; d[k + 1] = c[1] - j; d[k + 2] = c[2] - j; d[k + 3] = c[3]; }
+        else if (wet[i] > 0) { d[k] = 255; d[k + 1] = 255; d[k + 2] = 255; d[k + 3] = Math.round(80 * wet[i]); }
+        else d[k + 3] = 0;
+      }
+      dcv.getContext("2d").putImageData(img, 0, 0);
+    }
+    function cx() { return Math.round((LW - L.W) / 2); }
+    function sweepX(p) { return -3 + p * (L.W + 6); }
+    function step(dt) {
+      pt += dt; var p = Math.min(1, pt / D_[phase]), ox = cx(), changed = false, i;
+      if (phase === "in") x = -L.W - 4 + (ox + L.W + 4) * (1 - Math.pow(1 - p, 3));
+      else if (phase === "out") x = ox + (LW + 6 - ox) * p * p;
+      else x = ox;
+      if (phase === "soap" || phase === "rinse") {
+        var sx = sweepX(p);
+        for (i = 0; i < mask.length; i++) {
+          var mx_ = i % L.W; if (mx_ > sx) continue;
+          if (phase === "soap") { if (mask[i] && !foam[i] && Math.random() < 0.6 + p) { foam[i] = 1; changed = true; } }
+          else if (foam[i] || mask[i]) { foam[i] = 0; mask[i] = 0; wet[i] = 1; changed = true; }
+        }
+        if (!REDUCED) for (var k = 0; k < 3; k++) parts.push(phase === "soap"
+          ? { x: x + sx + (Math.random() - 0.5) * 4, y: FLOOR - Math.random() * L.H, vx: (Math.random() - 0.5) * 8, vy: -6 - Math.random() * 10, life: 0.9, kind: "bub", r: Math.random() < 0.3 ? 2 : 1 }
+          : { x: x + sx + (Math.random() - 0.5) * 3, y: FLOOR - L.H - 4, vx: (Math.random() - 0.5) * 6, vy: 40 + Math.random() * 30, life: 0.6, kind: "drop" });
+      }
+      for (i = 0; i < wet.length; i++) if (wet[i] > 0) { wet[i] = Math.max(0, wet[i] - dt * 0.7); changed = true; }
+      if (phase === "shine" && Math.random() < dt * 14) parts.push({ x: x + Math.random() * L.W, y: FLOOR - L.H + 4 + Math.random() * (L.H - 8), vx: 0, vy: 0, life: 0.5, kind: "spark" });
+      if (changed) { rebuild(); meter(); }
+      parts.forEach(function (q) { q.x += q.vx * dt; q.y += q.vy * dt; q.life -= dt; });
+      parts = parts.filter(function (q) { return q.life > 0 && q.y < FLOOR + 1; });
+      if (pt >= D_[phase]) {
+        var ni = SEQ.indexOf(phase) + 1;
+        if (phase === "rinse") { for (i = 0; i < mask.length; i++) { mask[i] = 0; foam[i] = 0; } rebuild(); meter(); washed++; cnt.textContent = washed; }
+        if (ni >= SEQ.length) next(); else { phase = SEQ[ni]; pt = 0; }
+      }
+      t += dt;
+    }
+    function draw() {
+      // cochera con arco de lavado
+      px(ctx, 0, 0, LW, LH, "#13285a");
+      for (var y = 0; y < FLOOR; y += 6) for (var xx = (y / 6) % 2 ? 0 : 5; xx < LW; xx += 10) px(ctx, xx, y, 9, 5, "#163066");
+      px(ctx, 0, FLOOR, LW, LH - FLOOR, "#26314a"); px(ctx, 0, FLOOR, LW, 1, "#3c4a66");
+      for (var k = 0; k < LW; k += 2) px(ctx, k, LH - 3, 1, 1, "#141a28");
+      pixText(ctx, "STATION", 3, 3, "rgba(215,38,46,.85)");
+      var moving = phase === "in" || phase === "out", fr = moving ? Math.floor(t * 18) : 0;
+      var vc = variantCanvas(car, fr), cy = FLOOR - L.H + 1, bob = moving ? (Math.floor(t * 9) & 1) : 0;
+      ctx.drawImage(vc, Math.round(x), cy - TOP - bob);
+      ctx.drawImage(dcv, Math.round(x), cy - bob);
+      if (phase === "shine") {
+        var g = (pt / D_.shine) * (L.W + L.H + 20); ctx.fillStyle = "rgba(255,255,255,.9)";
+        (car.pts || (car.pts = PC.shinePixels(car.model))).forEach(function (q) { var dd = q[0] + q[1] - g; if (dd > -1.5 && dd < 1.5) ctx.fillRect(Math.round(x) + q[0], cy + q[1], 1, 1); });
+      }
+      // arco que barre el auto
+      if (phase === "soap" || phase === "rinse") {
+        var ax = Math.round(x + sweepX(Math.min(1, pt / D_[phase]))), col = phase === "soap" ? "#ff4049" : "#2bc0d0";
+        px(ctx, ax - 1, FLOOR - L.H - 9, 3, L.H + 9, "rgba(255,255,255,.12)");
+        px(ctx, ax - 4, FLOOR - L.H - 10, 9, 3, col); px(ctx, ax, FLOOR - L.H - 7, 1, 2, "#e9edf2");
+        for (var b = 0; b < 4; b++) px(ctx, ax - 3 + b * 2, FLOOR - L.H - 6, 1, 1, (Math.floor(t * 10) + b) & 1 ? "#ffffff" : col);
+      }
+      parts.forEach(function (q) {
+        if (q.kind === "drop") px(ctx, Math.round(q.x), Math.round(q.y), 1, 2, "rgba(150,220,245,.9)");
+        else if (q.kind === "bub") px(ctx, Math.round(q.x), Math.round(q.y), q.r, q.r, "rgba(255,255,255,.85)");
+        else { px(ctx, Math.round(q.x), Math.round(q.y) - 1, 1, 3, "#fff"); px(ctx, Math.round(q.x) - 1, Math.round(q.y), 3, 1, "#fff"); }
+      });
+      var label = { in: "", look: "", soap: "JABON", gap: "", rinse: "AGUA", shine: "LISTO!", out: "" }[phase];
+      if (label) { var w = textW(label) + 6; px(ctx, LW - w - 3, 3, w, 9, phase === "shine" ? "#d7262e" : "rgba(6,13,31,.8)"); pixText(ctx, label, LW - w, 5, "#ffffff"); }
+    }
+    function loop(now) { var dt = Math.min(0.05, (now - last) / 1000); last = now; step(dt); draw(); if (running) raf = requestAnimationFrame(loop); }
+    shuffle(); next();
+    if (REDUCED) { // sin animación: muestra el auto ya lavado
+      x = cx(); for (var i = 0; i < mask.length; i++) mask[i] = 0; rebuild(); meter(); phase = "look"; draw();
+    } else { x = cx(); draw(); }
+    return {
+      start: function () { if (running || REDUCED) return; running = true; last = performance.now(); raf = requestAnimationFrame(loop); },
+      stop: function () { running = false; cancelAnimationFrame(raf); }
+    };
   }
 
   /* ================= antes / después ================= */
@@ -901,7 +1073,10 @@
     buildSizes();
     Prices();
     Here();
-    var game = Scrub($("#scrub"));
+    var show = AutoShow($("#show")); onVisible($("#show"), show);
+    var game = Scrub($("#scrub")), pg = $("#play-grid");
+    $("[data-play]").addEventListener("click", function () { pg.dataset.mode = "game"; show.stop(); sfx("pop"); });
+    $("[data-auto]").addEventListener("click", function () { pg.dataset.mode = "auto"; show.start(); sfx("pop"); });
     BeforeAfter();
     Booking(game);
     var parade = Parade($("#road")); onVisible($("#road"), parade);

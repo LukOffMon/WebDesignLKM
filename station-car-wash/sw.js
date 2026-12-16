@@ -1,6 +1,6 @@
 /* Station Car Wash · funciona sin señal con lo último que se vio */
 /* Sube VERSION cuando cambie el sitio. */
-var VERSION = "scw-2026-12-15";
+var VERSION = "scw-2026-12-16";
 var CACHE = VERSION;
 var FILES = ["./", "index.html", "styles.css", "app.js", "data.js", "pixelcars.js", "vendor/qrcode-generator.js", "img/logo.jpg", "img/icon-192.png", "manifest.webmanifest", "fonts/anton-latin-400-normal.woff2", "fonts/silkscreen-latin-400-normal.woff2", "fonts/inter-latin-400-normal.woff2", "fonts/inter-latin-700-normal.woff2"];
 self.addEventListener("install", function (e) { e.waitUntil(caches.open(CACHE).then(function (c) { return c.addAll(FILES); }).then(function () { return self.skipWaiting(); })); });
