@@ -84,7 +84,7 @@
     <a href="#precios">Precios</a>
     <a href="#aqui">Ya estoy aquí</a>
     <a href="#reservar">¿Hay lugar?</a>
-    <a href="#lavalo">Lávalo tú</a>
+    <a href="#lavalo">El túnel</a>
     <a href="#ubicacion">Ubicación</a>
   </nav>
   <span class="status" data-status aria-live="polite">…</span>
@@ -343,22 +343,31 @@
   <!-- LÁVALO TÚ -->
   <section class="play" id="lavalo" aria-labelledby="h-play">
     <div class="sec-head">
-      <p class="eyebrow pix">04 · Juego</p>
-      <h2 id="h-play">Lávalo tú.<br /><span class="red">Si puedes.</span></h2>
-      <p>Elige tu auto, enjabónalo y enjuágalo. Así de fino trabajamos cada pixel. Ideal para la espera.</p>
+      <p class="eyebrow pix">04 · El túnel</p>
+      <h2 id="h-play">50 autos.<br /><span class="red">Cero lodo.</span></h2>
+      <p>Del polvo de la semana al lodazal de rancho: así sale cada uno. Míralo mientras esperas el tuyo.</p>
     </div>
-    <div class="play-grid">
+    <div class="play-grid" id="play-grid" data-mode="auto">
       <div class="garage">
+        <canvas id="show" class="pixel" role="img" aria-label="Animación: autos al azar entran sucios, pasan por el arco de jabón y el de agua, y salen brillando."></canvas>
         <canvas id="scrub" class="pixel" role="img" aria-label="Auto sucio para lavar: arrastra el dedo o el mouse con jabón y luego con agua."></canvas>
-        <div class="meter" aria-hidden="true"><i id="meter-bar"></i></div>
-        <p class="meter-txt pix" id="meter-txt" aria-live="polite">Lodo: 100%</p>
+        <div class="meter show-meter" aria-hidden="true"><i id="show-bar"></i></div>
+        <div class="show-info">
+          <p class="pix" id="show-txt">Suciedad: 100%</p>
+          <p class="show-cap" id="show-cap"></p>
+          <p class="show-row"><span class="lvl" id="show-lvl" data-lv="1"></span><span>Lavados: <b id="show-count">0</b></span></p>
+        </div>
+        <div class="meter game-meter" aria-hidden="true"><i id="meter-bar"></i></div>
+        <p class="meter-txt game-meter pix" id="meter-txt" aria-live="polite">Lodo: 100%</p>
         <div class="done" id="done" hidden>
           <p class="pix">¡Quedó de agencia!</p>
           <a class="btn btn-red" href="#reservar" data-take-car>Así queda el tuyo · ¿hay lugar?</a>
           <button class="btn btn-ghost" type="button" data-redirty>Ensúcialo otra vez</button>
         </div>
       </div>
+      <button class="btn btn-line play-btn" type="button" data-play>¿Lo lavas tú? Modo juego</button>
       <div class="controls">
+        <button class="btn btn-ghost" type="button" data-auto>◂ Volver al túnel automático</button>
         <fieldset>
           <legend class="pix">Herramienta</legend>
           <div class="tools" role="radiogroup">

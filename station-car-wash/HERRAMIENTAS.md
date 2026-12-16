@@ -93,7 +93,7 @@ Diagnóstico del 2026-12-15 con la caja de herramientas de LKM’r (versión 202
 - [x] **Reserva o cita por WhatsApp**: «¿Hay lugar?» (`#reservar`, `app.js` → `Booking`) ahora con tamaño, paquete real con precio y extras con precio; el mensaje lleva total y «Llegué por».
 - [x] **Kit de QR con código de origen**: `entrega/qr/` → mesa (`?q=me#aqui`: abre «Ya estoy aquí» y pide la ubicación), caja (`?q=ca#precios`) y colgante de espejo (`?q=es#reservar`). SVG y PNG verificados con `entrega/src/render.cjs` (`verificar.py`). Los mensajes de WhatsApp dicen «Llegué por: …».
 - [x] **PDF de imprenta**: `entrega/imprimibles.pdf` (carta): póster de caja, 4 tarjetas de mesa (4 × 5.25 in) para reemplazar la tarjeta de Wi‑Fi actual, y 3 colgantes de espejo para entregar el auto.
-- [x] **Instalable y sin señal**: `manifest.webmanifest`, `sw.js` (`VERSION` scw-2026-12-15, ya cachea `data.js` y el generador de QR).
+- [x] **Instalable y sin señal**: `manifest.webmanifest`, `sw.js` (`VERSION` scw-2026-12-16, ya cachea `data.js` y el generador de QR).
 - [ ] **Clabeo** y **Veraspei**: servicios, no se construyen en el sitio. Se ofrecen en la propuesta: la lista dice que cobran tarjeta y transferencia (ver `MENSAJE.md`).
 - [ ] **Alumbria**: se ofrece al publicar. Ya ayuda: JSON-LD `AutoWash` con `hasOfferCatalog` (rangos de precio reales), `amenityFeature` Wi‑Fi, horario y coordenadas.
 
@@ -101,7 +101,7 @@ Diagnóstico del 2026-12-15 con la caja de herramientas de LKM’r (versión 202
 
 - **«Ya estoy aquí» con ubicación (pedido del cliente)**: `#aqui`, `app.js` → `Here`. Pide la ubicación (o la revisa sola si ya hay permiso o se llegó por el QR de mesa); si está a ≤120 m de Station (21.9274908, −102.3051997, con margen por la precisión del GPS) abre el Wi‑Fi y el asesor, y lo recuerda 3 h. Lejos: distancia y «Cómo llegar». Sin permiso: cómo darlo en iPhone/Android o pedir la contraseña en caja. La ubicación no sale del celular. «Solo quiero ver cómo funciona» abre el asesor sin Wi‑Fi (sirve para enseñarle la propuesta a Zetina a distancia).
 - **Wi‑Fi**: red `INFINITUM27FE` (leída del QR de la tarjeta de mesa). La contraseña va cifrada con XOR en `app.js` y solo se descifra al confirmar la ubicación: es cortesía, **no seguridad** (el repositorio es público y quien lea el código la puede sacar). Ningún navegador deja que una página conecte el celular a un Wi‑Fi, así que el sitio hace lo más corto posible: «Copiar contraseña» + pasos para iPhone o Android + QR para otro celular. Recomendación a Zetina: red de invitados en el módem y cambiar su contraseña de vez en cuando (se actualiza en `WIFI` de `app.js`).
-- **Juego (aplica, la regla dice «no aplica»)**: «Lávalo tú» sigue: ahora además entretiene la espera. Al terminar, pone el tamaño del auto elegido en la reserva.
+- **Juego (aplica, la regla dice «no aplica»)**: «El túnel» (`#lavalo`, `app.js` → `AutoShow`) es automático: 50 variantes al azar (5 modelos, 20 colores, polarizado, techo bicolor, franja, portaequipaje, alerón) con 4 niveles de suciedad (polvo, lodo, lodo pesado, lodazal) que pasan por jabón, agua y brillo. En celular solo es animación; en escritorio, «¿Lo lavas tú? Modo juego» abre el juego manual de antes.
 - **Tarjeta de lealtad (demo «Próximamente»)**: sin cambios.
 - **Fotos**: siguen sin permiso; ilustración propia en pixel art y enlace a las fotos de Google.
 - **Mapa**: se carga al tocarlo (sin cookies de Google al abrir).
