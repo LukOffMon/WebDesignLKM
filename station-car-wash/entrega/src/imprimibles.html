@@ -1,0 +1,79 @@
+<!doctype html><html lang="es-MX"><head><meta charset="utf-8"><title>Imprimibles · Station Car Wash</title><style>
+@font-face{font-family:A;src:url(../../fonts/anton-latin-400-normal.woff2)}
+@font-face{font-family:P;src:url(../../fonts/silkscreen-latin-400-normal.woff2)}
+@font-face{font-family:I;src:url(../../fonts/inter-latin-600-normal.woff2);font-weight:600}
+@font-face{font-family:I;src:url(../../fonts/inter-latin-700-normal.woff2);font-weight:800}
+@page{size:letter;margin:0}
+*{box-sizing:border-box}body{margin:0;font-family:I;color:#0a1630;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.pg{width:8.5in;height:11in;page-break-after:always;position:relative;overflow:hidden}
+.logo{border-radius:50%;background:#fff}
+.pix{font-family:P}
+h1,h2,h3{font-family:A;font-weight:400;text-transform:uppercase;margin:0;line-height:.95}
+.q{background:#fff;border-radius:14px;padding:8px}
+.q img{display:block;width:100%;height:100%}
+.pie{position:absolute;bottom:.22in;left:0;right:0;text-align:center;font-size:9px;color:#777}
+/* póster de caja */
+.poster{background:radial-gradient(120% 60% at 80% 0%,#2bc0d0 0,transparent 55%),linear-gradient(180deg,#060d1f,#112453);color:#fff;padding:.7in;display:flex;flex-direction:column;align-items:center;text-align:center}
+.poster .logo{width:1.4in;height:1.4in}
+.poster h1{font-size:64px;margin:.3in 0 .1in}
+.poster h1 span{color:#ff4049}
+.poster .sub{font-size:20px;color:#cfe3f2;margin:0 0 .3in}
+.poster .q{width:4in;height:4in;padding:16px;border-radius:26px;box-shadow:0 0 0 8px #d7262e}
+.poster ol{font-size:20px;text-align:left;margin:.35in 0 0;line-height:1.5}
+.poster small{display:block;margin-top:.25in;font-size:13px;color:#a9b8cf}
+/* tarjetas de mesa: 4 por hoja, 4 × 5.25 in */
+.hoja{padding:.25in;display:grid;gap:.0in;grid-template-columns:repeat(2,4in);justify-content:center;align-content:center}
+.t{width:4in;height:5.25in;border:1px dashed #b8c4d4;padding:.22in;display:flex;flex-direction:column;align-items:center;text-align:center;background:linear-gradient(180deg,#0a1630 0 58%,#eaf6fb 58%)}
+.t .top{display:flex;align-items:center;gap:10px;color:#fff;align-self:stretch}
+.t .top .logo{width:.62in;height:.62in}
+.t .top b{display:block;font:400 13px P;color:#2bc0d0;text-align:left}
+.t h2{color:#fff;font-size:36px;margin:.14in 0 .04in}
+.t h2 span{color:#ff4049}
+.t .wifi{color:#cfe3f2;font-size:12.5px;margin:0 0 .12in}
+.t .q{width:1.95in;height:1.95in;box-shadow:0 0 0 4px #2bc0d0}
+.t ol{margin:.14in 0 0;padding-left:1.1em;text-align:left;font-size:11.5px;line-height:1.4;align-self:stretch}
+.t ol b{color:#d7262e}
+.t small{margin-top:auto;font-size:9px;color:#3b4d6d}
+/* colgantes de espejo: 3 por hoja, 2.6 × 8.5 in */
+.colg{display:flex;justify-content:center;align-items:center;gap:.2in;padding:.6in .3in}
+.c{width:2.6in;height:8.5in;border:1px dashed #b8c4d4;border-radius:1.3in 1.3in 14px 14px;background:linear-gradient(180deg,#d7262e 0 45%,#0a1630 45%);color:#fff;display:flex;flex-direction:column;align-items:center;text-align:center;padding:.25in .2in;position:relative}
+.c .hole{width:1.2in;height:1.2in;border-radius:50%;background:#fff;border:1px dashed #b8c4d4;margin-bottom:.25in}
+.c h3{font-size:30px}
+.c p{font-size:12px;margin:.1in 0 .2in;color:#ffe3e4}
+.c .q{width:1.9in;height:1.9in}
+.c .l{font-size:13px;margin:.18in 0 .06in}
+.c .logo{width:.7in;height:.7in;margin-top:auto}
+.c small{font-size:9px;color:#a9b8cf;margin-top:6px}
+</style></head><body>
+
+<section class="pg poster">
+  <img class="logo" src="../../img/logo.jpg" alt="">
+  <h1>Tus precios<br><span>en tu celular</span></h1>
+  <p class="sub">Los 8 paquetes y servicios especiales, con el precio para tu tamaño de vehículo.</p>
+  <div class="q"><img src="../qr/caja.svg" alt=""></div>
+  <ol>
+    <li>Escanea con la cámara.</li>
+    <li>Toca el tamaño de tu vehículo.</li>
+    <li>¿Ya estás aquí? Abre «Ya estoy aquí»: Wi‑Fi gratis y tu paquete ideal.</li>
+  </ol>
+  <small>Precios sin IVA · con tarjeta o transferencia se suma IVA · Prol. Gral. Ignacio Zaragoza 720</small>
+  <p class="pie">Póster de caja · carta · QR ?q=ca</p>
+</section>
+
+<section class="pg hoja" id="mesas"></section>
+
+<section class="pg colg" id="colg"></section>
+
+<script>
+var T = '<div class="t"><div class="top"><img class="logo" src="../../img/logo.jpg" alt=""><div><b>STATION CAR WASH</b><b>Valle de las Trojes</b></div></div>' +
+  '<h2>Wi‑Fi gratis<br><span>+ tu paquete ideal</span></h2><p class="wifi">Mientras esperas tu vehículo</p>' +
+  '<div class="q"><img src="../qr/mesa.svg" alt=""></div>' +
+  '<ol><li>Escanea este código con la cámara.</li><li>Toca <b>«Ya estoy aquí · confirmar»</b> y permite tu ubicación.</li><li>Copia la contraseña del Wi‑Fi y marca qué le hacemos a tu vehículo: te decimos el paquete y el precio.</li></ol>' +
+  '<small>Tu ubicación solo se revisa en tu celular. No se guarda.</small></div>';
+document.getElementById("mesas").innerHTML = T + T + T + T;
+var C = '<div class="c"><div class="hole"></div><h3>¡Quedó<br>de agencia!</h3><p>Gracias por lavar con nosotros.</p>' +
+  '<div class="q"><img src="../qr/espejo.svg" alt=""></div><p class="l">Aparta tu próximo lavado<br>por WhatsApp</p>' +
+  '<img class="logo" src="../../img/logo.jpg" alt=""><small>Station Car Wash · 449 366 8187</small></div>';
+document.getElementById("colg").innerHTML = C + C + C;
+</script>
+</body></html>
