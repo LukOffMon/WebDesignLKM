@@ -516,21 +516,26 @@ button {
 }
 .te-barra {
   position: relative;
-  display: flex;
   height: 10px;
   border-radius: 999px;
   background: rgba(255, 255, 255, 0.08);
 }
-/* 11:00 a 23:00 = 720 min; cocina 390, cena 330 */
-.te-cocina {
-  flex: 390;
-  border-radius: 999px 0 0 999px;
-  background: linear-gradient(90deg, #f4a24a, var(--naranja));
+.te-seg {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  border-radius: 999px;
+  opacity: 0.45;
+  transition: opacity 0.3s;
 }
-.te-cena {
-  flex: 330;
-  border-radius: 0 999px 999px 0;
+.te-seg[data-local='cocina'] {
+  background: linear-gradient(90deg, #6fb2f2, #1f5fa8);
+}
+.te-seg[data-local='cenaduria'] {
   background: linear-gradient(90deg, var(--chile), #7b1d16);
+}
+.te-seg.propio {
+  opacity: 1;
 }
 .te-ahora {
   position: absolute;
@@ -547,15 +552,35 @@ button {
   display: none;
 }
 .te-marcas {
-  display: flex;
-  justify-content: space-between;
+  position: relative;
+  height: 1.1rem;
   margin-top: 0.35rem;
   font-size: 0.72rem;
   color: var(--crema-2);
   opacity: 0.8;
 }
-.te-marcas span:nth-child(2) {
-  margin-left: 18%;
+.te-marcas span {
+  position: absolute;
+  top: 0;
+  transform: translateX(-50%);
+  white-space: nowrap;
+}
+.te-marcas span:first-child {
+  transform: none;
+}
+.te-marcas span:last-child {
+  transform: translateX(-100%);
+}
+.te-otro {
+  display: inline-flex;
+  gap: 0.35rem;
+  margin: 0.2rem 0 0.8rem 1.2rem;
+  color: var(--oro);
+  font-weight: 700;
+  font-size: 0.92rem;
+}
+.te-otro[hidden] {
+  display: none;
 }
 .hero-acciones {
   display: grid;
@@ -1027,6 +1052,23 @@ button {
   font-style: italic;
   font-size: 1.1rem;
   opacity: 0.7;
+}
+.turno-dias {
+  margin: 0 0 0.2rem;
+  font-size: 0.88rem;
+  color: var(--crema-2);
+}
+.turno-otro {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+  border-style: dashed;
+}
+.turno-ir {
+  margin: 0.4rem 0 0;
+  color: var(--oro);
+  font-weight: 700;
+  font-size: 0.92rem;
 }
 .turno-estado {
   margin: 0;
@@ -2040,4 +2082,259 @@ button {
 }
 #contacto .hi-chips {
   flex-wrap: wrap;
+}
+
+/* ---------- Agotados ---------- */
+.item.agotado .item-nombre,
+.item.agotado .item-precio {
+  text-decoration: line-through;
+  opacity: 0.55;
+}
+.item-agotado {
+  flex: none;
+  align-self: center;
+  padding: 0.3rem 0.6rem;
+  border-radius: 999px;
+  background: #f1e4cc;
+  color: var(--tinta-2);
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.hi-opciones + .hi-opciones {
+  margin-top: 0.4rem;
+}
+
+/* ---------- Panel de compartir ---------- */
+.pc-vista {
+  margin: 0.4rem 0 1rem;
+  padding: 0.85rem 1rem;
+  border-radius: 14px;
+  background: #fffaf0;
+  border: 1.5px dashed #d9b98a;
+  color: var(--tinta);
+  font-size: 0.95rem;
+}
+.pc-vista p {
+  margin: 0;
+}
+.pc-url {
+  margin-top: 0.4rem !important;
+  font-size: 0.78rem;
+  color: var(--tinta-2);
+  word-break: break-all;
+}
+.pc-sub {
+  margin: 1.1rem 0 0.6rem;
+  text-align: center;
+  font-size: 0.85rem;
+  color: var(--tinta-2);
+}
+.pc-apps {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(76px, 1fr));
+  gap: 0.6rem;
+}
+.pc-app {
+  display: grid;
+  justify-items: center;
+  gap: 0.35rem;
+  padding: 0.5rem 0.2rem;
+  border: 0;
+  border-radius: 14px;
+  background: none;
+  color: var(--tinta);
+  font: 600 0.78rem var(--texto);
+  text-decoration: none;
+  cursor: pointer;
+}
+.pc-app[hidden] {
+  display: none;
+}
+.pc-app:active {
+  background: #f6ead2;
+}
+.pc-ico {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: #fff;
+  font-weight: 800;
+  font-size: 1.1rem;
+}
+.pc-ico svg {
+  width: 26px;
+  height: 26px;
+}
+.pc-wa { background: #1f9d55; }
+.pc-tg { background: #2a9ad6; }
+.pc-ms { background: #7a4ff0; }
+.pc-sms { background: #4a5a6a; font-size: 0.78rem; }
+.pc-mail { background: #b3261e; }
+.pc-mas { background: var(--cafe-900); letter-spacing: 0.1em; }
+
+/* ---------- Grupo: listos y enviado ---------- */
+.grupo-resumen {
+  margin: -0.2rem 0 0.6rem !important;
+  font-size: 0.85rem;
+}
+.gp-listo {
+  margin-left: 0.4rem;
+  padding: 0.05rem 0.45rem;
+  border-radius: 999px;
+  background: #e3f4e9;
+  color: var(--verde);
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  vertical-align: 2px;
+}
+.grupo-personas li.listo {
+  border-color: #9fd4b2;
+}
+#btn-listo[aria-pressed='true'] {
+  background: var(--verde);
+  border-color: var(--verde);
+  color: #fff;
+}
+.grupo-enviado {
+  padding: 0.2rem 0 0.6rem;
+  color: var(--tinta);
+}
+.grupo-enviado[hidden],
+#grupo-fuera[hidden],
+#grupo-dentro[hidden] {
+  display: none;
+}
+
+/* ---------- Enlace al otro local ---------- */
+.aviso-otro {
+  background: var(--cafe-900) !important;
+  color: var(--crema) !important;
+}
+.aviso-otro b {
+  color: var(--oro);
+}
+
+/* ---------- Cocina Económica ---------- */
+.menu-fecha {
+  margin: -0.3rem 0 0.4rem;
+  font-family: var(--display);
+  font-style: italic;
+  font-size: 1.1rem;
+  color: var(--cafe-700);
+}
+.menu-nota {
+  max-width: 30rem;
+  margin: 0.8rem auto 0;
+  padding: 0.7rem 1rem;
+  border-radius: 14px;
+  background: #fff4d6;
+  border-left: 4px solid var(--oro-2);
+  text-align: left;
+  font-weight: 600;
+  color: var(--tinta);
+}
+.menu-nota[hidden],
+.sin-menu[hidden],
+.manana[hidden],
+.ejemplo[hidden] {
+  display: none;
+}
+.sin-menu {
+  max-width: 30rem;
+  margin: 1.5rem auto;
+  padding: 1.4rem 1.2rem;
+  border-radius: var(--radio);
+  border: 1.5px dashed #d9b98a;
+  background: #fffaf0;
+  text-align: center;
+  color: var(--tinta-2);
+}
+.sin-menu-titulo {
+  margin: 0 0 0.4rem;
+  font-family: var(--display);
+  font-weight: 800;
+  font-size: 1.3rem;
+  color: var(--tinta);
+}
+.manana {
+  max-width: 34rem;
+  margin: 1.5rem 1.25rem 0;
+  padding: 1.2rem 1.2rem 0.8rem;
+  border-radius: var(--radio);
+  background: var(--cafe-900);
+  color: var(--crema);
+}
+@media (min-width: 37rem) {
+  .manana {
+    margin-inline: auto;
+  }
+}
+.manana-cat {
+  margin: 0;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--oro);
+}
+.manana h3 {
+  margin: 0.2rem 0 0.6rem;
+  font-family: var(--display);
+  font-size: 1.5rem;
+}
+.manana ul {
+  margin: 0;
+  padding-left: 1.1rem;
+  columns: 2;
+  column-gap: 1.5rem;
+}
+.manana li {
+  margin-bottom: 0.25rem;
+  break-inside: avoid;
+}
+.manana .ayuda {
+  color: var(--crema-2);
+}
+.ejemplo {
+  position: sticky;
+  top: 0;
+  z-index: 60;
+  padding: 0.55rem 1rem;
+  background: #1f5fa8;
+  color: #fff;
+  text-align: center;
+  font-size: 0.85rem;
+}
+
+body[data-sitio='cocina'] {
+  --cafe-950: #071a2f;
+  --cafe-900: #0f2d4f;
+  --cafe-800: #163f6c;
+  --cafe-700: #1f5fa8;
+  --cafe-500: #4f7fb3;
+  --chile-2: #0a2240;
+}
+body[data-sitio='cocina'] .hero {
+  background:
+    radial-gradient(80% 50% at 50% 30%, rgba(246, 196, 83, 0.22), transparent 70%),
+    radial-gradient(60% 40% at 10% 90%, rgba(63, 134, 209, 0.35), transparent 70%),
+    linear-gradient(180deg, var(--cafe-800), var(--cafe-900));
+}
+body[data-sitio='cocina'] .horario {
+  background:
+    radial-gradient(70% 60% at 50% 0%, rgba(63, 134, 209, 0.3), transparent 70%),
+    var(--cafe-900);
+}
+body[data-sitio='cocina'] .hero-titulo {
+  font-size: clamp(2.9rem, 14vw, 6rem);
+}
+body[data-sitio='cocina'] .hero-titulo span {
+  display: block;
+  font-size: 0.55em;
+  font-style: italic;
+  font-weight: 700;
 }

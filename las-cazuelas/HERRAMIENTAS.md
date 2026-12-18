@@ -93,8 +93,8 @@ Diagnóstico del 2026-12-18 con la caja de herramientas de LKM’r (versión 202
 
 ## Cómo quedó en el sitio
 
-- [x] Clabeo: **cambiado a mano a «conviene después»**. Es un regalo sin presupuesto; mientras tanto el sitio trae su propia tarjeta de transferencia (sección «Antes de pedir», botón «Copiar CLABE» y datos en el ticket). Datos en `config.js`.
-- [x] Carta o lista de precios: sección «Menú», 8 categorías con los precios del cartel impreso. Datos en `menu.js`.
+- [x] Clabeo: **cambiado a mano a «conviene después»**. Es un regalo sin presupuesto; mientras tanto el sitio trae su propia tarjeta de transferencia (sección «Antes de pedir», botón «Copiar CLABE» y datos en el ticket). Datos en `comun/negocio.js`.
+- [x] Carta o lista de precios: sección «Menú», 8 categorías con los precios del cartel impreso. Datos en `cenaduria/menu.js` (respaldo) y el panel `admin/`.
 - [x] Carrito con ticket de WhatsApp: barra flotante y hoja «Tu pedido»; ticket ASCII de 28 columnas (`ticket.js`) con folio, entrega, pago, cambio, CLABE, dirección y ubicación GPS.
 - [x] Pedido en grupo por enlace: botón «Compartir pedido en grupo» en la hoja del pedido; el enlace (`?pedido=…&de=…`) suma los artículos al abrirlo y el ticket dice «VIA Pedido en grupo».
 - [ ] «Mi orden» y cuenta dividida: **cambiado a mano a «conviene después»**: no se sabe si tienen mesas (por confirmar). Si las tienen, se construye.
