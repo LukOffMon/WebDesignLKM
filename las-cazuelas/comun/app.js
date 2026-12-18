@@ -796,7 +796,7 @@ export const iniciar = (S) => {
     $('#grupo-enviado').hidden = !grupoEnviado;
     if (grupoEnviado) {
       const hora = new Date(grupoEnviado.momento).toLocaleTimeString('es-MX', { hour: 'numeric', minute: '2-digit' });
-      $('#grupo-enviado-txt').textContent = `${grupoEnviado.nombre} ya envió el pedido del grupo (folio ${grupoEnviado.folio}) a las ${hora}. Lo tuyo iba incluido.`;
+      $('#grupo-enviado-txt').textContent = `${grupoEnviado.nombre} ya envió el pedido del grupo a las ${hora} (folio ${grupoEnviado.folio}). Lo tuyo iba incluido.`;
       return;
     }
     if (!dentro) return;
