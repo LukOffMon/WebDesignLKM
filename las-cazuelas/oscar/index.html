@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="es-MX">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Para Óscar · Las Cazuelas en línea</title>
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="theme-color" content="#2a1408" />
+    <link rel="icon" type="image/svg+xml" href="../comun/img/icono.svg" />
+    <link rel="stylesheet" href="../comun/base.css" />
+    <style>
+      body { background: #f6efe2; }
+      .o-hero { padding: 3.2rem 1.25rem 2.6rem; text-align: center; color: var(--crema);
+        background: radial-gradient(80% 50% at 50% 20%, rgba(236,138,47,.28), transparent 70%), linear-gradient(180deg, var(--cafe-800), var(--cafe-950)); }
+      .o-hero svg { width: 170px; height: auto; color: var(--crema); }
+      .o-hero p { max-width: 28rem; margin: .5rem auto 0; color: var(--crema-2); }
+      .o-hero h1 { margin: .3rem 0 0; font-family: var(--display); font-weight: 900; font-size: clamp(2.1rem, 9vw, 3.2rem); line-height: 1.05;
+        background: linear-gradient(180deg, #ffe39a 10%, var(--oro) 50%, var(--oro-2)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+      .o-main { max-width: 40rem; margin: 0 auto; padding: 1.4rem 1.1rem 3rem; }
+      .o-main h2 { margin: 2rem 0 .7rem; font-family: var(--display); font-size: 1.5rem; }
+      .o-card { margin-bottom: .8rem; padding: 1rem 1.1rem; border-radius: 18px; background: #fff; box-shadow: 0 8px 24px -18px rgba(43,26,16,.5); }
+      .o-card h3 { margin: 0 0 .3rem; font-family: var(--display); font-size: 1.15rem; }
+      .o-card p { margin: 0; color: var(--tinta-2); }
+      .o-card a.btn { margin-top: .8rem; }
+      .o-pasos { counter-reset: p; margin: 0; padding: 0; list-style: none; }
+      .o-pasos li { counter-increment: p; position: relative; padding: .2rem 0 .9rem 2.6rem; }
+      .o-pasos li::before { content: counter(p); position: absolute; left: 0; top: 0; width: 1.9rem; height: 1.9rem; border-radius: 50%;
+        display: grid; place-items: center; background: var(--cafe-900); color: var(--oro); font-weight: 800; }
+      .o-qr { display: grid; justify-items: center; gap: .6rem; text-align: center; }
+      .o-qr img { width: min(70vw, 260px); height: auto; border-radius: 14px; background: #fff; padding: .6rem; }
+      .o-dos { display: grid; gap: .8rem; }
+      @media (min-width: 36rem) { .o-dos { grid-template-columns: 1fr 1fr; } }
+      .o-cocina { border-top: 5px solid #1f5fa8; }
+      .o-cena { border-top: 5px solid var(--chile); }
+      .o-lista { margin: .3rem 0 0; padding-left: 1.1rem; color: var(--tinta-2); }
+      .o-lista li { margin-bottom: .35rem; }
+      .o-pie { margin-top: 2rem; text-align: center; font-size: .88rem; color: var(--tinta-2); }
+    </style>
+  </head>
+  <body>
+    <!-- Símbolos SVG reutilizables -->
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true" focusable="false">
+      <defs>
+        <mask id="m-picado" maskUnits="userSpaceOnUse" x="0" y="0" width="60" height="74">
+          <rect width="60" height="74" fill="#fff" />
+          <circle cx="30" cy="30" r="7" fill="#000" />
+          <path d="M30 14l3 7-3 3-3-3z M30 46l3-7-3-3-3 3z M14 30l7-3 3 3-3 3z M46 30l-7 3-3-3 3-3z" fill="#000" />
+          <circle cx="12" cy="13" r="3" fill="#000" />
+          <circle cx="48" cy="13" r="3" fill="#000" />
+          <circle cx="12" cy="48" r="3" fill="#000" />
+          <circle cx="48" cy="48" r="3" fill="#000" />
+          <path d="M8 58h44" stroke="#000" stroke-width="2" stroke-dasharray="3 3" />
+        </mask>
+        <symbol id="picado" viewBox="0 0 60 74">
+          <path
+            mask="url(#m-picado)"
+            fill="currentColor"
+            d="M0 0h60v64c-3 0-3 6-6 6s-3-6-6-6-3 6-6 6-3-6-6-6-3 6-6 6-3-6-6-6-3 6-6 6-3-6-6-6-3 6-6 6-3-6-6-6z"
+          />
+        </symbol>
+        <symbol id="cazuela" viewBox="0 0 120 84">
+          <ellipse cx="7" cy="40" rx="7" ry="5" fill="#c4621c" />
+          <ellipse cx="113" cy="40" rx="7" ry="5" fill="#c4621c" />
+          <path d="M8 34c2 30 22 44 52 44s50-14 52-44z" fill="#ec8a2f" />
+          <path d="M14 52c10 16 26 22 46 22s36-6 46-22c-6 18-22 26-46 26S20 70 14 52z" fill="#c4621c" opacity=".55" />
+          <ellipse cx="60" cy="34" rx="54" ry="10" fill="#f4a24a" />
+          <ellipse cx="60" cy="34" rx="46" ry="6.5" fill="#7a2a12" />
+          <ellipse cx="60" cy="33" rx="40" ry="4" fill="#a8361b" />
+          <g fill="#fff4dc">
+            <g transform="translate(34 54)"><circle r="2.2" /><circle cx="0" cy="-4.4" r="2.2" /><circle cx="4.2" cy="-1.4" r="2.2" /><circle cx="2.6" cy="3.6" r="2.2" /><circle cx="-2.6" cy="3.6" r="2.2" /><circle cx="-4.2" cy="-1.4" r="2.2" /></g>
+            <g transform="translate(60 60)"><circle r="2.2" /><circle cx="0" cy="-4.4" r="2.2" /><circle cx="4.2" cy="-1.4" r="2.2" /><circle cx="2.6" cy="3.6" r="2.2" /><circle cx="-2.6" cy="3.6" r="2.2" /><circle cx="-4.2" cy="-1.4" r="2.2" /></g>
+            <g transform="translate(86 54)"><circle r="2.2" /><circle cx="0" cy="-4.4" r="2.2" /><circle cx="4.2" cy="-1.4" r="2.2" /><circle cx="2.6" cy="3.6" r="2.2" /><circle cx="-2.6" cy="3.6" r="2.2" /><circle cx="-4.2" cy="-1.4" r="2.2" /></g>
+          </g>
+          <g fill="#7a2a12"><circle cx="34" cy="54" r="1.3" /><circle cx="60" cy="60" r="1.3" /><circle cx="86" cy="54" r="1.3" /></g>
+          <g fill="#c4621c"><circle cx="47" cy="47" r="1.6" /><circle cx="73" cy="47" r="1.6" /><circle cx="22" cy="44" r="1.4" /><circle cx="98" cy="44" r="1.4" /></g>
+        </symbol>
+        <symbol id="logo" viewBox="0 0 260 170">
+          <g class="vapor" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" opacity=".55">
+            <path d="M86 46c-6-8 6-12 0-20s6-12 0-20" />
+            <path d="M104 50c-6-8 6-12 0-20" />
+            <path d="M164 46c-6-8 6-12 0-20s6-12 0-20" />
+            <path d="M182 50c-6-8 6-12 0-20" />
+          </g>
+          <use href="#cazuela" x="30" y="44" width="120" height="84" />
+          <use href="#cazuela" x="112" y="40" width="124" height="88" />
+          <path d="M18 124c40-14 184-14 224 0l-10 14 10 14c-40-14-184-14-224 0l10-14z" fill="#5a2611" stroke="#f6c453" stroke-width="2" />
+          <text x="130" y="146" text-anchor="middle" font-family="Fraunces, Georgia, serif" font-style="italic" font-weight="700" font-size="25" fill="#fff4dc">Las Cazuelas</text>
+        </symbol>
+        <symbol id="i-wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1 2.7c.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1 0-.2-.1-.4-.2z" /></symbol>
+        <symbol id="i-bolsa" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M5 8h14l-1 12H6zM9 8V6a3 3 0 0 1 6 0v2" /></symbol>
+        <symbol id="i-pin" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z" /><circle cx="12" cy="9.5" r="2.5" fill="none" stroke="currentColor" stroke-width="1.8" /></symbol>
+        <symbol id="i-reloj" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8" /><path d="M12 7v5l3 2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" /></symbol>
+        <symbol id="i-copiar" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="1.8" /><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2" fill="none" stroke="currentColor" stroke-width="1.8" /></symbol>
+        <symbol id="i-moto" viewBox="0 0 24 24"><circle cx="6" cy="17" r="3" fill="none" stroke="currentColor" stroke-width="1.8" /><circle cx="18" cy="17" r="3" fill="none" stroke="currentColor" stroke-width="1.8" /><path d="M9 17h6l-3-7h4l2 7M12 10H8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" /></symbol>
+        <symbol id="i-tienda" viewBox="0 0 24 24"><path d="M4 9l1.5-5h13L20 9M4 9h16v11H4zM4 9c0 2 3 2 4 0 1 2 3 2 4 0 1 2 3 2 4 0 1 2 4 2 4 0M10 20v-5h4v5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" /></symbol>
+        <symbol id="i-compartir" viewBox="0 0 24 24"><path d="M12 15V3m0 0L8 7m4-4l4 4M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></symbol>
+      </defs>
+    </svg>
+
+    <header class="o-hero">
+      <svg viewBox="0 0 260 170" role="img" aria-label="Las Cazuelas"><use href="#logo" /></svg>
+      <p>Óscar, esta es la propuesta para</p>
+      <h1>Las Cazuelas en línea</h1>
+      <p>Un solo QR para los dos negocios: la Cocina Económica de día y la Cenaduría de noche. Tus clientes ven qué hay, arman su pedido y te lo mandan por WhatsApp ya ordenado.</p>
+    </header>
+
+    <main class="o-main">
+      <h2>Así lo vive el cliente</h2>
+      <ol class="o-pasos">
+        <li><b>Escanea el QR</b> del cartel, la mesa o el mostrador.</li>
+        <li><b>La página le recomienda</b> la Cocina o la Cenaduría según la hora (y si hoy cerraste, también lo sabe).</li>
+        <li><b>Ve el menú</b>: en la cocina, lo de hoy; en la cenaduría, la carta con precios. Lo que marques como «se acabó» ya no se puede pedir.</li>
+        <li><b>Arma su pedido</b>, solo o en grupo con su familia o la oficina (cada quien agrega lo suyo desde su celular).</li>
+        <li><b>Te llega por WhatsApp</b> como ticket: folio, platillos, total, si es para recoger o a domicilio, y si paga en efectivo o transferencia.</li>
+      </ol>
+
+      <h2>Pruébalo</h2>
+      <div class="o-card o-qr">
+        <img src="../entrega/qr/cartel.svg" alt="Código QR que abre Las Cazuelas" width="260" height="260" />
+        <p>Escanéalo con tu celular o toca el botón.</p>
+        <a class="btn btn-oro" href="../?o=cartel">Abrir como cliente</a>
+      </div>
+      <div class="o-dos">
+        <div class="o-card o-cocina">
+          <h3>Cocina Económica</h3>
+          <p>11 am a 5:30 pm. El menú cambia cada día: comida corrida (el cliente elige su sopa y su guisado) y guisados sueltos.</p>
+          <a class="btn btn-linea btn-chico" href="../cocina/?ejemplo">Ver con un menú de ejemplo</a>
+        </div>
+        <div class="o-card o-cena">
+          <h3>Cenaduría</h3>
+          <p>5:30 a 11 pm. La carta de tu cartel con sus precios: pozole, enchiladas, tamales, sopes, flautas, quesadillas y más.</p>
+          <a class="btn btn-linea btn-chico" href="../cenaduria/">Ver la cenaduría</a>
+        </div>
+      </div>
+
+      <h2>Lo que haces tú (desde tu celular)</h2>
+      <div class="o-card">
+        <h3>Tu panel privado</h3>
+        <p>Entras con tu clave y en un par de minutos dejas listo el día:</p>
+        <ul class="o-lista">
+          <li><b>Menú del día:</b> copias el de ayer, cambias lo que sea distinto y le das «Publicar». Los platillos que ya has tenido salen para agregarlos con un toque. Puedes dejar listo el de mañana o el de toda la semana.</li>
+          <li><b>«Se acabó»:</b> un toque y deja de aparecer para pedir, al instante.</li>
+          <li><b>Precios y platillos</b> de las dos cartas: subes un precio, agregas o quitas un platillo.</li>
+          <li><b>Horarios y avisos:</b> cambias la hora, marcas «hoy no abrimos» o pones un aviso («el sábado cerramos a las 9»).</li>
+        </ul>
+        <p style="margin-top:.6rem">Los menús viejos se borran solos a los 90 días; no hay que darle mantenimiento.</p>
+        <a class="btn btn-oro btn-chico" href="../admin/">Abrir el panel</a>
+      </div>
+
+      <h2>Lo que necesitamos de ti</h2>
+      <div class="o-card">
+        <ul class="o-lista">
+          <li>¿Qué número recibe los pedidos? El cartel dice 449-173-33-34 y el WhatsApp dice 449 261 0742 (hoy usamos este).</li>
+          <li>¿Qué días descansan la cocina y la cenaduría?</li>
+          <li>Precio de la comida corrida y qué incluye.</li>
+          <li>¿Cuesta el envío a domicilio? ¿Hasta dónde llegan?</li>
+          <li>Fotos de tus platillos (con el celular basta).</li>
+        </ul>
+      </div>
+
+      <p class="o-pie">Hecho por LKM’r para Las Cazuelas · Dudas al 449 209 4034</p>
+    </main>
+  </body>
+</html>

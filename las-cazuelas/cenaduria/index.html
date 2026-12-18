@@ -1,0 +1,346 @@
+<!doctype html>
+<html lang="es-MX">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Las Cazuelas · Cenaduría El Buen Sabor · Aguascalientes</title>
+    <meta name="robots" content="noindex" /><!-- quitar cuando Las Cazuelas dé el visto bueno -->
+    <meta name="description" content="Las Cazuelas, cenaduría en C. Aquiles Elorduy 1107, Aguascalientes: pozole rojo, enchiladas, tamales, sopes, flautas y quesadillas. Arma tu pedido y envíalo por WhatsApp." />
+    <meta name="theme-color" content="#2a1408" />
+    <link rel="canonical" href="https://lukoffmon.github.io/WebDesignLKM/las-cazuelas/cenaduria/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="es_MX" />
+    <meta property="og:title" content="Las Cazuelas · Cenaduría El Buen Sabor" />
+    <meta property="og:description" content="Pozole, enchiladas, tamales y antojitos de 5:30 a 11 pm. Arma tu pedido y envíalo por WhatsApp." />
+    <meta property="og:url" content="https://lukoffmon.github.io/WebDesignLKM/las-cazuelas/cenaduria/" />
+    <meta property="og:image" content="https://lukoffmon.github.io/WebDesignLKM/las-cazuelas/comun/img/og.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" type="image/svg+xml" href="../comun/img/icono.svg" />
+    <link rel="apple-touch-icon" href="../comun/img/icon-192.png" />
+    <link rel="manifest" href="../manifest.webmanifest" />
+    <link rel="preload" href="../comun/fonts/fraunces-latin-900-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="../comun/fonts/figtree-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="../comun/base.css" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Restaurant",
+        "@id": "https://lukoffmon.github.io/WebDesignLKM/las-cazuelas/cenaduria/#negocio",
+        "name": "Las Cazuelas · Cenaduría El Buen Sabor",
+        "url": "https://lukoffmon.github.io/WebDesignLKM/las-cazuelas/cenaduria/",
+        "image": "https://lukoffmon.github.io/WebDesignLKM/las-cazuelas/comun/img/og.png",
+        "servesCuisine": "Mexicana",
+        "priceRange": "$15 – $100 MXN",
+        "currenciesAccepted": "MXN",
+        "paymentAccepted": "Efectivo, transferencia",
+        "telephone": "+52 449 261 0742",
+        "hasMenu": "https://lukoffmon.github.io/WebDesignLKM/las-cazuelas/cenaduria/#menu",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "C. Aquiles Elorduy 1107",
+          "addressLocality": "Aguascalientes",
+          "addressRegion": "Ags.",
+          "postalCode": "20064",
+          "addressCountry": "MX"
+        },
+        "openingHoursSpecification": [
+          { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"], "opens": "17:30", "closes": "23:00" }
+        ]
+      }
+    </script>
+    <script>
+      // Intro solo la primera vez por sesión; se decide antes de pintar.
+      try {
+        if (sessionStorage.getItem('lc-intro') || /[?&]sin-intro/.test(location.search)) document.documentElement.classList.add('sin-intro');
+      } catch (e) {}
+    </script>
+  </head>
+  <body data-sitio="cenaduria">
+    <!-- Símbolos SVG reutilizables -->
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true" focusable="false">
+      <defs>
+        <mask id="m-picado" maskUnits="userSpaceOnUse" x="0" y="0" width="60" height="74">
+          <rect width="60" height="74" fill="#fff" />
+          <circle cx="30" cy="30" r="7" fill="#000" />
+          <path d="M30 14l3 7-3 3-3-3z M30 46l3-7-3-3-3 3z M14 30l7-3 3 3-3 3z M46 30l-7 3-3-3 3-3z" fill="#000" />
+          <circle cx="12" cy="13" r="3" fill="#000" />
+          <circle cx="48" cy="13" r="3" fill="#000" />
+          <circle cx="12" cy="48" r="3" fill="#000" />
+          <circle cx="48" cy="48" r="3" fill="#000" />
+          <path d="M8 58h44" stroke="#000" stroke-width="2" stroke-dasharray="3 3" />
+        </mask>
+        <symbol id="picado" viewBox="0 0 60 74">
+          <path
+            mask="url(#m-picado)"
+            fill="currentColor"
+            d="M0 0h60v64c-3 0-3 6-6 6s-3-6-6-6-3 6-6 6-3-6-6-6-3 6-6 6-3-6-6-6-3 6-6 6-3-6-6-6-3 6-6 6-3-6-6-6z"
+          />
+        </symbol>
+        <symbol id="cazuela" viewBox="0 0 120 84">
+          <ellipse cx="7" cy="40" rx="7" ry="5" fill="#c4621c" />
+          <ellipse cx="113" cy="40" rx="7" ry="5" fill="#c4621c" />
+          <path d="M8 34c2 30 22 44 52 44s50-14 52-44z" fill="#ec8a2f" />
+          <path d="M14 52c10 16 26 22 46 22s36-6 46-22c-6 18-22 26-46 26S20 70 14 52z" fill="#c4621c" opacity=".55" />
+          <ellipse cx="60" cy="34" rx="54" ry="10" fill="#f4a24a" />
+          <ellipse cx="60" cy="34" rx="46" ry="6.5" fill="#7a2a12" />
+          <ellipse cx="60" cy="33" rx="40" ry="4" fill="#a8361b" />
+          <g fill="#fff4dc">
+            <g transform="translate(34 54)"><circle r="2.2" /><circle cx="0" cy="-4.4" r="2.2" /><circle cx="4.2" cy="-1.4" r="2.2" /><circle cx="2.6" cy="3.6" r="2.2" /><circle cx="-2.6" cy="3.6" r="2.2" /><circle cx="-4.2" cy="-1.4" r="2.2" /></g>
+            <g transform="translate(60 60)"><circle r="2.2" /><circle cx="0" cy="-4.4" r="2.2" /><circle cx="4.2" cy="-1.4" r="2.2" /><circle cx="2.6" cy="3.6" r="2.2" /><circle cx="-2.6" cy="3.6" r="2.2" /><circle cx="-4.2" cy="-1.4" r="2.2" /></g>
+            <g transform="translate(86 54)"><circle r="2.2" /><circle cx="0" cy="-4.4" r="2.2" /><circle cx="4.2" cy="-1.4" r="2.2" /><circle cx="2.6" cy="3.6" r="2.2" /><circle cx="-2.6" cy="3.6" r="2.2" /><circle cx="-4.2" cy="-1.4" r="2.2" /></g>
+          </g>
+          <g fill="#7a2a12"><circle cx="34" cy="54" r="1.3" /><circle cx="60" cy="60" r="1.3" /><circle cx="86" cy="54" r="1.3" /></g>
+          <g fill="#c4621c"><circle cx="47" cy="47" r="1.6" /><circle cx="73" cy="47" r="1.6" /><circle cx="22" cy="44" r="1.4" /><circle cx="98" cy="44" r="1.4" /></g>
+        </symbol>
+        <symbol id="logo" viewBox="0 0 260 170">
+          <g class="vapor" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" opacity=".55">
+            <path d="M86 46c-6-8 6-12 0-20s6-12 0-20" />
+            <path d="M104 50c-6-8 6-12 0-20" />
+            <path d="M164 46c-6-8 6-12 0-20s6-12 0-20" />
+            <path d="M182 50c-6-8 6-12 0-20" />
+          </g>
+          <use href="#cazuela" x="30" y="44" width="120" height="84" />
+          <use href="#cazuela" x="112" y="40" width="124" height="88" />
+          <path d="M18 124c40-14 184-14 224 0l-10 14 10 14c-40-14-184-14-224 0l10-14z" fill="#5a2611" stroke="#f6c453" stroke-width="2" />
+          <text x="130" y="146" text-anchor="middle" font-family="Fraunces, Georgia, serif" font-style="italic" font-weight="700" font-size="25" fill="#fff4dc">Las Cazuelas</text>
+        </symbol>
+        <symbol id="i-wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1 2.7c.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1 0-.2-.1-.4-.2z" /></symbol>
+        <symbol id="i-bolsa" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M5 8h14l-1 12H6zM9 8V6a3 3 0 0 1 6 0v2" /></symbol>
+        <symbol id="i-pin" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z" /><circle cx="12" cy="9.5" r="2.5" fill="none" stroke="currentColor" stroke-width="1.8" /></symbol>
+        <symbol id="i-reloj" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8" /><path d="M12 7v5l3 2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" /></symbol>
+        <symbol id="i-copiar" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="1.8" /><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2" fill="none" stroke="currentColor" stroke-width="1.8" /></symbol>
+        <symbol id="i-moto" viewBox="0 0 24 24"><circle cx="6" cy="17" r="3" fill="none" stroke="currentColor" stroke-width="1.8" /><circle cx="18" cy="17" r="3" fill="none" stroke="currentColor" stroke-width="1.8" /><path d="M9 17h6l-3-7h4l2 7M12 10H8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" /></symbol>
+        <symbol id="i-tienda" viewBox="0 0 24 24"><path d="M4 9l1.5-5h13L20 9M4 9h16v11H4zM4 9c0 2 3 2 4 0 1 2 3 2 4 0 1 2 3 2 4 0 1 2 4 2 4 0M10 20v-5h4v5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" /></symbol>
+        <symbol id="i-compartir" viewBox="0 0 24 24"><path d="M12 15V3m0 0L8 7m4-4l4 4M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></symbol>
+      </defs>
+    </svg>
+
+    <!-- Intro 1.5 s -->
+    <div class="intro" id="intro" aria-hidden="true">
+      <div class="intro-picado" data-picado="9"></div>
+      <div class="intro-centro">
+        <svg class="intro-logo" viewBox="0 0 260 170"><use href="#logo" /></svg>
+        <p class="intro-titulo"><span>C</span><span>e</span><span>n</span><span>a</span><span>d</span><span>u</span><span>r</span><span>í</span><span>a</span></p>
+      </div>
+    </div>
+
+    <a href="#menu" class="salto">Saltar al menú</a>
+
+    <div class="preview" id="preview" role="note">
+      <span><b>Vista previa</b> · propuesta para Las Cazuelas</span>
+      <button type="button" aria-label="Cerrar aviso de vista previa" data-close-preview>&times;</button>
+    </div>
+
+    <header class="barra" id="barra">
+      <a href="#inicio" class="barra-marca" aria-label="Las Cazuelas, inicio">
+        <svg viewBox="0 0 260 170" aria-hidden="true"><use href="#logo" /></svg>
+      </a>
+      <p class="estado" id="estado-pill" role="status"><span class="punto"></span><span class="estado-txt">Cargando horario</span></p>
+      <button class="barra-bolsa" id="abrir-carrito" type="button" aria-label="Ver pedido">
+        <svg aria-hidden="true"><use href="#i-bolsa" /></svg>
+        <span class="contador" id="contador" hidden>0</span>
+      </button>
+    </header>
+
+    <main>
+      <section class="hero" id="inicio" aria-labelledby="hero-titulo">
+        <div class="picado-tira" data-picado="12" aria-hidden="true"></div>
+        <svg class="hero-logo" viewBox="0 0 260 170" role="img" aria-label="Logotipo de Las Cazuelas, El Buen Sabor"><use href="#logo" /></svg>
+        <p class="hero-lema">El Buen Sabor</p>
+        <h1 id="hero-titulo" class="hero-titulo">Cenaduría</h1>
+        <p class="hero-sub">Pozole, enchiladas, tamales y antojitos hechos en casa, en el corazón de Aguascalientes.</p>
+
+        <div class="tarjeta-estado" id="tarjeta-estado">
+          <div class="te-fila">
+            <span class="te-punto"></span>
+            <p class="te-titulo" id="te-titulo">Revisando horario</p>
+          </div>
+          <p class="te-detalle" id="te-detalle"></p>
+          <a class="te-otro" id="te-otro" hidden><span></span> &rarr;</a>
+          <div class="te-dia" aria-hidden="true">
+            <div class="te-barra"><span class="te-seg" data-local="cocina"></span><span class="te-seg" data-local="cenaduria"></span><i class="te-ahora" id="te-ahora"></i></div>
+            <div class="te-marcas"></div>
+          </div>
+        </div>
+
+        <div class="hero-acciones">
+          <a href="#menu" class="btn btn-oro">Ver el menú y pedir</a>
+          <button type="button" class="btn btn-linea" id="repetir" hidden>Repetir mi último pedido</button>
+        </div>
+      </section>
+
+      <div class="avisos-dueno" id="avisos-dueno" role="status" hidden></div>
+
+      <section class="avisos" aria-label="Avisos importantes">
+        <ul class="avisos-lista">
+          <li>
+            <a href="#horario" class="aviso">
+              <svg aria-hidden="true"><use href="#i-reloj" /></svg>
+              <span><b>Horario</b><span data-aviso-horario>Cenaduría 5:30 a 11 pm</span></span>
+            </a>
+          </li>
+          <li>
+            <a href="../cocina/" class="aviso aviso-otro">
+              <svg aria-hidden="true"><use href="#i-reloj" /></svg>
+              <span><b>De día: Cocina Económica</b>Menú del día, 11 a 5:30</span>
+            </a>
+          </li>
+          <li>
+            <a href="#pagos" class="aviso">
+              <svg aria-hidden="true"><use href="#i-copiar" /></svg>
+              <span><b>Transferencia</b>Copia la CLABE en un toque</span>
+            </a>
+          </li>
+          <li>
+            <a href="#pagos" class="aviso">
+              <svg aria-hidden="true"><use href="#i-moto" /></svg>
+              <span><b>Recoger o domicilio</b>Tú eliges al pedir</span>
+            </a>
+          </li>
+          <li>
+            <a href="#ubicacion" class="aviso">
+              <svg aria-hidden="true"><use href="#i-pin" /></svg>
+              <span><b>Aquiles Elorduy 1107</b>¿Estás cerca? Averígualo</span>
+            </a>
+          </li>
+        </ul>
+      </section>
+
+      <section class="pasos" aria-labelledby="pasos-titulo">
+        <h2 id="pasos-titulo" class="titulo-seccion">Pedir es así de fácil</h2>
+        <ol class="pasos-lista">
+          <li><b>1</b><span>Arma tu pedido en el menú</span></li>
+          <li><b>2</b><span>Elige recoger o domicilio, y cómo pagas</span></li>
+          <li><b>3</b><span>Te generamos tu ticket y lo envías por WhatsApp</span></li>
+        </ol>
+      </section>
+
+      <section class="menu" id="menu" aria-labelledby="menu-titulo">
+        <div class="menu-cabeza">
+          <p class="ornamento" aria-hidden="true">~ &#10022; ~</p>
+          <h2 id="menu-titulo" class="titulo-seccion">Menú</h2>
+          <p class="menu-aviso" id="menu-aviso">Menú de la cenaduría.</p>
+        </div>
+        <div class="ruleta" id="ruleta">
+          <p class="ruleta-pregunta">¿No sabes qué cenar?</p>
+          <p class="ruleta-plato" id="ruleta-plato" aria-live="polite">Déjalo a la suerte</p>
+          <div class="ruleta-acciones">
+            <button type="button" class="btn btn-rojo btn-chico" id="btn-ruleta">Girar</button>
+            <button type="button" class="btn btn-oro btn-chico" id="btn-ruleta-agregar" hidden>Agregar</button>
+          </div>
+        </div>
+        <div class="buscador">
+          <label for="buscar" class="sr">Buscar en el menú</label>
+          <input type="search" id="buscar" placeholder="Buscar: pozole, tamal, huitlacoche..." autocomplete="off" enterkeyhint="search" />
+        </div>
+        <p class="sin-resultados" id="sin-resultados" hidden>No encontramos ese platillo. Prueba con otra palabra.</p>
+        <nav class="chips" id="chips" aria-label="Categorías del menú"></nav>
+        <div class="menu-cuerpo" id="menu-cuerpo"></div>
+      </section>
+
+      <section class="info" id="pagos" aria-labelledby="pagos-titulo">
+        <h2 id="pagos-titulo" class="titulo-seccion">Antes de pedir</h2>
+        <p class="info-intro">Ten esto a la mano. Al armar tu pedido eliges cómo lo quieres recibir y cómo vas a pagar.</p>
+
+        <div class="tarjeta-banco" id="tarjeta-banco">
+          <div class="tb-cabeza">
+            <span class="tb-banco" data-banco></span>
+            <span class="tb-chip" aria-hidden="true"></span>
+          </div>
+          <p class="tb-etiqueta">CLABE interbancaria</p>
+          <p class="tb-clabe" data-clabe></p>
+          <p class="tb-etiqueta">Titular</p>
+          <p class="tb-titular" data-titular></p>
+          <div class="tb-acciones">
+            <button type="button" class="btn btn-crema" data-copiar="clabe"><svg aria-hidden="true"><use href="#i-copiar" /></svg>Copiar CLABE</button>
+            <button type="button" class="btn btn-linea-claro" data-copiar="todo">Copiar todo</button>
+          </div>
+          <p class="tb-nota">Al transferir, envía tu comprobante por el mismo chat del pedido.</p>
+        </div>
+
+        <div class="opciones-grid">
+          <article class="opcion">
+            <svg aria-hidden="true"><use href="#i-tienda" /></svg>
+            <h3>Recoger en local</h3>
+            <p>Te avisamos por WhatsApp cuando esté listo. Sin costo extra.</p>
+          </article>
+          <article class="opcion">
+            <svg aria-hidden="true"><use href="#i-moto" /></svg>
+            <h3>A domicilio</h3>
+            <p>Comparte tu dirección o tu ubicación. El costo de envío se confirma por chat.</p>
+          </article>
+          <article class="opcion">
+            <span class="opcion-signo" aria-hidden="true">$</span>
+            <h3>Efectivo</h3>
+            <p>Dinos con cuánto pagas y llevamos tu cambio listo.</p>
+          </article>
+          <article class="opcion">
+            <svg aria-hidden="true"><use href="#i-copiar" /></svg>
+            <h3>Transferencia</h3>
+            <p>A la CLABE de arriba. Manda tu comprobante y listo.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="horario" id="horario" aria-labelledby="horario-titulo">
+        <h2 id="horario-titulo" class="titulo-seccion claro">Horario</h2>
+        <div class="horario-grid">
+          <article class="turno" data-turno="cenaduria">
+            <p class="turno-nombre">Cenaduría</p>
+            <p class="turno-hora">5:30 pm <span>a</span> 11:00 pm</p>
+            <p class="turno-dias"></p>
+            <p class="turno-estado"></p>
+          </article>
+          <a class="turno turno-otro" data-turno="cocina" href="../cocina/">
+            <p class="turno-nombre">Cocina Económica</p>
+            <p class="turno-hora">11:00 am <span>a</span> 5:30 pm</p>
+            <p class="turno-dias"></p>
+            <p class="turno-estado"></p>
+            <p class="turno-ir">Ver el menú del día &rarr;</p>
+          </a>
+        </div>
+        <p class="horario-nota">Puedes enviar tu pedido aunque estemos cerrados: prográmalo para la hora que quieras.</p>
+      </section>
+
+      <section class="ubicacion" id="ubicacion" aria-labelledby="ubicacion-titulo">
+        <h2 id="ubicacion-titulo" class="titulo-seccion">Encuéntranos</h2>
+        <div class="mapa-tarjeta">
+          <div class="mapa-arte" aria-hidden="true">
+            <svg viewBox="0 0 320 160" preserveAspectRatio="xMidYMid slice">
+              <rect width="320" height="160" fill="#f3e3c3" />
+              <g stroke="#fffaf0" stroke-width="10" fill="none">
+                <path d="M-10 96H330" />
+                <path d="M70 -10V170" />
+                <path d="M210 -10l40 180" />
+              </g>
+              <g stroke="#e6cfa3" stroke-width="2" fill="none" stroke-dasharray="6 6"><path d="M-10 96H330" /></g>
+              <g fill="#e9d6b0"><rect x="88" y="14" width="56" height="62" rx="6" /><rect x="152" y="14" width="44" height="62" rx="6" /><rect x="88" y="110" width="108" height="40" rx="6" /><rect x="8" y="14" width="48" height="66" rx="6" /><rect x="260" y="110" width="60" height="40" rx="6" /></g>
+              <g class="pin-anim"><circle cx="160" cy="96" r="22" fill="#b3261e" opacity=".18" /><path d="M160 92s-14-12-14-24a14 14 0 0 1 28 0c0 12-14 24-14 24z" fill="#b3261e" /><circle cx="160" cy="68" r="5" fill="#fff4dc" /></g>
+            </svg>
+          </div>
+          <div class="mapa-cuerpo">
+            <p class="direccion"><b>C. Aquiles Elorduy 1107</b>20064 Aguascalientes, Ags.</p>
+            <div class="cerca" id="cerca" aria-live="polite">
+              <p>Toca el botón y te decimos qué tan cerca estás. Tu ubicación no se guarda ni se envía.</p>
+            </div>
+            <div class="mapa-acciones">
+              <button type="button" class="btn btn-rojo" id="btn-cerca"><svg aria-hidden="true"><use href="#i-pin" /></svg>¿Estoy cerca?</button>
+              <a class="btn btn-linea" id="btn-llegar" target="_blank" rel="noopener">Cómo llegar</a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="pie">
+      <div class="picado-tira pie-picado" data-picado="12" aria-hidden="true"></div>
+      <svg class="pie-logo" viewBox="0 0 260 170" aria-hidden="true"><use href="#logo" /></svg>
+      <a class="btn btn-wa" id="pie-wa" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa" /></svg>Pedidos 449 261 0742</a>
+      <button type="button" class="btn btn-linea-claro" id="compartir"><svg aria-hidden="true"><use href="#i-compartir" /></svg>Compartir el menú</button>
+      <p class="pie-lema">Sabores tradicionales <i>&#9670;</i> Ingredientes frescos <i>&#9670;</i> Preparados con amor</p>
+      <button type="button" class="pie-credito" id="btn-creador">Hecho con cariño por <b>LKM’r</b> · ¿Quieres un sitio así?</button>
+    </footer>
+
+    <script type="module" src="sitio.js"></script>
+  </body>
+</html>
