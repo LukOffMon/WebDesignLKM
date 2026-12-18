@@ -1130,9 +1130,24 @@ button {
   vertical-align: 2px;
 }
 .pie-credito {
-  margin: 0;
-  font-size: 0.75rem;
-  opacity: 0.5;
+  margin: 0.4rem 0 0;
+  padding: 0.55rem 1rem;
+  border: 1px dashed rgba(246, 196, 83, 0.45);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--crema);
+  font: 500 0.78rem var(--texto);
+  opacity: 0.75;
+  cursor: pointer;
+  transition: opacity 0.2s, border-color 0.2s;
+}
+.pie-credito b {
+  color: var(--oro);
+}
+.pie-credito:hover,
+.pie-credito:focus-visible {
+  opacity: 1;
+  border-color: var(--oro);
 }
 
 /* ---------- Barra flotante ---------- */
@@ -1759,4 +1774,270 @@ button {
 }
 .pie-credito a {
   color: inherit;
+}
+
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* Buscador del menú */
+.buscador {
+  margin: 1rem 1.25rem 0;
+}
+.buscador input {
+  width: 100%;
+  padding: 0.8rem 1rem 0.8rem 2.6rem;
+  border-radius: 999px;
+  border: 1.5px solid #e2c592;
+  background: #fffaf0 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238a5a3a' stroke-width='2.2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-4-4'/%3E%3C/svg%3E") no-repeat 1rem center / 18px;
+  font: 500 1rem var(--texto);
+  color: var(--tinta);
+}
+.buscador input:focus {
+  outline: none;
+  border-color: var(--oro-2);
+  box-shadow: 0 0 0 4px rgba(246, 196, 83, 0.3);
+}
+.sin-resultados {
+  margin: 1.2rem 1.25rem 0;
+  text-align: center;
+  color: var(--tinta-2);
+}
+
+/* Cantidades en cada platillo */
+.item-acc {
+  display: flex;
+  align-items: center;
+  gap: 0.15rem;
+  flex: none;
+}
+.item-menos,
+.item-cant {
+  display: none;
+}
+.item-acc.con .item-menos,
+.item-acc.con .item-cant {
+  display: grid;
+}
+.item-menos {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1.5px solid #e2c592;
+  background: #fffaf0;
+  color: var(--cafe-700);
+  font-size: 1.2rem;
+  place-items: center;
+  animation: aparece 0.18s ease-out;
+}
+.item-cant {
+  min-width: 1.6rem;
+  text-align: center;
+  font-weight: 700;
+  color: var(--cafe-900);
+  place-items: center;
+}
+.item-acc.con:not([data-opcion]) .item-mas {
+  background: var(--chile);
+  color: #fff;
+}
+@keyframes aparece {
+  from {
+    transform: scale(0.6);
+    opacity: 0;
+  }
+}
+
+/* Avisos del dueño */
+.avisos-dueno {
+  margin: 1rem 1.25rem 0;
+  padding: 0.85rem 1rem;
+  border-radius: 14px;
+  background: var(--chile);
+  color: #fff;
+  font-weight: 600;
+  box-shadow: var(--sombra);
+}
+.avisos-dueno p {
+  margin: 0;
+}
+.avisos-dueno p + p {
+  margin-top: 0.4rem;
+}
+
+/* Pedido en grupo en vivo */
+.grupo-cabeza {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  color: var(--tinta);
+}
+.vivo {
+  order: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.2rem 0.6rem;
+  border-radius: 999px;
+  background: #e3f4e9;
+  color: var(--verde);
+  font-size: 0.74rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.vivo i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: currentColor;
+  animation: latido 1.4s ease-in-out infinite;
+}
+.vivo.caido {
+  background: #fde2df;
+  color: var(--chile);
+}
+.vivo.caido i {
+  animation: none;
+}
+@keyframes latido {
+  50% {
+    opacity: 0.25;
+    transform: scale(0.7);
+  }
+}
+.grupo-personas {
+  list-style: none;
+  margin: 0 0 0.8rem;
+  padding: 0;
+  display: grid;
+  gap: 0.5rem;
+}
+.grupo-personas li {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.55rem 0.65rem;
+  border-radius: 12px;
+  background: #fff;
+  border: 1px solid #f0dfbd;
+  animation: aparece 0.25s ease-out;
+}
+.grupo-personas li.yo {
+  border-color: var(--oro-2);
+}
+.gp-avatar {
+  flex: none;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--cafe-900);
+  color: var(--oro);
+  font-family: var(--display);
+  font-weight: 700;
+}
+.gp-info {
+  flex: 1;
+  min-width: 0;
+  display: grid;
+}
+.gp-info b {
+  color: var(--tinta);
+}
+.gp-info small {
+  color: var(--tinta-2);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.gp-total {
+  font-weight: 700;
+  color: var(--cafe-900);
+}
+.grupo-acciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 0.6rem;
+}
+.grupo-acciones .btn {
+  margin: 0;
+}
+
+/* Total a transferir */
+.mini-total {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+}
+.enlace {
+  border: 0;
+  padding: 0;
+  background: none;
+  color: var(--chile);
+  font: 700 0.85rem var(--texto);
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+/* Pedido listo */
+.paso-listo {
+  text-align: center;
+}
+.listo-sello {
+  width: 140px;
+  margin: 0.5rem auto 0;
+  animation: sello 0.6s cubic-bezier(0.2, 1.4, 0.4, 1) both;
+}
+.listo-sello svg {
+  width: 100%;
+  height: auto;
+}
+@keyframes sello {
+  from {
+    transform: scale(1.8) rotate(-12deg);
+    opacity: 0;
+  }
+}
+.listo-texto {
+  color: var(--tinta-2);
+}
+.listo-transfer {
+  margin: 1rem 0;
+  padding: 1rem;
+  border-radius: 16px;
+  background: #fffaf0;
+  border: 1.5px dashed #d9b98a;
+}
+.listo-transfer p {
+  margin: 0 0 0.8rem;
+}
+.listo-botones {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+/* Ticket de contacto */
+.papel-mini {
+  margin: 0.8rem auto;
+  font-size: clamp(10.5px, 3.2vw, 13px);
+  -webkit-mask: none;
+  mask: none;
+  border-radius: 6px;
+  max-height: 260px;
+  overflow: auto;
+}
+#contacto .hi-chips {
+  flex-wrap: wrap;
 }
