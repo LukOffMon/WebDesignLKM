@@ -1,5 +1,5 @@
 /* Las Cazuelas · funciona sin señal con lo último que se vio. Sube VERSION cuando cambie el sitio. */
-var VERSION = "lc-2026-12-19b";
+var VERSION = "lc-2026-12-19c";
 var CACHE = VERSION;
 var C = "comun/";
 var FILES = ["./", "index.html", "elige.js", "manifest.webmanifest",
