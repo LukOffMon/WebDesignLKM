@@ -100,6 +100,7 @@ body {
   background: var(--crema);
   -webkit-font-smoothing: antialiased;
   overflow-x: hidden;
+  overflow-x: clip; /* corta lo que sobresale sin volver al body un contenedor de scroll */
 }
 img,
 svg {
@@ -2300,9 +2301,8 @@ button {
   color: var(--crema-2);
 }
 .ejemplo {
-  position: sticky;
-  top: 0;
-  z-index: 60;
+  /* No pegajosa: si se queda arriba tapa la barra (y el botón del pedido), que también es sticky en top 0. */
+  position: relative;
   padding: 0.55rem 1rem;
   background: #1f5fa8;
   color: #fff;
