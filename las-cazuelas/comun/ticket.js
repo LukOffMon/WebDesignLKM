@@ -1,4 +1,4 @@
-import { negocio, clabeAgrupada } from './config.js';
+import { negocio, clabeAgrupada } from './negocio.js';
 
 // 28 columnas: lo que cabe en una burbuja de WhatsApp en un teléfono sin que se rompan las líneas.
 export const ANCHO = 28;
@@ -59,11 +59,11 @@ const codigoBarras = (folio) => {
 
 const ARTE = ['  )  )       )  )', ' (  (       (  (', ".-'--'-.  .-'--'-.", "(________)(________)", " '------'  '------'"];
 
-export const crearFolio = (fecha = new Date()) => {
+export const crearFolio = (fecha = new Date(), prefijo = 'LC') => {
   const mm = String(fecha.getMonth() + 1).padStart(2, '0');
   const dd = String(fecha.getDate()).padStart(2, '0');
   const n = String(Math.floor(1000 + Math.random() * 9000));
-  return `LC-${mm}${dd}-${n}`;
+  return `${prefijo}-${mm}${dd}-${n}`;
 };
 
 /**
@@ -85,7 +85,7 @@ export const crearTicket = (p) => {
   ARTE.forEach((a) => L.push(centro(a)));
   L.push('');
   L.push(centro('L A S   C A Z U E L A S'));
-  L.push(centro('Cenaduria - El Buen Sabor'));
+  L.push(centro(p.subtitulo || 'El Buen Sabor'));
   L.push(centro(negocio.direccion.calle));
   L.push(centro(`${negocio.direccion.ciudad} ${negocio.direccion.cp}`));
   L.push(centro(`Tel. ${negocio.whatsappVisible}`));
