@@ -341,7 +341,11 @@ export const iniciar = (S) => {
           if (!e.isIntersecting) return;
           const id = e.target.id.replace('cat-', '');
           $$('.chip').forEach((c) => c.setAttribute('aria-current', String(c.dataset.cat === id)));
-          $(`.chip[data-cat="${id}"]`)?.scrollIntoView({ block: 'nearest', inline: 'center', behavior: 'smooth' });
+          // Solo se mueve la fila de chips, en horizontal. scrollIntoView también movía la
+          // página y cortaba el desplazamiento del dedo en medio del menú.
+          const chip = $(`.chip[data-cat="${id}"]`);
+          const fila = chip?.parentElement;
+          if (fila) fila.scrollTo({ left: chip.offsetLeft - (fila.clientWidth - chip.offsetWidth) / 2, behavior: 'smooth' });
         });
       },
       { rootMargin: '-45% 0px -50% 0px' },
