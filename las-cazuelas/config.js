@@ -19,6 +19,9 @@ export const negocio = {
     clabe: '012010015045016161',
   },
   zonaHoraria: 'America/Mexico_City',
+  // Avisos del dueño que salen arriba del menú. Fechas AAAA-MM-DD (opcionales), ej.:
+  // { texto: 'Hoy cerramos a las 9 pm', desde: '2026-12-24', hasta: '2026-12-24' }
+  avisos: [],
   // Minutos desde la medianoche. Días: 0 = domingo ... 6 = sábado.
   horarios: [
     { id: 'cocina', nombre: 'Cocina', inicio: 11 * 60, fin: 17 * 60 + 30, dias: [0, 1, 2, 3, 4, 5, 6] },
@@ -33,3 +36,10 @@ export const urlMaps = () =>
 
 export const clabeAgrupada = (clabe = negocio.transferencia.clabe) =>
   `${clabe.slice(0, 3)} ${clabe.slice(3, 6)} ${clabe.slice(6, 17)} ${clabe.slice(17)}`;
+
+// Quién hizo el sitio (crédito del pie con ticket de contacto).
+export const creador = { nombre: "LKM’r", whatsapp: '524492094034', visible: '449 209 4034' };
+
+// Pedido en grupo en vivo (Supabase). Sin url o sin llave, el grupo funciona por enlace.
+// La llave publicable está hecha para ir en sitios públicos: la seguridad está en las funciones de supabase/grupo.sql.
+export const grupoEnVivo = { url: 'https://lvsbovozdpfskuwvjxnm.supabase.co', llave: 'sb_publishable_dZcCFN7yx6jLvGqJkNL2Yg_HzLkON4r' };

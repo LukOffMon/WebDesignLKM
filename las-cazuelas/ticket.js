@@ -74,8 +74,9 @@ export const crearFolio = (fecha = new Date()) => {
 export const crearTicket = (p) => {
   const L = [];
   const sep = (c = '-') => L.push(repetir(c));
-  const total = p.lineas.reduce((s, l) => s + l.qty * l.precio, 0);
-  const piezas = p.lineas.reduce((s, l) => s + l.qty, 0);
+  const todas = p.personas?.length ? p.personas.flatMap((x) => x.lineas) : p.lineas;
+  const total = todas.reduce((s, l) => s + l.qty * l.precio, 0);
+  const piezas = todas.reduce((s, l) => s + l.qty, 0);
   const fecha = p.fecha;
   const fechaTxt = `${String(fecha.getDate()).padStart(2, '0')}/${String(fecha.getMonth() + 1).padStart(2, '0')}/${fecha.getFullYear()}`;
   const horaTxt = `${String(fecha.getHours()).padStart(2, '0')}:${String(fecha.getMinutes()).padStart(2, '0')} hrs`;
@@ -106,21 +107,32 @@ export const crearTicket = (p) => {
   campo('CUANDO', p.cuando === 'programado' && p.hora ? `Programado ${p.hora}` : 'Lo antes posible');
   campo('PAGO', p.pago === 'transferencia' ? 'Transferencia' : 'Efectivo');
   if (p.origen) campo('VIA', p.origen);
+  if (p.personas?.length) campo('GRUPO', `${p.personas.length} personas`);
   sep();
   L.push(lados('CANT DESCRIPCION', 'IMPORTE'));
   sep('.');
-  p.lineas.forEach((l, i) => {
-    const importe = dinero(l.qty * l.precio);
-    const cant = `${String(l.qty).padStart(2)}x `;
-    const anchoNombre = ANCHO - cant.length - importe.length - 1;
-    const nombre = envolver(l.nombre, 0, anchoNombre);
-    L.push(cant + nombre[0].padEnd(anchoNombre) + ' ' + importe);
-    nombre.slice(1).forEach((n) => L.push(repetir(' ', cant.length) + n));
-    if (l.opcion) envolver(`> ${l.opcion}`, cant.length).forEach((x) => L.push(x));
-    if (l.nota) envolver(`* ${l.nota}`, cant.length).forEach((x) => L.push(x));
-    if (l.qty > 1) L.push(`${repetir(' ', cant.length)}@ ${dinero(l.precio)} c/u`);
-    if (i < p.lineas.length - 1) L.push('');
-  });
+  const pintar = (lineas) =>
+    lineas.forEach((l, i) => {
+      const importe = dinero(l.qty * l.precio);
+      const cant = `${String(l.qty).padStart(2)}x `;
+      const anchoNombre = ANCHO - cant.length - importe.length - 1;
+      const nombre = envolver(l.nombre, 0, anchoNombre);
+      L.push(cant + nombre[0].padEnd(anchoNombre) + ' ' + importe);
+      nombre.slice(1).forEach((n) => L.push(repetir(' ', cant.length) + n));
+      if (l.opcion) envolver(`> ${l.opcion}`, cant.length).forEach((x) => L.push(x));
+      if (l.nota) envolver(`* ${l.nota}`, cant.length).forEach((x) => L.push(x));
+      if (l.qty > 1) L.push(`${repetir(' ', cant.length)}@ ${dinero(l.precio)} c/u`);
+      if (i < lineas.length - 1) L.push('');
+    });
+  if (p.personas?.length) {
+    // Pedido en grupo: una sección por persona con su subtotal (cuenta dividida).
+    p.personas.forEach((per, i) => {
+      if (i) L.push('');
+      L.push(centro(`[ ${per.nombre.toUpperCase().slice(0, ANCHO - 4)} ]`));
+      pintar(per.lineas);
+      L.push(lados('', `Subtotal ${dinero(per.lineas.reduce((s, l) => s + l.qty * l.precio, 0))}`));
+    });
+  } else pintar(p.lineas);
   sep();
   L.push(lados('ARTICULOS', String(piezas)));
   L.push(lados('SUBTOTAL', dinero(total)));
@@ -177,3 +189,34 @@ export const crearMensaje = (p, ticket) => {
 };
 
 export const urlWhatsApp = (mensaje) => `https://wa.me/${negocio.whatsapp}?text=${encodeURIComponent(mensaje)}`;
+
+// Ticket para pedir un sitio a LKM'r desde el crédito del pie de página.
+export const crearTicketContacto = (c, fecha = new Date()) => {
+  const L = [];
+  const sep = (ch = '-') => L.push(repetir(ch));
+  sep('=');
+  L.push(centro("L K M ' R"));
+  L.push(centro('Diseño web · Aguascalientes'));
+  sep('=');
+  L.push(centro('* SOLICITUD DE SITIO *'));
+  L.push('');
+  L.push(lados('FECHA', `${String(fecha.getDate()).padStart(2, '0')}/${String(fecha.getMonth() + 1).padStart(2, '0')}/${fecha.getFullYear()}`));
+  L.push(lados('VISTO EN', 'Las Cazuelas'));
+  sep();
+  const campo = (k, v) => {
+    if (!v) return;
+    L.push(`${k}:`);
+    envolver(v, 1).forEach((x) => L.push(x));
+  };
+  campo('NOMBRE', c.nombre);
+  campo('NEGOCIO', c.negocio);
+  if (c.necesita?.length) {
+    L.push('NECESITO:');
+    c.necesita.forEach((n) => envolver(`[x] ${n}`, 1).forEach((x) => L.push(x)));
+  }
+  campo('MENSAJE', c.mensaje);
+  sep();
+  L.push(centro('Quiero un sitio como este'));
+  sep('=');
+  return L.join('\n');
+};

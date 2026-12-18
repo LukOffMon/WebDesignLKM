@@ -1,7 +1,8 @@
-import { negocio, urlMaps, clabeAgrupada } from './config.js';
+import { negocio, urlMaps, clabeAgrupada, creador } from './config.js';
 import { categorias, itemsPorId } from './menu.js';
 import { estadoActual, formatoHora, formatoFalta } from './horario.js';
-import { crearTicket, crearMensaje, crearFolio, urlWhatsApp } from './ticket.js';
+import { crearTicket, crearMensaje, crearFolio, urlWhatsApp, crearTicketContacto } from './ticket.js';
+import { hayServidor, nuevoCodigo, nuevoToken, codigoValido, guardarMias, leerGrupo, salirGrupo } from './grupo.js';
 
 // ---------- utilidades ----------
 const $ = (sel, raiz = document) => raiz.querySelector(sel);
@@ -68,6 +69,19 @@ const copiar = async (texto, msg) => {
   }
   vibrar(20);
   toast(msg);
+};
+
+// Compartir: menú nativo del teléfono; si el navegador no lo tiene, abre WhatsApp directo.
+const compartir = async ({ titulo, texto, url }) => {
+  if (navigator.share) {
+    try {
+      await navigator.share({ title: titulo, text: texto, url });
+      return;
+    } catch (e) {
+      if (e?.name === 'AbortError') return;
+    }
+  }
+  window.open(`https://wa.me/?text=${encodeURIComponent(`${texto} ${url}`)}`, '_blank', 'noopener');
 };
 
 // ---------- intro ----------
@@ -146,7 +160,15 @@ const claveLinea = (l) => `${l.id}|${l.opcion ?? ''}|${l.nota ?? ''}`;
 const totalCarrito = () => carrito.reduce((s, l) => s + l.qty * itemsPorId.get(l.id).precio, 0);
 const piezasCarrito = () => carrito.reduce((s, l) => s + l.qty, 0);
 
-const agregar = ({ id, opcion = '', nota = '', qty = 1 }) => {
+const normalizar = (t) => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+const quitarUno = (id) => {
+  const l = [...carrito].reverse().find((x) => x.id === id);
+  if (!l) return;
+  l.qty -= 1;
+  vibrar();
+  cambioCarrito();
+};
+const agregar = ({ id, opcion = '', nota = '', qty = 1 }, { silencioso = false } = {}) => {
   const nueva = { id, opcion, nota: nota.trim(), qty };
   const existe = carrito.find((l) => claveLinea(l) === claveLinea(nueva));
   if (existe) existe.qty += qty;
@@ -157,27 +179,42 @@ const agregar = ({ id, opcion = '', nota = '', qty = 1 }) => {
   bolsa.classList.remove('rebote');
   void bolsa.offsetWidth;
   bolsa.classList.add('rebote');
-  toast(`Agregado: ${qty > 1 ? `${qty} x ` : ''}${itemsPorId.get(id).nombre}${opcion ? ` (${opcion})` : ''}`);
+  if (!silencioso) toast(`Agregado: ${qty > 1 ? `${qty} x ` : ''}${itemsPorId.get(id).nombre}${opcion ? ` (${opcion})` : ''}`);
 };
 
-const cambioCarrito = () => {
+const cambioCarrito = ({ desdeOtraPestana = false } = {}) => {
   carrito = carrito.filter((l) => l.qty > 0);
-  guardar('lc-carrito', carrito);
-  const piezas = piezasCarrito();
+  if (!desdeOtraPestana) guardar('lc-carrito', carrito);
+  pintarContadores();
+  // Cantidades en cada platillo
+  $$('.item-acc').forEach((acc) => {
+    const n = carrito.filter((l) => l.id === acc.dataset.id).reduce((s, l) => s + l.qty, 0);
+    acc.classList.toggle('con', n > 0);
+    const out = $('.item-cant', acc);
+    if (out) out.textContent = n;
+    const mas = $('.item-mas', acc);
+    if (acc.dataset.opcion && n) mas.dataset.cant = n;
+    else delete mas.dataset.cant;
+  });
+  if ($('#carrito').open) pintarLineas();
+  if (!desdeOtraPestana) programarSync();
+};
+// El total y las piezas cuentan a todo el grupo si hay uno activo.
+const pintarContadores = () => {
+  const otros = grupoActivo() ? personasGrupo.filter((p) => !p.yo) : [];
+  const piezas = piezasCarrito() + otros.reduce((s, p) => s + p.lineas.reduce((a, l) => a + l.qty, 0), 0);
+  const total = totalCarrito() + otros.reduce((s, p) => s + subtotal(p.lineas), 0);
   const cont = $('#contador');
   cont.hidden = piezas === 0;
   cont.textContent = piezas;
-  $('#flotante').hidden = piezas === 0;
+  $('#flotante').hidden = piezas === 0 && !grupoActivo();
   $('#fl-cant').textContent = piezas;
-  $('#fl-total').textContent = pesos(totalCarrito());
-  // Insignias por producto
-  $$('.item-mas').forEach((b) => {
-    const n = carrito.filter((l) => l.id === b.dataset.id).reduce((s, l) => s + l.qty, 0);
-    if (n) b.dataset.cant = n;
-    else delete b.dataset.cant;
-  });
-  if ($('#carrito').open) pintarLineas();
+  $('#fl-txt').textContent = grupoActivo() ? `Pedido en grupo · ${Math.max(1, personasGrupo.length)}` : 'Ver mi pedido';
+  $('#fl-total').textContent = pesos(total);
+  const tt = $('#total-transferir');
+  if (tt) tt.textContent = pesos(total);
 };
+const subtotal = (lineas) => lineas.reduce((s, l) => s + l.qty * l.precio, 0);
 
 // ---------- menú ----------
 const pintarMenu = () => {
@@ -188,7 +225,7 @@ const pintarMenu = () => {
     const items = cat.items.map((it) =>
       h(
         'li',
-        { class: 'item' },
+        { class: 'item', 'data-buscar': normalizar(`${it.nombre} ${it.detalle ?? ''} ${it.opcion?.valores.join(' ') ?? ''} ${cat.nombre}`) },
         h(
           'button',
           { type: 'button', class: 'item-info', 'aria-label': `${it.nombre}, ${pesos(it.precio)}. Ver opciones`, onclick: () => abrirItem(it, cat) },
@@ -202,15 +239,23 @@ const pintarMenu = () => {
           it.detalle || it.opcion ? h('span', { class: 'item-detalle' }, it.detalle ?? `Elige ${it.opcion.titulo.toLowerCase()}`) : null,
         ),
         h(
-          'button',
-          {
-            type: 'button',
-            class: 'item-mas',
-            'data-id': it.id,
-            'aria-label': `Agregar ${it.nombre}`,
-            onclick: () => (it.opcion ? abrirItem(it, cat) : agregar({ id: it.id })),
-          },
-          '+',
+          'div',
+          { class: 'item-acc', 'data-id': it.id, 'data-opcion': it.opcion ? 'si' : null },
+          it.opcion
+            ? null
+            : h('button', { type: 'button', class: 'item-menos', 'aria-label': `Quitar un ${it.nombre}`, onclick: () => quitarUno(it.id) }, '\u2212'),
+          it.opcion ? null : h('output', { class: 'item-cant', 'aria-live': 'polite' }, '0'),
+          h(
+            'button',
+            {
+              type: 'button',
+              class: 'item-mas',
+              'data-id': it.id,
+              'aria-label': `Agregar ${it.nombre}`,
+              onclick: () => (it.opcion ? abrirItem(it, cat) : agregar({ id: it.id }, { silencioso: true })),
+            },
+            '+',
+          ),
         ),
       ),
     );
@@ -446,16 +491,22 @@ const pintarLineas = () => {
       );
     }),
   );
-  const vacio = carrito.length === 0;
+  const otros = grupoActivo() ? personasGrupo.filter((p) => !p.yo && p.lineas.length) : [];
+  const vacio = carrito.length === 0 && otros.length === 0;
   $('#ca-vacio').hidden = !vacio;
+  $('#ca-vacio').textContent = grupoActivo()
+    ? 'Agrega lo tuyo desde el menú. Aquí verás lo que pide cada quien.'
+    : 'Todavía no agregas nada. Date una vuelta por el menú.';
   form.hidden = vacio;
   $('#btn-ticket').disabled = vacio;
-  $('#ca-total').textContent = pesos(totalCarrito());
+  $('#ca-total').textContent = pesos(totalCarrito() + otros.reduce((s, p) => s + subtotal(p.lineas), 0));
+  pintarGrupo();
 };
 
 const mostrarPaso = (n) => {
   $('#paso-1').hidden = n !== 1;
   $('#paso-2').hidden = n !== 2;
+  $('#paso-3').hidden = n !== 3;
   $('.hoja-caja', dlg).scrollTop = 0;
 };
 
@@ -516,9 +567,20 @@ const validar = (v) => {
 
 let mensajeActual = '';
 let pedidoActual = null;
-$('#btn-ticket').addEventListener('click', () => {
+$('#btn-ticket').addEventListener('click', async () => {
   const v = valoresForm();
   if (!validar(v)) return;
+  if (grupoActivo()) await refrescarGrupo();
+  const aLinea = (l) => {
+    const it = itemsPorId.get(l.id);
+    return { nombre: it.nombre, opcion: l.opcion, nota: l.nota, qty: l.qty, precio: it.precio };
+  };
+  const personas = grupoActivo()
+    ? [
+        { nombre: grupo.nombre, lineas: carrito.map(aLinea) },
+        ...personasGrupo.filter((p) => !p.yo).map((p) => ({ nombre: p.nombre, lineas: p.lineas })),
+      ].filter((p) => p.lineas.length)
+    : null;
   pedidoActual = {
     folio: crearFolio(),
     fecha: new Date(),
@@ -534,12 +596,12 @@ $('#btn-ticket').addEventListener('click', () => {
     comentarios: v.comentarios?.trim(),
     ubicacion: v.entrega === 'domicilio' ? ubicacionEntrega : null,
     origen: origenActual(),
-    lineas: carrito.map((l) => {
-      const it = itemsPorId.get(l.id);
-      return { nombre: it.nombre, opcion: l.opcion, nota: l.nota, qty: l.qty, precio: it.precio };
-    }),
+    lineas: carrito.map(aLinea),
+    personas: personas && personas.length > 1 ? personas : null,
   };
-  const { texto } = crearTicket(pedidoActual);
+  if (pedidoActual.personas) pedidoActual.lineas = pedidoActual.personas.flatMap((p) => p.lineas);
+  const { texto, total } = crearTicket(pedidoActual);
+  pedidoActual.total = total;
   mensajeActual = crearMensaje(pedidoActual, texto);
   const papel = $('#papel');
   papel.textContent = texto;
@@ -554,12 +616,26 @@ $('#btn-editar').addEventListener('click', () => mostrarPaso(1));
 $('#btn-enviar').addEventListener('click', () => {
   guardar('lc-ultimo', carrito);
   carrito = [];
+  if (grupoActivo()) dejarGrupo({ avisar: false });
   cambioCarrito();
   $('#repetir').hidden = false;
-  setTimeout(() => {
-    dlg.close();
-    toast(`Pedido ${pedidoActual?.folio ?? ''} listo para enviar en WhatsApp`);
-  }, 400);
+  // Pantalla de «pedido listo»: comprobante si es transferencia y botón para reabrir WhatsApp.
+  $('#listo-folio').textContent = pedidoActual.folio;
+  $('#btn-reabrir').href = $('#btn-enviar').href;
+  const transfer = pedidoActual.pago === 'transferencia';
+  $('#listo-transfer').hidden = !transfer;
+  if (transfer) {
+    $('#listo-total').textContent = pesos(pedidoActual.total);
+    $('#btn-comprobante').href = urlWhatsApp(
+      `Hola, aquí va mi comprobante de transferencia por ${pesos(pedidoActual.total)} del pedido ${pedidoActual.folio} a nombre de ${pedidoActual.cliente}.`,
+    );
+  }
+  setTimeout(() => mostrarPaso(3), 300);
+});
+$('[data-cerrar-listo]').addEventListener('click', () => dlg.close());
+$('#copiar-total').addEventListener('click', () => {
+  const otros = grupoActivo() ? personasGrupo.filter((p) => !p.yo) : [];
+  copiar(String(totalCarrito() + otros.reduce((s, p) => s + subtotal(p.lineas), 0)), 'Monto copiado');
 });
 
 // Repetir el último pedido
@@ -572,56 +648,208 @@ $('#repetir').addEventListener('click', () => {
 });
 
 // Compartir
-$('#compartir').addEventListener('click', async () => {
-  const datos = { title: 'Las Cazuelas · Cenaduría', text: 'Checa el menú de Las Cazuelas y pide por WhatsApp:', url: location.origin + location.pathname };
-  if (navigator.share) {
-    try {
-      await navigator.share(datos);
-    } catch {
-      /* el usuario canceló */
-    }
-  } else copiar(datos.url, 'Enlace del menú copiado');
-});
+$('#compartir').addEventListener('click', () =>
+  compartir({ titulo: 'Las Cazuelas · Cenaduría', texto: 'Checa el menú de Las Cazuelas y pide por WhatsApp:', url: location.origin + location.pathname }),
+);
 
-// ---------- pedido en grupo por enlace ----------
-// El pedido viaja en el enlace: [[id, opción, nota, cantidad], ...] en base64 URL.
+// ---------- pedido en grupo ----------
+// Con servidor (supabase/grupo.sql): cada quien agrega desde su celular y todos lo ven en vivo.
+// Sin servidor: el pedido viaja en el enlace y cada quien lo vuelve a compartir.
+let grupo = leer('lc-grupo', null);
+let personasGrupo = [];
+let enLinea = true;
+const grupoActivo = () => Boolean(grupo && hayServidor());
+const lineaDeServidor = ([id, opcion, nota, qty]) => {
+  const it = itemsPorId.get(id);
+  if (!it) return null;
+  const valida = !it.opcion || it.opcion.valores.includes(opcion);
+  return { id, nombre: it.nombre, opcion: valida ? String(opcion || '') : '', nota: String(nota || '').slice(0, 80), qty: Math.min(50, Math.max(1, Number(qty) | 0)), precio: it.precio };
+};
+
+const pintarGrupo = () => {
+  const dentro = grupoActivo();
+  $('#grupo-fuera').hidden = dentro;
+  $('#grupo-dentro').hidden = !dentro;
+  if (!dentro) return;
+  $('#grupo-vivo').classList.toggle('caido', !enLinea);
+  $('#grupo-vivo').lastChild.textContent = enLinea ? 'En vivo' : 'Sin conexión';
+  const yo = { nombre: grupo.nombre, yo: true, lineas: carrito.map((l) => ({ ...l, nombre: itemsPorId.get(l.id).nombre, precio: itemsPorId.get(l.id).precio })) };
+  const lista = [yo, ...personasGrupo.filter((p) => !p.yo)];
+  $('#grupo-personas').replaceChildren(
+    ...lista.map((p) =>
+      h(
+        'li',
+        { class: p.yo ? 'yo' : '' },
+        h('span', { class: 'gp-avatar', 'aria-hidden': 'true' }, p.nombre.slice(0, 1).toUpperCase()),
+        h(
+          'span',
+          { class: 'gp-info' },
+          h('b', {}, p.yo ? `${p.nombre} (tú)` : p.nombre),
+          h('small', {}, p.lineas.length ? p.lineas.map((l) => `${l.qty} ${l.nombre}${l.opcion ? ` (${l.opcion})` : ''}`).join(', ') : 'Todavía eligiendo...'),
+        ),
+        h('span', { class: 'gp-total' }, pesos(subtotal(p.lineas))),
+      ),
+    ),
+  );
+};
+
+const refrescarGrupo = async () => {
+  if (!grupoActivo()) return;
+  try {
+    const filas = await leerGrupo(grupo);
+    personasGrupo = filas.map((f) => ({ nombre: f.nombre, yo: f.yo, lineas: (f.lineas || []).map(lineaDeServidor).filter(Boolean) }));
+    enLinea = true;
+  } catch {
+    enLinea = false;
+  }
+  pintarContadores();
+  if (dlg.open) pintarLineas();
+};
+
+let tSync;
+const programarSync = () => {
+  if (!grupoActivo()) return;
+  clearTimeout(tSync);
+  tSync = setTimeout(async () => {
+    try {
+      await guardarMias(grupo, carrito);
+      enLinea = true;
+    } catch {
+      enLinea = false;
+    }
+    refrescarGrupo();
+  }, 500);
+};
+
+let tPoll;
+const vigilar = () => {
+  clearInterval(tPoll);
+  if (!grupoActivo()) return;
+  tPoll = setInterval(() => document.visibilityState === 'visible' && refrescarGrupo(), 3000);
+  refrescarGrupo();
+};
+document.addEventListener('visibilitychange', () => document.visibilityState === 'visible' && refrescarGrupo());
+
+const enlaceGrupo = () => {
+  const url = new URL(location.origin + location.pathname);
+  url.searchParams.set('g', grupo.codigo);
+  return url.href;
+};
+const invitar = () =>
+  compartir({
+    titulo: 'Pedido en grupo · Las Cazuelas',
+    texto: `${grupo.nombre} está armando un pedido en grupo de Las Cazuelas. Entra, agrega lo tuyo y lo vemos todos en vivo:`,
+    url: enlaceGrupo(),
+  });
+
+// Pide el nombre (o lo toma del formulario) y resuelve con él, o con null si cancela.
+const pedirNombre = ({ titulo, detalle, boton, cat }) =>
+  new Promise((ok) => {
+    const d = $('#unirse');
+    $('#un-cat').textContent = cat;
+    $('#un-titulo').textContent = titulo;
+    $('#un-detalle').textContent = detalle;
+    $('#un-si').textContent = boton;
+    $('#un-nombre').value = form.elements.cliente.value.trim() || leer('lc-datos', {}).cliente || '';
+    d.returnValue = '';
+    d.addEventListener('close', () => ok(d.returnValue === 'si' ? $('#un-nombre').value.trim().slice(0, 30) || null : null), { once: true });
+    d.showModal();
+  });
+
+const entrarAGrupo = async (codigo, nombre) => {
+  grupo = { codigo, token: nuevoToken(), nombre };
+  guardar('lc-grupo', grupo);
+  if (!form.elements.cliente.value.trim()) form.elements.cliente.value = nombre;
+  try {
+    await guardarMias(grupo, carrito);
+  } catch {
+    enLinea = false;
+  }
+  vigilar();
+  cambioCarrito();
+};
+
+const dejarGrupo = async ({ avisar = true } = {}) => {
+  const g = grupo;
+  grupo = null;
+  personasGrupo = [];
+  guardar('lc-grupo', null);
+  clearInterval(tPoll);
+  cambioCarrito();
+  if (avisar) toast('Saliste del pedido en grupo');
+  if (g && hayServidor()) salirGrupo(g).catch(() => {});
+};
+
+// Respaldo sin servidor: el pedido viaja en el enlace (base64 URL).
 const aBase64 = (txt) => btoa(String.fromCharCode(...new TextEncoder().encode(txt))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
 const deBase64 = (b64) => new TextDecoder().decode(Uint8Array.from(atob(b64.replace(/-/g, '+').replace(/_/g, '/')), (c) => c.charCodeAt(0)));
 
 $('#btn-grupo').addEventListener('click', async () => {
-  if (!carrito.length) return;
-  const datos = aBase64(JSON.stringify(carrito.map((l) => [l.id, l.opcion, l.nota, l.qty])));
+  if (hayServidor()) {
+    const nombre = await pedirNombre({
+      cat: 'Nuevo pedido en grupo',
+      titulo: '¿Cómo te llamas?',
+      detalle: 'Te damos un enlace para invitar a los demás. Cada quien agrega lo suyo y aquí lo ven todos en vivo.',
+      boton: 'Crear e invitar',
+    });
+    if (!nombre) return;
+    await entrarAGrupo(nuevoCodigo(), nombre);
+    invitar();
+    return;
+  }
+  if (!carrito.length) return toast('Agrega algo primero y luego compártelo.');
   const quien = form.elements.cliente.value.trim().slice(0, 30);
-  const url = new URL(location.href.split('#')[0]);
-  url.search = '';
+  const url = new URL(location.origin + location.pathname);
   url.searchParams.set('o', 'grupo');
-  url.searchParams.set('pedido', datos);
+  url.searchParams.set('pedido', aBase64(JSON.stringify(carrito.map((l) => [l.id, l.opcion, l.nota, l.qty]))));
   if (quien) url.searchParams.set('de', quien);
-  const texto = `${quien || 'Alguien'} está armando un pedido de Las Cazuelas. Agrega lo tuyo aquí:`;
-  if (navigator.share) {
-    try {
-      await navigator.share({ title: 'Pedido en grupo · Las Cazuelas', text: texto, url: url.href });
-    } catch {
-      /* el usuario canceló */
-    }
-  } else copiar(`${texto} ${url.href}`, 'Enlace del pedido copiado');
+  compartir({ titulo: 'Pedido en grupo · Las Cazuelas', texto: `${quien || 'Alguien'} está armando un pedido de Las Cazuelas. Agrega lo tuyo aquí:`, url: url.href });
 });
+$('#btn-invitar').addEventListener('click', invitar);
+$('#btn-salir-grupo').addEventListener('click', () => dejarGrupo());
 
+// Llegó con enlace de grupo en vivo (?g=)
+const codigoInvitacion = params.get('g');
+if (codigoValido(codigoInvitacion)) {
+  params.delete('g');
+  params.set('o', 'grupo');
+  history.replaceState(null, '', `${location.pathname}?${params}${location.hash}`);
+  try {
+    sessionStorage.setItem('lc-origen', 'grupo');
+  } catch {
+    /* sin sessionStorage no se anota el origen */
+  }
+  if (grupo?.codigo === codigoInvitacion) vigilar();
+  else if (hayServidor()) {
+    setTimeout(async () => {
+      const nombre = await pedirNombre({
+        cat: 'Te invitaron a un pedido en grupo',
+        titulo: '¿Cómo te llamas?',
+        detalle: 'Así sabrán qué pidió cada quien y cuánto le toca pagar. Lo que agregues se ve en vivo.',
+        boton: 'Entrar al grupo',
+      });
+      if (!nombre) return;
+      if (grupo) await dejarGrupo({ avisar: false });
+      await entrarAGrupo(codigoInvitacion, nombre);
+      toast(`Entraste al grupo. Agrega lo tuyo, ${nombre}.`);
+    }, 400);
+  }
+} else if (grupo) vigilar();
+
+// Respaldo: llegó con el pedido dentro del enlace (?pedido=)
 const pedidoCompartido = params.get('pedido');
 if (pedidoCompartido) {
   try {
     const lineas = JSON.parse(deBase64(pedidoCompartido));
     let n = 0;
-    lineas.forEach(([id, opcion, nota, qty]) => {
-      const it = itemsPorId.get(id);
-      const cant = Math.min(50, Math.max(1, Number(qty) | 0));
-      if (!it) return;
-      const valida = !it.opcion || it.opcion.valores.includes(opcion);
-      const nueva = { id, opcion: valida ? String(opcion || '') : '', nota: String(nota || '').slice(0, 80), qty: cant };
-      const existe = carrito.find((l) => claveLinea(l) === claveLinea(nueva));
-      if (existe) existe.qty = Math.max(existe.qty, cant);
+    lineas.forEach((arr) => {
+      const l = lineaDeServidor(arr);
+      if (!l) return;
+      const nueva = { id: l.id, opcion: l.opcion, nota: l.nota, qty: l.qty };
+      const existe = carrito.find((x) => claveLinea(x) === claveLinea(nueva));
+      if (existe) existe.qty = Math.max(existe.qty, nueva.qty);
       else carrito.push(nueva);
-      n += cant;
+      n += nueva.qty;
     });
     const de = (params.get('de') || '').slice(0, 30);
     setTimeout(() => toast(`Se agregaron ${n} artículos${de ? ` del pedido de ${de}` : ''}. Suma lo tuyo.`), 600);
@@ -632,6 +860,74 @@ if (pedidoCompartido) {
   params.delete('de');
   history.replaceState(null, '', `${location.pathname}${params.size ? `?${params}` : ''}${location.hash}`);
 }
+
+// El carrito se sincroniza al momento entre pestañas del mismo teléfono.
+addEventListener('storage', (e) => {
+  if (e.key === 'lc-carrito') {
+    carrito = leer('lc-carrito', []).filter((l) => itemsPorId.has(l.id));
+    cambioCarrito({ desdeOtraPestana: true });
+  }
+  if (e.key === 'lc-grupo') {
+    grupo = leer('lc-grupo', null);
+    vigilar();
+    cambioCarrito({ desdeOtraPestana: true });
+  }
+});
+
+// ---------- buscador del menú ----------
+$('#buscar').addEventListener('input', (e) => {
+  const q = normalizar(e.target.value.trim());
+  let hay = 0;
+  $$('.categoria').forEach((cat) => {
+    let visibles = 0;
+    $$('.item', cat).forEach((it) => {
+      const ok = !q || q.split(/\s+/).every((p) => it.dataset.buscar.includes(p));
+      it.hidden = !ok;
+      if (ok) visibles += 1;
+    });
+    cat.hidden = visibles === 0;
+    if (visibles) cat.classList.add('vista');
+    hay += visibles;
+  });
+  $('#sin-resultados').hidden = hay > 0;
+  $('#chips').hidden = Boolean(q);
+});
+
+// ---------- avisos del dueño (config.js) ----------
+(() => {
+  const hoy = new Intl.DateTimeFormat('en-CA', { timeZone: negocio.zonaHoraria }).format(new Date());
+  const vigentes = (negocio.avisos || []).filter((a) => (!a.desde || a.desde <= hoy) && (!a.hasta || a.hasta >= hoy));
+  const caja = $('#avisos-dueno');
+  if (!vigentes.length) return;
+  caja.replaceChildren(...vigentes.map((a) => h('p', {}, a.texto)));
+  caja.hidden = false;
+})();
+
+// ---------- contacto con quien hizo el sitio ----------
+const dlgContacto = $('#contacto');
+const formContacto = $('#form-contacto');
+const datosContacto = () => {
+  const f = new FormData(formContacto);
+  return { nombre: (f.get('nombre') || '').trim(), negocio: (f.get('negocio') || '').trim(), necesita: f.getAll('necesita'), mensaje: (f.get('mensaje') || '').trim() };
+};
+const pintarContacto = () => ($('#co-ticket').textContent = crearTicketContacto(datosContacto()));
+formContacto.addEventListener('input', pintarContacto);
+$('#btn-creador').addEventListener('click', () => {
+  pintarContacto();
+  dlgContacto.showModal();
+});
+formContacto.addEventListener('submit', (e) => {
+  if (e.submitter?.value !== 'enviar') return;
+  const c = datosContacto();
+  if (!c.nombre) {
+    e.preventDefault();
+    formContacto.elements.nombre.setAttribute('aria-invalid', 'true');
+    formContacto.elements.nombre.focus();
+    return;
+  }
+  const texto = `Hola ${creador.nombre}, vi el sitio de Las Cazuelas y quiero uno:\n\`\`\`\n${crearTicketContacto(c)}\n\`\`\``;
+  window.open(`https://wa.me/${creador.whatsapp}?text=${encodeURIComponent(texto)}`, '_blank', 'noopener');
+});
 
 // ---------- ¿Qué ceno hoy? ----------
 const platillos = categorias.filter((c) => !['extras', 'bebidas'].includes(c.id)).flatMap((c) => c.items.map((it) => ({ it, cat: c })));

@@ -168,6 +168,8 @@
         </div>
       </section>
 
+      <div class="avisos-dueno" id="avisos-dueno" role="status" hidden></div>
+
       <section class="avisos" aria-label="Avisos importantes">
         <ul class="avisos-lista">
           <li>
@@ -220,6 +222,11 @@
             <button type="button" class="btn btn-oro btn-chico" id="btn-ruleta-agregar" hidden>Agregar</button>
           </div>
         </div>
+        <div class="buscador">
+          <label for="buscar" class="sr">Buscar en el menú</label>
+          <input type="search" id="buscar" placeholder="Buscar: pozole, tamal, huitlacoche..." autocomplete="off" enterkeyhint="search" />
+        </div>
+        <p class="sin-resultados" id="sin-resultados" hidden>No encontramos ese platillo. Prueba con otra palabra.</p>
         <nav class="chips" id="chips" aria-label="Categorías del menú"></nav>
         <div class="menu-cuerpo" id="menu-cuerpo"></div>
       </section>
@@ -321,13 +328,13 @@
       <a class="btn btn-wa" id="pie-wa" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa" /></svg>Pedidos 449 261 0742</a>
       <button type="button" class="btn btn-linea-claro" id="compartir"><svg aria-hidden="true"><use href="#i-compartir" /></svg>Compartir el menú</button>
       <p class="pie-lema">Sabores tradicionales <i>&#9670;</i> Ingredientes frescos <i>&#9670;</i> Preparados con amor</p>
-      <p class="pie-credito">Hecho con cariño por <a href="../">LKM’r</a></p>
+      <button type="button" class="pie-credito" id="btn-creador">Hecho con cariño por <b>LKM’r</b> · ¿Quieres un sitio así?</button>
     </footer>
 
     <!-- Barra flotante del pedido -->
     <button type="button" class="flotante" id="flotante" hidden>
       <span class="fl-cant" id="fl-cant">0</span>
-      <span class="fl-txt">Ver mi pedido</span>
+      <span class="fl-txt" id="fl-txt">Ver mi pedido</span>
       <span class="fl-total" id="fl-total">$0</span>
     </button>
 
@@ -370,8 +377,18 @@
           <p class="ca-vacio" id="ca-vacio">Todavía no agregas nada. Date una vuelta por el menú.</p>
 
           <div class="grupo" id="grupo">
-            <p><b>¿Piden varios?</b> Comparte este pedido; cada quien agrega lo suyo y lo vuelve a compartir, y el último lo envía.</p>
-            <button type="button" class="btn btn-linea btn-chico" id="btn-grupo"><svg aria-hidden="true"><use href="#i-compartir" /></svg>Compartir pedido en grupo</button>
+            <div id="grupo-fuera">
+              <p><b>¿Piden varios?</b> Arma un pedido en grupo: cada quien agrega lo suyo desde su celular y el ticket sale con la cuenta de cada uno.</p>
+              <button type="button" class="btn btn-linea btn-chico" id="btn-grupo"><svg aria-hidden="true"><use href="#i-wa" /></svg>Pedir en grupo</button>
+            </div>
+            <div id="grupo-dentro" hidden>
+              <p class="grupo-cabeza"><span class="vivo" id="grupo-vivo"><i></i>En vivo</span><b>Pedido en grupo</b></p>
+              <ul class="grupo-personas" id="grupo-personas"></ul>
+              <div class="grupo-acciones">
+                <button type="button" class="btn btn-wa btn-chico" id="btn-invitar"><svg aria-hidden="true"><use href="#i-wa" /></svg>Invitar</button>
+                <button type="button" class="btn btn-linea btn-chico" id="btn-salir-grupo">Salir del grupo</button>
+              </div>
+            </div>
           </div>
 
           <form class="ca-form" id="form-pedido" novalidate>
@@ -430,6 +447,7 @@
               <div class="mini-banco">
                 <p><b data-banco></b> · <span data-titular></span></p>
                 <p class="mono" data-clabe></p>
+                <p class="mini-total">Total a transferir: <b id="total-transferir">$0</b> <button type="button" class="enlace" id="copiar-total">Copiar monto</button></p>
                 <button type="button" class="btn btn-crema btn-chico" data-copiar="clabe"><svg aria-hidden="true"><use href="#i-copiar" /></svg>Copiar CLABE</button>
               </div>
             </div>
@@ -459,7 +477,70 @@
             <button type="button" class="btn btn-linea btn-ancho" id="btn-editar">Editar pedido</button>
           </div>
         </div>
+
+        <div class="paso paso-listo" id="paso-3" hidden>
+          <div class="listo-sello" aria-hidden="true"><svg viewBox="0 0 260 170"><use href="#logo" /></svg></div>
+          <h2 class="ca-titulo">¡Pedido listo!</h2>
+          <p class="listo-texto">Tu pedido <b id="listo-folio"></b> se abrió en WhatsApp. Solo dale enviar en el chat.</p>
+          <div class="listo-transfer" id="listo-transfer" hidden>
+            <p>Transfiere <b id="listo-total"></b> a la CLABE <span class="mono" data-clabe></span> y manda tu comprobante:</p>
+            <div class="listo-botones">
+              <button type="button" class="btn btn-crema btn-chico" data-copiar="clabe"><svg aria-hidden="true"><use href="#i-copiar" /></svg>Copiar CLABE</button>
+              <a class="btn btn-wa btn-chico" id="btn-comprobante" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa" /></svg>Enviar comprobante</a>
+            </div>
+          </div>
+          <div class="ca-pie">
+            <a class="btn btn-linea btn-ancho" id="btn-reabrir" target="_blank" rel="noopener">¿No se abrió? Abrir WhatsApp otra vez</a>
+            <button type="button" class="btn btn-oro btn-ancho" data-cerrar-listo>Volver al menú</button>
+          </div>
+        </div>
       </div>
+    </dialog>
+
+    <!-- Unirse a un pedido en grupo -->
+    <dialog class="hoja" id="unirse" aria-labelledby="un-titulo">
+      <form method="dialog" class="hoja-caja" id="form-unirse">
+        <span class="hoja-asa" aria-hidden="true"></span>
+        <p class="hi-cat" id="un-cat">Pedido en grupo</p>
+        <h2 class="hi-nombre" id="un-titulo">¿Cómo te llamas?</h2>
+        <p class="hi-detalle" id="un-detalle">Así sabrán qué pidió cada quien y cuánto le toca pagar.</p>
+        <label class="campo">
+          <span>Tu nombre</span>
+          <input type="text" id="un-nombre" maxlength="30" autocomplete="given-name" placeholder="Ej. Ana" required />
+        </label>
+        <div class="hi-pie">
+          <button type="submit" value="no" class="btn btn-linea" formnovalidate>Ahora no</button>
+          <button type="submit" value="si" class="btn btn-oro hi-agregar" id="un-si">Entrar al grupo</button>
+        </div>
+      </form>
+    </dialog>
+
+    <!-- Contacto con quien hizo el sitio -->
+    <dialog class="hoja" id="contacto" aria-labelledby="co-titulo">
+      <form method="dialog" class="hoja-caja" id="form-contacto">
+        <span class="hoja-asa" aria-hidden="true"></span>
+        <button type="submit" value="cerrar" class="hoja-cerrar" aria-label="Cerrar" formnovalidate>&times;</button>
+        <p class="hi-cat">LKM’r · Diseño web en Aguascalientes</p>
+        <h2 class="hi-nombre" id="co-titulo">¿Quieres un sitio así para tu negocio?</h2>
+        <p class="hi-detalle">Llena esto y te llega como ticket a WhatsApp <b>449 209 4034</b>.</p>
+        <label class="campo"><span>Tu nombre</span><input name="nombre" maxlength="40" autocomplete="name" required /></label>
+        <label class="campo"><span>Tu negocio</span><input name="negocio" maxlength="60" placeholder="Nombre y giro, ej. Taquería El Güero" /></label>
+        <fieldset class="hi-opciones">
+          <legend>¿Qué te interesa?</legend>
+          <div class="hi-chips">
+            <label><input type="checkbox" name="necesita" value="Menú digital con QR" /><span>Menú digital con QR</span></label>
+            <label><input type="checkbox" name="necesita" value="Pedidos por WhatsApp" /><span>Pedidos por WhatsApp</span></label>
+            <label><input type="checkbox" name="necesita" value="Página para mi negocio" /><span>Página para mi negocio</span></label>
+            <label><input type="checkbox" name="necesita" value="Catálogo o tienda" /><span>Catálogo o tienda</span></label>
+            <label><input type="checkbox" name="necesita" value="Citas o reservas" /><span>Citas o reservas</span></label>
+          </div>
+        </fieldset>
+        <label class="campo"><span>Mensaje (opcional)</span><textarea name="mensaje" rows="2" maxlength="200"></textarea></label>
+        <pre class="papel papel-mini" id="co-ticket" aria-label="Vista previa del ticket"></pre>
+        <div class="hi-pie">
+          <button type="submit" value="enviar" class="btn btn-wa hi-agregar"><svg aria-hidden="true"><use href="#i-wa" /></svg>Enviar por WhatsApp</button>
+        </div>
+      </form>
     </dialog>
 
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
