@@ -10,10 +10,12 @@ Sitio: https://lukoffmon.github.io/WebDesignLKM/las-cazuelas/ (propuesta sin cer
 
 - `index.html` · secciones, símbolos SVG (logo, papel picado) y JSON-LD `Restaurant`.
 - `menu.js` · carta del cartel impreso con precios reales. **Al cambiar precios, se edita solo aquí.**
-- `config.js` · WhatsApp de pedidos, dirección, coordenadas (aproximadas, de OpenStreetMap), datos de transferencia y horarios.
+- `config.js` · WhatsApp de pedidos, dirección, coordenadas (aproximadas, de OpenStreetMap), datos de transferencia, horarios, `avisos` del dueño con fechas, crédito de LKM’r y conexión del grupo en vivo.
 - `horario.js` · abierto/cerrado con la hora de Ags. (`America/Mexico_City`).
 - `ticket.js` · ticket ASCII de 28 columnas para WhatsApp (sin emojis).
-- `app.js` · intro, menú, hoja de producto, pedido, pedido en grupo, ruleta, «¿Estoy cerca?», origen del QR (`?o=`), repetir pedido.
+- `app.js` · intro, menú con buscador y +/− por platillo, hoja de producto, pedido, pantalla «Pedido listo» con comprobante, pedido en grupo, ruleta, «¿Estoy cerca?», origen del QR (`?o=`), repetir pedido, ticket de contacto a LKM’r.
+- `grupo.js` · pedido en grupo en vivo: cada quien entra con `?g=<código>`, guarda solo sus líneas y todos leen el grupo cada 3 s. Sin servidor cae al enlace `?pedido=` de antes.
+- `supabase/grupo.sql` · tabla `lc_grupo` cerrada al público y funciones `lc_guardar`, `lc_leer`, `lc_salir` (proyecto `lvsbovozdpfskuwvjxnm`, organización DBGiggle). Los grupos se borran a las 24 h. La llave del sitio es la publicable; la secreta nunca va aquí.
 - `styles.css` · mobile first; fuentes propias en `fonts/` (Fraunces, Figtree y Courier Prime de Fontsource, OFL).
 - `sw.js` · sube `VERSION` al cambiar el sitio.
 - `entrega/` · PDF y `qr/` (cartel, mesa, mostrador). Se regenera con `node las-cazuelas/entrega/src/entrega.mjs` (requiere `npm i --no-save qrcode` en `entrega/src/` y Edge o Chrome; borra `node_modules` después).
