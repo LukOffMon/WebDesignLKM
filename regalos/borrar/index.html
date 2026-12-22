@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Borrar mis pruebas</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="stylesheet" href="../base.css">
+<link rel="stylesheet" href="../../mama/estilos.css">
+</head>
+<body>
+<main class="columna">
+  <h2>Borrar mis pruebas</h2>
+  <p id="que">Revisando este navegador…</p>
+  <button class="boton" id="borra" type="button" hidden>Borrar todo de este navegador</button>
+</main>
+<script type="module">
+// Solo toca lo que guardaron los dos regalos; el mismo dominio aloja otros sitios.
+const LLAVES = ['mama-respuestas-v1', 'mama-lectura-v1', 'papa-respuestas-v1', 'papa-lectura-v1'];
+const $ = (id) => document.getElementById(id);
+const lee = (k) => { try { return JSON.parse(localStorage.getItem(k) || '{}'); } catch { return {}; } };
+const cuenta = (o) => Object.keys(o || {}).length;
+const caches_ = async () => (await caches.keys()).filter((k) => /^(mama|papa)-v/.test(k));
+const mama = cuenta(lee(LLAVES[0]).r), papa = cuenta(lee(LLAVES[2]).r), leidas = cuenta(lee(LLAVES[1])) + cuenta(lee(LLAVES[3]));
+const hay = LLAVES.some((k) => localStorage.getItem(k) !== null) || (window.caches && (await caches_()).length);
+$('que').textContent = hay ? `Aquí hay ${mama} respuestas del regalo de mamá, ${papa} del de papá y ${leidas} códigos leídos. Al borrar no se pueden recuperar. No abras esta página en el celular de ellos.` : 'Este navegador ya está limpio.';
+$('borra').hidden = !hay;
+$('borra').onclick = async () => {
+  LLAVES.forEach((k) => localStorage.removeItem(k));
+  try { for (const k of await caches_()) await caches.delete(k); for (const r of await navigator.serviceWorker.getRegistrations()) if (/\/(mama|papa)\/$/.test(r.scope)) await r.unregister(); } catch { /* sin caché */ }
+  $('borra').hidden = true; $('que').textContent = 'Listo. Se borró todo y los dos regalos abren como la primera vez. Cierra las pestañas que tengas abiertas de ellos.';
+};
+</script>
+</body>
+</html>
