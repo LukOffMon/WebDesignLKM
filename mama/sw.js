@@ -1,7 +1,7 @@
 // El regalo abre al instante y funciona sin señal. Al cambiar cualquier archivo, sube VERSION.
-const VERSION = 'mama-v1';
+const VERSION = 'mama-v2';
 const ARCHIVOS = [
-  './', 'estilos.css', 'app.js', 'regalo.js', 'preguntas.js', 'ramo.js', 'ramo-datos.js', 'piano.js', 'piano-notas.js', 'codec.js', 'tarjeta.js',
+  './', 'estilos.css', 'app.js', 'regalo.js', 'preguntas.js', 'ramo.js', 'ramo-datos.js', 'piano.js', 'piano-notas.js', 'codec.js', 'tarjeta.js', 'ejemplo.js',
   'vendor/fflate.js', 'vendor/qrcode-generator.js', 'leer/', 'leer/leer.css', 'leer/leer.js', 'manifest.webmanifest', 'img/icono-192.png',
   'fonts/alegreya-latin-500-normal.woff2', 'fonts/alegreya-latin-500-italic.woff2', 'fonts/alegreya-sans-latin-500-normal.woff2', 'fonts/alegreya-sans-latin-700-normal.woff2',
 ];
