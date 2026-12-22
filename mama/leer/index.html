@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Las respuestas de Mamá</title>
+<meta name="description" content="Lector del código de las cien preguntas.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<link rel="canonical" href="https://lukoffmon.github.io/WebDesignLKM/mama/leer/">
+<meta name="theme-color" content="#071415">
+<link rel="icon" href="../img/icono-192.png">
+<link rel="stylesheet" href="../estilos.css">
+<link rel="stylesheet" href="leer.css">
+</head>
+<body class="lector">
+<main class="columna">
+  <section id="entrada">
+    <h1>Lo que me contó</h1>
+    <p id="estado" role="status"></p>
+    <progress id="avance" hidden></progress>
+    <div class="acciones">
+      <button class="boton" id="camara" type="button">Escanear con la cámara</button>
+      <label class="boton suave" for="imagen">Abrir la tarjeta que me mandó</label>
+      <input class="oculto" id="imagen" type="file" accept="image/*" multiple>
+    </div>
+    <div id="visor" hidden><video id="video" playsinline muted></video><button class="enlace" id="cerrar-camara" type="button">Cerrar la cámara</button></div>
+    <button class="enlace" id="ver-anterior" type="button" hidden>Ver las respuestas que ya tengo</button>
+  </section>
+  <article id="libro" hidden></article>
+</main>
+<script type="module" src="leer.js"></script>
+</body>
+</html>

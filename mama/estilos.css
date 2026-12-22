@@ -1,0 +1,98 @@
+@font-face { font-family: Alegreya; src: url(fonts/alegreya-latin-500-normal.woff2) format('woff2'); font-weight: 500; font-display: swap; }
+@font-face { font-family: Alegreya; src: url(fonts/alegreya-latin-500-italic.woff2) format('woff2'); font-weight: 500; font-style: italic; font-display: swap; }
+@font-face { font-family: 'Alegreya Sans'; src: url(fonts/alegreya-sans-latin-500-normal.woff2) format('woff2'); font-weight: 500; font-display: swap; }
+@font-face { font-family: 'Alegreya Sans'; src: url(fonts/alegreya-sans-latin-700-normal.woff2) format('woff2'); font-weight: 700; font-display: swap; }
+
+:root {
+  --noche: #071415; --pino: #0f2a29; --marfil: #f8f1e2; --tenue: #b9c8c0; --rojo: #c01a34; --oro: #eebf6c; --papel: #fbf6ea; --tinta: #1c2b28;
+  --alto: 100dvh; color-scheme: dark;
+}
+* { box-sizing: border-box; margin: 0; }
+html { -webkit-text-size-adjust: 100%; background: var(--noche); }
+body { font: 500 1.1875rem/1.45 'Alegreya Sans', system-ui, sans-serif; color: var(--marfil); background: var(--noche); overflow: hidden; height: 100dvh; -webkit-tap-highlight-color: transparent; }
+h1, h2 { font-family: Alegreya, Georgia, serif; font-weight: 500; line-height: 1.14; text-wrap: balance; }
+h1 { font-size: 3.25rem; font-style: italic; }
+h2 { font-size: 2rem; }
+p { text-wrap: pretty; }
+button { font: inherit; color: inherit; touch-action: manipulation; }
+:focus-visible { outline: 3px solid var(--oro); outline-offset: 3px; }
+[hidden] { display: none !important; }
+.oculto { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.tenue { color: var(--tenue); }
+.chica { font-size: 1rem; }
+
+#lienzo { position: fixed; inset: 0; width: 100%; height: 100%; touch-action: none; image-rendering: pixelated; }
+
+.pantalla { position: fixed; inset: 0; opacity: 0; visibility: hidden; transition: opacity .55s ease, visibility 0s .55s; }
+.pantalla[data-activa] { opacity: 1; visibility: visible; transition: opacity .55s ease; }
+.sobre-ramo { pointer-events: none; }
+.sobre-ramo button { pointer-events: auto; }
+.pantalla:not([data-activa]) button { pointer-events: none; }
+.plana { background: linear-gradient(#0f2a29, #071415 70%); overflow-y: auto; overscroll-behavior: contain; height: var(--alto); bottom: auto; }
+
+.abajo { position: absolute; inset: auto 0 0; padding: 5rem 1.5rem calc(1.5rem + env(safe-area-inset-bottom)); display: grid; gap: .7rem; justify-items: center; text-align: center; background: linear-gradient(transparent, rgb(5 15 16 / .86) 38%); }
+.abajo p { max-width: 24rem; font-size: 1.25rem; }
+.abajo .boton { margin-top: .5rem; }
+.aparece > * { animation: aparece .9s both cubic-bezier(.2, .7, .2, 1); }
+.aparece > :nth-child(2) { animation-delay: .35s; }
+.aparece > :nth-child(3) { animation-delay: .8s; }
+@keyframes aparece { from { opacity: 0; transform: translateY(14px); } }
+
+.boton { border: 0; border-radius: 12px; min-height: 3.5rem; padding: .7rem 1.6rem; background: var(--rojo); color: #fff; font-weight: 700; font-size: 1.25rem; width: 100%; max-width: 22rem; cursor: pointer; transition: transform .16s ease, background .2s; }
+.boton:active { transform: scale(.975); }
+.boton.suave { background: #1d403d; }
+.enlace { background: none; border: 0; min-height: 3rem; padding: .4rem 1rem; text-decoration: underline; text-decoration-color: rgb(248 241 226 / .4); text-underline-offset: .28em; cursor: pointer; }
+.saltar { position: absolute; right: .5rem; bottom: calc(.5rem + env(safe-area-inset-bottom)); }
+.musica { position: fixed; z-index: 5; top: calc(.6rem + env(safe-area-inset-top)); right: .6rem; width: 3rem; height: 3rem; display: grid; place-items: center; border: 0; border-radius: 50%; background: rgb(7 20 21 / .55); cursor: pointer; }
+.musica[aria-pressed=true] .raya { display: none; }
+
+.columna { max-width: 34rem; margin: 0 auto; padding: calc(4rem + env(safe-area-inset-top)) 1.5rem calc(2rem + env(safe-area-inset-bottom)); display: grid; gap: 1.1rem; }
+.centrada { justify-items: center; text-align: center; min-height: 100%; align-content: center; }
+#carta h2 { font-size: 2.5rem; font-style: italic; }
+#carta-texto { display: grid; gap: 1.1rem; font: 500 1.4375rem/1.5 Alegreya, Georgia, serif; }
+.firma { font: italic 500 1.5rem/1.4 Alegreya, Georgia, serif; color: var(--oro); }
+
+.lista { list-style: none; padding: 0; }
+.lista button { width: 100%; display: grid; grid-template-columns: 4.25rem 1fr auto; gap: .9rem; align-items: center; text-align: left; background: none; border: 0; border-bottom: 1px solid rgb(248 241 226 / .14); padding: .4rem 0; min-height: 5rem; cursor: pointer; }
+.lista canvas { width: 4.25rem; height: 4.25rem; image-rendering: pixelated; }
+.lista b { font: 500 1.375rem/1.2 Alegreya, Georgia, serif; }
+.lista span { color: var(--tenue); font-variant-numeric: tabular-nums; }
+.lista .llena span { color: var(--oro); }
+.pie { position: sticky; bottom: 0; display: grid; justify-items: center; gap: .2rem; padding: 1.4rem 0 .4rem; margin-bottom: calc(-1.6rem); background: linear-gradient(transparent, #081718 26%); }
+
+.hoja { min-height: 100%; grid-template-rows: auto auto auto 1fr auto auto; gap: .8rem; padding-top: calc(.6rem + env(safe-area-inset-top)); padding-bottom: calc(1rem + env(safe-area-inset-bottom)); }
+.cabeza { display: flex; align-items: center; gap: .6rem; min-height: 3rem; padding-right: 3rem; margin-left: -.7rem; }
+.icono { width: 3rem; height: 3rem; flex: none; display: grid; place-items: center; background: none; border: 0; cursor: pointer; }
+.donde { display: grid; line-height: 1.25; }
+.donde span { color: var(--tenue); font-size: 1.0625rem; }
+.flor { width: 7rem; height: 7rem; margin: -.3rem auto -.2rem; image-rendering: pixelated; }
+#texto-pregunta { font-size: 1.875rem; outline: none; }
+.cambia #texto-pregunta, .cambia textarea { animation: aparece .45s both cubic-bezier(.2, .7, .2, 1); }
+textarea { width: 100%; min-height: 9rem; height: 100%; resize: none; border: 0; border-radius: 10px; padding: 1rem 1.1rem; background: var(--papel); color: var(--tinta); font: 500 1.375rem/1.5 Alegreya, Georgia, serif; color-scheme: light; }
+textarea::placeholder { color: #66736c; font-style: italic; }
+.bajo-texto { display: flex; justify-content: space-between; align-items: center; gap: .8rem; }
+.persona { min-height: 2.75rem; padding: .3rem .9rem; border-radius: 10px; border: 1.5px solid rgb(248 241 226 / .4); background: none; text-align: left; cursor: pointer; line-height: 1.2; }
+.persona[aria-pressed=true] { background: var(--oro); border-color: var(--oro); color: #1f1705; }
+#guardado { font-size: 1rem; }
+.pasos { display: grid; grid-template-columns: 1fr 1.5fr; gap: .7rem; }
+.pasos .boton { max-width: none; padding-inline: .8rem; }
+/* Con el teclado abierto solo quedan la pregunta y el espacio para escribir */
+.escribiendo .flor, .escribiendo .cabeza { display: none; }
+.escribiendo #musica { display: none; }
+.escribiendo .hoja { grid-template-rows: auto 1fr auto auto; padding-top: calc(.8rem + env(safe-area-inset-top)); padding-bottom: .6rem; gap: .5rem; }
+.escribiendo #texto-pregunta { font-size: 1.375rem; }
+.escribiendo textarea { min-height: 5rem; }
+.escribiendo .pasos .boton { min-height: 2.9rem; font-size: 1.125rem; }
+
+.flor-grande { width: min(76vw, 42vh, 22rem); aspect-ratio: 1; image-rendering: pixelated; }
+#cierre-texto { font-style: italic; }
+.tarjetas { display: grid; gap: 1rem; width: 100%; justify-items: center; min-height: 12rem; align-items: center; }
+.tarjetas img { width: 100%; max-width: 22rem; height: auto; border-radius: 6px; }
+.en-vivo { margin: 0; width: 100%; height: 100%; max-width: none; max-height: none; border: 0; background: #fff; color: var(--tinta); }
+.en-vivo[open] { display: grid; align-content: center; justify-items: center; gap: 1.2rem; text-align: center; padding: 1rem; }
+.en-vivo canvas { width: min(100%, 78vh); aspect-ratio: 1; }
+.en-vivo form { width: 100%; display: grid; justify-items: center; }
+
+@media (min-width: 700px) { .plana { font-size: 1.25rem; } }
+@media (max-height: 640px) { .flor { width: 5rem; height: 5rem; } h1 { font-size: 2.75rem; } }
+@media (prefers-reduced-motion: reduce) { *, ::before, ::after { animation: none !important; transition-duration: .01ms !important; } }

@@ -1,0 +1,21 @@
+body.lector { overflow: auto; height: auto; min-height: 100dvh; background: linear-gradient(#0f2a29, #071415 70vh) no-repeat var(--noche); }
+#entrada { display: grid; gap: 1.1rem; }
+#estado { font-size: 1.3125rem; }
+progress { width: 100%; height: .6rem; accent-color: var(--oro); }
+.acciones { display: grid; gap: .8rem; justify-items: start; }
+label.boton { display: grid; place-items: center; text-align: center; }
+#imagen:focus-visible + *, .acciones:has(#imagen:focus-visible) label { outline: 3px solid var(--oro); outline-offset: 3px; }
+#visor video { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 10px; background: #000; }
+#libro { display: grid; gap: 1.2rem; }
+#libro h2 { margin-top: 2.6rem; font-style: italic; color: var(--oro); font-size: 2.125rem; }
+#libro h3 { font: 700 1.1875rem/1.35 'Alegreya Sans', sans-serif; color: var(--tenue); margin-top: 1.3rem; }
+#libro .dice { font: 500 1.4375rem/1.5 Alegreya, Georgia, serif; white-space: pre-wrap; overflow-wrap: anywhere; margin-top: .3rem; }
+#libro .pers { color: var(--oro); font-style: italic; }
+#libro ul { padding-left: 1.2rem; display: grid; gap: .5rem; }
+#libro .acciones { margin-top: 2.6rem; }
+@media print {
+  body.lector { background: #fff; color: #111; }
+  #libro h2, #libro h3, #libro .pers { color: #111; }
+  #libro h2 { break-after: avoid; } #libro h3 { break-after: avoid; }
+  #libro .acciones, #entrada { display: none; }
+}
