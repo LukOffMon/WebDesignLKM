@@ -44,22 +44,23 @@ function aBytes(s) {
 }
 
 // respuestas: arreglo de { t: texto, p: contar en persona }
-export function empacar({ respuestas, fecha }) {
+// familia: '1' = mama/, '2' = papa/ (así ningún lector muestra respuestas con las preguntas del otro)
+export function empacar({ respuestas, fecha, familia = '1' }) {
   const limpio = (t) => (t || '').replace(/[\u0001\u001e]/g, '').trim();
   const texto = ['1', fecha, ...respuestas.map((r) => (r?.p ? PERSONA : '') + limpio(r?.t))].join(SEP);
   const plano = strToU8(texto), id = hex(crc32(plano));
   const datos = deflateSync(plano, { level: 9, mem: 9, dictionary: DICCIONARIO });
   const total = Math.max(1, Math.ceil(datos.length / BYTES_POR_QR));
-  return { id, total, partes: Array.from({ length: total }, (_, i) => `1.${id}.${i + 1}.${total}.${aDigitos(datos.subarray(i * BYTES_POR_QR, (i + 1) * BYTES_POR_QR))}`) };
+  return { id, total, partes: Array.from({ length: total }, (_, i) => `${familia}.${id}.${i + 1}.${total}.${aDigitos(datos.subarray(i * BYTES_POR_QR, (i + 1) * BYTES_POR_QR))}`) };
 }
 
-// Lee «1.id.parte.total.dígitos» de un enlace o texto; null si no es de este regalo.
+// Lee «familia.id.parte.total.dígitos» de un enlace o texto; null si no es de estos regalos.
 export function leerParte(texto) {
-  const m = /(?:^|#)1\.([0-9a-f]{8})\.(\d{1,3})\.(\d{1,3})\.(\d+)$/.exec(String(texto).trim());
+  const m = /(?:^|#)([12])\.([0-9a-f]{8})\.(\d{1,3})\.(\d{1,3})\.(\d+)$/.exec(String(texto).trim());
   if (!m) return null;
-  const parte = +m[2], total = +m[3];
+  const parte = +m[3], total = +m[4];
   if (parte < 1 || parte > total) return null;
-  return { id: m[1], parte, total, digitos: m[4] };
+  return { familia: m[1], id: m[2], parte, total, digitos: m[5] };
 }
 
 // partes: arreglo de cadenas de dígitos, en orden y completo.
