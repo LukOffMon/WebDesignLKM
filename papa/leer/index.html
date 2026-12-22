@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Las respuestas de Papá</title>
+<meta name="description" content="Lector del código de las cien preguntas.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<link rel="canonical" href="https://lukoffmon.github.io/WebDesignLKM/papa/leer/">
+<meta name="theme-color" content="#f4e8d0">
+<link rel="icon" href="../img/icono-192.png">
+<link rel="stylesheet" href="../../regalos/base.css">
+<link rel="stylesheet" href="../estilos.css">
+<link rel="stylesheet" href="../../regalos/lector.css">
+</head>
+<body class="lector">
+<script type="module">
+import { montarLector } from '../../regalos/lector.js';
+import { REGALO } from '../regalo.js';
+import { CAPITULOS } from '../preguntas.js';
+montarLector({ llave: 'papa-lectura-v1', llaveRespuestas: 'papa-respuestas-v1', familia: '2', archivo: 'papa', REGALO, CAPITULOS });
+</script>
+</body>
+</html>
