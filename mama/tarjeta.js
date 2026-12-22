@@ -11,9 +11,11 @@ const TINTA = '#12312c', PAPEL = '#fbf6ea', ROJO = '#a3152a', ORO = '#b98a3c';
 // Un QR con el enlace en modo byte y los datos en modo numérico (cabe 20 % más así).
 export async function qrDe(parte, base) {
   await cargarQR();
-  const corte = parte.lastIndexOf('.') + 1, qr = globalThis.qrcode(0, 'L');
-  qr.addData(`${base}#${parte.slice(0, corte)}`, 'Byte'); qr.addData(parte.slice(corte), 'Numeric'); qr.make();
-  return qr;
+  const corte = parte.lastIndexOf('.') + 1;
+  const hacer = (version) => { const qr = globalThis.qrcode(version, 'L'); qr.addData(`${base}#${parte.slice(0, corte)}`, 'Byte'); qr.addData(parte.slice(corte), 'Numeric'); qr.make(); return qr; };
+  // jsQR (el lector que usa iPhone) no sabe leer la versión 23, de 109 módulos: se salta a la 24.
+  const qr = hacer(0);
+  return qr.getModuleCount() === 109 ? hacer(24) : qr;
 }
 
 export function pintarQR(ctx, qr, x, y, lado) {

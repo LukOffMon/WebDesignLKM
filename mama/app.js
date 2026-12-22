@@ -9,9 +9,13 @@ const POR_CAP = 10, LLAVE = 'mama-respuestas-v1';
 // ---------- Lo que ella escribe se guarda solo, en su celular ----------
 const vacio = { r: {}, pos: 0, abierto: false };
 let est = vacio;
-try { est = { ...vacio, ...JSON.parse(localStorage.getItem(LLAVE) || '{}') }; } catch { /* datos dañados: empieza de nuevo */ }
+// mama/?prueba: el regalo ya contestado con textos de ejemplo. No lee ni guarda nada.
+const PRUEBA = new URLSearchParams(location.search).has('prueba');
+if (PRUEBA) est = { r: (await import('./ejemplo.js')).respuestasDeEjemplo(PREGUNTAS), pos: 0, abierto: true };
+else try { est = { ...vacio, ...JSON.parse(localStorage.getItem(LLAVE) || '{}') }; } catch { /* datos dañados: empieza de nuevo */ }
 let puedeGuardar = true;
 function guardar() {
+  if (PRUEBA) return true;
   try { localStorage.setItem(LLAVE, JSON.stringify(est)); puedeGuardar = true; } catch { puedeGuardar = false; }
   return puedeGuardar;
 }
@@ -56,6 +60,8 @@ if (est.abierto) {
   $('abrir').textContent = 'Seguir'; $('ver-ramo').hidden = false;
 }
 
+if (PRUEBA) { $('portada-texto').textContent = 'Modo de prueba: las cien respuestas son de ejemplo y aquí no se guarda nada.'; $('abrir').textContent = 'Ver cómo termina'; $('ver-ramo').textContent = 'Ver el ramo desde el inicio'; }
+
 // ---------- Música ----------
 const botonMusica = $('musica');
 function musica(si) { if (si) piano.tocar(); else piano.callar(); botonMusica.hidden = false; botonMusica.setAttribute('aria-pressed', si); }
@@ -78,7 +84,7 @@ function textoRamo() { clearInterval(espera); $('saltar').hidden = true; $('ramo
 $('abrir').onclick = () => {
   musica(true);
   navigator.storage?.persist?.().catch(() => {});
-  if (est.abierto) { pintarLista(); navega('capitulos'); } else verNacer();
+  if (PRUEBA) irAlFinal(); else if (est.abierto) { pintarLista(); navega('capitulos'); } else verNacer();
 };
 $('ver-ramo').onclick = () => { musica(true); verNacer(); };
 $('saltar').onclick = () => { ramo.t = Math.max(ramo.t, 20.6); textoRamo(); };
@@ -217,4 +223,6 @@ $('mostrar').onclick = async () => {
 };
 $('en-vivo').addEventListener('close', () => clearInterval(giroQR));
 
+// Si llega una versión nueva mientras sigue en la portada, se recarga para usarla.
+if (navigator.serviceWorker?.controller) navigator.serviceWorker.addEventListener('controllerchange', () => { if (activa === 'portada') location.reload(); }, { once: true });
 if ('serviceWorker' in navigator && location.protocol === 'https:') addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
