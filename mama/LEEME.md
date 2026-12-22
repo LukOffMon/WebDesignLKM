@@ -4,6 +4,7 @@ Regalo de Navidad: un ramo 3D que nace en pantalla, cien preguntas y un código 
 
 - **El regalo (para ella):** https://lukoffmon.github.io/WebDesignLKM/mama/
 - **El lector (para ti):** https://lukoffmon.github.io/WebDesignLKM/mama/leer/
+- **Prueba con todo contestado:** https://lukoffmon.github.io/WebDesignLKM/mama/prueba/ (respuestas de ejemplo; no guarda nada). No se la mandes a ella.
 
 ## Antes de regalarlo
 
