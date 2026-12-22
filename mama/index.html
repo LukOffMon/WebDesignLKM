@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<title>Para ti, Mamá</title>
+<meta name="description" content="Un ramo de flores y cien preguntas.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="canonical" href="https://lukoffmon.github.io/WebDesignLKM/mama/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_MX">
+<meta property="og:title" content="Para ti, Mamá">
+<meta property="og:description" content="Ábrelo con calma. Se disfruta más con sonido.">
+<meta property="og:url" content="https://lukoffmon.github.io/WebDesignLKM/mama/">
+<meta property="og:image" content="https://lukoffmon.github.io/WebDesignLKM/mama/img/og.jpg">
+<meta name="theme-color" content="#071415">
+<link rel="icon" href="img/icono-192.png">
+<link rel="apple-touch-icon" href="img/icono-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="preload" href="fonts/alegreya-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/alegreya-latin-500-italic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="estilos.css">
+<link rel="modulepreload" href="app.js">
+<link rel="modulepreload" href="ramo.js">
+<link rel="modulepreload" href="piano.js">
+<link rel="modulepreload" href="preguntas.js">
+<link rel="modulepreload" href="regalo.js">
+</head>
+<body>
+<canvas id="lienzo" role="img" aria-label="Ramo de nochebuenas, lirios y rosas frente a un árbol de Navidad"></canvas>
+
+<button id="musica" class="musica" type="button" aria-pressed="false" hidden>
+  <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/><path class="raya" d="M4 3l17 18"/></svg>
+  <span class="oculto">Música</span>
+</button>
+
+<main>
+  <section id="portada" class="pantalla sobre-ramo" data-activa>
+    <div class="abajo">
+      <h1 data-para></h1>
+      <p id="portada-texto">Tengo algo para ti. Ponte cómoda y sube el volumen.</p>
+      <button class="boton" id="abrir" type="button">Abrir mi regalo</button>
+      <button class="enlace" id="ver-ramo" type="button" hidden>Volver a ver mi ramo</button>
+    </div>
+    <noscript><p class="abajo">Para abrir tu regalo hay que activar JavaScript en el navegador.</p></noscript>
+  </section>
+
+  <section id="ramo" class="pantalla sobre-ramo">
+    <button class="enlace saltar" id="saltar" type="button">Saltar</button>
+    <div class="abajo aparece" id="ramo-texto" hidden>
+      <h2>Feliz Navidad, <span data-nombre></span></h2>
+      <p>Estas flores no se marchitan. Gíralas con el dedo.</p>
+      <button class="boton" id="a-carta" type="button">Leer la carta</button>
+    </div>
+  </section>
+
+  <section id="carta" class="pantalla plana">
+    <div class="columna">
+      <h2 data-nombre-coma></h2>
+      <div id="carta-texto"></div>
+      <p class="firma" id="firma"></p>
+      <button class="boton" id="a-preguntas" type="button">Empezar</button>
+    </div>
+  </section>
+
+  <section id="capitulos" class="pantalla plana">
+    <div class="columna">
+      <h2>Tus diez flores</h2>
+      <p id="resumen" class="tenue"></p>
+      <ol id="lista" class="lista"></ol>
+      <div class="pie">
+        <button class="boton" id="continuar" type="button">Continuar</button>
+        <button class="enlace" id="a-final" type="button">Ver mi ramo y crear mi código</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="pregunta" class="pantalla plana">
+    <div class="columna hoja">
+      <header class="cabeza">
+        <button class="icono" id="a-capitulos" type="button" aria-label="Ver todos los capítulos"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg></button>
+        <div class="donde"><strong id="cap-titulo"></strong><span id="cap-numero"></span></div>
+      </header>
+      <canvas id="flor" class="flor" width="252" height="252" aria-hidden="true"></canvas>
+      <h2 id="texto-pregunta" tabindex="-1"></h2>
+      <textarea id="respuesta" aria-labelledby="texto-pregunta" placeholder="Escribe aquí, o toca el micrófono de tu teclado y cuéntamelo" autocapitalize="sentences"></textarea>
+      <div class="bajo-texto"><button class="persona" id="persona" type="button" aria-pressed="false">Prefiero contártela en persona</button><span id="guardado" class="tenue" role="status"></span></div>
+      <div class="pasos">
+        <button class="boton suave" id="anterior" type="button">Anterior</button>
+        <button class="boton" id="siguiente" type="button">Siguiente</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="cierre" class="pantalla plana">
+    <div class="columna centrada">
+      <canvas id="flor-grande" class="flor-grande" width="720" height="720" aria-hidden="true"></canvas>
+      <h2 id="cierre-texto"></h2>
+      <p id="cierre-cuenta" class="tenue"></p>
+      <button class="boton" id="cierre-seguir" type="button">Siguiente flor</button>
+      <button class="enlace" id="cierre-ver" type="button">Descansar y ver mis flores</button>
+    </div>
+  </section>
+
+  <section id="final" class="pantalla sobre-ramo">
+    <div class="abajo">
+      <h2 id="final-titulo"></h2>
+      <p id="final-texto"></p>
+      <button class="boton" id="crear" type="button">Crear mi código</button>
+      <button class="enlace" id="final-volver" type="button">Seguir contestando</button>
+    </div>
+  </section>
+
+  <section id="tarjeta" class="pantalla plana">
+    <div class="columna centrada">
+      <h2>Aquí va todo lo que me contaste</h2>
+      <p id="tarjeta-texto" class="tenue"></p>
+      <div id="tarjetas" class="tarjetas" aria-live="polite"></div>
+      <button class="boton" id="enviar" type="button" hidden>Mandártela por WhatsApp</button>
+      <button class="boton suave" id="guardar" type="button">Guardar en mi celular</button>
+      <button class="enlace" id="mostrar" type="button">Mostrar el código en grande</button>
+      <button class="enlace" id="tarjeta-volver" type="button">Volver a mis flores</button>
+      <p class="tenue chica">Si después escribes algo más, vuelve aquí y crea el código otra vez.</p>
+    </div>
+  </section>
+</main>
+
+<dialog id="en-vivo" class="en-vivo" aria-labelledby="en-vivo-texto">
+  <canvas id="qr-vivo" width="1000" height="1000" role="img" aria-label="Código QR"></canvas>
+  <p id="en-vivo-texto"></p>
+  <form method="dialog"><button class="boton">Listo</button></form>
+</dialog>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>
