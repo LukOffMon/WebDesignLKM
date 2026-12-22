@@ -1,0 +1,20 @@
+<!doctype html><html lang="es-MX"><meta charset="utf-8"><title>Crispy Club · imprimibles</title>
+<style>
+@font-face{font-family:Montserrat;font-weight:900;font-style:italic;src:url(../../fonts/montserrat-latin-900-italic.woff2)}
+@font-face{font-family:Figtree;font-weight:600;src:url(../../fonts/figtree-latin-600-normal.woff2)}
+@page{size:8.5in 11in;margin:0}*{box-sizing:border-box;margin:0}body{font:600 15pt/1.35 Figtree;color:#fff;-webkit-print-color-adjust:exact}
+h1,h2{font:italic 900 60pt/.95 Montserrat;letter-spacing:-.03em}em{color:#ffc20e;font-style:inherit}
+.p{width:8.5in;height:11in;position:relative;overflow:hidden;break-after:page}.p:last-child{break-after:auto}
+.poster{background:#15100d}.poster .f{position:absolute;inset:0 0 auto;width:100%;height:7.2in;object-fit:cover;object-position:50% 60%}
+.poster .t{position:absolute;left:.6in;right:.6in;top:.55in}.poster .b{position:absolute;left:0;right:0;bottom:0;height:4.1in;background:#d3121d;padding:.55in .6in;display:flex;gap:.5in;align-items:center}
+.poster .b::before{content:'';position:absolute;left:0;right:0;top:-.24in;height:.24in;background:linear-gradient(#8cc63f 0 33.3%,#f26a21 0 66.6%,#ffc20e 0)}
+.qr{background:#fff;border-radius:.16in;padding:.06in;display:block}.poster .qr{width:2.9in;height:2.9in;flex:none}.poster .b h2{font-size:38pt;margin-bottom:.14in}
+.mesas{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;background:#fff}.m{background:#15151a;border:1px dashed #999;padding:.4in;display:grid;justify-items:center;align-content:center;text-align:center;gap:.16in}.m h2{font-size:30pt}.m .qr{width:2.35in;height:2.35in}
+.st{display:grid;grid-template-columns:repeat(3,2.5in);grid-auto-rows:2.5in;gap:.2in;justify-content:center;align-content:center;background:#fff}.s{border-radius:50%;background:#ffc20e;color:#15151a;display:grid;place-items:center;align-content:center;gap:.04in;font:italic 900 13pt/1 Montserrat}.s .qr{width:1.35in;height:1.35in}
+</style><body>
+<section class="p poster"><img class="f" src="burger-impreso.webp" alt=""><div class="t"><h1>Más crunch,<br><em>más sabor</em></h1></div><div class="b"><img class="qr" src="../qr/mostrador.svg" alt=""><div><h2>Mira el menú <em>en 3D</em></h2><p>Escanea, arma tu orden y enséñala aquí en el mostrador.</p></div></div></section>
+<section class="p mesas" id="mesas"></section><section class="p st" id="st"></section>
+<script>
+document.getElementById('mesas').innerHTML='<div class="m"><h2>CRISPY <em>CLUB</em></h2><img class="qr" src="../qr/mesa.svg" alt=""><p>Menú, precios y cuenta dividida.<br>Escanea desde tu mesa.</p></div>'.repeat(4);
+document.getElementById('st').innerHTML='<div class="s"><span>CRISPY CLUB</span><img class="qr" src="../qr/sticker.svg" alt=""><span>MENÚ EN 3D</span></div>'.repeat(12);
+</script></body></html>
