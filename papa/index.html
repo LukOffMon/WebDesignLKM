@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<title>Para ti, Papá</title>
+<meta name="description" content="Un viaje de cien kilómetros y cien preguntas.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="canonical" href="https://lukoffmon.github.io/WebDesignLKM/papa/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_MX">
+<meta property="og:title" content="Para ti, Papá">
+<meta property="og:description" content="Ábrelo con calma. Se disfruta más con sonido.">
+<meta property="og:url" content="https://lukoffmon.github.io/WebDesignLKM/papa/">
+<meta property="og:image" content="https://lukoffmon.github.io/WebDesignLKM/papa/img/og.jpg">
+<meta name="theme-color" content="#f4e8d0">
+<link rel="icon" href="img/icono-192.png">
+<link rel="apple-touch-icon" href="img/icono-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="preload" href="fonts/overpass-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/overpass-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../regalos/base.css">
+<link rel="stylesheet" href="estilos.css">
+<link rel="modulepreload" href="app.js">
+<link rel="modulepreload" href="carretera.js">
+<link rel="modulepreload" href="guitarra.js">
+<link rel="modulepreload" href="preguntas.js">
+<link rel="modulepreload" href="regalo.js">
+<link rel="modulepreload" href="../regalos/cuestionario.js">
+<link rel="modulepreload" href="../regalos/dictado.js">
+<link rel="modulepreload" href="../regalos/musico.js">
+</head>
+<body class="en-papel">
+<canvas id="lienzo" role="img" aria-label="Una camioneta con un árbol de Navidad en la caja recorre una carretera entre cerros, nopales y magueyes"></canvas>
+
+<button id="musica" class="musica" type="button" aria-pressed="false" aria-label="Música" hidden>
+  <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/><path class="raya" d="M4 3l17 18"/></svg>
+</button>
+
+<main>
+  <section id="portada" class="pantalla sobre-escena" data-activa>
+    <div class="abajo">
+      <h1>Para ti, Papá</h1>
+      <p id="portada-texto">Tenemos un viaje pendiente. Súbele al volumen y vámonos.</p>
+      <button class="boton" id="abrir" type="button">Abrir mi regalo</button>
+      <button class="enlace" id="ver-inicio" type="button" hidden>Volver a ver la salida</button>
+    </div>
+    <noscript><p class="abajo">Para abrir tu regalo hay que activar JavaScript en el navegador.</p></noscript>
+  </section>
+
+  <section id="inicio" class="pantalla sobre-escena">
+    <button class="enlace saltar" id="saltar" type="button">Saltar</button>
+    <div class="abajo aparece" id="inicio-texto" hidden>
+      <h2>Feliz Navidad, Papá</h2>
+      <p>Tú manejas y yo voy de copiloto. Toca la camioneta para pitar.</p>
+      <button class="boton" id="a-carta" type="button">Leer la carta</button>
+    </div>
+  </section>
+</main>
+<script type="module" src="app.js"></script>
+</body>
+</html>

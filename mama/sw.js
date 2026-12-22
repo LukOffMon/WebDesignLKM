@@ -1,9 +1,11 @@
-// El regalo abre al instante y funciona sin señal. Al cambiar cualquier archivo, sube VERSION.
-const VERSION = 'mama-v2';
+// El regalo abre al instante y funciona sin señal. Al cambiar cualquier archivo (también en ../regalos/), sube VERSION.
+const VERSION = 'mama-v3';
 const ARCHIVOS = [
-  './', 'estilos.css', 'app.js', 'regalo.js', 'preguntas.js', 'ramo.js', 'ramo-datos.js', 'piano.js', 'piano-notas.js', 'codec.js', 'tarjeta.js', 'ejemplo.js',
-  'vendor/fflate.js', 'vendor/qrcode-generator.js', 'leer/', 'leer/leer.css', 'leer/leer.js', 'manifest.webmanifest', 'img/icono-192.png',
+  './', 'estilos.css', 'app.js', 'regalo.js', 'preguntas.js', 'leer/', 'manifest.webmanifest', 'img/icono-192.png',
+  'ramo.js', 'ramo-datos.js', 'piano.js', 'piano-notas.js',
   'fonts/alegreya-latin-500-normal.woff2', 'fonts/alegreya-latin-500-italic.woff2', 'fonts/alegreya-sans-latin-500-normal.woff2', 'fonts/alegreya-sans-latin-700-normal.woff2',
+  '../regalos/base.css', '../regalos/lector.css', '../regalos/cuestionario.js', '../regalos/dictado.js', '../regalos/musico.js', '../regalos/codec.js', '../regalos/tarjeta.js', '../regalos/lector.js',
+  '../regalos/vendor/fflate.js', '../regalos/vendor/qrcode-generator.js',
 ];
 self.addEventListener('install', (e) => e.waitUntil(caches.open(VERSION).then((c) => c.addAll(ARCHIVOS.map((a) => new Request(a, { cache: 'reload' })))).then(() => self.skipWaiting())));
 self.addEventListener('activate', (e) => e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k.startsWith('mama-') && k !== VERSION).map((k) => caches.delete(k)))).then(() => self.clients.claim())));

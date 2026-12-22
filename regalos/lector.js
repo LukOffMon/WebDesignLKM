@@ -1,12 +1,17 @@
 // Reúne los códigos (enlace, cámara o imagen), los arma y muestra el libro de respuestas.
 // Todo ocurre en este teléfono: nada se envía a ningún lado.
-import { leerParte, desempacar } from '../codec.js';
-import { CAPITULOS, TOTAL } from '../preguntas.js';
-import { REGALO } from '../regalo.js';
+import { leerParte, desempacar } from './codec.js';
 
-const $ = (id) => document.getElementById(id), LLAVE = 'mama-lectura-v1';
+const $ = (id) => document.getElementById(id);
+const OTROS = { 1: ['mamá', '../../mama/leer/'], 2: ['papá', '../../papa/leer/'] };
 const crea = (tag, texto, clase) => { const e = document.createElement(tag); if (texto) e.textContent = texto; if (clase) e.className = clase; return e; };
 
+export async function montarLector({ llave: LLAVE, llaveRespuestas, familia, archivo, REGALO, CAPITULOS }) {
+const TOTAL = CAPITULOS.reduce((n, c) => n + c.preguntas.length, 0);
+document.body.innerHTML = `<main class="columna"><section id="entrada"><h1>Lo que me contó</h1><p id="estado" role="status"></p><progress id="avance" hidden></progress>
+<div class="acciones"><button class="boton" id="camara" type="button">Escanear con la cámara</button><label class="boton suave" for="imagen">Abrir la tarjeta que me mandó</label><input class="oculto" id="imagen" type="file" accept="image/*" multiple></div>
+<div id="visor" hidden><video id="video" playsinline muted></video><button class="enlace" id="cerrar-camara" type="button">Cerrar la cámara</button></div>
+<button class="enlace" id="ver-anterior" type="button" hidden>Ver las respuestas que ya tengo</button></section><article id="libro" hidden></article></main>`;
 let juegos = {}; // id → { total, partes: {n: dígitos}, cuando }
 const cargar = () => { try { return JSON.parse(localStorage.getItem(LLAVE) || '{}'); } catch { return {}; } };
 const guardar = () => { try { localStorage.setItem(LLAVE, JSON.stringify(juegos)); } catch { /* sin espacio: se lee igual en esta visita */ } };
@@ -18,6 +23,7 @@ let ultimo = null;
 // Devuelve 'nueva', 'repetida' o null si el código no es de este regalo.
 function recibir(texto) {
   const p = leerParte(texto); if (!p) return null;
+  if (p.familia !== familia) { const [quien, donde] = OTROS[p.familia]; $('estado').replaceChildren(`Ese código es de tu ${quien}. `, Object.assign(document.createElement('a'), { href: `${donde}#${texto.split('#').pop()}`, textContent: 'Abrirlo en su lector' })); return 'ajeno'; }
   juegos = { ...cargar(), ...juegos };
   const j = (juegos[p.id] ??= { total: p.total, partes: {}, cuando: 0 });
   if (j.total !== p.total) return null;
@@ -58,8 +64,14 @@ function abrirLibro(id) {
   if (persona.length) { const ul = crea('ul'); ul.append(...persona.map((q) => crea('li', q))); const s = crea('section'); s.append(crea('h2', 'Pregúntale en persona'), crea('p', persona.length === 1 ? 'Esta la quiere platicar contigo:' : 'Estas las quiere platicar contigo:'), ul); libro.append(s); }
   const acc = crea('div', '', 'acciones'), boton = (t, clase, f) => { const b = crea('button', t, clase); b.type = 'button'; b.onclick = f; acc.append(b); return b; };
   boton('Guardar como PDF o imprimir', 'boton', () => print());
-  boton('Descargar como texto', 'boton suave', () => { const a = Object.assign(document.createElement('a'), { href: URL.createObjectURL(new Blob([plano.join('\n')], { type: 'text/plain;charset=utf-8' })), download: 'respuestas-de-mama.txt' }); a.click(); });
+  boton('Descargar como texto', 'boton suave', () => { const a = Object.assign(document.createElement('a'), { href: URL.createObjectURL(new Blob([plano.join('\n')], { type: 'text/plain;charset=utf-8' })), download: `respuestas-de-${archivo}.txt` }); a.click(); });
   boton('Leer otro código', 'enlace', () => { libro.hidden = true; $('entrada').hidden = false; ultimo = null; estado(); });
+  boton(`Pasar estas respuestas a este celular para seguir contestando`, 'enlace', () => {
+    let ya = false; try { ya = Object.keys(JSON.parse(localStorage.getItem(llaveRespuestas) || '{}').r || {}).length; } catch { /* no hay nada útil */ }
+    if (ya && !confirm(`Este celular ya tiene ${ya} respuestas. ¿Cambiarlas por las de este código?`)) return;
+    const o = {}; r.forEach((x, i) => { if (hay(x)) o[i] = x.p ? { t: x.t, p: 1 } : { t: x.t }; });
+    try { localStorage.setItem(llaveRespuestas, JSON.stringify({ r: o, pos: Math.max(0, r.findIndex((x) => !hay(x))), abierto: true })); location.href = '../'; } catch { alert('Este navegador no deja guardar.'); }
+  });
   boton('Borrar las respuestas de este teléfono', 'enlace', () => { if (confirm('¿Borrar las respuestas de este teléfono? Podrás leerlas otra vez con el código.')) { delete juegos[id]; try { localStorage.setItem(LLAVE, JSON.stringify(juegos)); } catch { /* nada */ } location.reload(); } });
   libro.append(acc);
   $('entrada').hidden = true; libro.hidden = false; scrollTo(0, 0);
@@ -69,14 +81,14 @@ $('ver-anterior').onclick = () => { const j = reciente((x) => llevan(x) === x.to
 // ---------- Lectura de QR ----------
 let detector, jsqr;
 try { if ('BarcodeDetector' in window && (await BarcodeDetector.getSupportedFormats()).includes('qr_code')) detector = new BarcodeDetector({ formats: ['qr_code'] }); } catch { /* se usa jsQR */ }
-const cargarJsQR = () => (jsqr ??= new Promise((ok, mal) => { const s = document.createElement('script'); s.src = '../vendor/jsQR.js'; s.onload = () => ok(window.jsQR); s.onerror = mal; document.head.append(s); }));
+const cargarJsQR = () => (jsqr ??= new Promise((ok, mal) => { const s = document.createElement('script'); s.src = new URL('vendor/jsQR.js', import.meta.url); s.onload = () => ok(window.jsQR); s.onerror = mal; document.head.append(s); }));
 const falta = () => !ultimo || (juegos[ultimo] && llevan(juegos[ultimo]) < juegos[ultimo].total);
 
 async function leerImagen(archivo) {
-  const img = await createImageBitmap(archivo); let hallados = 0;
-  const anota = (t) => { const v = recibir(t); if (v) hallados++; return v; };
+  const img = await createImageBitmap(archivo); let hallados = 0, otro = false;
+  const anota = (t) => { const v = recibir(t); if (v) hallados++; if (v === 'ajeno') otro = true; return v; };
   if (detector) try { for (const c of await detector.detect(img)) anota(c.rawValue); } catch { /* sigue con jsQR */ }
-  if (hallados && !falta()) return hallados;
+  if (otro || (hallados && !falta())) return hallados;
   const jsQR = await cargarJsQR(), cv = document.createElement('canvas'), x = cv.getContext('2d', { willReadFrequently: true });
   const prueba = async (sx, sy, l, lado) => {
     cv.width = cv.height = lado; x.fillStyle = '#fff'; x.fillRect(0, 0, lado, lado); x.imageSmoothingQuality = 'high'; x.drawImage(img, sx, sy, l, l, 0, 0, lado, lado);
@@ -89,7 +101,7 @@ async function leerImagen(archivo) {
     const l = W * f, xs = f === 0.5 ? [0, W * 0.5, W * 0.25] : [(W - l) / 2];
     for (let y = Math.max(0, H * 0.12); y < H - l * 0.6; y += l * 0.14) for (const sx of xs) {
       await prueba(sx, y, l, 900);
-      if (hallados && !falta()) return hallados;
+      if (otro || (hallados && !falta())) return hallados;
     }
   }
   return hallados;
@@ -126,3 +138,4 @@ addEventListener('hashchange', deEnlace);
 addEventListener('storage', (e) => { if (e.key === LLAVE && ultimo) { juegos = { ...juegos, ...cargar() }; if ($('libro').hidden) estado(); } });
 if (!deEnlace()) { const j = reciente((x) => llevan(x) < x.total); if (j) ultimo = j[0]; const c = reciente((x) => llevan(x) === x.total); if (c && (!j || c[1].cuando > j[1].cuando)) { ultimo = c[0]; } estado(); }
 if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('../sw.js').catch(() => {});
+}

@@ -1,0 +1,29 @@
+/* Overpass viene de la letra de los señalamientos de carretera. */
+@font-face { font-family: Overpass; src: url(fonts/overpass-latin-500-normal.woff2) format('woff2'); font-weight: 500; font-display: swap; }
+@font-face { font-family: Overpass; src: url(fonts/overpass-latin-800-normal.woff2) format('woff2'); font-weight: 700 800; font-display: swap; }
+:root {
+  color-scheme: light;
+  --titulo: Overpass, system-ui, sans-serif; --peso-titulo: 800; --lectura: Overpass, system-ui, sans-serif; --cuerpo: Overpass, system-ui, sans-serif;
+  --piso: #f4e8d0; --fondo: #f4e8d0; --texto: #1f2640; --tenue: #535a72; --linea: rgb(31 38 64 / .2); --borde: rgb(31 38 64 / .5);
+  --boton: #1f2640; --boton-texto: #fff6e2; --suave: #dfcfae; --suave-texto: #1f2640; --acento: #f2b62f; --acento-sobre: #1f2640; --acento-texto: #a3401f; --foco: #c4501f;
+  --hoja: #fffaf0; --hoja-filo: #1f2640; --tinta: #1f2640; --tinta-tenue: #666c80;
+  --texto-escena: #fff6e2; --velo: linear-gradient(transparent, rgb(14 17 34 / .82) 42%); --musica-fondo: #1f2640; --musica-texto: #fff6e2;
+}
+h1 { letter-spacing: -.02em; } h2 { letter-spacing: -.012em; }
+.abajo .boton { background: #f2b62f; color: #1f2640; }
+#lienzo { cursor: pointer; }
+/* Antes de abrir, la portada es papel en blanco */
+.en-papel #portada .abajo { --texto-escena: #1f2640; --velo: none; }
+.en-papel #portada .boton { background: #1f2640; color: #fff6e2; }
+/* La pregunta es el señalamiento verde de la carretera */
+#pregunta .columna { padding-inline: 1.1rem; }
+.vineta { width: calc(100% + 2.2rem); height: auto; aspect-ratio: 1080 / 330; margin: 0 -1.1rem -.7rem; }
+#texto-pregunta { position: relative; background: #0b6349; color: #fff; padding: .85rem 1rem .75rem; border-radius: 14px; box-shadow: inset 0 0 0 4px #0b6349, inset 0 0 0 6.5px #fff; padding: 1.15rem 1.3rem 1rem; font-size: 1.5rem; line-height: 1.22; text-wrap: pretty; }
+.escribiendo #texto-pregunta { font-size: 1.1875rem; padding: .85rem 1.1rem .7rem; }
+.avance i { border-radius: 1px; }
+textarea { font-size: 1.25rem; }
+#carta-texto { font-size: 1.3125rem; line-height: 1.55; }
+.lista canvas { border-radius: 10px; box-shadow: 0 0 0 1.5px var(--borde); width: 4rem; height: 4rem; }
+.vineta-grande { width: min(100%, 60vh); aspect-ratio: 3 / 2; border-radius: 14px; }
+#libro .dice { font-size: 1.25rem; line-height: 1.55; }
+@media (max-height: 640px) { .vineta { aspect-ratio: 1080 / 250; object-fit: cover; height: auto; } }
