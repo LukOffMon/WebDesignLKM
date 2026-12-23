@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Pepper's Pizza · Jala la rebanada y arma tu pedido</title>
+<meta name="description" content="Pizzas desde $99, combo de $179, alitas, malteadas y helados. Todos los días de 11:00 a. m. a 9:30 p. m. Mira el menú con precios y arma tu pedido para recoger.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0a0201">
+<link rel="canonical" href="https://lukoffmon.github.io/WebDesignLKM/peppers-pizza/">
+<meta property="og:type" content="website"><meta property="og:locale" content="es_MX">
+<meta property="og:url" content="https://lukoffmon.github.io/WebDesignLKM/peppers-pizza/">
+<meta property="og:title" content="Pepper's Pizza · Jala la rebanada">
+<meta property="og:description" content="Un hilo de queso te lleva por todo el menú. Se rompe cuando haces tu pedido.">
+<meta property="og:image" content="https://lukoffmon.github.io/WebDesignLKM/peppers-pizza/img/og.jpg"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/icono.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/sansita-latin-900-italic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="estilos.css">
+<!--JSONLD--><script type="application/ld+json">{"@context":"https://schema.org","@type":"Restaurant","name":"Pepper's Pizza","url":"https://lukoffmon.github.io/WebDesignLKM/peppers-pizza/","image":"https://lukoffmon.github.io/WebDesignLKM/peppers-pizza/img/og.jpg","servesCuisine":"Pizza","priceRange":"$17 - $254 MXN","openingHoursSpecification":{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],"opens":"11:00","closes":"21:30"},"hasMenu":{"@type":"Menu","inLanguage":"es-MX","hasMenuSection":[{"@type":"MenuSection","name":"Pizzas","hasMenuItem":[{"@type":"MenuItem","name":"Queso","offers":{"@type":"Offer","price":99,"priceCurrency":"MXN"}},{"@type":"MenuItem","name":"Pepperoni","offers":{"@type":"Offer","price":109,"priceCurrency":"MXN"}},{"@type":"MenuItem","name":"Suprema","description":"Pepperoni y jamón","offers":{"@type":"Offer","price":139,"priceCurrency":"MXN"}},{"@type":"MenuItem","name":"Pepperoni Especial","description":"Extra queso, pepperoni y jalapeños","offers":{"@type":"Offer","price":139,"priceCurrency":"MXN"}},{"@type":"MenuItem","name":"Vegetariana","description":"Jitomate, champiñones, cebolla, jalapeño y pimiento","offers":{"@type":"Offer","price":149,"priceCurrency":"MXN"}},{"@type":"MenuItem","name":"Hawaiiana","description":"Jamón y piña","offers":{"@type":"Offer","price":159,"priceCurrency":"MXN"}},{"@type":"MenuItem","name":"Mexicana","description":"Queso, chorizo, pimientos, cebolla, champiñones y jalapeños","offers":{"@type":"Offer","price":169,"priceCurrency":"MXN"}},{"@type":"MenuItem","name":"Tropical","description":"Champiñones, jamón, piña, pimientos y pepperoni","offers":{"@type":"Offer","price":169,"priceCurrency":"MXN"}},{"@type":"MenuItem","name":"3's Carnes","description":"Pepperoni, tocino, salchicha italiana y jalapeños","offers":{"@type":"Offer","price":169,"priceCurrency":"MXN"}},{"@type":"MenuItem","name":"Pepper's Pizza","description":"Pepperoni, salchicha italiana, cebolla, pimientos, aceitunas, champiñones y jalapeños","offers":{"@type":"Offer","price":179,"priceCurrency":"MXN"}},{"@type":"MenuItem","name":"Buffalo","description":"Boneless de pollo, salsa búfalo y ranch","offers":{"@type":"Offer","price":179,"priceCurrency":"MXN"}},{"@type":"MenuItem","name":"Combinada","description":"Pepperoni, Hawaiiana, 3's Carnes y Pepper's Pizza","offers":{"@type":"Offer","price":179,"priceCurrency":"MXN"}},{"@type":"MenuItem","name":"Chicharrón","description":"Queso y chicharrón en salsa verde","offers":{"@type":"Offer","price":179,"priceCurrency":"MXN"}},{"@type":"MenuItem","name":"Pastor","description":"Queso, carne al pastor, piña y jalapeños","offers":{"@type":"Offer","price":189,"priceCurrency":"MXN"}}]},{"@type":"MenuSection","name":"Combo","hasMenuItem":[{"@type":"MenuItem","name":"Arma tu combo","description":"Pizza de pepperoni, mini donuts o crujipapas y refresco grande","offers":{"@type":"Offer","price":179,"priceCurrency":"MXN"}}]},{"@type":"MenuSection","name":"Para acompañar","hasMenuItem":[{"@type":"MenuItem","name":"Cheese Bread","offers":{"@type":"Offer","price":69,"priceCurrency":"MXN"}},{"@type":"MenuItem","name":"Crujipapas","offers":{"@type":"Offer","price":45,"priceCurrency":"MXN"}},{"@type":"MenuItem","name":"Boneless","description":"Salsa búfalo o BBQ","offers":{"@type":"Offer","price":99,"priceCurrency":"MXN"}},{"@type":"MenuItem","name":"Alitas Hot","description":"Salsa búfalo o BBQ","offers":{"@type":"Offer","price":115,"priceCurrency":"MXN"}},{"@type":"MenuItem","name":"Combo Hotdog","description":"Hotdog jumbo, mini donuts y refresco","offers":{"@type":"Offer","price":69,"priceCurrency":"MXN"}}]},{"@type":"MenuSection","name":"Postres","hasMenuItem":[{"@type":"MenuItem","name":"Mini Donuts","description":"Chocolate, lechera y cajeta","offers":{"@type":"Offer","price":45,"priceCurrency":"MXN"}},{"@type":"MenuItem","name":"Sundae","description":"Frutos rojos, piña colada, mango, fresa y kiwi","offers":{"@type":"Offer","price":25,"priceCurrency":"MXN"}},{"@type":"MenuItem","name":"Malteada","description":"Chocolate y vainilla","offers":{"@type":"Offer","price":39,"priceCurrency":"MXN"}},{"@type":"MenuItem","name":"Helado","description":"Chocolate, chocovainilla y vainilla. 2 por $30","offers":{"@type":"Offer","price":17,"priceCurrency":"MXN"}}]}]}}</script><!--/JSONLD-->
+</head>
+<body>
+<a class="salta" href="#carta" data-menu>Ir al menú con precios</a>
+<canvas id="mundo" aria-hidden="true"></canvas>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-menu" viewBox="0 0 32 32"><path fill-rule="evenodd" d="M7 2h18a4 4 0 0 1 4 4v20a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V6a4 4 0 0 1 4-4Zm2.5 5.5a2 2 0 1 0 0 4 2 2 0 0 0 0-4Zm5.5.5v3h9.5V8Zm-5.5 6a2 2 0 1 0 0 4 2 2 0 0 0 0-4Zm5.5.5v3h9.5v-3Zm-5.5 6a2 2 0 1 0 0 4 2 2 0 0 0 0-4Zm5.5.5v3h9.5v-3Z"/></symbol>
+<symbol id="i-caja" viewBox="0 0 32 32"><path d="M6 3h20c.8 0 1.5.5 1.8 1.300L30.5 14h-29L4.2 4.300C4.5 3.5 5.2 3 6 3Z"/><path fill-rule="evenodd" d="M2 16.500h28v9.500a3 3 0 0 1-3 3H5a3 3 0 0 1-3-3Zm9.5 3.800a1.6 1.6 0 0 0 0 3.200h9a1.6 1.6 0 0 0 0-3.200Z"/></symbol>
+<symbol id="i-flecha" viewBox="0 0 32 32"><path d="M11 6.5 21 16 11 25.5" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-sube" viewBox="0 0 32 32"><path d="M16 27V7M7 15l9-9.5 9 9.5" fill="none" stroke="currentColor" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-mas" viewBox="0 0 32 32"><path d="M16 6v20M6 16h20" stroke="currentColor" stroke-width="6" stroke-linecap="round"/></symbol>
+<symbol id="i-menos" viewBox="0 0 32 32"><path d="M6 16h20" stroke="currentColor" stroke-width="6" stroke-linecap="round"/></symbol>
+<symbol id="i-ok" viewBox="0 0 32 32"><path d="m6 17 7 7L26 8.5" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-x" viewBox="0 0 32 32"><path d="m8 8 16 16M24 8 8 24" stroke="currentColor" stroke-width="5.5" stroke-linecap="round"/></symbol>
+<symbol id="i-reloj" viewBox="0 0 32 32"><path fill-rule="evenodd" d="M16 2a14 14 0 1 1 0 28 14 14 0 0 1 0-28Zm-2 6v8.800c0 .6.3 1.1.7 1.400l5.6 4.2 2.4-3.2-4.7-3.500V8Z"/></symbol>
+<symbol id="i-pin" viewBox="0 0 32 32"><path fill-rule="evenodd" d="M16 1.500c6.2 0 11 4.7 11 10.700C27 20 18.7 28.2 17 30a1.4 1.4 0 0 1-2 0C13.3 28.2 5 20 5 12.2 5 6.2 9.8 1.5 16 1.500Zm0 6.200a4.6 4.6 0 1 0 0 9.2 4.6 4.6 0 0 0 0-9.200Z"/></symbol>
+<symbol id="i-red" viewBox="0 0 32 32"><path fill-rule="evenodd" d="M10 2h12a8 8 0 0 1 8 8v12a8 8 0 0 1-8 8H10a8 8 0 0 1-8-8V10a8 8 0 0 1 8-8Zm6 7a7 7 0 1 0 0 14 7 7 0 0 0 0-14Zm0 3.600a3.4 3.4 0 1 1 0 6.8 3.4 3.4 0 0 1 0-6.800Zm7.6-6a1.9 1.9 0 1 0 0 3.8 1.9 1.9 0 0 0 0-3.800Z"/></symbol>
+<symbol id="i-orilla" viewBox="0 0 48 32"><path fill="#d98a35" d="M2 20C4 8 13 2 24 2s20 6 22 18c.3 2-1 4-3.2 4H5.200C3 24 1.7 22 2 20Z"/><path fill="#fff0c0" d="M10 19c1.4-6.5 6.6-10 14-10s12.6 3.5 14 10c.3 1.6-.6 2-1.7 2.2-.9.2-.8 2.3-.8 4.300a2.3 2.3 0 0 1-4.6 0c0-1.6-.2-2.9-1.6-2.900s-1.7 1.3-1.7 3.600v1.700a2.7 2.7 0 0 1-5.4 0v-3c0-1.5-.6-2.5-1.9-2.500s-1.6.9-1.6 2a2.2 2.2 0 0 1-4.4 0c0-1.8.1-3-1.2-3.2-1.6-.2-3.5-.5-3.1-2.200Z"/></symbol>
+<symbol id="i-sarten" viewBox="0 0 48 32"><path fill="#241a1a" d="M1 13h34l11.5-3.500a1.7 1.7 0 0 1 1 3.200L35.5 18C34.5 25 30 29 25 29H11C6 29 1.5 25 1 13Z"/><path fill="#d98a35" d="M3 13c1-6 6.5-9 15-9s14 3 15 9Z"/><path fill="#c4161f" d="M10 8.500a3 1.6 0 1 0 6 0 3 1.6 0 1 0-6 0Zm10 1.300a3 1.6 0 1 0 6 0 3 1.6 0 1 0-6 0Z"/></symbol>
+<symbol id="i-son" viewBox="0 0 32 32"><path d="M3 12h5l8-7v22l-8-7H3Z"/><path d="M21 11c2.5 2.8 2.5 7.2 0 10M25 7c5 5 5 13 0 18" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></symbol>
+<symbol id="i-mudo" viewBox="0 0 32 32"><path d="M3 12h5l8-7v22l-8-7H3Z"/><path d="m21 12 8 8m0-8-8 8" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></symbol>
+</defs></svg>
+<header>
+  <a class="marca" href="#horno" data-ve="horno" aria-label="Pepper's Pizza, inicio"><b>Pepper's</b><i>Pizza</i></a>
+  <nav aria-label="Principal"><a class="bt claro" href="#carta" data-menu><svg class="i" aria-hidden="true"><use href="#i-menu"/></svg>Menú</a><button class="bt queso" id="pedir" type="button"><svg class="i" aria-hidden="true"><use href="#i-caja"/></svg><span id="pedir-t">Pedir</span><span id="cuenta" hidden></span></button></nav>
+</header>
+<main>
+<section id="horno" data-escena style="--alto:130"><div class="toma"><div class="texto">
+  <h1><span class="oculto">Pepper's Pizza: </span>Hot and <span class="gg">Fast</span></h1>
+  <p>Pizzas desde $99. Todos los días, de 11:00&nbsp;a.&nbsp;m. a 9:30&nbsp;p.&nbsp;m.</p>
+  <div class="fila"><a class="bt queso gran" href="#pizzas" data-ve="pizzas">Elegir mi pizza</a><p class="estado"><span data-abierto>De 11:00 a. m. a 9:30 p. m.</span></p></div>
+</div></div></section>
+
+<section id="jalon" data-escena style="--alto:210"><div class="toma"><div class="texto">
+  <h2 tabindex="-1">Jálale</h2>
+  <p>Levanta la rebanada y sigue el hilo de queso. No se rompe hasta que pides.</p>
+</div></div><button id="asa" type="button" aria-label="Jalar la rebanada"><span><svg class="i" aria-hidden="true"><use href="#i-sube"/></svg>Jala</span></button></section>
+
+<section id="pizzas" data-escena data-gira="elige" data-que="pizza" style="--alto:140"><div class="toma"><div class="texto">
+  <div class="tablero" aria-live="polite"><h2 id="pz-n" tabindex="-1">Pepperoni</h2><p class="precio" id="pz-p">$109</p><p class="desc" id="pz-d"></p></div>
+  <div class="carril"><button class="fl" type="button" data-mueve="pizza" data-n="-1" aria-label="Pizza anterior"><svg class="i" aria-hidden="true"><use href="#i-flecha"/></svg></button><div class="riel" id="pz-r" role="group" aria-label="Elige una pizza"></div><button class="fl" type="button" data-mueve="pizza" data-n="1" aria-label="Pizza siguiente"><svg class="i" aria-hidden="true"><use href="#i-flecha"/></svg></button></div>
+  <div class="fila par"><button class="bt queso gran" id="pz-add" type="button">Agregar<span class="van" hidden></span></button><a class="bt linea" href="#arma" data-ve="arma">Con extras</a></div>
+</div></div></section>
+
+<section id="arma" data-escena data-gira style="--alto:130"><div class="toma"><div class="texto">
+  <h2 tabindex="-1">Pepperízzate</h2>
+  <p>Tu <b id="ar-n">Pepperoni</b> con todo el queso que quieras.</p>
+  <div class="losas"><button class="losa" id="ar-o" type="button" aria-pressed="false"><svg aria-hidden="true"><use href="#i-orilla"/></svg><span>Orilla de queso</span><b>+$45</b></button><button class="losa" id="ar-s" type="button" aria-pressed="false"><svg aria-hidden="true"><use href="#i-sarten"/></svg><span>De sartén</span><b>+$20</b></button></div>
+  <div class="fila par"><p class="precio" id="ar-t" aria-live="polite">$109</p><button class="bt queso gran" id="ar-add" type="button">Agregar así<span class="van" hidden></span></button></div>
+</div></div></section>
+
+<section id="combo" data-escena style="--alto:170"><div class="toma"><div class="texto">
+  <div class="rotulo"><h2 tabindex="-1">Arma <span class="tu">tu</span> <span class="co">combo</span></h2><p class="precio">$179</p></div>
+  <ul class="suma"><li>Pizza de pepperoni</li><li>Refresco grande</li><li>Crujipapas o mini donuts</li></ul>
+  <div class="losas dos" id="co-op"><button class="losa" type="button" data-lado="Crujipapas" aria-pressed="true"><img src="img/m/crujipapas.webp" alt="" width="72" height="72" loading="lazy"><span>Crujipapas</span></button><button class="losa" type="button" data-lado="Mini donuts" aria-pressed="false"><img src="img/m/donuts.webp" alt="" width="72" height="72" loading="lazy"><span>Mini donuts</span></button></div>
+  <button class="bt tinta gran" id="co-add" type="button">Agregar combo<span class="van" hidden></span></button>
+</div></div></section>
+
+<section id="gusto" data-escena data-gira="elige" data-que="antojo" style="--alto:140"><div class="toma"><div class="texto">
+  <p class="lema"><span>Date</span> un gusto</p>
+  <div class="tablero" aria-live="polite"><h3 id="an-n" tabindex="-1">Crujipapas</h3><p class="precio" id="an-p">$45</p><p class="desc" id="an-d"></p></div>
+  <div class="sabores" id="an-op" role="group" aria-label="Sabor o salsa"></div>
+  <div class="carril"><button class="fl" type="button" data-mueve="antojo" data-n="-1" aria-label="Antojo anterior"><svg class="i" aria-hidden="true"><use href="#i-flecha"/></svg></button><div class="riel" id="an-r" role="group" aria-label="Elige un antojo"></div><button class="fl" type="button" data-mueve="antojo" data-n="1" aria-label="Antojo siguiente"><svg class="i" aria-hidden="true"><use href="#i-flecha"/></svg></button></div>
+  <button class="bt rojo gran" id="an-add" type="button">Agregar<span class="van" hidden></span></button>
+</div></div></section>
+
+<section id="local" data-escena data-gira style="--alto:120"><div class="toma"><div class="texto">
+  <h2 tabindex="-1">Aquí te esperamos</h2>
+  <p class="horas"><span>11:00<small>a. m.</small></span><i>a</i><span>9:30<small>p. m.</small></span></p>
+  <ul class="datos"><li><svg class="i" aria-hidden="true"><use href="#i-reloj"/></svg><span>Todos los días. <span class="estado"><span data-abierto>Mismo horario</span></span></span></li><li><svg class="i" aria-hidden="true"><use href="#i-pin"/></svg><span id="lo-dir">Ubicación por confirmar</span></li><li><svg class="i" aria-hidden="true"><use href="#i-red"/></svg><span>Pepper'sPizzaMx en Facebook e Instagram</span></li></ul>
+</div></div></section>
+
+<section id="pedido" data-escena style="--alto:100"><div class="toma suelta"><div class="texto">
+  <h2 tabindex="-1">Tu pedido</h2>
+  <div id="vacio"><p>El hilo sigue entero. Elige algo para romperlo.</p><div class="fila"><a class="bt queso gran" href="#carta" data-menu>Abrir el menú</a></div></div>
+  <form id="lleno" hidden>
+    <ul id="renglones"></ul>
+    <div id="trato" hidden><p id="tr-t"></p><button class="bt rojo" id="tr-b" type="button"></button></div>
+    <div id="antojate"><p>¿Se te antoja algo más?</p><div class="riel" id="mas-r"></div></div>
+    <div class="campos"><label>A nombre de<input id="nombre" maxlength="40" autocomplete="off" placeholder="Opcional"></label><label>Nota<input id="nota" maxlength="140" autocomplete="off" placeholder="Ej. sin cebolla"></label></div>
+    <p id="ahorro" hidden></p>
+    <div class="fila cierre"><p>Total <span class="precio" id="total">$0</span></p><button class="bt queso gran" type="submit">Romper el hilo y pedir</button></div>
+    <p class="chico">Para recoger en el local.</p>
+  </form>
+</div></div></section>
+</main>
+
+<section id="carta" aria-labelledby="ca-h">
+<div class="ca-top"><h2 id="ca-h" tabindex="-1" autofocus>Menú</h2><nav aria-label="Secciones del menú"><a href="#ca-pizzas">Pizzas</a><a href="#ca-combo">Combo</a><a href="#ca-acompanar">Para acompañar</a><a href="#ca-postres">Postres</a></nav><button class="fl" type="button" data-cierra aria-label="Cerrar el menú"><svg class="i" aria-hidden="true"><use href="#i-x"/></svg></button></div>
+<!--CARTA-->
+<h3 id="ca-pizzas">Pizzas</h3>
+<div class="extras"><label><input type="checkbox" id="ca-o">Orilla de queso +$45</label><label><input type="checkbox" id="ca-s">De sartén +$20</label></div>
+<ul>
+<li data-pide="pizza:queso"><img src="img/m/queso.webp" alt="" width="84" height="84" loading="lazy"><span><b>Queso</b></span><span class="precio">$99</span></li>
+<li data-pide="pizza:pepperoni"><img src="img/m/pepperoni.webp" alt="" width="84" height="84" loading="lazy"><span><b>Pepperoni</b></span><span class="precio">$109</span></li>
+<li data-pide="pizza:suprema"><img src="img/m/suprema.webp" alt="" width="84" height="84" loading="lazy"><span><b>Suprema</b><small>Pepperoni y jamón</small></span><span class="precio">$139</span></li>
+<li data-pide="pizza:pepperoni-especial"><img src="img/m/pepperoni-especial.webp" alt="" width="84" height="84" loading="lazy"><span><b>Pepperoni Especial</b><small>Extra queso, pepperoni y jalapeños</small></span><span class="precio">$139</span></li>
+<li data-pide="pizza:vegetariana"><img src="img/m/vegetariana.webp" alt="" width="84" height="84" loading="lazy"><span><b>Vegetariana</b><small>Jitomate, champiñones, cebolla, jalapeño y pimiento</small></span><span class="precio">$149</span></li>
+<li data-pide="pizza:hawaiiana"><img src="img/m/hawaiiana.webp" alt="" width="84" height="84" loading="lazy"><span><b>Hawaiiana</b><small>Jamón y piña</small></span><span class="precio">$159</span></li>
+<li data-pide="pizza:mexicana"><img src="img/m/mexicana.webp" alt="" width="84" height="84" loading="lazy"><span><b>Mexicana</b><small>Queso, chorizo, pimientos, cebolla, champiñones y jalapeños</small></span><span class="precio">$169</span></li>
+<li data-pide="pizza:tropical"><img src="img/m/tropical.webp" alt="" width="84" height="84" loading="lazy"><span><b>Tropical</b><small>Champiñones, jamón, piña, pimientos y pepperoni</small></span><span class="precio">$169</span></li>
+<li data-pide="pizza:3s-carnes"><img src="img/m/3s-carnes.webp" alt="" width="84" height="84" loading="lazy"><span><b>3's Carnes</b><small>Pepperoni, tocino, salchicha italiana y jalapeños</small></span><span class="precio">$169</span></li>
+<li data-pide="pizza:peppers"><img src="img/m/peppers.webp" alt="" width="84" height="84" loading="lazy"><span><b>Pepper's Pizza</b><small>Pepperoni, salchicha italiana, cebolla, pimientos, aceitunas, champiñones y jalapeños</small></span><span class="precio">$179</span></li>
+<li data-pide="pizza:buffalo"><img src="img/m/buffalo.webp" alt="" width="84" height="84" loading="lazy"><span><b>Buffalo</b><small>Boneless de pollo, salsa búfalo y ranch</small></span><span class="precio">$179</span></li>
+<li data-pide="pizza:combinada"><img src="img/m/combinada.webp" alt="" width="84" height="84" loading="lazy"><span><b>Combinada</b><small>Pepperoni, Hawaiiana, 3's Carnes y Pepper's Pizza</small></span><span class="precio">$179</span></li>
+<li data-pide="pizza:chicharron"><img src="img/m/chicharron.webp" alt="" width="84" height="84" loading="lazy"><span><b>Chicharrón</b><small>Queso y chicharrón en salsa verde</small></span><span class="precio">$179</span></li>
+<li data-pide="pizza:pastor"><img src="img/m/pastor.webp" alt="" width="84" height="84" loading="lazy"><span><b>Pastor</b><small>Queso, carne al pastor, piña y jalapeños</small></span><span class="precio">$189</span></li>
+</ul>
+<h3 id="ca-combo">Combo</h3>
+<ul>
+<li data-pide="combo:combo"><img src="img/m/combo.webp" alt="" width="84" height="84" loading="lazy"><span><b>Arma tu combo</b><small>Pizza de pepperoni, mini donuts o crujipapas y refresco grande</small></span><span class="precio">$179</span></li>
+</ul>
+<h3 id="ca-acompanar">Para acompañar</h3>
+<ul>
+<li data-pide="antojo:cheese-bread"><img src="img/m/cheese-bread.webp" alt="" width="84" height="84" loading="lazy"><span><b>Cheese Bread</b></span><span class="precio">$69</span></li>
+<li data-pide="antojo:crujipapas"><img src="img/m/crujipapas.webp" alt="" width="84" height="84" loading="lazy"><span><b>Crujipapas</b></span><span class="precio">$45</span></li>
+<li data-pide="antojo:boneless"><img src="img/m/boneless.webp" alt="" width="84" height="84" loading="lazy"><span><b>Boneless</b><small>Salsa búfalo o BBQ</small></span><span class="precio">$99</span></li>
+<li data-pide="antojo:alitas"><img src="img/m/alitas.webp" alt="" width="84" height="84" loading="lazy"><span><b>Alitas Hot</b><small>Salsa búfalo o BBQ</small></span><span class="precio">$115</span></li>
+<li data-pide="antojo:hotdog"><img src="img/m/hotdog.webp" alt="" width="84" height="84" loading="lazy"><span><b>Combo Hotdog</b><small>Hotdog jumbo, mini donuts y refresco</small></span><span class="precio">$69</span></li>
+</ul>
+<h3 id="ca-postres">Postres</h3>
+<ul>
+<li data-pide="antojo:donuts"><img src="img/m/donuts.webp" alt="" width="84" height="84" loading="lazy"><span><b>Mini Donuts</b><small>Chocolate, lechera y cajeta</small></span><span class="precio">$45</span></li>
+<li data-pide="antojo:sundae"><img src="img/m/sundae.webp" alt="" width="84" height="84" loading="lazy"><span><b>Sundae</b><small>Frutos rojos, piña colada, mango, fresa y kiwi</small></span><span class="precio">$25</span></li>
+<li data-pide="antojo:malteada"><img src="img/m/malteada.webp" alt="" width="84" height="84" loading="lazy"><span><b>Malteada</b><small>Chocolate y vainilla</small></span><span class="precio">$39</span></li>
+<li data-pide="antojo:helado"><img src="img/m/helado.webp" alt="" width="84" height="84" loading="lazy"><span><b>Helado</b><small>Chocolate, chocovainilla y vainilla. 2 por $30</small></span><span class="precio">$17</span></li>
+</ul>
+<!--/CARTA-->
+<div class="ca-pie" hidden><button class="bt rojo gran" id="ca-ver" type="button">Ver mi pedido<span id="ca-tot"></span></button></div>
+</section>
+
+<footer><button id="sonido" type="button" aria-pressed="false"><svg class="i" aria-hidden="true"><use href="#i-mudo"/></svg><span>Sonido apagado</span></button><p>Propuesta de diseño de LKM’r. Logo provisional.</p></footer>
+
+<dialog id="hoja" aria-labelledby="ca-h"></dialog>
+<dialog id="ticket" aria-labelledby="tk-h"><h2 id="tk-h">Tu pedido está listo</h2><pre id="tk-txt" tabindex="0"></pre>
+  <p id="tk-falta">Número por confirmar: por ahora copia tu pedido o enséñalo en el mostrador.</p>
+  <div class="fila"><a class="bt queso" id="tk-wa" hidden target="_blank" rel="noopener">Enviar por WhatsApp</a><button class="bt queso" id="tk-copia" type="button">Copiar pedido</button><button class="bt borde" type="button" data-cierra>Cambiar algo</button><button class="bt borde" id="tk-nuevo" type="button">Empezar otro</button></div></dialog>
+<div id="vivo"><img alt="" width="52" height="52" hidden><p role="status"></p><button type="button" id="vi-ver">Ver</button></div>
+<script src="data.js"></script>
+<script src="pedido.js"></script>
+<script type="module" src="escena.js"></script>
+</body>
+</html>
