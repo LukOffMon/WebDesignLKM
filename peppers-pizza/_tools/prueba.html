@@ -1,0 +1,9 @@
+<!doctype html><meta charset=utf-8><style>body{margin:0;background:#300}canvas{display:block}.alfa,.alfa body{background:none}</style><script src=../data.js></script><script type=module>
+import * as T from "../vendor/three.min.js";import {Pizza} from "../pizza.js";import {entorno,texturas} from "../luz.js";
+const q=new URLSearchParams(location.search),r=new T.WebGLRenderer({antialias:true,alpha:q.has('alfa'),preserveDrawingBuffer:true});r.setSize(innerWidth,innerHeight);document.body.append(r.domElement);
+r.toneMapping=T.NeutralToneMapping;r.shadowMap.enabled=true;const s=new T.Scene();s.background=q.has("alfa")?null:new T.Color("#8a0b10");s.environment=entorno(r);s.environmentIntensity=.75;
+const c=new T.PerspectiveCamera(36,innerWidth/innerHeight,.1,100);const [a,b,d]=(q.get("cam")||"0,3.4,7").split(",").map(Number);c.position.set(a,b,d);c.lookAt(0,+(q.get("ly")||.3),0);
+const l=new T.DirectionalLight("#fff0d8",2.6);l.position.set(-3,6,3);l.castShadow=true;l.shadow.mapSize.set(1024,1024);l.shadow.radius=3;Object.assign(l.shadow.camera,{left:-4,right:4,top:4,bottom:-4});s.add(l);
+const p=new Pizza(await texturas(),PIZZAS,true);s.add(p.g);p.elige(q.get("p")||"pepperoni",true);p.pull=+(q.get("j")||0);p.g.rotation.x=+(q.get("t")||0);p.u.uOrilla.value=+(q.get("o")||0);p.orilla(+q.get("o"));p.u.uMelt.value=+(q.get("m")||1);
+for(let i=0;i<60;i++)p.tick(.016,i*.016);r.render(s,c);document.title="listo";window.info=r.info.render;
+</script>

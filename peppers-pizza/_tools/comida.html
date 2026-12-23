@@ -1,0 +1,9 @@
+<!doctype html><meta charset=utf-8><style>@font-face{font-family:Sansita;src:url(../fonts/sansita-latin-800-italic.woff2);font-weight:800;font-style:italic}@font-face{font-family:Caprasimo;src:url(../fonts/caprasimo-latin-400-normal.woff2)}@font-face{font-family:Barlow;src:url(../fonts/barlow-latin-700-normal.woff2);font-weight:700}body{margin:0;background:#123aa8}canvas{display:block}.alfa,.alfa body{background:none}</style><script type=module>
+import * as T from "../vendor/three.min.js";import * as C from "../comida.js";import {entorno} from "../luz.js";
+const q=new URLSearchParams(location.search);await Promise.all(["italic 800 40px Sansita","40px Caprasimo","700 20px Barlow"].map(f=>document.fonts.load(f)));
+const r=new T.WebGLRenderer({antialias:true,alpha:true,preserveDrawingBuffer:true});r.setSize(innerWidth,innerHeight);document.body.append(r.domElement);r.toneMapping=T.NeutralToneMapping;r.toneMappingExposure=1.08;r.shadowMap.enabled=true;
+const s=new T.Scene();s.environment=entorno(r);s.environmentIntensity=.75;const c=new T.PerspectiveCamera(30,innerWidth/innerHeight,.1,60);const [a,b,d]=(q.get("cam")||"0,2.6,6.4").split(",").map(Number);c.position.set(a,b,d);c.lookAt(0,+(q.get("ly")||.5),0);
+const l=new T.DirectionalLight("#fff0d8",2.5);l.position.set(-2.6,6,4.2);l.castShadow=true;l.shadow.mapSize.set(1024,1024);l.shadow.radius=3;l.shadow.normalBias=.02;l.shadow.bias=-.0006;Object.assign(l.shadow.camera,{left:-3,right:3,top:3,bottom:-3});s.add(l);const k=new T.DirectionalLight("#ffb070",1.1);k.position.set(3.5,2.5,-5);s.add(k);
+const id=q.get("id"),g=id==="coca"?C.refresco():id==="helado"?C.heladoMini():C.antojo(id,q.get("op"));g.rotation.y=+(q.get("g")||.35);s.add(g);await C.cargaComida();
+r.render(s,c);document.title="listo";window.tri=r.info.render.triangles;
+</script>

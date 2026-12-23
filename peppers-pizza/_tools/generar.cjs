@@ -1,0 +1,13 @@
+/* Escribe la carta en HTML y el JSON-LD de index.html a partir de data.js. Uso: node _tools/generar.cjs */
+const fs = require("fs"), path = require("path"), D = require("../data.js"), f = path.join(__dirname, "..", "index.html");
+const e = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;");
+const li = (tipo, x, pr) => `<li data-pide="${tipo}:${x.id}"><img src="img/m/${x.id}.webp" alt="" width="84" height="84" loading="lazy"><span><b>${e(x.n)}</b>${x.d ? `<small>${e(x.d)}</small>` : ""}</span><span class="precio">$${pr || x.p}</span></li>`;
+const ul = (t, xs) => `<h3 id="ca-${{ "Para acompañar": "acompanar" }[t] || t.toLowerCase()}">${t}</h3>\n<ul>\n${xs.join("\n")}\n</ul>`;
+const carta = [ul("Pizzas", D.PIZZAS.map((p) => li("pizza", p))).replace("<ul>", `<div class="extras"><label><input type="checkbox" id="ca-o">${D.EXTRAS.orilla.n} +$${D.EXTRAS.orilla.p}</label><label><input type="checkbox" id="ca-s">${D.EXTRAS.sarten.n} +$${D.EXTRAS.sarten.p}</label></div>\n<ul>`), ul("Combo", [li("combo", D.COMBO)]), ...["Para acompañar", "Postres"].map((g) => ul(g, D.ANTOJOS.filter((a) => a.g === g).map((a) => li("antojo", a))))].join("\n");
+const h = (m) => String(Math.floor(m / 60)).padStart(2, "0") + ":" + String(m % 60).padStart(2, "0"), it = (x) => ({ "@type": "MenuItem", name: x.n, ...(x.d && { description: x.d }), offers: { "@type": "Offer", price: x.p, priceCurrency: "MXN" } });
+const url = "https://lukoffmon.github.io/WebDesignLKM/peppers-pizza/";
+const ld = { "@context": "https://schema.org", "@type": "Restaurant", name: D.NEGOCIO.nombre, url, image: url + "img/og.jpg", servesCuisine: "Pizza", priceRange: "$17 - $254 MXN", ...(D.NEGOCIO.direccion && { address: D.NEGOCIO.direccion }), openingHoursSpecification: { "@type": "OpeningHoursSpecification", dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"], opens: h(D.NEGOCIO.abre), closes: h(D.NEGOCIO.cierra) }, hasMenu: { "@type": "Menu", inLanguage: "es-MX", hasMenuSection: [["Pizzas", D.PIZZAS], ["Combo", [D.COMBO]], ["Para acompañar", D.ANTOJOS.filter((a) => a.g !== "Postres")], ["Postres", D.ANTOJOS.filter((a) => a.g === "Postres")]].map(([name, x]) => ({ "@type": "MenuSection", name, hasMenuItem: x.map(it) })) } };
+let t = fs.readFileSync(f, "utf8");
+const pon = (m, v) => { const r = new RegExp(`<!--${m}-->[\\s\\S]*?<!--/${m}-->`); if (!r.test(t)) throw Error("Falta la marca " + m); t = t.replace(r, () => `<!--${m}-->${v}<!--/${m}-->`); };
+pon("CARTA", "\n" + carta + "\n"); pon("JSONLD", `<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, "\\u003c")}</script>`);
+fs.writeFileSync(f, t); console.log("Carta:", D.PIZZAS.length, "pizzas,", D.ANTOJOS.length, "antojos y 1 combo");
