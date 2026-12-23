@@ -41,7 +41,7 @@ Hechas en Google Chrome con una tarjeta RTX 5050; el celular es emulado. **Falta
 - Sin errores WCAG A/AA en la revisión automática (axe) del 3D, la versión sin 3D, la orden y la propuesta. Sin desborde a 360 px.
 - Si falla un modelo, entra la versión sin 3D. Sin JavaScript se lee todo el menú.
 - Las 18 opciones de combos, bebidas y postres responden con y sin 3D; girar la comida no bloquea el scroll.
-- Los 5 QR se leyeron y apuntan a la dirección correcta, que **no abre hasta publicar en `gh-pages`**.
+- Los 5 QR se leyeron y apuntan a la dirección correcta, publicada en `gh-pages` el 23 dic. 2026.
 
 ## Por confirmar con el dueño
 
