@@ -99,3 +99,13 @@ export const azar = (() => { let s = 7; return (a = 0, b = 1) => { s = (s * 1680
 export const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
 export const suave = (x) => { x = clamp(x); return x * x * (3 - 2 * x); };
 export const mezcla = (a, b, t) => a + (b - a) * t;
+
+// Gotitas de agua en las botellas frías (mapa de normales dibujado)
+let _gotas; export function gotas() {
+  if (_gotas) return _gotas; const n = 256, h = new Float32Array(n * n), d = new Uint8Array(n * n * 4);
+  for (let i = 0; i < 210; i++) { const x = azar(0, n), y = azar(0, n), r = azar(1.4, 5.6) * (azar() > .86 ? 1.5 : 1); for (let a = -r | 0; a <= r; a++) for (let b = -r | 0; b <= r; b++) { const q = 1 - (a * a + b * b) / (r * r); if (q > 0) { const k = ((y + b + n) % n | 0) * n + ((x + a + n) % n | 0); h[k] = Math.max(h[k], Math.sqrt(q) * r); } } }
+  for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) { const k = y * n + x, dx = h[y * n + (x + 1) % n] - h[y * n + (x + n - 1) % n], dy = h[((y + 1) % n) * n + x] - h[((y + n - 1) % n) * n + x], l = Math.hypot(dx, dy, 2); d[k * 4] = 128 - dx / l * 127; d[k * 4 + 1] = 128 - dy / l * 127; d[k * 4 + 2] = 128 + 2 / l * 127; d[k * 4 + 3] = 255; }
+  const c = document.createElement('canvas'); c.width = c.height = n; c.getContext('2d').putImageData(new ImageData(new Uint8ClampedArray(d), n, n), 0, 0); _gotas = new T.CanvasTexture(c); _gotas.wrapS = _gotas.wrapT = T.RepeatWrapping; _gotas.repeat.set(2, 2); return _gotas;
+}
+// Veta de madera
+export const veta = (rep) => lienzo(512, 512, (g) => { g.fillStyle = '#a8703a'; g.fillRect(0, 0, 512, 512); for (let i = 0; i < 420; i++) { const y = azar(0, 512), q = azar(.6, 3); g.strokeStyle = `rgba(${azar() > .55 ? '70,36,10' : '222,164,98'},${azar(.05, .24)})`; g.lineWidth = q; g.beginPath(); for (let x = 0; x <= 512; x += 32) g.lineTo(x, y + Math.sin(x * .011 + y * .05) * 7 + Math.sin(x * .03 + i) * 1.4); g.stroke(); } }, rep);

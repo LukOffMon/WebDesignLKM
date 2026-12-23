@@ -1,12 +1,12 @@
-# Modela y hornea la comida de Crispy Club (todo original, por código).
-# Uso: blender -b --python comida.py -- <grupo> <salida.glb>
-# Grupos: pierna | muslo | pechuga | snacks | filete | panarriba | panabajo | verdura | aderezo | bisquet | pure | macarron | crema
+# Modela y hornea la comida de Crispy Club. La costra sale de fotos de dominio público (preparar.py, fotos.json).
+# Uso: blender -b --python comida.py -- <grupo> <salida.glb> <carpeta de texturas de preparar.py>
+# Grupos: pierna | muslo | pechuga | ala | snacks | filete | panarriba | panabajo | verdura | aderezo | bisquet | pure | macarron | crema
 # (un proceso por grupo; luego _tools/modelos.sh los une y comprime)
 import bpy, bmesh, sys, math, random
 from mathutils import Vector, noise, Matrix
 import numpy as np
 
-grupo, salida = sys.argv[sys.argv.index('--') + 1:][:2]
+grupo, salida, TEX = (sys.argv[sys.argv.index('--') + 1:] + ['.'])[:3]
 bpy.ops.wm.read_factory_settings(use_empty=True)
 sc = bpy.context.scene
 sc.render.engine = 'CYCLES'
@@ -73,13 +73,72 @@ def costra(o, amp=.085, frec=5.5, colores=CRUJIENTE, semilla=0, mascara=None):
     pinta(o, lambda i, v: rampa(.2 + max(0, hs[i][0]) * .98 + noise.noise(v.co * 3 + off) * .09, colores) if hs[i][1] > .5
           else lerp((.86, .72, .52), (.62, .36, .16), hs[i][1] * 2))
 
-def mat_bake(o, img_c, img_n):
-    m = bpy.data.materials.new(o.name); m.use_nodes = True; return m
+def imagen(n):
+    im = bpy.data.images.load(f'{TEX}/{n}.png'); im.colorspace_settings.name = 'Non-Color'; a = np.empty(len(im.pixels), np.float32); im.pixels.foreach_get(a)
+    a = a.reshape(im.size[1], im.size[0], 4)[::-1, :, :3]; return np.where(a <= .04045, a / 12.92, ((a + .055) / 1.055) ** 2.4)  # fila 0 = arriba, lineal
 
-def hornea(alto, caras, res, rough=.62, ao=.8, extr=.05):
+def lee(a, u, v, repite=False):
+    """Muestreo bilineal; u a la derecha, v hacia abajo, en pixeles."""
+    h, w = a.shape[:2]
+    if repite: u, v = u % w, v % h
+    else: u, v = np.clip(u, 0, w - 1.001), np.clip(v, 0, h - 1.001)
+    x, y = np.floor(u).astype(int), np.floor(v).astype(int); fx, fy = u - x, v - y; x1, y1 = (x + 1) % w, (y + 1) % h; x, y = x % w, y % h
+    if a.ndim == 3: fx, fy = fx[:, None], fy[:, None]
+    return a[y, x] * (1 - fx) * (1 - fy) + a[y, x1] * fx * (1 - fy) + a[y1, x] * (1 - fx) * fy + a[y1, x1] * fx * fy
+
+def vertices(o, normales=True):
+    n = len(o.data.vertices); c = np.empty(n * 3, np.float32); o.data.vertices.foreach_get('co', c); q = np.empty(n * 3, np.float32); o.data.vertices.foreach_get('normal', q); return c.reshape(-1, 3), q.reshape(-1, 3)
+
+def pon_vertices(o, c): o.data.vertices.foreach_set('co', c.astype(np.float32).ravel()); o.data.update()
+
+def tres_lados(a, c, n, lado):
+    """Textura repetida por los tres ejes, mezclada según la normal."""
+    w = np.abs(n) ** 5; w /= w.sum(1, keepdims=True) + 1e-9; k = a.shape[0] / lado; e = [(c[:, 1], c[:, 2]), (c[:, 0], c[:, 2]), (c[:, 0], c[:, 1])]; r = 0
+    for i, (u, v) in enumerate(e): m = lee(a, (u + i * .37) * k, (-v + i * .21) * k, True); r = r + m * (w[:, i:i + 1] if a.ndim == 3 else w[:, i])
+    return r
+
+def pinta_np(o, col):
+    a = o.data.color_attributes.new('Col', 'FLOAT_COLOR', 'POINT'); b = np.ones((len(col), 4), np.float32); b[:, :3] = col; a.data.foreach_set('color', b.ravel())
+
+def empaniza(o, amp, lado=.9, grumo=.05, color=None):
+    """Costra de foto sobre cualquier cuerpo."""
+    c, n = vertices(o); d = np.load(f'{TEX}/costra.npz')['d']; h = tres_lados(d, c, n, lado)
+    g = np.array([noise.noise(Vector(p) * 2.6) + .5 * noise.noise(Vector(p) * 6) for p in c], np.float32); col = tres_lados(imagen('costra'), c, n, lado)
+    pon_vertices(o, c + n * (h * amp * 2 + g * grumo)[:, None]); pinta_np(o, color(col, h) if color else col)
+
+def de_foto(nombre, largo, alto, fondo, amp, paso=.0062, color=None):
+    """Cuerpo sólido desde silueta + relieve de una foto; abajo y a los lados sigue la costra repetida."""
+    z = np.load(f'{TEX}/{nombre}.npz'); H, W = z['m'].shape; N = round(largo / paso); k = W / N; M = round(H / k); yy, xx = np.mgrid[0:M, 0:N]; u, v = xx.ravel() * k, yy.ravel() * k
+    m = lee(z['m'].astype(np.float32), u, v) > .5; h = lee(z['h'], u, v) ** 1.25; d = lee(z['d'], u, v); x = (u / W - .5) * largo; y = (.5 - v / H) * largo * H / W
+    dv = lee(np.load(f'{TEX}/costra.npz')['d'], x / .6 * 1024, y / .6 * 1024, True); borde = np.clip(h * 3, 0, 1)
+    a = np.stack([x, y, h * alto + d * amp * 2 * (.35 + .65 * borde)], 1); b = np.stack([x, y, -h * fondo + dv * amp * borde - .004], 1); T = M * N; I = np.arange(T).reshape(M, N); Q = m.reshape(M, N)
+    c = Q[:-1, :-1] & Q[:-1, 1:] & Q[1:, 1:] & Q[1:, :-1]; f = np.stack([I[:-1, :-1][c], I[1:, :-1][c], I[1:, 1:][c], I[:-1, 1:][c]], 1); P = np.pad(c, 1); L = []
+    for (dy, dx), (p, q) in {(-1, 0): ((0, 1), (0, 0)), (1, 0): ((1, 0), (1, 1)), (0, -1): ((0, 0), (1, 0)), (0, 1): ((1, 1), (0, 1))}.items():
+        r, s_ = np.where(c & ~P[1 + dy:P.shape[0] - 1 + dy, 1 + dx:P.shape[1] - 1 + dx]); i, j = I[r + p[0], s_ + p[1]], I[r + q[0], s_ + q[1]]; L.append(np.stack([i, j, j + T, i + T], 1))
+    F = np.concatenate([f, f[:, ::-1] + T, *L]); me = bpy.data.meshes.new(nombre); V = np.concatenate([a, b]); us = np.unique(F); mp = np.zeros(2 * T, int); mp[us] = np.arange(len(us)); me.from_pydata(V[us].tolist(), [], mp[F].tolist()); me.update()
+    o = bpy.data.objects.new(nombre + '_hi', me); sc.collection.objects.link(o); activo(o); bpy.ops.object.mode_set(mode='EDIT'); bpy.ops.mesh.select_all(action='SELECT'); bpy.ops.mesh.normals_make_consistent(inside=False); bpy.ops.object.mode_set(mode='OBJECT')
+    remalla(o, .0075, 2); c, n = vertices(o); w = np.clip((n[:, 2] - .30) / .40, 0, 1); pon_vertices(o, c + n * ((1 - w) * tres_lados(np.load(f'{TEX}/costra.npz')['d'], c, n, .6) * amp * 2.2)[:, None]); lados = w[:, None]; im = imagen(nombre); t = lee(im, (c[:, 0] / largo + .5) * W, (.5 - c[:, 1] * W / (H * largo)) * H); q = tres_lados(imagen('costra'), c, n, .6); w = lados
+    col = t * w + q * (1 - w); pinta_np(o, color(col, None) if color else col); return o
+
+def glaseado(c, h):
+    """Claro y oscuro de la costra sin su color: el tono lo pone la salsa."""
+    l = c.mean(1); l = np.clip((l - np.percentile(l, 3)) / (np.percentile(l, 97) - np.percentile(l, 3)), 0, 1)[:, None] ** .8; return np.array([.26, .20, .16]) * (1 - l) + np.array([1, .93, .84]) * l
+
+def dorado(c, h=None): return np.clip((c / .25) ** 1.12 * .235, .01, 1) * np.array([1.0, .90, 1.0]) + np.array([.0, .004, .006])
+
+def rellena(im, normal, hueco, mk={}):
+    """Tapa los puntos que el horneado no alcanzó con el color de alrededor."""
+    n = im.size[0]; a = np.empty(n * n * 4, np.float32); im.pixels.foreach_get(a); a = a.reshape(n, n, 4); c = a[..., :3]; i = np.arange(n) * (len(mk['m']) if normal else n) // n; ok = mk['m'][i][:, i] & (c.sum(2) > .9) if normal else (c.max(2) > hueco); mk['m'] = ok; w = ok.astype(np.float32); q = c * w[..., None]
+    for _ in range(60):
+        if ok.all(): break
+        W = sum(np.roll(w, d, e) for d, e in ((1, 0), (-1, 0), (1, 1), (-1, 1))); Q = sum(np.roll(q, d, e) for d, e in ((1, 0), (-1, 0), (1, 1), (-1, 1))); nu = ~ok & (W > 0); q[nu] = Q[nu] / W[nu][:, None]; w[nu] = 1; ok = ok | nu
+    q[~ok] = (.5, .5, 1) if normal else c[c.max(2) > hueco].mean(0); a[..., :3] = q; a[..., 3] = 1; im.pixels.foreach_set(a.ravel()); im.update()
+
+def hornea(alto, caras, res, rough=.62, ao=.8, extr=.05, liso=9, hueco=.045):
     """Copia ligera + textura de color (con oclusión) y normales."""
     activo(alto); bpy.ops.object.duplicate(); bajo = bpy.context.object
     bajo.name = alto.name.replace('_hi', '')
+    if liso: q = bajo.modifiers.new('s', 'SMOOTH'); q.factor = .5; q.iterations = liso  # lo fino va en la textura de normales, no en la malla
     d = bajo.modifiers.new('d', 'DECIMATE'); d.ratio = min(1, caras / len(bajo.data.polygons)); aplica(bajo)
     for a in list(bajo.data.color_attributes): bajo.data.color_attributes.remove(a)
     bpy.ops.object.shade_smooth()
@@ -97,19 +156,20 @@ def hornea(alto, caras, res, rough=.62, ao=.8, extr=.05):
     bs = next(x for x in n if x.type == 'BSDF_PRINCIPLED'); bs.inputs['Roughness'].default_value = rough
     bajo.data.materials.clear(); bajo.data.materials.append(b); tx = {}
     for k in ('EMIT', 'NORMAL'):
-        im = bpy.data.images.new(bajo.name + '_' + k, res, res); 
+        q = res * 3 // 4 if k == 'NORMAL' and res > 800 else res; im = bpy.data.images.new(bajo.name + '_' + k, q, q); 
         if k == 'NORMAL': im.colorspace_settings.name = 'Non-Color'
         t = n.new('ShaderNodeTexImage'); t.image = im; tx[k] = t
     bpy.ops.object.select_all(action='DESELECT'); alto.select_set(True); bajo.select_set(True); bpy.context.view_layer.objects.active = bajo
     for k, t in tx.items():
         n.active = t
         bpy.ops.object.bake(type=k, use_selected_to_active=True, cage_extrusion=extr, max_ray_distance=extr * 2.4)
-        t.image.pack()
+        rellena(t.image, k == 'NORMAL', hueco); t.image.pack()
     l.new(tx['EMIT'].outputs[0], bs.inputs['Base Color'])
     nm = n.new('ShaderNodeNormalMap'); l.new(tx['NORMAL'].outputs[0], nm.inputs['Color']); l.new(nm.outputs[0], bs.inputs['Normal'])
     bpy.data.objects.remove(alto); return bajo
 
 def torno(nombre, perfil, seg=160):
+    P = [perfil[0], *perfil, perfil[-1]]; perfil = [tuple(.5 * (2 * b[i] + (c[i] - a[i]) * t + (2 * a[i] - 5 * b[i] + 4 * c[i] - d[i]) * t * t + (3 * b[i] - a[i] - 3 * c[i] + d[i]) * t ** 3) for i in (0, 1)) for a, b, c, d in zip(P, P[1:], P[2:], P[3:]) for t in (0, .2, .4, .6, .8)] + [perfil[-1]]; perfil = [(max(0, x), z) for x, z in perfil]
     bm = bmesh.new(); vs = [bm.verts.new((r, 0, z)) for r, z in perfil]
     es = [bm.edges.new(x) for x in zip(vs, vs[1:])]
     bmesh.ops.spin(bm, geom=vs + es, cent=(0, 0, 0), axis=(0, 0, 1), angle=math.tau, steps=seg)
@@ -121,78 +181,69 @@ def remalla(o, voxel, suave=2):
     m = o.modifiers.new('r', 'REMESH'); m.mode = 'VOXEL'; m.voxel_size = voxel
     m = o.modifiers.new('s', 'SMOOTH'); m.factor = .5; m.iterations = suave; aplica(o); return o
 
-if grupo == 'pierna':
-    a = bolas('pierna_hi', [((-.22, 0, 0), (.42, .36, .36)), ((.05, .02, .02), (.36, .29, .29)), ((.36, 0, .02), (.24, .18, .18)), ((.62, 0, .02), (.24, .105, .105)), ((.86, 0, .02), (.12, .1, .1)), ((.92, .06, .03), (.08, .07, .07))], .013)
-    costra(a, .13, 5.2, semilla=1, mascara=lambda c: max(0, min(1, (.80 - c.x) / .08))); hornea(a, 5200, 1024)
-if grupo == 'muslo':
-    b = bolas('muslo_hi', [((0, 0, 0), (.52, .42, .25)), ((.30, .14, .05), (.34, .30, .24)), ((-.30, -.10, .04), (.32, .34, .25)), ((.05, -.24, .02), (.30, .22, .2))], .013)
-    costra(b, .14, 4.8, semilla=2); hornea(b, 5200, 1024)
-if grupo == 'pechuga':
-    c = bolas('pechuga_hi', [((0, 0, 0), (.58, .34, .28)), ((-.32, .05, .06), (.32, .36, .29)), ((.44, -.04, 0), (.28, .22, .19)), ((.1, .16, .1), (.34, .26, .22))], .013)
-    costra(c, .14, 5.2, semilla=3); hornea(c, 5200, 1024)
-
+if grupo == 'pierna': hornea(de_foto('pierna', 1.72, .44, .32, .028, color=dorado), 3400, 1024, .5, .4, .07, 7)
+if grupo == 'muslo': hornea(de_foto('muslo', 1.5, .40, .22, .030, color=dorado), 3400, 1024, .5, .4, .07, 7)
+if grupo == 'pechuga': hornea(de_foto('pechuga', 1.62, .46, .24, .030, color=dorado), 3400, 1024, .5, .4, .07, 7)
+if grupo == 'ala': hornea(de_foto('ala', 1.22, .27, .16, .024, color=dorado), 3000, 1024, .5, .4, .07, 7)
 if grupo == 'filete':
-    c = bolas('filete_hi', [((0, 0, 0), (.95, .9, .17)), ((.5, .3, 0), (.5, .48, .16)), ((-.52, -.28, .01), (.52, .5, .16)), ((-.3, .52, 0), (.45, .42, .15)), ((.35, -.55, 0), (.45, .4, .15))], .021)
-    costra(c, .15, 4.6, semilla=5); hornea(c, 5600, 1024)
+    pt = [((0, 0, 0), (.98, .94, .17))]
+    for k in range(34):
+        a = k * 2.4 + random.uniform(-.2, .2); q = random.uniform(.12, .30); r0 = random.uniform(.80, 1.10) - q * .3; pt.append(((r0 * math.cos(a), r0 * math.sin(a), random.uniform(-.06, .05)), (q * 1.1, q, q * .72)))
+    c = bolas('filete_hi', pt, .009, 3); empaniza(c, .034, .95, .05, dorado); hornea(c, 4200, 1024, .5, .35, .10, 14, .2)
 if grupo in ('panarriba', 'panabajo'):
-    def pan(nombre, perfil, miga):
-        o = remalla(torno(nombre, perfil), .024, 4)
-        for v in o.data.vertices: v.co += v.normal * (noise.noise(v.co * 2.2) * .022 + noise.fractal(v.co * 12, 1, 2, 3) * .003)
-        o.data.update()
-        def col(i, v):
-            t = v.normal.z if miga < 0 else -v.normal.z
-            corteza = rampa(.5 + .5 * abs(v.normal.z) + noise.noise(v.co * 4) * .12, [(0, (.72, .33, .08)), (.55, (.60, .20, .035)), (1, (.40, .10, .016))])
-            plano = (v.normal.z < -.8) if miga > 0 else (v.normal.z > .8)
-            if plano: return lerp((.93, .72, .40), (.70, .38, .12), .5 + noise.fractal(v.co * 9, 1, 2, 4) * .6)
-            return corteza
-        pinta(o, col); return hornea(o, 2400, 512, .32, .35)
-    if grupo == 'panarriba': pan('pan_arriba_hi', [(0, 0), (.98, 0), (1.06, .07), (1.08, .2), (1.0, .38), (.80, .54), (.5, .65), (.2, .69), (0, .695)], 1)
-    if grupo == 'panabajo': pan('pan_abajo_hi', [(0, 0), (.9, 0), (1.02, .06), (1.05, .16), (1.02, .26), (.96, .29), (0, .3)], -1)
+    # brioche como el del menú: domo alto, barniz oscuro arriba, dorado a los lados y claro en la orilla
+    def pan(nombre, perfil, arriba):
+        o = remalla(torno(nombre, perfil), .012, 5); c, n = vertices(o); g = np.array([noise.noise(Vector(p) * 1.7) * .030 + noise.noise(Vector((p[0] * 5, p[1] * 5, p[2] * 9))) * .006 + noise.fractal(Vector(p) * 24, 1, 2, 3) * .0016 for p in c], np.float32); pon_vertices(o, c + n * g[:, None])
+        c, n = vertices(o); z = c[:, 2]; m = np.array([noise.noise(Vector(p) * 3.1) * .55 + noise.fractal(Vector(p) * 13, 1, 2, 3) * .20 for p in c], np.float32); fino = np.array([noise.fractal(Vector(p) * 34, 1, 2, 2) for p in c], np.float32)
+        t = np.clip((z / (.66 if arriba else .42)) * 1.05 + m * .22, 0, 1); xs = [0, .16, .42, .75, 1]; cs = np.array([(.80, .50, .20), (.66, .31, .075), (.47, .155, .026), (.31, .070, .012), (.25, .050, .009)]) if arriba else np.array([(.36, .10, .018), (.50, .19, .035), (.68, .36, .10), (.82, .55, .24), (.86, .62, .30)])
+        col = np.stack([np.interp(t, xs, cs[:, k]) for k in range(3)], 1) * (1 + fino * .10)[:, None]
+        corte = np.clip(((-n[:, 2] if arriba else n[:, 2]) - .7) / .2, 0, 1)[:, None]; miga = np.clip(.5 + fino * .7 + m * .5, 0, 1)[:, None]; miga = np.array([.90, .69, .37]) * miga + np.array([.62, .30, .085]) * (1 - miga)
+        pinta_np(o, np.clip(col * (1 - corte) + miga * corte, 0, 1)); return hornea(o, 1600, 768, .3, .15, .05, 6, .2 if arriba else .42)
+    if grupo == 'panarriba': pan('pan_arriba_hi', [(0, .0), (.90, 0), (1.0, .03), (1.07, .12), (1.085, .24), (1.03, .42), (.88, .60), (.62, .735), (.32, .80), (0, .82)], True)
+    if grupo == 'panabajo': pan('pan_abajo_hi', [(0, 0), (.88, 0), (1.0, .05), (1.05, .15), (1.03, .27), (.97, .315), (0, .32)], False)
 if grupo == 'verdura':
-    # verdura: tiras rizadas, color por vértice
+    # col y lechuga rallada: tiras acanaladas que se enciman y asoman por la orilla
     bm = bmesh.new(); cl = bm.loops.layers.color.new('Col')
-    for k in range(230):
-        a = random.uniform(0, math.tau); r = 1.02 * math.sqrt(random.uniform(.05, 1)); L = random.uniform(.25, .55); w = random.uniform(.022, .05)
-        g = random.uniform(0, math.tau); z = random.uniform(0, .15); cx, cy = r * math.cos(a), r * math.sin(a)
-        c = lerp((.52, .66, .16), (.93, .95, .70), random.random()) if random.random() < .72 else lerp((.22, .42, .05), (.42, .60, .10), random.random())
-        prev = None; f = random.uniform(5, 11); ph = random.uniform(0, 6)
+    for k in range(360):
+        a = random.uniform(0, math.tau); r = 1.10 * math.sqrt(random.uniform(0, 1)); L = random.uniform(.28, .62); w = random.uniform(.030, .062); fuera = r > .8
+        g = a + math.pi / 2 + random.uniform(-.9, .9) if fuera else random.uniform(0, math.tau); z = random.uniform(0, .17) * (1.15 - .4 * r); cx, cy = r * math.cos(a), r * math.sin(a); t0 = random.random()
+        c0, c1 = ((.80, .86, .52), (.95, .96, .82)) if t0 < .42 else ((.30, .52, .06), (.62, .78, .20)) if t0 < .80 else ((.90, .74, .16), (.98, .88, .42))
+        prev = None; f = random.uniform(4, 9); ph = random.uniform(0, 6); cur0 = random.uniform(-.9, .9)
         for s in range(9):
-            t = s / 8 - .5; x = cx + math.cos(g) * t * L; y = cy + math.sin(g) * t * L
-            rr = math.hypot(x, y); zz = z + math.sin(t * f + ph) * .045 - max(0, rr - .92) * .55
-            n = Vector((-math.sin(g), math.cos(g), .5 * math.sin(t * f * 1.3))) * w
-            cur = (bm.verts.new((x + n.x, y + n.y, zz + n.z)), bm.verts.new((x - n.x, y - n.y, zz - n.z)))
+            t = s / 8 - .5; q = g + cur0 * t; x = cx + math.cos(q) * t * L; y = cy + math.sin(q) * t * L; rr = math.hypot(x, y); zz = z + math.sin(t * f + ph) * .055 - max(0, rr - .98) * .75; an = w * (1 - .55 * (2 * abs(t)) ** 4)
+            nx, ny = -math.sin(q) * an, math.cos(q) * an; tw = .55 * math.sin(t * f * 1.1 + ph) * an; canal = an * .5
+            fila = (bm.verts.new((x + nx, y + ny, zz + tw + canal)), bm.verts.new((x, y, zz)), bm.verts.new((x - nx, y - ny, zz - tw + canal)))
             if prev:
-                fa = bm.faces.new((prev[0], prev[1], cur[1], cur[0])); fa.smooth = True
-                for lo in fa.loops: lo[cl] = (*c, 1)
-            prev = cur
+                for h in (0, 1):
+                    fa = bm.faces.new((prev[h], prev[h + 1], fila[h + 1], fila[h])); fa.smooth = True
+                    for lo in fa.loops: lo[cl] = (*lerp(c0, c1, (1 if lo.vert in (prev[1], fila[1]) else .25) * .8 + .2 * random.random()), 1)
+            prev = fila
     me = bpy.data.meshes.new('verdura'); bm.to_mesh(me); bm.free(); o = bpy.data.objects.new('verdura', me); sc.collection.objects.link(o)
 if grupo == 'aderezo':
-    # aderezo: disco con escurrimientos
-    esc = [(k * .9 + random.uniform(-.25, .25), random.uniform(.16, .27), random.uniform(.12, .42)) for k in range(7)]
-    partes = [((0, 0, 0), (1.0, .98, .055))]
-    for a, w, h in esc:
-        for j in range(13):
-            t = j / 12; g = w * (1 - .55 * min(1, t * 2.2) + (.12 if t > .85 else 0)); r = .93 + .09 * min(1, t * 4); partes.append(((r * math.cos(a), r * math.sin(a), -h * t), (g * .6, g * .6, .06)))
-    o = bolas('aderezo_hi', partes, .022, 9); pinta(o, lambda i, v: lerp((.80, .24, .03), (.92, .42, .08), .5 + noise.noise(v.co * 2))); hornea(o, 2600, 256, .16, .3)
+    # salsa: mancha delgada de orilla irregular con escurrimientos desiguales
+    pt = [((0, 0, 0), (.80, .76, .05))] + [((random.uniform(.5, .74) * math.cos(a), random.uniform(.5, .74) * math.sin(a), 0), (random.uniform(.2, .36), random.uniform(.2, .36), .05)) for a in [k * .7 for k in range(9)]]
+    for a, g, largo in ((.35, .15, .40), (.95, .11, .16), (1.75, .17, .30), (2.75, .12, .46), (3.35, .16, .14), (4.15, .18, .36), (4.75, .12, .20), (5.6, .15, .48)):
+        for j in range(18):
+            t = j / 17; r = .72 + .33 * min(1, t * 2.6); gr = g * (1.35 - .85 * min(1, t * 2) + (.18 if t > .86 else 0)); pt.append(((r * math.cos(a), r * math.sin(a), .01 - largo * max(0, t - .3) / .7), (gr * .8, gr * .8, .05)))
+    o = bolas('aderezo_hi', pt, .014, 7); pinta(o, lambda i, v: lerp((.42, .10, .012), (.72, .27, .05), .5 + noise.noise(v.co * 2.4) * .8)); hornea(o, 2000, 512, .14, .25)
 
 if grupo == 'snacks':
-    a = bolas('boneless1_hi', [((0, 0, 0), (.30, .25, .2)), ((.17, .08, .03), (.19, .17, .16)), ((-.16, -.05, 0), (.19, .2, .16))], .0085)
-    costra(a, .075, 6.5, GLASEADO, 8); hornea(a, 2600, 512, .24, .75)
-    a = bolas('boneless2_hi', [((0, 0, 0), (.34, .2, .19)), ((.22, -.05, .04), (.17, .18, .15)), ((-.2, .06, 0), (.18, .16, .17))], .0085)
-    costra(a, .075, 6.5, GLASEADO, 9); hornea(a, 2600, 512, .24, .75)
-    a = bolas('alita1_hi', [((-.25, 0, 0), (.24, .2, .19)), ((0, .01, .01), (.22, .15, .15)), ((.25, 0, .01), (.2, .085, .085)), ((.42, 0, .01), (.08, .08, .075))], .008)
-    costra(a, .036, 7, GLASEADO, 10); hornea(a, 2600, 512, .2, .75)
-    a = bolas('alita2_hi', [((0, 0, 0), (.38, .15, .11)), ((-.28, .04, 0), (.15, .16, .12)), ((.28, .06, .01), (.15, .15, .11)), ((0, .1, .01), (.26, .09, .09))], .008)
-    costra(a, .036, 7, GLASEADO, 11); hornea(a, 2600, 512, .2, .75)
+    a = bolas('boneless1_hi', [((0, 0, 0), (.29, .24, .19)), ((.19, .10, .03), (.17, .15, .15)), ((-.17, -.07, 0), (.18, .18, .15)), ((.05, -.17, .02), (.15, .12, .12))], .0055, 3)
+    empaniza(a, .017, .62, .035, glaseado); hornea(a, 1500, 512, .24, .6)
+    a = bolas('boneless2_hi', [((0, 0, 0), (.31, .19, .18)), ((.24, -.06, .04), (.15, .16, .14)), ((-.22, .07, 0), (.17, .14, .16)), ((-.02, .14, .05), (.16, .10, .11))], .0055, 3)
+    empaniza(a, .017, .62, .035, glaseado); hornea(a, 1500, 512, .24, .6)
+    hornea(de_foto('pierna', .84, .20, .16, .014, .004, glaseado), 1500, 512, .2, .5).name = 'alita1'
+    a = bolas('alita2_hi', [((0, 0, 0), (.36, .14, .10)), ((-.29, .04, 0), (.15, .16, .12)), ((.29, .05, .01), (.14, .15, .11)), ((0, .09, .01), (.26, .09, .09)), ((0, -.08, 0), (.25, .07, .08))], .0055, 3)
+    empaniza(a, .016, .5, .034, glaseado); hornea(a, 1500, 512, .2, .6)
 
 if grupo == 'bisquet':
     # bisquet hojaldrado
     o = remalla(torno('bisquet_hi', [(0, 0), (.42, 0), (.46, .05), (.44, .12), (.48, .18), (.45, .25), (.47, .32), (.42, .40), (.2, .43), (0, .42)]), .012, 1)
     for v in o.data.vertices:
         lado = 1 - abs(v.normal.z); q = v.co
-        v.co += v.normal * (noise.fractal(Vector((q.x * 2, q.y * 2, q.z * 13)), 1, 2, 2) * .022 * lado + noise.noise(q * 5) * .03 + noise.fractal(q * 16, 1, 2, 3) * .008)
-    o.data.update()
-    pinta(o, lambda i, v: rampa(max(0, v.normal.z) * .85 + max(0, noise.noise(v.co * 5)) * .5 + max(0, v.co.z - .3) * .5, [(0, (.90, .70, .38)), (.35, (.86, .54, .20)), (.8, (.66, .27, .06)), (1.2, (.42, .13, .02))])); hornea(o, 3200, 512, .7, .7, .11)
+        v.co += v.normal * (noise.fractal(Vector((q.x * 2.4, q.y * 2.4, q.z * 17)), 1, 2, 3) * .040 * lado + noise.noise(q * 4.4) * .045 + noise.fractal(q * 11, 1, 2, 4) * .020)
+    o.data.update(); remalla(o, .010, 2)
+    pinta(o, lambda i, v: rampa(max(0, v.normal.z) * .85 + max(0, noise.noise(v.co * 5)) * .5 + max(0, v.co.z - .3) * .5, [(0, (.90, .70, .38)), (.35, (.86, .54, .20)), (.8, (.66, .27, .06)), (1.2, (.42, .13, .02))])); hornea(o, 1900, 512, .7, .45, .08, 14, .47)
 if grupo == 'pure':
     # puré con gravy
     o = bolas('pure_hi', [((0, 0, -.06), (.5, .5, .22)), ((.12, .05, .1), (.3, .28, .16)), ((-.16, -.08, .08), (.27, .26, .15)), ((0, .02, .2), (.16, .15, .1))], .013, 4)
@@ -201,11 +252,11 @@ if grupo == 'pure':
     def pc(i, v):
         g = v.co.z * 3.0 + noise.noise(v.co * 4.2) * .55 - .42
         return lerp((.93, .84, .62), (.34, .10, .02), (g - .0) * 14)
-    pinta(o, pc); hornea(o, 2400, 512, .3, .5)
+    pinta(o, pc); hornea(o, 1500, 512, .3, .35, .05, 6, .42)
 if grupo == 'macarron':
     # macarrón: coditos con aderezo, chícharo y zanahoria
     bm = bmesh.new(); cl = bm.loops.layers.color.new('Col')
-    def tubo(M, col, arco=2.6, R=.075, r=.036, n=8, k=7):
+    def tubo(M, col, arco=2.6, R=.075, r=.037, n=9, k=10):
         an = []
         for i in range(n):
             a = arco * i / (n - 1); c = Vector((R * math.cos(a), R * math.sin(a), 0)); u = c.normalized()
@@ -230,12 +281,15 @@ if grupo == 'macarron':
         else: tubo(M, lerp((.95, .82, .52), (.96, .90, .70), random.random()))
     me = bpy.data.meshes.new('macarron'); bm.to_mesh(me); bm.free(); o = bpy.data.objects.new('macarron', me); sc.collection.objects.link(o)
 if grupo == 'crema':
-    # crema batida para postres
-    o = bolas('crema_hi', [((0, 0, 0), (.44, .44, .16)), ((.03, 0, .16), (.33, .33, .14)), ((-.02, .02, .31), (.21, .21, .12)), ((0, 0, .44), (.1, .1, .11)), ((0, 0, .55), (.04, .04, .08))], .013, 2)
-    for v in o.data.vertices:
-        a = math.atan2(v.co.y, v.co.x); r = math.hypot(v.co.x, v.co.y)
-        v.co += v.normal * (math.sin(a * 7 + v.co.z * 13) * .03 * min(1, r / .15) + noise.noise(v.co * 5) * .012)
-    o.data.update(); pinta(o, lambda i, v: (.95, .91, .82)); hornea(o, 3200, 512, .38, .55, .11)
+    # crema batida con duya de estrella: un cordón estriado que sube en espiral
+    n, k = 420, 56; V = []; F = []
+    for i in range(n):
+        t = i / (n - 1); a = t * math.tau * 3.15; R = .30 * (1 - t) ** .8; g = .165 * (1 - t) ** .55 * (.55 + .45 * min(1, t * 14)) + .006; c = Vector((R * math.cos(a), R * math.sin(a), .02 + t * .60 + .05 * t ** 6)); fu = Vector((math.cos(a), math.sin(a), 0)); up = Vector((0, 0, 1))
+        for j in range(k): b = j / k * math.tau; q = g * (1.12 - .34 * abs(math.cos(b * 3.5 + t * 16)) ** 2.2); V.append(c + fu * math.cos(b) * q + up * math.sin(b) * q)
+        if i: F += [((i - 1) * k + j, (i - 1) * k + (j + 1) % k, i * k + (j + 1) % k, i * k + j) for j in range(k)]
+    F += [tuple(range(k))[::-1], tuple(range((n - 1) * k, n * k))]; me = bpy.data.meshes.new('crema'); me.from_pydata(V, [], F); o = bpy.data.objects.new('crema_hi', me); sc.collection.objects.link(o)
+    base = bolas('b', [((0, 0, 0), (.43, .43, .10)), ((0, 0, .2), (.22, .22, .24)), ((0, 0, .45), (.07, .07, .12))], .02, 1); activo(o); base.select_set(True); bpy.ops.object.join(); remalla(o, .0085, 1)
+    pinta(o, lambda i, v: (.94, .90, .80)); hornea(o, 2600, 512, .42, .3, .05, 3, .72)
 
 # una malla por objeto, Z arriba -> glTF Y arriba
 for o in sc.objects:
@@ -244,5 +298,5 @@ for o in sc.objects:
         b = next(x for x in n if x.type == 'BSDF_PRINCIPLED'); b.inputs['Roughness'].default_value = .5
         v = n.new('ShaderNodeVertexColor'); v.layer_name = 'Col'; m.node_tree.links.new(v.outputs[0], b.inputs['Base Color']); m.use_backface_culling = False
         o.data.materials.append(m)
-bpy.ops.export_scene.gltf(filepath=salida, export_format='GLB', export_image_format='WEBP', export_image_quality=82)
+bpy.ops.export_scene.gltf(filepath=salida, export_format='GLB', export_image_format='WEBP', export_image_quality=66)
 print('LISTO', grupo, [(o.name, len(o.data.polygons)) for o in sc.objects])

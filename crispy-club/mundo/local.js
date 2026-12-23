@@ -1,6 +1,6 @@
 // El local: fachada, calle, salón, mostrador, refrigerador y mesa. Tomado de las fotos del negocio.
 import * as T from '../vendor/three.js';
-import { C, mat, luz, caja, gallina, texto, lienzo, halo, azar, trazo } from './base.js';
+import { C, mat, luz, caja, gallina, texto, lienzo, halo, azar, trazo, veta } from './base.js';
 
 const FD = 'italic 900 ', FF = 'px Montserrat';
 
@@ -82,12 +82,13 @@ export function construirLocal() {
   caja(.1, 3.3, 9, mat(0xa50d1a, { roughness: .6 }), -4.45, 1.65, -4.4, adentro); // muro rojo
   caja(.1, 3.3, 9, mat(0x9b9894, { roughness: .85 }), 4.45, 1.65, -4.4, adentro);
   const azul = lienzo(512, 256, (g) => { g.fillStyle = '#c9c6c1'; g.fillRect(0, 0, 512, 256); g.strokeStyle = '#a5a29d'; g.lineWidth = 3; for (let y = 0; y < 8; y++) for (let x = -1; x < 8; x++) g.strokeRect(x * 64 + (y % 2) * 32, y * 32, 64, 32); }, [3, 2]);
-  const fondo = new T.Mesh(new T.PlaneGeometry(9, 3.3), new T.MeshStandardMaterial({ map: azul, roughness: .3, color: 0x66605c })); fondo.position.set(0, 1.65, -8.6); adentro.add(fondo);
+  const fondo = new T.Mesh(new T.PlaneGeometry(9, 3.3), new T.MeshStandardMaterial({ map: azul, roughness: .34, color: 0x57504b })); fondo.position.set(0, 1.65, -8.6); adentro.add(fondo);
   caja(8.8, .95, .5, mat(0x18181d, { roughness: .8 }), 0, 2.85, -6.15, adentro);
 
   // Mostrador
   const mos = new T.Group(); mos.position.set(.1, 0, -5.4); adentro.add(mos);
-  const acero = new T.MeshStandardMaterial({ color: 0xc4c6cb, metalness: .95, roughness: .24, envMapIntensity: 1.9 });
+  const cep = lienzo(512, 256, (g) => { g.fillStyle = '#8c8c8c'; g.fillRect(0, 0, 512, 256); for (let i = 0; i < 1500; i++) { const v = azar(90, 200) | 0; g.fillStyle = `rgba(${v},${v},${v},${azar(.05, .3)})`; g.fillRect(azar(-200, 512), azar(0, 256), azar(60, 420), azar(.5, 1.6)); } }, [5, 1]);
+  const acero = new T.MeshStandardMaterial({ color: 0xb9bcc4, metalness: 1, roughness: .62, roughnessMap: cep, bumpMap: cep, bumpScale: .25, envMapIntensity: 2.3 });
   const tapa = caja(7, .09, 1.15, acero, 0, 1.055, 0, mos); tapa.receiveShadow = true; caja(6.8, 1, .85, mat(0x17171b, { roughness: .35 }), 0, .5, -.05, mos);
   const led = caja(6.8, .03, .02, new T.MeshBasicMaterial({ color: 0xffb21c }), 0, .985, .45, mos); led.name = 'led';
   const h2 = halo(0xff9d12, 7.6, 1.1, .5); h2.position.set(0, .8, .46); mos.add(h2);
@@ -122,13 +123,18 @@ export function construirLocal() {
   const cq = new T.Mesh(new T.PlaneGeometry(.75, 1.1), new T.MeshStandardMaterial({ map: cuadro, roughness: .5 })); cq.rotation.y = Math.PI / 2; cq.position.set(-4.36, 1.85, -1.5); adentro.add(cq); caja(.04, 1.18, .83, negro, -4.385, 1.85, -1.5, adentro);
 
   // Mesa alta (postres)
-  const mad = lienzo(256, 256, (g) => { for (let i = 0; i < 6; i++) { g.fillStyle = ['#c98a3c', '#d39846', '#bd7d33'][i % 3]; g.fillRect(0, i * 43, 256, 40); g.fillStyle = '#3a220c'; g.fillRect(0, i * 43 + 40, 256, 3); for (let k = 0; k < 14; k++) { g.fillStyle = `rgba(90,50,10,${azar(.05, .2)})`; g.fillRect(0, i * 43 + azar(0, 40), 256, 1); } } });
+  const mad = veta(); { const g = mad.image.getContext('2d'); for (let i = 0; i < 6; i++) { g.fillStyle = ['#ffd08018', '#5a2c0820', '#ffffff0c'][i % 3]; g.fillRect(0, i * 86, 512, 80); g.fillStyle = '#24130699'; g.fillRect(0, i * 86 + 81, 512, 5); } }
   const mesa = new T.Group(); mesa.position.set(-3.05, 0, -2.7); adentro.add(mesa); const tm = caja(1.1, .06, 1.1, new T.MeshStandardMaterial({ map: mad, roughness: .5 }), 0, 1.07, 0, mesa); tm.receiveShadow = true;
   [[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach(([a, b]) => caja(.05, 1.05, .05, negro, a * .48, .52, b * .48, mesa));
   // planta de la entrada
   const hoja = mat(0x1d5a2c, { side: T.DoubleSide, roughness: .5 }); for (let i = 0; i < 15; i++) { const s = new T.Shape(); s.moveTo(0, 0); s.quadraticCurveTo(.13, .3, 0, .75); s.quadraticCurveTo(-.13, .3, 0, 0); const h = new T.Mesh(new T.ShapeGeometry(s, 6), hoja); h.position.set(-1.45, .5, -.6); h.rotation.set(azar(.2, .9), azar(0, 6.3), 0, 'YXZ'); adentro.add(h); } caja(.36, .55, .36, mat(0x7c1018), -1.45, .27, -.6, adentro);
   // horno y repisa detrás
-  caja(.85, 1.8, .8, mat(0x55575c, { metalness: .8, roughness: .35 }), -.6, .9, -8, adentro); caja(2.4, .9, .7, mat(0x7d7f84, { metalness: .8, roughness: .35 }), -2.6, .45, -8.1, adentro);
+  // Cocina al fondo, fuera de foco: luces cálidas y duela de madera como en el local
+  const duela = lienzo(512, 128, (g) => { for (let i = 0; i < 32; i++) { const v = azar(-14, 14); g.fillStyle = `rgb(${96 + v | 0},${60 + v * .7 | 0},${32 + v * .4 | 0})`; g.fillRect(i * 16, 0, 12, 128); g.fillStyle = '#150c06'; g.fillRect(i * 16 + 12, 0, 4, 128); } }, [2, 1]);
+  const pd = new T.Mesh(new T.PlaneGeometry(3.4, 2.6), new T.MeshStandardMaterial({ map: duela, roughness: .75 })); pd.position.set(.9, 1.3, -8.55); adentro.add(pd);
+  const disco = lienzo(64, 64, (g) => { const q = g.createRadialGradient(32, 32, 0, 32, 32, 32); q.addColorStop(0, 'rgba(255,255,255,.62)'); q.addColorStop(.82, 'rgba(255,255,255,.8)'); q.addColorStop(.94, 'rgba(255,255,255,.28)'); q.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = q; g.fillRect(0, 0, 64, 64); });
+  const tonos = [0xffb347, 0xff8a2a, 0xffd896, 0xff5a3c, 0xfff0d0].map((color) => new T.MeshBasicMaterial({ map: disco, color, transparent: true, opacity: .26, blending: T.AdditiveBlending, depthWrite: false })), gd = new T.PlaneGeometry(1, 1);
+  for (let i = 0; i < 30; i++) { const o = new T.Mesh(gd, tonos[i % 5]); o.scale.setScalar(azar(.07, .24)); o.position.set(azar(-4, 2.4), azar(1.15, 2.5), azar(-8.4, -7.6)); adentro.add(o); }
 
   // Refrigerador
   const refri = new T.Group(); refri.position.set(3.35, 0, -7.75); adentro.add(refri);

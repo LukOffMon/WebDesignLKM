@@ -1,7 +1,7 @@
 // Motor del recorrido: una sola escena, la cámara avanza por el local con el scroll.
 import * as T from '../vendor/three.js';
 import { construirLocal } from './local.js';
-import { combos, burger, snacks, bebidas, postres } from './comida.js';
+import { combos, burger, snacks, bebidas, postres, empuja } from './comida.js';
 import { clamp, suave, mezcla } from './base.js';
 
 const V = (x, y, z) => new T.Vector3(x, y, z), rad = Math.PI / 180;
@@ -18,29 +18,29 @@ const TOMAS = {
 // puntos intermedios para no atravesar paredes ni muebles
 const VIAS = { 'fachada>combos': [[V(-.1, 1.75, 2.2), V(-.1, 1.55, -3)], [V(-.1, 1.7, -1.2), V(-1.1, 1.35, -5)]], 'snacks>bebidas': [[V(2.9, 2.15, -4.4), V(3.3, 1.3, -7.4)]], 'bebidas>postres': [[V(1.6, 2.0, -3.4), V(-1.6, 1.4, -4)]], 'postres>final': [[V(-.1, 1.7, -1.4), V(-.4, 1.8, 3)], [V(0, 1.8, 3.4), V(-.2, 2.2, -1)]] };
 
-export async function iniciar({ lienzo, secciones, alCuadro, alFallar, sinMovimiento, foto }) {
+export async function iniciar({ lienzo, secciones, alCuadro, alFallar, sinMovimiento, foto, alGirar }) {
   const r = new T.WebGLRenderer({ canvas: lienzo, antialias: true, powerPreference: 'high-performance' });
-  r.toneMapping = T.ACESFilmicToneMapping; r.toneMappingExposure = 1.02; r.shadowMap.enabled = true; r.shadowMap.type = T.PCFShadowMap;
+  r.toneMapping = T.ACESFilmicToneMapping; r.toneMappingExposure = 1.06; r.shadowMap.enabled = true; r.shadowMap.type = T.PCFShadowMap;
   const s = new T.Scene(); s.background = new T.Color(0x08080c); s.fog = new T.Fog(0x08080c, 18, 42);
   const cam = new T.PerspectiveCamera(42, 1, .05, 80);
 
   // Ambiente: luces suaves hechas por código, sin descargar un HDR
   const e = new T.Scene(); e.add(new T.Mesh(new T.BoxGeometry(12, 8, 12), new T.MeshBasicMaterial({ color: 0x1c1512, side: T.BackSide })));
   const panel = (w, h, x, y, z, c, f) => { const m = new T.Mesh(new T.BoxGeometry(w, h, .05), new T.MeshBasicMaterial({ color: new T.Color(c).multiplyScalar(f) })); m.position.set(x, y, z); m.lookAt(0, 0, 0); e.add(m); };
-  panel(5, 2.4, 0, 3.6, 2, 0xfff0d8, 7); panel(1.4, 4, -5.5, 1, 1, 0xffb060, 7); panel(1.4, 4, 5.5, 1.4, 2, 0xcfe0ff, 5); panel(4, .8, 0, 1.6, -5.6, 0xff9a30, 5); panel(3, 1, 0, .4, 5.6, 0xffffff, 1.5);
-  const pm = new T.PMREMGenerator(r); s.environment = pm.fromScene(e, .03).texture; s.environmentIntensity = .5; pm.dispose();
+  panel(5, 2.4, 0, 3.6, 2, 0xfff0d8, 7); panel(1.4, 4, -5.5, 1, 1, 0xffb060, 7); panel(1.4, 4, 5.5, 1.4, 2, 0xcfe0ff, 5); panel(4, .8, 0, 1.6, -5.6, 0xff9a30, 5); panel(3, 1, 0, .4, 5.6, 0xffffff, 1.5); panel(.5, 3.4, -3.2, 2, -4.6, 0xfff4e0, 9); panel(.5, 3.4, 3.2, 2, -4.6, 0xffe2b8, 9);
+  const pm = new T.PMREMGenerator(r); s.environment = pm.fromScene(e, .03).texture; s.environmentIntensity = .56; pm.dispose();
 
   const local = construirLocal(); s.add(local.raiz);
-  const hemi = new T.HemisphereLight(0xffe9cf, 0x2a1a12, .2), clave = new T.DirectionalLight(0xffe0b0, .7), am = new T.PointLight(0xffa53a, 14, 7, 1.8), bl = new T.PointLight(0xc9d8ff, 0, 16, 1.4), sal = new T.PointLight(0xffd9a0, 8, 9, 1.6);
+  const hemi = new T.HemisphereLight(0xffe9cf, 0x2a1a12, .2), clave = new T.DirectionalLight(0xffe0b0, .7), am = new T.PointLight(0xffa53a, 14, 7, 1.8), bl = new T.PointLight(0xc9d8ff, 0, 16, 1.4), sal = new T.PointLight(0xffd9a0, 8, 9, 1.6), contra = new T.DirectionalLight(0xffc078, 1.5);
   clave.castShadow = true; clave.shadow.mapSize.set(1024, 1024); clave.shadow.bias = -.0006; clave.shadow.normalBias = .012; clave.shadow.radius = 4; Object.assign(clave.shadow.camera, { left: -1, right: 1, top: 1, bottom: -1, near: .3, far: 5 });
-  am.position.set(-.3, 2.0, -4.3); bl.position.set(.5, 4.9, 2.6); sal.position.set(.2, 2.6, -2.2); s.add(hemi, clave, clave.target, am, bl, sal);
+  am.position.set(-.3, 2.0, -4.3); bl.position.set(.5, 4.9, 2.6); sal.position.set(.2, 2.6, -2.2); s.add(hemi, clave, clave.target, am, bl, sal, contra, contra.target);
 
   const est = {}; let W = 1, H = 1, movil = true, dpr = 1, dprPuesto = 0, nivel = 0;
   const crear = { combos: () => combos(s), burger: () => burger(s), snacks: () => snacks(s), bebidas: () => bebidas(s, local.refri), postres: () => postres(s) };
   const pend = {}, guardado = {};
   // Sube texturas de a una por cuadro y compila materiales antes de mostrar, para que no haya tirones
   const preparar = async (g) => {
-    const tx = new Set(), oc = []; g.traverse((o) => { if (!o.visible) { oc.push(o); o.visible = true; } for (const m of [o.material].flat()) if (m) for (const k of ['map', 'normalMap']) if (m[k]) tx.add(m[k]); });
+    const tx = new Set(), oc = []; g.traverse((o) => { if (!o.visible) { oc.push(o); o.visible = true; } for (const m of [o.material].flat()) if (m) for (const k of ['map', 'normalMap', 'roughnessMap', 'bumpMap']) if (m[k]) tx.add(m[k]); });
     for (const t of tx) { r.initTexture(t); await new Promise((ok) => setTimeout(ok, 12)); }
     await r.compileAsync(g, cam, s); oc.forEach((o) => { o.visible = false; });
   };
@@ -77,6 +77,10 @@ export async function iniciar({ lienzo, secciones, alCuadro, alFallar, sinMovimi
   let n = 0, suma = 0, malos = 0;
   const calidad = (dt) => { if (dt > .25 || t < 2) return; n++; suma += dt; if (n < 45) return; const m = suma / n; n = suma = 0; if (m > 1 / 40) { if (nivel < 4) { nivel++; if (nivel === 3) { r.shadowMap.enabled = false; clave.castShadow = false; } dpr = Math.max(.75, tope * [1, .8, .62, .62, .48][nivel]); resolver(); } else if (m > 1 / 18 && ++malos > 3) { parar(); alFallar?.('lento'); } } };
 
+  // Arrastrar de lado gira el plato; hacia arriba sigue siendo scroll
+  let ax = null; addEventListener('pointerdown', (ev) => { ax = ev.target.closest('a,button,dialog,.carta,.fotos,.pie') || (ev.pointerType === 'mouse' && ev.target.closest('.txt')) ? null : ev.clientX; }, { passive: true });
+  addEventListener('pointermove', (ev) => { if (ax === null || !ev.buttons) return; if (Math.abs(ev.clientX - ax) > 1) alGirar?.(); empuja((ev.clientX - ax) / innerWidth * (movil ? 3.4 : 6)); ax = ev.clientX; }, { passive: true }); ['pointerup', 'pointercancel'].forEach((k) => addEventListener(k, () => { ax = null; }, { passive: true }));
+
   const luzC = new T.Color();
   function cuadro(ms) {
     id = 0; if (!vivo || tapado) return; const dtR = ult ? (ms - ult) / 1000 : .016; ult = ms; const dt = Math.min(dtR, .034); t += dt; calidad(dtR); ubicar();
@@ -85,7 +89,7 @@ export async function iniciar({ lienzo, secciones, alCuadro, alFallar, sinMovimi
     cam.position.copy(est0.pos); if (!sinMovimiento) { cam.position.x += mx * d * .14 + Math.sin(t * .4) * d * .006; cam.position.y = Math.max(.3, cam.position.y - my * d * .08); } cam.lookAt(est0.obj);
     cam.setViewOffset(W, H, est0.dx * W, est0.dy * H, W, H); cam.updateMatrixWorld();
     const foco = sig && tr > .5 ? sig : act, q = TOMAS[foco].lz, kk = ya ? 1 : 1 - Math.exp(-dt * 6);
-    clave.position.lerp(q[0], kk); clave.target.position.lerp(TOMAS[foco].obj, kk); clave.color.lerp(luzC.set(q[1]), kk); clave.intensity = mezcla(clave.intensity, q[2], kk);
+    clave.position.lerp(q[0], kk); clave.target.position.lerp(TOMAS[foco].obj, kk); contra.position.copy(clave.target.position); contra.position.x += 1.4; contra.position.y += 1.5; contra.position.z -= 2.4; contra.target.position.copy(clave.target.position); contra.intensity = foco === 'fachada' || foco === 'final' ? 0 : 1.5; clave.color.lerp(luzC.set(q[1]), kk); clave.intensity = mezcla(clave.intensity, q[2], kk);
     letr = Math.min(1, letr + dt / 1.9); local.letrero(sinMovimiento ? 1 : letr); bl.intensity = 15 * letr;
     const z = est0.pos.z; local.puertas(clamp((5 - z) / 4) * (z > -3 ? 1 : 0)); local.calle.visible = z > -2.6 || est0.obj.z > -3; local.calle.userData.logo.visible = local.calle.visible; local.puertaRefri(act === 'bebidas' ? suave(sig ? 1 - tr : prog * 5 + tr) : sig === 'bebidas' ? suave(tr * 1.4 - .5) : 0);
     for (const m in est) { const v = m === act || m === sig || ((act === 'fachada' || act === 'final') && m !== 'bebidas'); est[m].g.visible = v; if (v) est[m].paso(dt, t, m === act ? (sig ? 1 : prog) : 0); }

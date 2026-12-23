@@ -96,7 +96,7 @@ Propuesta en `crispy-club/` (`noindex`). Detalles en [LEEME.md](LEEME.md).
 
 - [ ] Rojo 87 (Carta): no se construyó; es un servicio mensual que decide el dueño. Se menciona en `propuesta/` con su precio.
 - [x] Carta o lista de precios: sección «Menú» (`#menu`), 7 categorías y 31 productos, todo en `data.js`.
-- [x] «Mi orden» y cuenta dividida: botón + en cada producto, total, división y ticket a pantalla completa para el mostrador.
+- [x] «Mi orden» y cuenta dividida: dibujo y botones − y + en cada producto, sugerencias de lo que falta, total, división y ticket a pantalla completa para el mostrador.
 - [x] Promo de cada día: solo se publica el 3x2 en hamburguesas (`#hamburguesa`), la única que se lee en las fotos. Falta que el dueño dé las demás.
 - [x] Calculadora del giro: «¿Cuánto pollo pedimos?» combina combos según personas y piezas.
 - [x] Ruleta, quiz o diccionario: «Elige por mí» propone algo del menú.
