@@ -1,0 +1,30 @@
+# MIRACLE Surrogacy
+
+> Surrogacy agency in Mexico, founded in 2014 by Brian and Henry Yaden, two dads through surrogacy. Programs in Cancún, Mexico City and Mérida.
+
+This is a design proposal by LKM’r Company. The official site is https://miraclesurrogacy.com/
+Facts below were published on the official site and checked on December 24, 2026. They can change until a contract is signed.
+
+## Programs (U.S. dollars)
+
+- Your own embryos: $58,800 plus shipping. $6,900 due at signing.
+- Your own eggs: $65,650.
+- MIRACLE egg donor: $65,650 plus donor, $9,900 to $12,900.
+- Guaranteed Baby: $83,700 plus donor. Medical requirements and limits apply.
+- HIV+ program: from $63,800.
+- Not included: $4,000 refundable medical escrow, embryo glue ($1,426 per transfer), travel, judicial process (about $7,500) and newborn intensive care.
+
+## Pages
+
+- [Costs and calculator](https://lukoffmon.github.io/WebDesignLKM/miracle-surrogacy/costs/)
+- [How it works](https://lukoffmon.github.io/WebDesignLKM/miracle-surrogacy/journey/)
+- [Who we are](https://lukoffmon.github.io/WebDesignLKM/miracle-surrogacy/about/)
+- [Questions](https://lukoffmon.github.io/WebDesignLKM/miracle-surrogacy/questions/)
+- [En español](https://lukoffmon.github.io/WebDesignLKM/miracle-surrogacy/es/)
+
+## Contact
+
+- Free call: https://miraclesurrogacy.com/schedule/
+- Phone: +1 (786) 789-3080, 10 am to 6 pm Eastern
+- Email: info@miraclesurrogacy.com
+- Main office: Av. Acanceh, Mz 2, Lt 3, 3rd floor, SM 11, 77504 Cancún, Mexico
