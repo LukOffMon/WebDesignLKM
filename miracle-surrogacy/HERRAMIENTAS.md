@@ -90,7 +90,7 @@ Diagnóstico del 2026-12-24 con la caja de herramientas de LKM’r (versión 202
 
 ## Cómo quedó en el sitio
 
-Construido el 24 de diciembre de 2026 y rehecho ese mismo día como un solo sitio con dos idiomas. Con los cambios a mano, los totales de arriba bajan a $390 al mes y $1,500 de alta (solo Alumbria).
+Construido el 24 de diciembre de 2026 y rehecho ese mismo día como un solo sitio con dos idiomas y con un diseño nuevo (ver «Idea de diseño» en `LEEME.md`). Con los cambios a mano, los totales de arriba bajan a $390 al mes y $1,500 de alta (solo Alumbria).
 
 - [x] Clabeo: **cambiado a «no aplica».** MIRACLE cobra en dólares por transferencia a su banco en EE. UU.; no hay CLABE que publicar.
 - [x] Veraspei: **cambiado a «no aplica».** Valida SPEI con el CEP de Banxico y sus clientes no pagan por SPEI.

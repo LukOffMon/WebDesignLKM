@@ -6,6 +6,17 @@ Propuesta sin cerrar: `noindex`, crédito discreto en el pie y fuera de `sitemap
 
 - Ficha de herramientas: [HERRAMIENTAS.md](HERRAMIENTAS.md) (de [entorno.json](entorno.json) con `desarrollo-web/diagnostico.mjs`).
 
+## Idea de diseño: de la noche al amanecer
+
+El índigo y el magenta del logotipo son colores de amanecer, y los nueve meses se cuentan así. Todo sale de esa idea:
+
+- **Portada.** Una familia a pantalla completa; al bajar, la foto se aleja y queda entre otras ocho. La «o» del título es un sol que sale, y con ratón las letras engruesan al acercarse.
+- **Fundadores.** La frase se entinta al leerla; debajo corren las tres ciudades.
+- **Recorrido.** El cielo cambia con cada pago: noche con estrellas, luego magenta y, el día del nacimiento, amanece. La foto es el sol y a su alrededor flotan saludos en siete idiomas.
+- **Páginas interiores.** El mismo sol con una foto real.
+
+La animación depende del scroll o ocurre una vez; solo flotan los saludos, las estrellas y el sol. Con «reducir movimiento» activado, o sin JavaScript, el sitio se ve completo y quieto. En lectores de pantalla el título se lee entero, no letra por letra.
+
 ## Un solo sitio, dos idiomas
 
 - Cada página es una sola dirección con el inglés y el español dentro. El botón EN / ES cambia al instante, sin recargar, y conserva lo que la persona ya eligió o escribió.
@@ -32,7 +43,7 @@ Se guarda solo en el dispositivo (`localStorage.miracle`): idioma, último estim
 - `_tools/construir.mjs` · **aquí se editan los textos**, cada uno en inglés y español (`t('en', 'es')`). Genera las 6 páginas y las redirecciones con `node miracle-surrogacy/_tools/construir.mjs`. No edites a mano los `index.html`: se sobrescriben. Lo publicado es HTML plano.
 - `app.js` · idioma, avisos, frase de la portada, calculadora (cifras en `P`), recorrido, regreso a casa, buscador, correo y tarjeta. **Si cambia un precio, cámbialo en `P` y también en `construir.mjs`, `llms.txt` y `entrega/src/imagenes.html`.**
 - `zonas.js` · zona horaria → país.
-- `styles.css` · mobile first. Fuentes propias en `fonts/`: Familjen Grotesk y Source Serif 4 (OFL).
+- `styles.css` · mobile first. Fuentes propias en `fonts/`: Newsreader (títulos) y Figtree (texto), ambas OFL.
 - `card/` · tarjeta digital: se voltea, muestra el QR a pantalla completa, guarda el contacto con logotipo (`miracle.vcf`) y se comparte. `miracle-qr.png` es el QR descargable.
 - `_tools/qr.py` · dibuja el QR y mete el logotipo al contacto. **Si cambia la URL, cámbiala ahí y vuelve a generar todo.** Se probó con ZXing y OpenCV; las tres esquinas van rectas porque redondeadas algunos lectores no las reconocen.
 - `entrega/tarjeta-impresa.pdf` · tarjeta de 90 × 55 mm con 3 mm de rebase, dos caras (RGB, sin marcas de corte).

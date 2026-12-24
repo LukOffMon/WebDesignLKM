@@ -26,6 +26,13 @@
     return { ahora: min >= 600 && min < 1080 && p.weekday[0] !== "S", txt: f(10) + t(" to ", " a ") + f(18) + (este ? t(" Eastern", ", hora del Este") : t(" your time", ", hora de donde estás")) };
   }
 
+  /* Cifras que ruedan hasta su valor */
+  function rueda(el, txt) {
+    var de = (el.textContent.match(/[\d,]+/g) || []).map(function (x) { return +x.replace(/,/g, ""); }), a = (txt.match(/[\d,]+/g) || []).map(function (x) { return +x.replace(/,/g, ""); });
+    cancelAnimationFrame(el._r); if (quieto || !de.length || el.textContent === txt) { el.textContent = txt; return; }
+    var t0 = performance.now(), paso = function (h) { var p = Math.min(1, (h - t0) / 650), e = 1 - Math.pow(1 - p, 4), i = 0; el.textContent = p === 1 ? txt : txt.replace(/[\d,]+/g, function () { var o = de[i] === undefined ? de[0] : de[i], v = a[i++]; return Math.round(o + (v - o) * e).toLocaleString("en-US"); }); if (p < 1) el._r = requestAnimationFrame(paso); }; el._r = requestAnimationFrame(paso);
+  }
+
   /* ---------- Avisos ---------- */
   var caja = $("#avisos"), fila = [], actual = null;
   function brinda() { // uno a la vez, y nunca encima del menú
@@ -50,7 +57,7 @@
     secciones.forEach(function (s, i) { if (s.getBoundingClientRect().top < innerHeight * .45) n = i; });
     var dentro = secciones[n] ? -secciones[n].getBoundingClientRect().top / Math.max(1, secciones[n].offsetHeight) : 0, abiertos = $$("details[open]").map(function (x) { return x.id; });
     var cambia = function () {
-      L = l; var g = window.MIRACLE_L[l]; H.lang = l === "es" ? "es-MX" : "en"; H.classList.remove("abre"); d.title = g.t; $("[name=description]").content = g.d;
+      L = l; var g = window.MIRACLE_L[l]; H.lang = l === "es" ? "es-MX" : "en"; d.title = g.t; $("[name=description]").content = g.d;
       $("#page").replaceChildren(d.importNode(g.c, true));
       Object.keys(campos).forEach(function (id) { var f = d.getElementById(id); if (f) [].forEach.call(f.elements, function (e, i) { var o = campos[id][i]; if (!o || o.n !== e.name) return; if (/radio|checkbox/.test(e.type)) e.checked = o.c; else if (e.tagName === "SELECT") e.selectedIndex = o.i; else if (e.name && !o.a) e.value = o.v; }); });
       abiertos.forEach(function (id) { var x = d.getElementById(id); if (x) x.open = true; });
@@ -133,23 +140,63 @@
   }
 
   /* Barra de contacto: aparece al pasar la portada y se quita junto al cierre y la calculadora */
-  var dock = $(".dock"), tapa = {}, ajusta = function () { var ver = scrollY > innerHeight * .8 && !tapa.start && !tapa.estimate; dock.hidden = !ver; H.style.setProperty("--dock", dock.offsetHeight + "px"); };
+  var dock = $(".dock"), tapa = {}, ajusta = function () { var ver = scrollY > ($(".apertura.viva") ? $(".apertura").offsetHeight - 80 : innerHeight * .8) && !tapa.start && !tapa.estimate; dock.hidden = !ver; H.style.setProperty("--dock", dock.offsetHeight + "px"); };
   if (dock) { var vd = new IntersectionObserver(function (es) { es.forEach(function (e) { tapa[e.target.id] = e.isIntersecting; }); ajusta(); }); ["start", "estimate"].forEach(function (id) { var x = d.getElementById(id); if (x) vd.observe(x); }); vigias.push(vd); en("scroll", ajusta); en("resize", ajusta); ajusta(); } else H.style.removeProperty("--dock");
 
-  /* Recorrido */
-  $$(".ruta").forEach(function (r) {
-    var pasos = $$(".paso", r), fotos = $$(".ruta__fotos img", r), n = $("#medidor-n", r), i = $("#medidor-i", r);
-    r.classList.add("viva"); pasos[0].classList.add("on");
+  /* Letras vivas. El texto real queda para lectores de pantalla; las letras sueltas son adorno. */
+  var palabras = function (el, clase) { var n = 0, w = d.createTreeWalker(el, 4), nodos = []; while (w.nextNode()) nodos.push(w.currentNode); nodos.forEach(function (x) { var f = d.createDocumentFragment(); x.data.split(/(\s+)/).forEach(function (p) { if (!p.trim()) return f.append(p); var s = d.createElement("span"); s.className = "palabra"; s.style.setProperty("--n", n++); s.textContent = p; f.append(s); }); x.replaceWith(f); }); if (clase) el.classList.add(clase); return $$(".palabra", el); };
+  if (!quieto) {
+    $$("[data-letras]").forEach(function (h) {
+      var txt = h.textContent, hero = !!h.closest(".hero__txt"), arma = function () {
+        var em = parseFloat(getComputedStyle(h).fontSize), nodo = h.firstChild, R = d.createRange(), izq = function (i) { R.setStart(nodo, i); R.setEnd(nodo, i + 1); return R.getBoundingClientRect(); };
+        var c = d.createElement("span"), n = 0, i = 0, sol = false; c.setAttribute("aria-hidden", "true");
+        txt.split(/(\s+)/).forEach(function (p) {
+          if (!p.trim()) { c.append(p); i += p.length; return; }
+          var w = d.createElement("span"); w.className = "palabra"; var ult = p === txt.split(/\s+/).pop();
+          for (var k = 0; k < p.length; k++, i++) { var a = izq(i), b = k < p.length - 1 ? izq(i + 1).left : a.right, l = d.createElement("span"); l.className = "letra"; l.textContent = p[k]; l.style.cssText = "--n:" + n++ + ";width:" + ((b - a.left) / em).toFixed(4) + "em"; if (hero && !sol && p[k] === "o" && (L === "es" || ult)) { sol = true; l.classList.add("sol-o"); } w.append(l); }
+          c.append(w);
+        });
+        var v = d.createElement("span"); v.className = "vh"; v.textContent = txt; h.replaceChildren(v, c); if (!otra) h.classList.add("entra");
+        if (matchMedia("(hover:hover)").matches) { var ls = $$(".letra", h), mueve = function (e) { ls.forEach(function (l) { var q = l.getBoundingClientRect(), z = Math.hypot(e.clientX - q.left - q.width / 2, e.clientY - q.top - q.height / 2); l.style.setProperty("--peso", Math.round(330 + 390 * Math.max(0, 1 - z / (em * 2.2)))); }); }; h.parentNode.addEventListener("pointermove", mueve); h.parentNode.addEventListener("pointerleave", function () { ls.forEach(function (l) { l.style.removeProperty("--peso"); }); }); }
+      };
+      if (otra) arma(); else { h.style.opacity = 0; d.fonts.load("330 80px Newsreader").then(function () { if (h.isConnected && !$(".letra", h)) { h.style.opacity = ""; arma(); } }, function () { h.style.opacity = ""; }); }
+    });
+    /* Títulos que suben palabra por palabra y fotos que se abren al llegar */
+    var ver = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("visto"); ver.unobserve(e.target); } }); }, { rootMargin: "0px 0px -12% 0px" }); vigias.push(ver);
+    $$("#main h2:not([data-tinta]):not(.vh):not(.album__txt h2):not(.glosa h2):not(.faq h2):not(.programas h2), .tira blockquote p").forEach(function (h) { palabras(h, "sube"); if (otra && h.getBoundingClientRect().top < innerHeight) h.classList.add("visto"); ver.observe(h); });
+    $$(".f1 img, .f2 img, .ellas figure img, .duo figure img").forEach(function (m) { var c = d.createElement("div"); c.className = "abre-foto"; m.replaceWith(c); c.append(m); ver.observe(c); });
+    /* La frase se entinta y la banda corre con el scroll */
+    var tintas = $$("[data-tinta]").map(function (h) { return [h, palabras(h)]; }), corren = $$("[data-corre]"), corre = function () {
+      tintas.forEach(function (x) { var q = x[0].getBoundingClientRect(), a = (innerHeight * .86 - q.top) / (innerHeight * .5) * x[1].length; x[1].forEach(function (w, i) { w.style.setProperty("--o", Math.min(1, Math.max(.5, a - i)).toFixed(2)); }); });
+      corren.forEach(function (x) { var q = x.parentNode.getBoundingClientRect(); if (q.bottom < 0 || q.top > innerHeight) return; x.style.setProperty("--x", ((innerHeight - q.top) / (innerHeight + q.height) * -(x.offsetWidth - innerWidth) * .62).toFixed(0) + "px"); });
+    }; en("scroll", corre); en("resize", corre); corre();
+    /* Estrellas */
+    $$(".astros").forEach(function (a, k) { var f = d.createDocumentFragment(), al = function (x) { return (Math.random() * x); }; for (var i = 0; i < (k % 2 ? 16 : 60); i++) { var b = d.createElement("b"), g = k % 2 || i % 12 === 0; if (g) b.className = "g"; b.style.cssText = "left:" + (g ? (i % 2 ? al(9) + 4 : 87 + al(9)) : al(100)).toFixed(1) + "%;top:" + (g ? 14 + al(72) : al(100)).toFixed(1) + "%;--t:" + (g ? 8 + al(14) : 1.2 + al(1.8)).toFixed(1) + "px;--s:" + (1.8 + al(3)).toFixed(1) + "s;--d:-" + al(4).toFixed(1) + "s"; f.append(b); } a.append(f); });
+  }
+
+  /* Apertura: la foto se aleja hasta quedar entre las demás familias */
+  var ap = $(".apertura");
+  if (ap && !quieto && innerHeight > 480) {
+    ap.classList.add("viva"); var es = $(".escena", ap);
+    var aleja = function () { var x = Math.min(1, Math.max(0, scrollY / (ap.offsetHeight - innerHeight) * 1.25)), q = x * x * (3 - 2 * x); es.style.setProperty("--q", q.toFixed(4)); ap.classList.toggle("lejos", q > .22); ap.classList.toggle("cerca", q > .72); };
+    en("scroll", aleja); en("resize", aleja); aleja();
+  }
+
+  /* Recorrido: cada paso acerca el amanecer; el sol es la foto y sale el día del nacimiento */
+  $$(".noche").forEach(function (r) {
+    var pasos = $$(".paso", r), fotos = $$(".ruta__fotos img", r), capas = $$(".cielo i", r), n = $("#medidor-n", r), i = $("#medidor-i", r), parto = +r.dataset.parto;
+    pasos[0].classList.add("on");
     var v = new IntersectionObserver(function (es) { es.forEach(function (e) {
-      if (!e.isIntersecting) return; var k = e.target.dataset.i;
-      pasos.forEach(function (x) { x.classList.toggle("on", x === e.target); }); fotos.forEach(function (x) { x.classList.toggle("on", x.dataset.i === k); });
-      if (n) { n.textContent = usd(+e.target.dataset.paid); i.style.width = (+e.target.dataset.paid / 58800 * 100).toFixed(1) + "%"; }
-    }); }, { rootMargin: innerWidth > 900 ? "-50% 0px -50% 0px" : "-62% 0px -38% 0px" });
+      if (!e.isIntersecting) return; var k = +e.target.dataset.i, luz = k < parto ? Math.round(k / (parto - 1) * 3) : k === parto ? 4 : 5;
+      pasos.forEach(function (x) { x.classList.toggle("on", x === e.target); }); fotos.forEach(function (x) { x.classList.toggle("on", +x.dataset.i === k); });
+      capas.forEach(function (x, j) { x.classList.toggle("on", j === luz); }); r.classList.toggle("dia", luz > 3); r.classList.toggle("nace", k === parto); r.style.setProperty("--sol", Math.min(1, k / parto).toFixed(2));
+      if (n) { rueda(n, usd(+e.target.dataset.paid)); i.style.width = (+e.target.dataset.paid / 58800 * 100).toFixed(1) + "%"; }
+    }); }, { rootMargin: innerWidth > 860 ? "-50% 0px -50% 0px" : "-64% 0px -36% 0px" });
     pasos.forEach(function (x) { v.observe(x); }); vigias.push(v);
   });
 
   /* Tira de familias */
-  var tira = $("#tira"); if (tira) $$("[data-tira]").forEach(function (b) { b.addEventListener("click", function () { tira.scrollBy({ left: +b.dataset.tira * innerWidth * .6, behavior: quieto ? "auto" : "smooth" }); }); });
+  var tira = $("#tira"); if (tira) $$("[data-tira]").forEach(function (b) { b.addEventListener("click", function () { tira.scrollBy({ left: +b.dataset.tira * tira.clientWidth, behavior: quieto ? "auto" : "smooth" }); }); });
 
   /* Empieza por donde estás: costo, firma y fecha según la frase */
   var fr = $("#frase");
@@ -158,7 +205,7 @@
     var mes = function (sem) { var x = new Date(); x.setDate(x.getDate() + sem * 7); return x; }, nom = function (x, y) { return new Intl.DateTimeFormat(L === "es" ? "es-MX" : "en-US", y ? { month: "long", year: "numeric" } : { month: "long" }).format(x); };
     var arma = function () {
       var e = fr.elements, pr = e.program.value, hiv = !!e.hiv.value, jud = e.route.value === "judicial", c = e.country.value, x = estimate({ program: pr, transfers: 1, hiv: hiv, amparo: jud }), f = x.stages[0];
-      $("#pl-total").textContent = range(x.lo, x.hi); $("#pl-sign").textContent = range(f.lo, f.hi);
+      rueda($("#pl-total"), range(x.lo, x.hi)); rueda($("#pl-sign"), range(f.lo, f.hi));
       $("#pl-total-n").textContent = (pr === "embryos" ? t("Includes embryo glue. Shipping is separate, about $4,900 from the continental U.S.", "Incluye embryo glue. El envío va aparte, unos $4,900 desde EE. UU. continental.") : pr === "donor" ? t("Includes your donor’s usual compensation.", "Incluye la compensación habitual de la donante.") : t("Includes egg collection and the first transfer.", "Incluye la obtención de óvulos y la primera transferencia.")) + (jud ? t(" Judicial process included.", " Proceso judicial incluido.") : "") + t(" Set aside $4,000 more as refundable escrow.", " Aparta $4,000 más de fondo reembolsable.");
       $("#pl-sign-n").textContent = pr === "embryos" ? t("Plus shipping. The next payment waits for a heartbeat.", "Más el envío. El siguiente pago espera al latido.") : t("The first transfer is paid when your embryos are ready.", "La primera transferencia se paga cuando tus embriones están listos.");
       var S = { embryos: [8, 10], own: [13, 17], donor: [13, 23] }[pr], a = mes(S[0] + 38), b = mes(S[1] + 38), mismo = a.getFullYear() === b.getFullYear();
@@ -185,7 +232,7 @@
       var box = $("#calc-stages"), tot = $("#calc-total"), note = $("#calc-note");
       box.textContent = "";
       if (g) {
-        $("#calc-bar").textContent = tot.textContent = range(P.guaranteed + P.donor[0], P.guaranteed + P.donor[1]);
+        $("#calc-bar").textContent = range(P.guaranteed + P.donor[0], P.guaranteed + P.donor[1]); rueda(tot, $("#calc-bar").textContent);
         note.textContent = t("Fixed fee of $83,700 plus your egg donor. Covers up to two egg collections and unlimited transfers of the embryos they produce. You need to qualify, and MIRACLE sets the payment schedule with you on the call.", "Cuota fija de $83,700 más tu donante. Cubre hasta dos obtenciones de óvulos y transferencias ilimitadas de los embriones que resulten. Hay que calificar, y MIRACLE define el calendario de pagos contigo en la llamada.");
         return;
       }
@@ -197,12 +244,12 @@
         s.items.forEach(function (i) { var l = d.createElement("li"), a = d.createElement("span"), b = d.createElement("span"); a.textContent = i[0]; b.textContent = range(i[1], i[2]); l.append(a, b); $(".stage__what", li).append(l); });
         box.append(li);
       });
-      $("#calc-bar").textContent = tot.textContent = range(x.lo, x.hi);
+      $("#calc-bar").textContent = range(x.lo, x.hi); rueda(tot, range(x.lo, x.hi));
       note.textContent = t("Set aside " + usd(x.escrow) + " more as a refundable medical escrow. It covers medical costs outside the program, such as a C-section (about $2,500).", "Aparta " + usd(x.escrow) + " más como fondo médico reembolsable. Cubre gastos médicos fuera del programa, como una cesárea (unos $2,500).");
       var m = $("#calc-send"), lines = x.stages.map(function (s) { return "- " + s.name + ": " + range(s.lo, s.hi); }).join("\n");
       m.href = "mailto:info@miraclesurrogacy.com?subject=" + encodeURIComponent(t("My cost estimate", "Mi estimado de costos")) + "&body=" + encodeURIComponent(t("Hello, I built this estimate on your website and would like to review it with you.", "Hola, armé este estimado en su sitio y quiero revisarlo con ustedes.") + "\n\n" + t("Program: ", "Programa: ") + $("[name=program]:checked", calc).dataset.name + "\n" + lines + "\n" + t("Estimated total: ", "Total estimado: ") + range(x.lo, x.hi) + " USD\n" + t("Refundable escrow: ", "Fondo reembolsable: ") + usd(x.escrow) + " USD\n");
     };
-    calc.addEventListener("change", function () { draw(); mem.est = { u: enlace(), n: $("#calc-total").textContent }; guarda(); });
+    calc.addEventListener("change", function () { draw(); mem.est = { u: enlace(), n: $("#calc-bar").textContent }; guarda(); });
     $("#calc-copy").addEventListener("click", function () { copia(raiz + "costs/?" + enlace() + "&lang=" + L + "#estimate", t("Link to your estimate copied", "Enlace a tu estimado copiado")); });
     $("#calc-print").addEventListener("click", function () { print(); }); calc.addEventListener("submit", function (e) { e.preventDefault(); }); draw();
   }
