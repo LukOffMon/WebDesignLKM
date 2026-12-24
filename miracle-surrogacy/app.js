@@ -8,7 +8,7 @@
   var range = function (a, b) { return a === b ? usd(a) : usd(a) + t(" to ", " a ") + usd(b); };
   var quieto = matchMedia("(prefers-reduced-motion:reduce)").matches, raiz = $("link[rel=stylesheet]").href.replace(/styles\.css.*$/, "");
 
-  /* Lo único que se guarda, y solo en este dispositivo: idioma, último estimado y avisos ya cerrados */
+  /* Lo único que se guarda, y solo en este dispositivo: idioma, ciudad, último estimado y avisos ya cerrados */
   var mem = {}; try { mem = JSON.parse(localStorage.miracle || "{}"); } catch (e) {}
   var guarda = function () { try { localStorage.miracle = JSON.stringify(mem); } catch (e) {} };
 
@@ -31,6 +31,35 @@
     var de = (el.textContent.match(/[\d,]+/g) || []).map(function (x) { return +x.replace(/,/g, ""); }), a = (txt.match(/[\d,]+/g) || []).map(function (x) { return +x.replace(/,/g, ""); });
     cancelAnimationFrame(el._r); if (quieto || !de.length || el.textContent === txt) { el.textContent = txt; return; }
     var t0 = performance.now(), paso = function (h) { var p = Math.min(1, (h - t0) / 650), e = 1 - Math.pow(1 - p, 4), i = 0; el.textContent = p === 1 ? txt : txt.replace(/[\d,]+/g, function () { var o = de[i] === undefined ? de[0] : de[i], v = a[i++]; return Math.round(o + (v - o) * e).toLocaleString("en-US"); }); if (p < 1) el._r = requestAnimationFrame(paso); }; el._r = requestAnimationFrame(paso);
+  }
+
+  /* Salida del sol en minutos, hora local. Ecuación estándar (la de NOAA simplificada); margen de un minuto. México ya no cambia de horario en estas ciudades. */
+  function salida(f, l) {
+    var R = Math.PI / 180, S = function (x) { return Math.sin(x * R); }, n = Date.UTC(f.getFullYear(), f.getMonth(), f.getDate(), 12) / 864e5 + 2440587.5 - 2451545 - l[1] / 360, M = 357.5291 + .98560028 * n, C = 1.9148 * S(M) + .02 * S(2 * M) + .0003 * S(3 * M), g = M + C + 282.9372, sd = S(g) * S(23.4397);
+    var w = Math.acos((S(-.833) - S(l[0]) * sd) / (Math.cos(l[0] * R) * Math.sqrt(1 - sd * sd))) / R, j = 2451545 + n + .0009 + .0053 * S(M) - .0069 * S(2 * g) - w / 360;
+    return (((j - 2440587.5) * 1440 + l[2] * 60) % 1440 + 1440) % 1440;
+  }
+  window.MIRACLE_SOL = salida;
+
+  /* Dibuja el amanecer como imagen vertical para guardar o compartir. Se hace en el equipo; no se envía a nadie. */
+  function postal(o) {
+    var logo = new Image(); logo.src = raiz + "img/logo-white.webp";
+    Promise.all([logo.decode().catch(function () {}), d.fonts.load("300 100px Newsreader"), d.fonts.load("500 40px Figtree")]).then(function () {
+      var W = 1080, A = 1920, Y = 1240, k = d.createElement("canvas"), x = k.getContext("2d"), g, pinta = function (y0, y1, v) { g = x.createLinearGradient(0, y0, 0, y1); v.forEach(function (p) { g.addColorStop(p[0], p[1]); }); x.fillStyle = g; };
+      k.width = W; k.height = A; pinta(0, Y, [[0, "#a9bcf6"], [.45, "#dcc3ec"], [.8, "#f9b3bb"], [1, "#ffd3a6"]]); x.fillRect(0, 0, W, A);
+      g = x.createRadialGradient(W / 2, Y - 170, 200, W / 2, Y - 170, 620); g.addColorStop(0, "rgba(255,226,170,.9)"); g.addColorStop(1, "rgba(255,226,170,0)"); x.fillStyle = g; x.fillRect(0, 0, W, Y);
+      pinta(Y - 510, Y + 170, [[0, "#ffe9b8"], [.45, "#ffb27a"], [1, "#f2718a"]]); x.beginPath(); x.arc(W / 2, Y - 170, 340, 0, 7); x.fill();
+      pinta(Y, A, [[0, "#2d2170"], [1, "#0e0a33"]]); x.fillRect(0, Y, W, A - Y);
+      var alto = 0, svg = o.c !== "cun" && $(".am-" + o.c + " path"); if (svg) { x.save(); x.translate(-180, Y - 130); x.fillStyle = "#2d2170"; x.fill(new Path2D(svg.getAttribute("d"))); x.restore(); alto = o.c === "mex" ? 95 : 40; } else [620, 460, 540, 330, 400, 190].forEach(function (a, i) { x.fillStyle = "rgba(255,185,138," + (1 - i * .15) + ")"; x.beginPath(); x.ellipse(W / 2, Y + 24 + i * 34, a / 2, 5, 0, 0, 7); x.fill(); });
+      x.fillStyle = "#221b45"; x.textAlign = "center"; try { x.letterSpacing = "-20px"; } catch (e) {} x.font = "300 440px Newsreader"; x.fillText(o.h, W / 2 - 10, Y - 14 - alto); try { x.letterSpacing = "0px"; } catch (e) {}
+      x.font = "330 78px Newsreader"; x.fillText(t("The sunrise we’re waiting for", "El amanecer que esperamos"), W / 2, 260); x.font = "500 40px Figtree"; x.fillText(o.l + ", " + o.m, W / 2, 340);
+      x.fillStyle = "#fff"; x.font = "500 32px Figtree"; x.fillText(t("Estimated month. The time is the real sunrise.", "Mes estimado. La hora es la del amanecer real."), W / 2, 1640); if (logo.naturalWidth) x.drawImage(logo, W / 2 - 210, 1720, 420, 420 * logo.naturalHeight / logo.naturalWidth);
+      k.toBlob(function (b) {
+        var f = new File([b], t("our-sunrise", "nuestro-amanecer") + ".png", { type: "image/png" });
+        var baja = function () { var a = d.createElement("a"); a.href = URL.createObjectURL(b); a.download = f.name; a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); }, 5000); breve(t("Image saved", "Imagen guardada")); };
+        if (matchMedia("(pointer:coarse)").matches && navigator.canShare && navigator.canShare({ files: [f] })) navigator.share({ files: [f] }).catch(function (e) { if (e.name !== "AbortError") baja(); }); else baja();
+      }, "image/png");
+    });
   }
 
   /* ---------- Avisos ---------- */
@@ -122,7 +151,8 @@
   var destino = { US: "us", PR: "us", CA: "ca", AU: "au" }[PAIS] || (PAIS ? "other" : "us"), vigias = [], limpia = [];
   function iniciar(otra) {
   vigias.forEach(function (v) { v.disconnect(); }); limpia.forEach(function (f) { f(); }); vigias = []; limpia = [];
-  var en = function (ev, f) { addEventListener(ev, f, { passive: true }); limpia.push(function () { removeEventListener(ev, f); }); };
+  var en = function (ev, f) { var pide = 0, g = function () { if (!pide) pide = requestAnimationFrame(function () { pide = 0; f(); }); }; addEventListener(ev, g, { passive: true }); limpia.push(function () { removeEventListener(ev, g); cancelAnimationFrame(pide); }); }; // una vez por cuadro
+  var LIGADO = window.CSS && CSS.supports("animation-timeline:view()"); // el CSS mueve lo ligado al scroll
   $$("[data-lang]").forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.lang === L); });
 
   /* Horario local */
@@ -140,8 +170,8 @@
   }
 
   /* Barra de contacto: aparece al pasar la portada y se quita junto al cierre y la calculadora */
-  var dock = $(".dock"), tapa = {}, ajusta = function () { var ver = scrollY > ($(".apertura.viva") ? $(".apertura").offsetHeight - 80 : innerHeight * .8) && !tapa.start && !tapa.estimate; dock.hidden = !ver; H.style.setProperty("--dock", dock.offsetHeight + "px"); };
-  if (dock) { var vd = new IntersectionObserver(function (es) { es.forEach(function (e) { tapa[e.target.id] = e.isIntersecting; }); ajusta(); }); ["start", "estimate"].forEach(function (id) { var x = d.getElementById(id); if (x) vd.observe(x); }); vigias.push(vd); en("scroll", ajusta); en("resize", ajusta); ajusta(); } else H.style.removeProperty("--dock");
+  var dock = $(".dock"), tapa = {}, dAlto = -1, dVer, ajusta = function (e) { var ver = scrollY > ($(".apertura.viva") ? $(".apertura").offsetHeight - 80 : innerHeight * .8) && !tapa.start && !tapa.estimate && !tapa.sunrise; if (ver === dVer && innerWidth === dAlto) return; dVer = ver; dAlto = innerWidth; dock.hidden = !ver; H.style.setProperty("--dock", dock.offsetHeight + "px"); };
+  if (dock) { var vd = new IntersectionObserver(function (es) { es.forEach(function (e) { tapa[e.target.id] = e.isIntersecting; }); ajusta(); }); ["start", "estimate", "sunrise"].forEach(function (id) { var x = d.getElementById(id); if (x) vd.observe(x); }); vigias.push(vd); en("scroll", ajusta); en("resize", ajusta); ajusta(); } else H.style.removeProperty("--dock");
 
   /* Letras vivas. El texto real queda para lectores de pantalla; las letras sueltas son adorno. */
   var palabras = function (el, clase) { var n = 0, w = d.createTreeWalker(el, 4), nodos = []; while (w.nextNode()) nodos.push(w.currentNode); nodos.forEach(function (x) { var f = d.createDocumentFragment(); x.data.split(/(\s+)/).forEach(function (p) { if (!p.trim()) return f.append(p); var s = d.createElement("span"); s.className = "palabra"; s.style.setProperty("--n", n++); s.textContent = p; f.append(s); }); x.replaceWith(f); }); if (clase) el.classList.add(clase); return $$(".palabra", el); };
@@ -157,7 +187,9 @@
           c.append(w);
         });
         var v = d.createElement("span"); v.className = "vh"; v.textContent = txt; h.replaceChildren(v, c); if (!otra) h.classList.add("entra");
-        if (matchMedia("(hover:hover)").matches) { var ls = $$(".letra", h), mueve = function (e) { ls.forEach(function (l) { var q = l.getBoundingClientRect(), z = Math.hypot(e.clientX - q.left - q.width / 2, e.clientY - q.top - q.height / 2); l.style.setProperty("--peso", Math.round(330 + 390 * Math.max(0, 1 - z / (em * 2.2)))); }); }; h.parentNode.addEventListener("pointermove", mueve); h.parentNode.addEventListener("pointerleave", function () { ls.forEach(function (l) { l.style.removeProperty("--peso"); }); }); }
+        if (matchMedia("(hover:hover)").matches) { var ls = $$(".letra", h), cajas = null, pos = 0, mueve = function (e) {
+          if (pos) { pos = e; return; } pos = e; requestAnimationFrame(function () { var x = pos.clientX, y = pos.clientY; pos = 0; if (!cajas || cajas.y !== scrollY) { cajas = ls.map(function (l) { var q = l.getBoundingClientRect(); return [q.left + q.width / 2, q.top + q.height / 2]; }); cajas.y = scrollY; }
+            ls.forEach(function (l, i) { var v = Math.round(33 + 39 * Math.max(0, 1 - Math.hypot(x - cajas[i][0], y - cajas[i][1]) / (em * 2.2))) * 10; if (l._v !== v) { l._v = v; l.style.setProperty("--peso", v); } }); }); }; addEventListener("resize", function () { cajas = null; }); h.parentNode.addEventListener("pointermove", mueve); h.parentNode.addEventListener("pointerleave", function () { ls.forEach(function (l) { l._v = 0; l.style.removeProperty("--peso"); }); }); }
       };
       if (otra) arma(); else { h.style.opacity = 0; d.fonts.load("330 80px Newsreader").then(function () { if (h.isConnected && !$(".letra", h)) { h.style.opacity = ""; arma(); } }, function () { h.style.opacity = ""; }); }
     });
@@ -166,12 +198,18 @@
     $$("#main h2:not([data-tinta]):not(.vh):not(.album__txt h2):not(.glosa h2):not(.faq h2):not(.programas h2), .tira blockquote p").forEach(function (h) { palabras(h, "sube"); if (otra && h.getBoundingClientRect().top < innerHeight) h.classList.add("visto"); ver.observe(h); });
     $$(".f1 img, .f2 img, .ellas figure img, .duo figure img").forEach(function (m) { var c = d.createElement("div"); c.className = "abre-foto"; m.replaceWith(c); c.append(m); ver.observe(c); });
     /* La frase se entinta y la banda corre con el scroll */
-    var tintas = $$("[data-tinta]").map(function (h) { return [h, palabras(h)]; }), corren = $$("[data-corre]"), corre = function () {
-      tintas.forEach(function (x) { var q = x[0].getBoundingClientRect(), a = (innerHeight * .86 - q.top) / (innerHeight * .5) * x[1].length; x[1].forEach(function (w, i) { w.style.setProperty("--o", Math.min(1, Math.max(.5, a - i)).toFixed(2)); }); });
+    var tintas = $$("[data-tinta]").map(function (h) { return [h, palabras(h), -1]; }), corren = LIGADO ? [] : $$("[data-corre]"), corre = function () {
+      tintas.forEach(function (x) { var y = x[0].getBoundingClientRect().top, n = x[1].length, a = Math.min(n + 1, Math.max(0, (innerHeight * .86 - y) / (innerHeight * .5) * n)); if (a === x[2]) return; x[2] = a; x[1].forEach(function (w, i) { var o = Math.min(1, Math.max(.5, a - i)).toFixed(1); if (w._o !== o) { w._o = o; w.style.opacity = o; } }); });
       corren.forEach(function (x) { var q = x.parentNode.getBoundingClientRect(); if (q.bottom < 0 || q.top > innerHeight) return; x.style.setProperty("--x", ((innerHeight - q.top) / (innerHeight + q.height) * -(x.offsetWidth - innerWidth) * .62).toFixed(0) + "px"); });
     }; en("scroll", corre); en("resize", corre); corre();
     /* Estrellas */
-    $$(".astros").forEach(function (a, k) { var f = d.createDocumentFragment(), al = function (x) { return (Math.random() * x); }; for (var i = 0; i < (k % 2 ? 16 : 60); i++) { var b = d.createElement("b"), g = k % 2 || i % 12 === 0; if (g) b.className = "g"; b.style.cssText = "left:" + (g ? (innerWidth < 861 ? (i % 2 ? 8 + al(2) : 88.5 + al(2)) : i % 2 ? al(9) + 4 : 87 + al(9)) : al(100)).toFixed(1) + "%;top:" + (g ? 14 + al(72) : al(100)).toFixed(1) + "%;--t:" + (g ? 8 + al(14) : 1.2 + al(1.8)).toFixed(1) + "px;--s:" + (1.8 + al(3)).toFixed(1) + "s;--d:-" + al(4).toFixed(1) + "s"; f.append(b); } a.append(f); });
+    var al = function (x) { return Math.random() * x; }, cel = innerWidth < 861, lugar = function () { var x, y; do { x = al(99); y = al(99); } while (cel ? y > 42 : x > 48 && y > 18 && y < 82); return [x.toFixed(1) + "%", y.toFixed(1) + "%"]; }; // nunca detrás del texto
+    $$(".astros").forEach(function (a, k) { var f = d.createDocumentFragment(), pon = function (css, g) { var b = d.createElement("b"); if (g) b.className = "g"; b.style.cssText = css + ";--s:" + (1.8 + al(3)).toFixed(1) + "s;--d:-" + al(4).toFixed(1) + "s"; f.append(b); };
+      if (!k) { for (var m = [], i = 0; i < 48; i++) { var tam = (.5 + al(.7)).toFixed(1), u = lugar(); m.push("radial-gradient(circle at " + u.join(" ") + ",rgb(255 255 255/" + (.45 + al(.5)).toFixed(2) + ") " + tam + "px,transparent " + (+tam + .7).toFixed(1) + "px)"); } $$("i", a.parentNode).slice(0, 4).forEach(function (x) { x.style.backgroundImage = m.join() + "," + getComputedStyle(x).backgroundImage; }); for (i = 0; i < 8; i++) { u = lugar(); pon("left:" + u[0] + ";top:" + u[1]); } }
+      for (i = 0; i < 7; i++) pon("--l:" + (cel ? (i % 2 ? al(2) : 94 + al(2)) : i % 2 ? al(5) + 1 : 93 + al(5)).toFixed(1) + "%;--y:" + (12 + al(cel ? 32 : 74)).toFixed(1) + "%;--t:" + (9 + al(13)).toFixed(0) + "px", 1);
+      a.append(f); });
+    /* Lo que sale de pantalla deja de animarse */
+    var duerme = new IntersectionObserver(function (es) { es.forEach(function (e) { e.target.classList.toggle("dormida", !e.isIntersecting); }); }); vigias.push(duerme); $$(".noche, .pagehead--sol, .amanecer").forEach(function (x) { duerme.observe(x); });
   }
 
   /* Apertura: la foto se aleja hasta quedar entre las demás familias */
@@ -179,7 +217,7 @@
   if (ap && !quieto && innerHeight > 480) {
     ap.classList.add("viva"); var es = $(".escena", ap);
     var aleja = function () { var x = Math.min(1, Math.max(0, scrollY / (ap.offsetHeight - innerHeight) * 1.25)), q = x * x * (3 - 2 * x); es.style.setProperty("--q", q.toFixed(4)); ap.classList.toggle("lejos", q > .22); ap.classList.toggle("cerca", q > .72); };
-    en("scroll", aleja); en("resize", aleja); aleja();
+    if (!LIGADO) { en("scroll", aleja); en("resize", aleja); aleja(); }
   }
 
   /* Recorrido: cada paso acerca el amanecer; el sol es la foto y sale el día del nacimiento */
@@ -198,6 +236,18 @@
   /* Tira de familias */
   var tira = $("#tira"); if (tira) $$("[data-tira]").forEach(function (b) { b.addEventListener("click", function () { tira.scrollBy({ left: +b.dataset.tira * tira.clientWidth, behavior: quieto ? "auto" : "smooth" }); }); });
 
+  /* El amanecer que esperas: hora real de salida del sol a mitad del periodo estimado */
+  var am = $(".amanecer"), dia = null, LUGAR = { cun: [21.1619, -86.8515, -5, "Cancún"], mex: [19.4326, -99.1332, -6, t("Mexico City", "Ciudad de México")], mid: [20.9674, -89.5926, -6, "Mérida"] };
+  var amanece = function (x) {
+    dia = x || dia; if (!am || !dia) return; var c = am.dataset.ciudad, l = LUGAR[c], s = salida(dia, l), h = Math.floor(s / 60) + ":" + ("0" + Math.round(s) % 60).slice(-2), m = new Intl.DateTimeFormat(L === "es" ? "es-MX" : "en-US", { month: "long", year: "numeric" }).format(dia);
+    $("#am-hora").textContent = h; am._d = { h: h, m: m, c: c, l: l[3] };
+    $("#am-frase").textContent = t("In " + m + ", the sun will rise in " + l[3] + " around " + h + " a.m.", "En " + m + ", el sol saldrá en " + l[3] + " cerca de las " + h);
+  };
+  if (am) {
+    $$("[name=ciudad]", am).forEach(function (e) { e.addEventListener("change", function () { mem.ciudad = am.dataset.ciudad = e.value; guarda(); amanece(); }); if (e.value === mem.ciudad) { e.checked = true; am.dataset.ciudad = mem.ciudad; } });
+    $("#am-guarda").addEventListener("click", function () { postal(am._d); });
+  }
+
   /* Empieza por donde estás: costo, firma y fecha según la frase */
   var fr = $("#frase");
   if (fr) {
@@ -208,7 +258,7 @@
       rueda($("#pl-total"), range(x.lo, x.hi)); rueda($("#pl-sign"), range(f.lo, f.hi));
       $("#pl-total-n").textContent = (pr === "embryos" ? t("Includes embryo glue. Shipping is separate, about $4,900 from the continental U.S.", "Incluye embryo glue. El envío va aparte, unos $4,900 desde EE. UU. continental.") : pr === "donor" ? t("Includes your donor’s usual compensation.", "Incluye la compensación habitual de la donante.") : t("Includes egg collection and the first transfer.", "Incluye la obtención de óvulos y la primera transferencia.")) + (jud ? t(" Judicial process included.", " Proceso judicial incluido.") : "") + t(" Set aside $4,000 more as refundable escrow.", " Aparta $4,000 más de fondo reembolsable.");
       $("#pl-sign-n").textContent = pr === "embryos" ? t("Plus shipping. The next payment waits for a heartbeat.", "Más el envío. El siguiente pago espera al latido.") : t("The first transfer is paid when your embryos are ready.", "La primera transferencia se paga cuando tus embriones están listos.");
-      var S = { embryos: [8, 10], own: [13, 17], donor: [13, 23] }[pr], a = mes(S[0] + 38), b = mes(S[1] + 38), mismo = a.getFullYear() === b.getFullYear();
+      var S = { embryos: [8, 10], own: [13, 17], donor: [13, 23] }[pr], a = mes(S[0] + 38), b = mes(S[1] + 38), mismo = a.getFullYear() === b.getFullYear(); amanece(mes((S[0] + S[1]) / 2 + 38));
       $("#pl-born").textContent = nom(a, 1) === nom(b, 1) ? nom(a, 1) : nom(a, !mismo) + t(" to ", " a ") + nom(b, 1); $("#pl-born").textContent = $("#pl-born").textContent.replace(/^./, function (x) { return x.toUpperCase(); });
       $("#pl-born-n").textContent = (c === "other" ? t("Then a few weeks in Mexico for the papers. The time varies by country.", "Después, unas semanas en México por los papeles. El tiempo depende del país.") : jud ? t("Then about 4 weeks in Mexico for the papers.", "Después, unas 4 semanas en México por los papeles.") : c === "au" ? t("Then about 3 weeks in Mexico for the papers.", "Después, unas 3 semanas en México por los papeles.") : t("Then 2 to 3 weeks in Mexico for the papers.", "Después, 2 a 3 semanas en México por los papeles.")) + (hiv ? t(" Matching can take longer in the HIV+ program.", " La asignación puede tardar más en el programa VIH+.") : pr === "embryos" ? t(" Counted from the day your embryos arrive.", " Se cuenta desde que llegan tus embriones.") : "");
       var au = c === "au", g = $("#pl-guia"), im = d.createElement("img"), sp = d.createElement("span"), bb = d.createElement("b");
