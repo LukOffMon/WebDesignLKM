@@ -1,0 +1,23 @@
+// PDF tamaño carta: carteles de mesa (4 por hoja), póster de mostrador y stickers de bolsa. Uso: node entrega/src/imprimibles.cjs [carpeta de PNG para revisar]
+const { chromium } = require("playwright"), fs = require("fs"), path = require("path");
+const R = path.resolve(__dirname, "../.."), b64 = n => "data:font/woff2;base64," + fs.readFileSync(R + "/fonts/" + n).toString("base64"), qr = n => fs.readFileSync(R + "/entrega/qr/" + n + ".svg", "utf8");
+(async () => {
+  const { sprite } = await import(R + "/_tools/platos.mjs"), { NEGOCIO: N } = require(R + "/data.js"), L = JSON.parse(fs.readFileSync(R + "/_tools/logo-trazos.json"));
+  const logo = c => `<svg class="logo" viewBox="0 0 ${L.w} ${L.h}"><path fill="${c}" d="${L.letras}"/>${L.flauta}</svg>`, pl = (i, l) => `<svg class="pl ${l}" viewBox="0 0 120 120"><use href="#p-${i}"/></svg>`;
+  const mesas = fs.readdirSync(R + "/entrega/qr").map(f => /^mesa-(\d+)\.svg$/.exec(f)).filter(Boolean).map(m => +m[1]).sort((a, b) => a - b);
+  const m = n => `<div class="mesa am"><div class="izq">${logo("#14283A")}<h2>Pide desde<br>${n ? "la mesa " + n : "tu mesa"}</h2></div><div class="q">${qr(n ? "mesa-" + n : "mesa-sin-numero")}</div><p>Escanea, escoge y mándalo.<br>Pagas al final.</p><p class="cl">Clave de la mesa:<br><b>${N.clave}</b></p></div>`;
+  const hojas = [], todas = mesas.concat(0, 0, 0, 0); while (todas.length) hojas.push(`<section class="cuatro">${todas.splice(0, 4).map(m).join("")}</section>`);
+  const html = `<style>@page{size:8.5in 11in;margin:0}@font-face{font-family:S;src:url(${b64("sansita-900.woff2")})}@font-face{font-family:A;font-weight:400;src:url(${b64("asap-400.woff2")})}@font-face{font-family:A;font-weight:700;src:url(${b64("asap-700.woff2")})}
+*{box-sizing:border-box;margin:0;-webkit-print-color-adjust:exact}body{font:14pt/1.3 A;color:#14283A}h1,h2{font-family:S;line-height:1}section{width:8.5in;height:11in;break-after:page;overflow:hidden;position:relative}section:last-of-type{break-after:auto}
+.am{background:repeating-linear-gradient(0deg,#ffffff4d 0 .2in,transparent .2in .4in),repeating-linear-gradient(90deg,#ffffff4d 0 .2in,transparent .2in .4in),#FFC423}.tu{color:#fff;background:repeating-linear-gradient(0deg,#ffffff1c 0 .25in,transparent .25in .5in),repeating-linear-gradient(90deg,#ffffff1c 0 .25in,transparent .25in .5in),#0B7C92}
+.pl{--loza:#fff;--borde:#DCE6E8}.v{--loza:#C3DE45;--borde:#A5C326}.r{--loza:#FF7F70;--borde:#E25645}
+.cuatro{padding:.5in;display:grid;grid-template:repeat(2,4.9in)/repeat(2,3.65in);gap:.2in}.mesa{padding:.25in;display:grid;grid-template-columns:1fr 1fr;align-content:space-between;gap:.08in;outline:1px dashed #8296A2}.izq{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center}.izq .logo{width:1.35in}.izq h2{font-size:17pt;text-align:right}.q{grid-column:1/-1;width:2.6in;margin:auto;background:#fff;border-radius:.12in;overflow:hidden}.q svg{display:block}.mesa p{font-weight:700;font-size:11.5pt}.cl{text-align:right}.cl b{font:20pt S}
+.poster{padding:.7in}.poster .logo{width:4.6in}.poster h1{font-size:44pt;margin:.25in 0 .12in}.poster p{max-width:4.2in;font-size:19pt;font-weight:700}.poster .q{width:3.9in;margin:.35in 0 .25in}.poster .pl{position:absolute;filter:drop-shadow(0 .08in 0 #0003)}
+.bolsas{padding:.5in;display:grid;grid-template:repeat(3,3.2in)/repeat(2,3.65in);gap:.2in}.st{border-radius:.2in;padding:.22in;display:grid;grid-template-columns:1.5in 1fr;gap:.18in;align-items:center}.st .q{width:1.5in;grid-column:auto;margin:0}.st .logo{width:1.45in}.st p{font-size:12pt;font-weight:700;margin-top:.1in}</style>${sprite()}
+${hojas.join("")}<section class="poster tu">${logo("#fff")}<h1>Pide sin llamar</h1><p>Menú con precios, a domicilio o para recoger.</p><div class="q">${qr("mostrador")}</div><p>WhatsApp ${N.tel}<br>${N.calle}<br>Centro, Jesús María</p>${[["hamburguesa", "r", 5.2, 7.2, 3], ["flautas", "", 5.4, 4.1, 2.8], ["torta", "v", 6.1, 1.2, 2.5]].map(([i, c, x, y, w]) => pl(i, c).replace("<svg", `<svg style="left:${x}in;top:${y}in;width:${w}in"`)).join("")}</section>
+<section class="bolsas">${`<div class="st tu"><div class="q">${qr("bolsa")}</div><div>${logo("#fff")}<p>¿Se te antojó otra vez? Pide aquí.</p></div></div>`.repeat(6)}</section>`;
+  const b = await chromium.launch(), p = await b.newPage({ viewport: { width: 816, height: 1056 } }); await p.setContent(html); await p.evaluate(() => document.fonts.ready);
+  await p.pdf({ path: R + "/entrega/imprimibles.pdf", preferCSSPageSize: true, printBackground: true });
+  if (process.argv[2]) { const s = await p.$$("section"); for (let i = 0; i < s.length; i++) await s[i].screenshot({ path: `${process.argv[2]}/hoja-${i + 1}.png` }); }
+  await b.close();
+})();
