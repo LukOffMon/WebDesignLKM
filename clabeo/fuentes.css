@@ -21,3 +21,5 @@
 @font-face { font-family: "Poppins"; font-style: normal; font-display: swap; font-weight: 800; src: url(fonts/poppins-latin-800-normal.woff2) format("woff2"); }
 @font-face { font-family: "Dancing Script"; font-style: normal; font-display: swap; font-weight: 600; src: url(fonts/dancing-script-latin-600-normal.woff2) format("woff2"); }
 @font-face { font-family: "Dancing Script"; font-style: normal; font-display: swap; font-weight: 700; src: url(fonts/dancing-script-latin-700-normal.woff2) format("woff2"); }
+@font-face { font-family: "Besley"; font-style: normal; font-display: swap; font-weight: 400; src: url(fonts/besley-latin-400-normal.woff2) format("woff2"); }
+@font-face { font-family: "Besley"; font-style: normal; font-display: swap; font-weight: 700; src: url(fonts/besley-latin-700-normal.woff2) format("woff2"); }

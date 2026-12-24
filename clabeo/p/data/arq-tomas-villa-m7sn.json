@@ -1,0 +1,47 @@
+{
+  "v": 1,
+  "tipo": "personal",
+  "slug": "arq-tomas-villa-m7sn",
+  "publicado": true,
+  "datos": {
+    "prefijo": "Arq.",
+    "nombre": "Tomás Villa",
+    "puesto": "Obra y remodelación",
+    "empresa": "Villa Taller",
+    "frase": "",
+    "whatsapp": "4490000102",
+    "telefono": "",
+    "correo": "tomas@ejemplo.mx",
+    "sitio": "ejemplo.mx",
+    "direccion": "",
+    "cedula": "",
+    "instagram": "",
+    "facebook": "",
+    "tiktok": "",
+    "linkedin": "",
+    "cobro": "",
+    "logo": null
+  },
+  "diseno": {
+    "estructura": "letrero",
+    "estilo": "obra",
+    "colores": {
+      "fondo": "#F5B800",
+      "texto": "#1B1B1B",
+      "acento": "#1B1B1B",
+      "papel": "#F4F2EC",
+      "tinta": "#1B1B1B"
+    },
+    "fuente": "Oswald",
+    "patron": "rejilla",
+    "logoForma": "libre",
+    "logoTam": 1,
+    "imgX": 0,
+    "imgY": 0,
+    "imgZoom": 1
+  },
+  "qr": {
+    "destino": "pagina"
+  },
+  "ejemplo": true
+}
