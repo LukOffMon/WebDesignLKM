@@ -1,36 +1,76 @@
-/* MIRACLE Surrogacy: menú, punto de partida, calculadora, regreso a casa, buscador y correo. Sin dependencias. */
+/* MIRACLE Surrogacy: idioma, avisos, plan, calculadora, recorrido, regreso a casa, buscador y tarjeta. Sin dependencias.
+   La página trae los dos idiomas (window.MIRACLE_L); iniciar() se vuelve a correr cada vez que cambia. */
 (function () {
   "use strict";
-  var d = document, $ = function (s, c) { return (c || d).querySelector(s); }, $$ = function (s, c) { return [].slice.call((c || d).querySelectorAll(s)); };
-  var es = d.documentElement.lang.slice(0, 2) === "es", t = function (en, sp) { return es ? sp : en; };
+  var d = document, H = d.documentElement, $ = function (s, c) { return (c || d).querySelector(s); }, $$ = function (s, c) { return [].slice.call((c || d).querySelectorAll(s)); };
+  var INI = window.MIRACLE_INI || { lang: "en" }, L = INI.lang, t = function (en, sp) { return L === "es" ? sp : en; };
   var usd = function (n) { return "$" + Math.round(n).toLocaleString("en-US"); };
   var range = function (a, b) { return a === b ? usd(a) : usd(a) + t(" to ", " a ") + usd(b); };
+  var quieto = matchMedia("(prefers-reduced-motion:reduce)").matches, raiz = $("link[rel=stylesheet]").href.replace(/styles\.css.*$/, "");
 
-  /* Menú */
-  var menu = $(".menu"), nav = $(".nav");
-  if (menu) {
-    var toggle = function (open) { nav.classList.toggle("is-open", open); menu.setAttribute("aria-expanded", open); menu.textContent = open ? t("Close", "Cerrar") : t("Menu", "Menú"); };
-    menu.addEventListener("click", function () { toggle(!nav.classList.contains("is-open")); });
-    nav.addEventListener("click", function (e) { if (e.target.closest("a")) toggle(false); });
-    d.addEventListener("keydown", function (e) { if (e.key === "Escape" && nav.classList.contains("is-open")) { toggle(false); menu.focus(); } });
+  /* Lo único que se guarda, y solo en este dispositivo: idioma, último estimado y avisos ya cerrados */
+  var mem = {}; try { mem = JSON.parse(localStorage.miracle || "{}"); } catch (e) {}
+  var guarda = function () { try { localStorage.miracle = JSON.stringify(mem); } catch (e) {} };
+
+  /* Dónde está: por la zona horaria del equipo. No pide permiso ni consulta a nadie. */
+  var zona = "", PAIS = ""; try { zona = Intl.DateTimeFormat().resolvedOptions().timeZone || ""; } catch (e) {}
+  (window.MIRACLE_ZONAS || "").replace(/~/g, "America/").replace(/\^/g, "Europe/").replace(/\*/g, "Asia/").replace(/\+/g, "Africa/").replace(/!/g, "Pacific/").replace(/@/g, "Australia/").split(";").some(function (x) { if ((x.slice(3) + ",").split(",").indexOf(zona) > -1 && zona) { PAIS = x.slice(0, 2); return true; } });
+  var HISPANO = "MX ES AR BO CL CO CR CU DO EC GT GQ HN NI PA PE PR PY SV UY VE".split(" ");
+  var pais = function (l) { try { return PAIS && new Intl.DisplayNames([l || (L === "es" ? "es-MX" : "en")], { type: "region" }).of(PAIS); } catch (e) { return ""; } };
+
+  /* Horario del teléfono (10:00 a 18:00 del Este) en la hora de quien visita */
+  function horario() {
+    var ahora = new Date(), p = {}; new Intl.DateTimeFormat("en-US", { timeZone: "America/New_York", hourCycle: "h23", hour: "numeric", minute: "numeric", weekday: "short" }).formatToParts(ahora).forEach(function (x) { p[x.type] = x.value; });
+    var min = +p.hour * 60 + +p.minute, base = ahora.getTime() - min * 6e4, f = function (h) { return new Date(base + h * 36e5).toLocaleTimeString(L === "es" ? "es-MX" : "en-US", L === "es" ? { hour: "numeric", minute: "2-digit", hourCycle: "h23" } : { hour: "numeric", minute: "2-digit" }).replace(":00 ", " "); };
+    var este = new Date(base).getHours() === 0;
+    return { ahora: min >= 600 && min < 1080 && p.weekday[0] !== "S", txt: f(10) + t(" to ", " a ") + f(18) + (este ? t(" Eastern", ", hora del Este") : t(" your time", ", hora de donde estás")) };
   }
 
-  /* Punto de partida (pestañas) */
-  $$("[role=tablist]").forEach(function (list) {
-    var tabs = $$("[role=tab]", list);
-    var pick = function (tab, focus) {
-      tabs.forEach(function (x) { var on = x === tab; x.setAttribute("aria-selected", on); x.tabIndex = on ? 0 : -1; d.getElementById(x.getAttribute("aria-controls")).hidden = !on; });
-      if (focus) tab.focus();
+  /* ---------- Avisos ---------- */
+  var caja = $("#avisos"), fila = [], actual = null;
+  function brinda() { // uno a la vez, y nunca encima del menú
+    if (actual || !fila.length || $(".nav.is-open")) return;
+    var a = fila.shift(); if (a.si && !a.si()) return brinda();
+    var x = d.createElement("section"), h = d.createElement("h2"), p = d.createElement("p"), b = d.createElement("div"), c = d.createElement("button");
+    x.className = "aviso"; x.dataset.id = a.id; x.lang = a.lang || L; h.textContent = a.titulo; h.id = "aviso-h"; x.setAttribute("aria-labelledby", h.id); p.textContent = a.texto; b.className = "actions"; c.className = "aviso__x"; c.type = "button"; c.setAttribute("aria-label", a.cerrar || t("Close notice", "Cerrar aviso"));
+    var fin = function () { if (a.id) { (mem.visto = mem.visto || {})[a.id] = Date.now(); guarda(); } x.remove(); actual = null; setTimeout(brinda, 1200); };
+    a.botones.forEach(function (y, i) { var e = d.createElement(y.href ? "a" : "button"); e.className = "btn" + (i ? " btn--line" : ""); e.textContent = y.txt; if (y.lang) e.lang = y.lang; if (y.href) e.href = y.href; else e.type = "button"; e.addEventListener("click", function () { fin(); if (y.fn) y.fn(); }); b.append(e); });
+    c.addEventListener("click", fin); x.append(h, p, b, c); caja.append(x); actual = { el: x, fin: fin };
+  }
+  function avisa(a) { var v = mem.visto && mem.visto[a.id]; if (v && Date.now() - v < (a.dias || 30) * 864e5) return; if (fila.some(function (x) { return x.id === a.id; })) return; fila.push(a); brinda(); }
+  function breve(txt) { $$(".aviso--breve").forEach(function (x) { x.remove(); }); var x = d.createElement("p"); x.className = "aviso aviso--breve"; x.textContent = txt; caja.append(x); setTimeout(function () { x.remove(); }, 3500); }
+  function copia(txt, ok) { var f = function () { prompt(t("Copy this link", "Copia este enlace"), txt); }; if (navigator.clipboard) navigator.clipboard.writeText(txt).then(function () { breve(ok); }, f); else f(); }
+
+  /* ---------- Idioma ---------- */
+  function idioma(l, callado) {
+    if (l !== "en" && l !== "es") return;
+    mem.lang = l; guarda(); if (l === L) return;
+    var campos = {}; $$("#page form").forEach(function (f) { campos[f.id] = [].map.call(f.elements, function (e) { return { n: e.name, v: e.value, i: e.selectedIndex, c: e.checked, k: e.type, a: e.dataset.auto }; }); });
+    var foco = d.activeElement && d.activeElement.closest && d.activeElement.closest(".langs"), secciones = $$("#main>section, .foot"), n = 0;
+    secciones.forEach(function (s, i) { if (s.getBoundingClientRect().top < innerHeight * .45) n = i; });
+    var dentro = secciones[n] ? -secciones[n].getBoundingClientRect().top / Math.max(1, secciones[n].offsetHeight) : 0, abiertos = $$("details[open]").map(function (x) { return x.id; });
+    var cambia = function () {
+      L = l; var g = window.MIRACLE_L[l]; H.lang = l === "es" ? "es-MX" : "en"; H.classList.remove("abre"); d.title = g.t; $("[name=description]").content = g.d;
+      $("#page").replaceChildren(d.importNode(g.c, true));
+      Object.keys(campos).forEach(function (id) { var f = d.getElementById(id); if (f) [].forEach.call(f.elements, function (e, i) { var o = campos[id][i]; if (!o || o.n !== e.name) return; if (/radio|checkbox/.test(e.type)) e.checked = o.c; else if (e.tagName === "SELECT") e.selectedIndex = o.i; else if (e.name && !o.a) e.value = o.v; }); });
+      abiertos.forEach(function (id) { var x = d.getElementById(id); if (x) x.open = true; });
+      iniciar(true);
+      var s = $$("#main>section, .foot")[n]; if (s && scrollY > 80) scrollTo({ top: s.getBoundingClientRect().top + scrollY + dentro * s.offsetHeight, behavior: "instant" });
+      if (foco) $('[data-lang="' + l + '"]').focus({ preventScroll: true });
+      if (new URLSearchParams(location.search).get("lang")) { var u = new URL(location.href); u.searchParams.delete("lang"); history.replaceState(null, "", u); }
     };
-    tabs.forEach(function (tab, i) {
-      tab.addEventListener("click", function () { pick(tab); });
-      tab.addEventListener("keydown", function (e) {
-        var k = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key], n = e.key === "Home" ? 0 : e.key === "End" ? tabs.length - 1 : k ? (i + k + tabs.length) % tabs.length : null;
-        if (n !== null) { e.preventDefault(); pick(tabs[n], true); }
-      });
-    });
-    pick(tabs[0]);
+    if (d.startViewTransition && !quieto) d.startViewTransition(cambia); else cambia();
+    if (!callado) setTimeout(function () { breve(l === "es" ? "Listo, el sitio está en español." : "Done. The site is in English."); }, 350);
+  }
+  d.addEventListener("click", function (e) {
+    var b = e.target.closest("[data-lang],[data-copy],[data-program],#forget"); if (!b) return;
+    if (b.dataset.lang) { if (actual && /^idioma/.test(actual.el.dataset.id || "")) actual.fin(); idioma(b.dataset.lang); }
+    else if (b.dataset.copy) copia(raiz + b.dataset.copy.replace("#", "?lang=" + L + "#"), t("Link copied", "Enlace copiado"));
+    else if (b.dataset.program) { var r = $('#calc [value="' + b.dataset.program + '"]'); if (r) { r.checked = true; r.dispatchEvent(new Event("change", { bubbles: true })); } }
+    else { mem = {}; try { localStorage.removeItem("miracle"); } catch (x) {} breve(t("Forgotten. Nothing is saved now.", "Listo, ya no queda nada guardado.")); }
   });
+  d.addEventListener("keydown", function (e) { if (e.key !== "Escape") return; var n = $(".nav.is-open"); if (n) { cierraMenu(); $(".menu").focus(); } else if (actual && actual.el.contains(d.activeElement)) actual.fin(); });
+  var cierraMenu = function () {};
 
   /* Calculadora. Cifras publicadas por MIRACLE (dic. 2026): cambiarlas solo aquí y en _tools/construir.mjs. */
   var P = {
@@ -72,15 +112,74 @@
   }
   window.MIRACLE = { estimate: estimate, P: P };
 
+  var destino = { US: "us", PR: "us", CA: "ca", AU: "au" }[PAIS] || (PAIS ? "other" : "us"), vigias = [], limpia = [];
+  function iniciar(otra) {
+  vigias.forEach(function (v) { v.disconnect(); }); limpia.forEach(function (f) { f(); }); vigias = []; limpia = [];
+  var en = function (ev, f) { addEventListener(ev, f, { passive: true }); limpia.push(function () { removeEventListener(ev, f); }); };
+  $$("[data-lang]").forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.lang === L); });
+
+  /* Horario local */
+  var hr = horario(); $$("[data-hours]").forEach(function (x) { x.textContent = hr.ahora ? t("Phone hours now, ", "En horario ahora, ") + hr.txt : hr.txt; x.classList.toggle("abierto", hr.ahora); });
+
+  /* Menú y encabezado */
+  var menu = $(".menu"), nav = $(".nav"), top = $(".top");
+  if (menu) {
+    var toggle = function (open) { nav.classList.toggle("is-open", open); top.classList.toggle("is-open", open); d.body.style.overflow = open ? "hidden" : ""; menu.setAttribute("aria-expanded", open); menu.textContent = open ? t("Close", "Cerrar") : t("Menu", "Menú"); if (!open) brinda(); };
+    cierraMenu = function () { toggle(false); }; d.body.style.overflow = "";
+    menu.addEventListener("click", function () { toggle(!nav.classList.contains("is-open")); });
+    nav.addEventListener("click", function (e) { if (e.target.closest("a")) toggle(false); });
+    var ancho = matchMedia("(min-width:1081px)"), alAncho = function () { toggle(false); }; ancho.addEventListener("change", alAncho); limpia.push(function () { ancho.removeEventListener("change", alAncho); });
+
+  }
+
+  /* Barra de contacto: aparece al pasar la portada y se quita junto al cierre y la calculadora */
+  var dock = $(".dock"), tapa = {}, ajusta = function () { var ver = scrollY > innerHeight * .8 && !tapa.start && !tapa.estimate; dock.hidden = !ver; H.style.setProperty("--dock", dock.offsetHeight + "px"); };
+  if (dock) { var vd = new IntersectionObserver(function (es) { es.forEach(function (e) { tapa[e.target.id] = e.isIntersecting; }); ajusta(); }); ["start", "estimate"].forEach(function (id) { var x = d.getElementById(id); if (x) vd.observe(x); }); vigias.push(vd); en("scroll", ajusta); en("resize", ajusta); ajusta(); } else H.style.removeProperty("--dock");
+
+  /* Recorrido */
+  $$(".ruta").forEach(function (r) {
+    var pasos = $$(".paso", r), fotos = $$(".ruta__fotos img", r), n = $("#medidor-n", r), i = $("#medidor-i", r);
+    r.classList.add("viva"); pasos[0].classList.add("on");
+    var v = new IntersectionObserver(function (es) { es.forEach(function (e) {
+      if (!e.isIntersecting) return; var k = e.target.dataset.i;
+      pasos.forEach(function (x) { x.classList.toggle("on", x === e.target); }); fotos.forEach(function (x) { x.classList.toggle("on", x.dataset.i === k); });
+      if (n) { n.textContent = usd(+e.target.dataset.paid); i.style.width = (+e.target.dataset.paid / 58800 * 100).toFixed(1) + "%"; }
+    }); }, { rootMargin: innerWidth > 900 ? "-50% 0px -50% 0px" : "-62% 0px -38% 0px" });
+    pasos.forEach(function (x) { v.observe(x); }); vigias.push(v);
+  });
+
+  /* Tira de familias */
+  var tira = $("#tira"); if (tira) $$("[data-tira]").forEach(function (b) { b.addEventListener("click", function () { tira.scrollBy({ left: +b.dataset.tira * innerWidth * .6, behavior: quieto ? "auto" : "smooth" }); }); });
+
+  /* Empieza por donde estás: costo, firma y fecha según la frase */
+  var fr = $("#frase");
+  if (fr) {
+    if (!otra) fr.elements.country.value = destino;
+    var mes = function (sem) { var x = new Date(); x.setDate(x.getDate() + sem * 7); return x; }, nom = function (x, y) { return new Intl.DateTimeFormat(L === "es" ? "es-MX" : "en-US", y ? { month: "long", year: "numeric" } : { month: "long" }).format(x); };
+    var arma = function () {
+      var e = fr.elements, pr = e.program.value, hiv = !!e.hiv.value, jud = e.route.value === "judicial", c = e.country.value, x = estimate({ program: pr, transfers: 1, hiv: hiv, amparo: jud }), f = x.stages[0];
+      $("#pl-total").textContent = range(x.lo, x.hi); $("#pl-sign").textContent = range(f.lo, f.hi);
+      $("#pl-total-n").textContent = (pr === "embryos" ? t("Includes embryo glue. Shipping is separate, about $4,900 from the continental U.S.", "Incluye embryo glue. El envío va aparte, unos $4,900 desde EE. UU. continental.") : pr === "donor" ? t("Includes your donor’s usual compensation.", "Incluye la compensación habitual de la donante.") : t("Includes egg collection and the first transfer.", "Incluye la obtención de óvulos y la primera transferencia.")) + (jud ? t(" Judicial process included.", " Proceso judicial incluido.") : "") + t(" Set aside $4,000 more as refundable escrow.", " Aparta $4,000 más de fondo reembolsable.");
+      $("#pl-sign-n").textContent = pr === "embryos" ? t("Plus shipping. The next payment waits for a heartbeat.", "Más el envío. El siguiente pago espera al latido.") : t("The first transfer is paid when your embryos are ready.", "La primera transferencia se paga cuando tus embriones están listos.");
+      var S = { embryos: [8, 10], own: [13, 17], donor: [13, 23] }[pr], a = mes(S[0] + 38), b = mes(S[1] + 38), mismo = a.getFullYear() === b.getFullYear();
+      $("#pl-born").textContent = nom(a, 1) === nom(b, 1) ? nom(a, 1) : nom(a, !mismo) + t(" to ", " a ") + nom(b, 1); $("#pl-born").textContent = $("#pl-born").textContent.replace(/^./, function (x) { return x.toUpperCase(); });
+      $("#pl-born-n").textContent = (c === "other" ? t("Then a few weeks in Mexico for the papers. The time varies by country.", "Después, unas semanas en México por los papeles. El tiempo depende del país.") : jud ? t("Then about 4 weeks in Mexico for the papers.", "Después, unas 4 semanas en México por los papeles.") : c === "au" ? t("Then about 3 weeks in Mexico for the papers.", "Después, unas 3 semanas en México por los papeles.") : t("Then 2 to 3 weeks in Mexico for the papers.", "Después, 2 a 3 semanas en México por los papeles.")) + (hiv ? t(" Matching can take longer in the HIV+ program.", " La asignación puede tardar más en el programa VIH+.") : pr === "embryos" ? t(" Counted from the day your embryos arrive.", " Se cuenta desde que llegan tus embriones.") : "");
+      var au = c === "au", g = $("#pl-guia"), im = d.createElement("img"), sp = d.createElement("span"), bb = d.createElement("b");
+      im.src = raiz + "img/p-" + (au ? "justin" : "jessika") + "-160.webp"; im.alt = ""; im.width = im.height = 56; bb.textContent = au ? "Justin Khoo" : "Jessika Tiscareño"; sp.append(bb, au ? t("advises parents in Australia and New Zealand", "asesora a padres en Australia y Nueva Zelanda") : t("leads the team that takes your first call", "dirige al equipo que toma tu primera llamada")); g.replaceChildren(im, sp);
+      $("#pl-link").href = raiz + "costs/?p=" + pr + (hiv ? "&hiv=1" : "") + (jud ? "&amparo=1" : "") + "#estimate";
+    };
+    fr.addEventListener("change", arma); fr.addEventListener("submit", function (e) { e.preventDefault(); }); arma();
+  }
+
   var calc = $("#calc");
   if (calc) {
-    var q = new URLSearchParams(location.search);
-    if (q.get("p")) { var r = $('[name=program][value="' + q.get("p").replace(/[^a-z]/g, "") + '"]', calc); if (r) r.checked = true; }
-    if (q.get("hiv")) calc.elements.hiv.checked = true;
-    if (q.get("amparo")) calc.elements.amparo.checked = true;
+    var EXTRAS = ["hiv", "pgt", "glue", "twins", "amparo", "shipping"];
+    var enlace = function () { var e = calc.elements, u = "p=" + e.program.value; if (e.transfers.value !== "1") u += "&n=" + e.transfers.value; EXTRAS.forEach(function (k) { if (e[k].checked) u += "&" + k + "=1"; }); return u; };
+    var pon = function (txt) { var q = new URLSearchParams(txt), v = { p: "program", n: "transfers" }; Object.keys(v).forEach(function (k) { var x = q.get(k) && $("[name=" + v[k] + '][value="' + q.get(k).replace(/[^a-z0-9]/g, "") + '"]', calc); if (x) x.checked = true; }); EXTRAS.forEach(function (k) { calc.elements[k].checked = !!q.get(k); }); };
+    if (!otra) { if (/[?&]p=/.test(location.search)) pon(location.search); else if (mem.est) pon(mem.est.u); }
     var draw = function () {
       var e = calc.elements, o = { program: e.program.value, transfers: +e.transfers.value };
-      ["hiv", "pgt", "glue", "twins", "amparo", "shipping"].forEach(function (k) { o[k] = e[k].checked; });
+      EXTRAS.forEach(function (k) { o[k] = e[k].checked; });
       $("#o-pgt").hidden = $("#o-glue").hidden = o.program === "embryos"; $("#o-shipping").hidden = o.program !== "embryos";
       var g = o.program === "guaranteed"; $("#calc-options").hidden = g;
       var box = $("#calc-stages"), tot = $("#calc-total"), note = $("#calc-note");
@@ -103,12 +202,15 @@
       var m = $("#calc-send"), lines = x.stages.map(function (s) { return "- " + s.name + ": " + range(s.lo, s.hi); }).join("\n");
       m.href = "mailto:info@miraclesurrogacy.com?subject=" + encodeURIComponent(t("My cost estimate", "Mi estimado de costos")) + "&body=" + encodeURIComponent(t("Hello, I built this estimate on your website and would like to review it with you.", "Hola, armé este estimado en su sitio y quiero revisarlo con ustedes.") + "\n\n" + t("Program: ", "Programa: ") + $("[name=program]:checked", calc).dataset.name + "\n" + lines + "\n" + t("Estimated total: ", "Total estimado: ") + range(x.lo, x.hi) + " USD\n" + t("Refundable escrow: ", "Fondo reembolsable: ") + usd(x.escrow) + " USD\n");
     };
-    calc.addEventListener("change", draw); calc.addEventListener("submit", function (e) { e.preventDefault(); }); draw();
+    calc.addEventListener("change", function () { draw(); mem.est = { u: enlace(), n: $("#calc-total").textContent }; guarda(); });
+    $("#calc-copy").addEventListener("click", function () { copia(raiz + "costs/?" + enlace() + "&lang=" + L + "#estimate", t("Link to your estimate copied", "Enlace a tu estimado copiado")); });
+    $("#calc-print").addEventListener("click", function () { print(); }); calc.addEventListener("submit", function (e) { e.preventDefault(); }); draw();
   }
 
   /* Regreso a casa */
   var way = $("#way");
   if (way) {
+    if (!otra) way.elements.country.value = destino;
     var W = { us: ["2 to 3 weeks", "2 a 3 semanas"], ca: ["2 to 3 weeks", "2 a 3 semanas"], au: ["About 3 weeks", "Unas 3 semanas"], other: ["It varies by country", "Depende del país"] };
     var go = function () {
       var c = way.elements.country.value, j = way.elements.route.value === "judicial";
@@ -123,18 +225,17 @@
   var find = $("#find");
   if (find) {
     var flat = function (s) { return s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, ""); }, all = $$(".faq details"), text = all.map(function (x) { return flat(x.textContent); });
-    find.addEventListener("input", function () {
+    var busca = function () {
       var w = flat(find.value).split(/\s+/).filter(Boolean), n = 0;
       all.forEach(function (x, i) { var ok = w.every(function (k) { return text[i].indexOf(k) > -1; }); x.hidden = !ok; if (ok) n++; });
       $$(".faq__group").forEach(function (g) { g.hidden = !$("details:not([hidden])", g); });
       $("#find-n").textContent = !w.length ? "" : n ? (n === 1 ? t("1 answer", "1 respuesta") : n + t(" answers", " respuestas")) : t("No answers match. Try one word, or ask MIRACLE by email.", "Ninguna respuesta coincide. Prueba con una palabra o pregúntale a MIRACLE por correo.");
-    });
+    };
+    find.addEventListener("input", busca); if (find.value) busca();
   }
-  var openHash = function () { var x = location.hash.length > 1 && d.getElementById(location.hash.slice(1)); if (x && x.tagName === "DETAILS") { x.open = true; x.scrollIntoView(); } };
-  addEventListener("hashchange", openHash); openHash();
-
   /* Correo armado */
   var form = $("#write");
+  if (form && !form.elements.country.value && PAIS) { form.elements.country.value = pais(); form.elements.country.dataset.auto = 1; form.elements.country.addEventListener("input", function () { delete this.dataset.auto; }); }
   if (form) form.addEventListener("submit", function (e) {
     e.preventDefault();
     var f = form.elements, bad = null, check = function (el, ok, msg) { var p = d.getElementById(el.id + "-err"); p.textContent = ok ? "" : msg; el.setAttribute("aria-invalid", !ok); if (!ok && !bad) bad = el; };
@@ -145,4 +246,45 @@
     $("#write-done").hidden = false; $("#write-text").value = body; 
     location.href = "mailto:info@miraclesurrogacy.com?subject=" + encodeURIComponent(t("Surrogacy in Mexico: ", "Gestación subrogada en México: ") + f.name.value.trim()) + "&body=" + encodeURIComponent(body);
   });
+
+  /* Tarjeta */
+  var tj = $("#tarjeta");
+  if (tj) {
+    var vt = $("#voltear"), da = function (b) { tj.classList.toggle("is-b", b); vt.setAttribute("aria-pressed", b); vt.textContent = b ? t("Turn it back", "Regresar al frente") : t("Turn it over for the QR", "Voltéala para ver el QR"); $(".cara--a", tj).inert = b; $(".cara--b", tj).inert = !b; };
+    da(false); vt.addEventListener("click", function () { da(!tj.classList.contains("is-b")); }); tj.addEventListener("click", function () { da(!tj.classList.contains("is-b")); });
+    if (!quieto && matchMedia("(hover:hover)").matches) {
+      tj.addEventListener("pointermove", function (e) { var r = tj.getBoundingClientRect(); tj.classList.add("mueve"); tj.style.setProperty("--ry", ((e.clientX - r.left) / r.width - .5) * 14 + "deg"); tj.style.setProperty("--rx", -((e.clientY - r.top) / r.height - .5) * 10 + "deg"); });
+      tj.addEventListener("pointerleave", function () { tj.classList.remove("mueve"); tj.style.setProperty("--ry", "0deg"); tj.style.setProperty("--rx", "0deg"); });
+    }
+    $("#grande").addEventListener("click", function () { $("#qr-grande").showModal(); });
+    $("#guardar").addEventListener("click", function () { breve(t("Open the downloaded file to add the contact.", "Abre el archivo descargado para agregar el contacto.")); });
+    $("#compartir").addEventListener("click", function () { var u = raiz + "card/"; if (navigator.share) navigator.share({ title: "MIRACLE Surrogacy", url: u }).catch(function () {}); else copia(u, t("Link copied", "Enlace copiado")); });
+  }
+  }
+  iniciar();
+
+  /* Ir a una respuesta por enlace */
+  var openHash = function () { var x = location.hash.length > 1 && d.getElementById(decodeURIComponent(location.hash.slice(1))); if (x) { if (x.tagName === "DETAILS") x.open = true; x.scrollIntoView(); } };
+  addEventListener("hashchange", openHash); if (location.hash) openHash();
+
+  /* ---------- Qué avisos salen y cuándo ---------- */
+  var enCarta = d.body.classList.contains("es-carta"), idiomaListo = function () { return !!mem.lang; };
+  if (INI.q) { mem.lang = L; guarda(); }
+  setTimeout(function () {
+    if (idiomaListo()) return; var hisp = HISPANO.indexOf(PAIS) > -1;
+    if (INI.auto) avisa({ id: "idioma-auto", titulo: "Te mostramos el sitio en español", texto: "Es el idioma de tu navegador" + (hisp ? ", y parece que estás en " + pais("es-MX") : "") + ". Puedes cambiarlo arriba cuando quieras.", lang: "es-MX", cerrar: "Cerrar aviso", botones: [{ txt: "Seguir en español", fn: function () { idioma("es", true); } }, { txt: "English", lang: "en", fn: function () { idioma("en"); } }] });
+    else if (hisp && L === "en") avisa({ id: "idioma-lugar", titulo: "¿Prefieres verlo en español?", texto: "Parece que estás en " + pais("es-MX") + ". Es el mismo sitio, con todo en tu idioma.", lang: "es-MX", cerrar: "Cerrar aviso", si: function () { return L === "en" && !mem.lang; }, botones: [{ txt: "Ver en español", fn: function () { idioma("es"); } }, { txt: "Stay in English", lang: "en", fn: function () { idioma("en", true); } }] });
+  }, 1600);
+  if (!enCarta) {
+    var aqui = !!$("#calc"), nuevo = true; try { nuevo = !sessionStorage.vuelve; sessionStorage.vuelve = 1; } catch (e) {}
+    if (mem.est && nuevo && !/[?&]p=/.test(location.search)) setTimeout(function () {
+      avisa({ id: "estimado", dias: 1, titulo: t("Your estimate is still here", "Tu estimado sigue aquí"), texto: t("You had reached ", "Ibas en ") + mem.est.n.replace(/ (to|a) /, t(" to ", " a ")) + t(". It’s saved only on this device.", ". Está guardado solo en este dispositivo."), botones: [{ txt: t("Pick it up", "Retomarlo"), href: aqui ? "#estimate" : raiz + "costs/?" + mem.est.u + "#estimate" }] });
+    }, 2600);
+    var llego = Date.now(), invita = function () {
+      if (Date.now() - llego < 25000 || scrollY + innerHeight < d.body.scrollHeight * .5) return; removeEventListener("scroll", invita);
+      var h = horario(), fin = $("#start");
+      avisa({ id: "llamada", dias: 7, si: function () { return !fin || $("#start").getBoundingClientRect().top > innerHeight; }, titulo: h.ahora ? t("It’s phone hours right now", "Ahora es horario de atención") : t("Would talking it through help?", "¿Te ayudaría platicarlo?"), texto: t("The first call is free. Phone hours are ", "La primera llamada es gratis. Contestan de ") + h.txt + ".", botones: h.ahora ? [{ txt: t("Call", "Llamar"), href: "tel:+17867893080" }, { txt: t("Book for later", "Agendar"), href: "https://miraclesurrogacy.com/schedule/" }] : [{ txt: t("Book a free call", "Agenda una llamada"), href: "https://miraclesurrogacy.com/schedule/" }] });
+    };
+    addEventListener("scroll", invita, { passive: true });
+  }
 })();
