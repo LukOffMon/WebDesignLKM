@@ -90,21 +90,21 @@ Diagnóstico del 2026-12-24 con la caja de herramientas de LKM’r (versión 202
 
 ## Cómo quedó en el sitio
 
-Construido el 24 de diciembre de 2026. Con los cambios a mano, los totales de arriba bajan a $390 al mes y $1,500 de alta (solo Alumbria).
+Construido el 24 de diciembre de 2026 y rehecho ese mismo día como un solo sitio con dos idiomas. Con los cambios a mano, los totales de arriba bajan a $390 al mes y $1,500 de alta (solo Alumbria).
 
 - [x] Clabeo: **cambiado a «no aplica».** MIRACLE cobra en dólares por transferencia a su banco en EE. UU.; no hay CLABE que publicar.
 - [x] Veraspei: **cambiado a «no aplica».** Valida SPEI con el CEP de Banxico y sus clientes no pagan por SPEI.
 - [ ] Alumbria: no se construyó. Se ofrece en la propuesta para cuando el sitio esté publicado; quedan listos `llms.txt` y los datos estructurados.
-- [x] Carta o lista de precios: `costs/` y `es/costs/`, con los precios publicados por MIRACLE (24 dic. 2026), extras y lo que no incluye.
+- [x] Carta o lista de precios: `costs/`, con los precios publicados por MIRACLE (24 dic. 2026), extras y lo que no incluye.
 - [x] Reserva o cita por WhatsApp: **cambiado a su agenda en línea.** No se encontró un WhatsApp público y ya agendan en miraclesurrogacy.com/schedule/. El sitio lleva ahí y suma un formulario que arma el correo.
-- [x] Calculadora del giro: `costs/#estimate`, pago por pago. La pregunta del catálogo (documentos) se cambió por «¿cuánto y cuándo pago?». Además, `journey/#home` responde «¿cuánto falta para volar a casa?».
+- [x] Calculadora del giro: `costs/#estimate`, pago por pago, con enlace para compartir e impresión. La portada la resume en una frase que se completa y da costo, firma y fecha. La pregunta del catálogo (documentos) se cambió por «¿cuánto y cuándo pago?». Además, `journey/#home` responde «¿cuánto falta para volar a casa?».
 - [x] Selector de sucursal: `about/#cities`, con las 3 ciudades. Solo Cancún publica dirección, así que solo Cancún lleva mapa.
-- [x] Tarjeta digital del dueño: `card/`, con contacto descargable y QR. Es de la agencia: no se publican teléfonos personales de los fundadores.
+- [x] Tarjeta digital del dueño: `card/`, tarjeta que se voltea, QR propio a pantalla completa y descargable, contacto con logotipo y versión impresa en `entrega/tarjeta-impresa.pdf`. Es de la agencia: no se publican teléfonos personales de los fundadores.
 - [x] Kit para redes: `entrega/redes/`, 3 publicaciones de 1080 × 1350 y 1 historia de 1080 × 1920.
 
-De la base: «WhatsApp con mensaje armado» se cambió por correo armado, por la misma razón que la reserva. El sitio va en inglés en la raíz y en español (`es-MX`) en `es/`, porque la mayoría de sus clientes vive fuera de México.
+De la base: «WhatsApp con mensaje armado» se cambió por correo armado, por la misma razón que la reserva. El sitio abre en inglés, porque la mayoría de sus clientes vive fuera de México, y cambia a español (`es-MX`) en la misma dirección. Recomienda el idioma según la zona horaria, sin pedir ubicación. Los avisos emergentes salen de uno en uno y se cierran.
 
-De «conviene después»: Sillaviva no hace falta mientras usen su agenda actual. El PDF de imprenta se ofrece si van a ferias o clínicas.
+De «conviene después»: Sillaviva no hace falta mientras usen su agenda actual. Del PDF de imprenta ya va la tarjeta de presentación; volantes, si van a ferias o clínicas.
 
 ## Notas
 

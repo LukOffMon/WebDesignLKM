@@ -1,5 +1,6 @@
 #!/usr/bin/env node
-// Escribe las páginas estáticas de MIRACLE Surrogacy en inglés (raíz) y español (es/).
+// Escribe las páginas de MIRACLE Surrogacy. Cada página es UNA dirección con los dos idiomas dentro:
+// el inglés va en la página y el español en <template id="t-es">; app.js los cambia sin recargar.
 // Uso: node miracle-surrogacy/_tools/construir.mjs
 // Todo el texto vive aquí como t(inglés, español). Las cifras de la calculadora viven en app.js (objeto P).
 import fs from 'node:fs';
@@ -9,20 +10,27 @@ const RAIZ = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 const URL_BASE = 'https://lukoffmon.github.io/WebDesignLKM/miracle-surrogacy/';
 const FOTOS = JSON.parse(fs.readFileSync(path.join(RAIZ, '_tools/fotos.json'), 'utf8'));
 const LLAMADA = 'https://miraclesurrogacy.com/schedule/', TEL = '+17867893080', TELV = '+1 (786) 789-3080', CORREO = 'info@miraclesurrogacy.com';
-const PAGINAS = ['', 'costs/', 'journey/', 'about/', 'questions/'];
+const MAPA = 'https://www.google.com/maps/search/?api=1&amp;query=Miracle+Surrogacy+Av.+Acanceh+Canc%C3%BAn';
+const PAGINAS = ['', 'costs/', 'journey/', 'about/', 'questions/', 'card/'];
+// Antes de pintar: idioma elegido (?lang, lo guardado, o un navegador en español) y la entrada de la mantita, una vez por visita.
+const ARRANQUE = `(function(d,w){var h=d.documentElement,q=(/[?&]lang=(en|es)/.exec(location.search)||[])[1],s={};try{s=JSON.parse(localStorage.miracle||'{}')}catch(e){}
+var a=!q&&!s.lang&&/^es/i.test(navigator.language||''),l=q||s.lang||(a?'es':'en');w.MIRACLE_INI={lang:l,auto:a,q:!!q};h.classList.add('js');if(l==='es'){h.lang='es-MX';h.classList.add('espera')}
+try{if(!sessionStorage.mantita&&!matchMedia('(prefers-reduced-motion:reduce)').matches){h.classList.add('abre');sessionStorage.mantita=1}}catch(e){}})(document,window)`.replace(/\n/g, '');
+const CAMBIO = `(function(d,w){var g=d.getElementById('page'),t=d.getElementById('t-es'),e=d.createElement('template');e.innerHTML=g.innerHTML;w.MIRACLE_L={en:{c:e.content,t:d.title,d:d.querySelector('[name=description]').content},es:{c:t.content,t:t.dataset.title,d:t.dataset.desc}};
+if(w.MIRACLE_INI.lang==='es'){g.replaceChildren(t.content.cloneNode(true));d.title=t.dataset.title;d.documentElement.classList.remove('espera')}})(document,window)`.replace(/\n/g, '');
+const esc = (s) => s.replace(/&(?!\w+;|#)/g, '&amp;').replace(/"/g, '&quot;');
+const plano = (s) => s.replace(/<button.*?<\/button>/g, '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').replace(/ ([.,;:?!])/g, '$1').trim();
 
-function sitio(L) {
+function contenido(L, p) {
   const t = (en, es) => (L === 'en' ? en : es);
-  const esc = (s) => s.replace(/&(?!\w+;|#)/g, '&amp;').replace(/"/g, '&quot;');
-  const plano = (s) => s.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').replace(/ ([.,;:?!])/g, '$1').trim();
-  let r = ''; // prefijo relativo a la carpeta del sitio
-  let l = ''; // prefijo relativo a la raíz del idioma
+  const r = p ? '../' : '', l = r;
   const foto = (n, alt, sizes = '100vw', extra = 'loading="lazy"') => {
     const [ws, k] = FOTOS[n], w = ws.at(-1);
     return `<img src="${r}img/${n}-${w}.webp" srcset="${ws.map((x) => `${r}img/${n}-${x}.webp ${x}w`).join(', ')}" sizes="${sizes}" width="${w}" height="${Math.round(w * k)}" alt="${esc(alt)}" ${extra} decoding="async">`;
   };
   const agenda = (cls = 'btn') => `<a class="${cls}" href="${LLAMADA}">${t('Book a free call', 'Agenda una llamada gratis')}</a>`;
   const persona = (f, nombre, puesto) => `<div class="guide">${foto(f, '', '56px')}<span><b>${nombre}</b>${puesto}</span></div>`;
+  const term = (id, txt) => `<button type="button" class="term" popovertarget="g-${id}">${txt}</button>`;
 
   /* ---------- Preguntas ---------- */
   const F = [
@@ -97,35 +105,42 @@ function sitio(L) {
           `<p>Sin condiciones, no, y la propia MIRACLE lo dice. Su programa Guaranteed Baby es una cuota fija de $83,700 USD más la donante. Cubre hasta dos obtenciones de óvulos y transferencias ilimitadas de esos embriones, para quien califique médicamente. Lee los límites antes de firmar.</p>`)],
     ]],
   ];
-  const pregunta = ([id, q, a], pre = '') => `<details id="${pre}${id}"><summary>${q}</summary><div class="prose">${a}</div></details>`;
+  const pregunta = ([id, q, a], pre = '') => `<details id="${pre}${id}"><summary>${q}</summary><div class="prose">${a}${pre ? '' : `<p><button class="linkish" type="button" data-copy="questions/#${id}">${t('Copy link to this answer', 'Copiar enlace a esta respuesta')}</button></p>`}</div></details>`;
   const buscar = (id) => F.flatMap((g) => g[2]).find((x) => x[0] === id);
 
+
   /* ---------- Piezas ---------- */
+  const GLOSARIO = [
+    ['pgt', t('Chromosome testing (PGT)', 'Estudio cromosómico (PGT)'), t('A lab test on a few cells of each embryo, before transfer, that counts its chromosomes. With MIRACLE it costs $7,850 for up to 5 embryos.', 'Estudio de laboratorio de unas cuantas células de cada embrión, antes de transferirlo, que cuenta sus cromosomas. Con MIRACLE cuesta $7,850 USD hasta por 5 embriones.')],
+    ['glue', 'Embryo glue', t('The liquid the embryo travels in during the transfer, made to help it attach to the womb. It costs $1,426 per transfer and is always used with shipped embryos.', 'El líquido en que viaja el embrión durante la transferencia, hecho para ayudarlo a implantarse. Cuesta $1,426 USD por transferencia y siempre se usa con embriones enviados.')],
+    ['escrow', t('Refundable escrow', 'Fondo reembolsable'), t('Money you set aside for medical costs outside the program, such as a C-section. It starts at $4,000, and what isn’t used comes back to you.', 'Dinero que apartas para gastos médicos fuera del programa, como una cesárea. Empieza en $4,000 USD y lo que no se use se te devuelve.')],
+    ['judicial', t('Judicial process', 'Proceso judicial'), t('A court procedure so the birth certificate carries only your names. It costs about $7,500, paid directly to the attorney, and takes about 4 weeks after the birth.', 'Trámite ante un juez para que el acta lleve solo sus nombres. Cuesta unos $7,500 USD, que se pagan directo al abogado, y tarda unas 4 semanas después del parto.')],
+  ];
   const NAV = [['costs/', t('Costs', 'Costos')], ['journey/', t('How it works', 'Cómo funciona')], ['about/', t('Who we are', 'Quiénes somos')], ['questions/', t('Questions', 'Preguntas')]];
-  const cabeza = (p) => `<a class="skip" href="#main">${t('Skip to content', 'Saltar al contenido')}</a>
-<aside class="demo" aria-label="${t('Notice', 'Aviso')}">${t('Design proposal by LKM’r. The official site is <a href="https://miraclesurrogacy.com/">miraclesurrogacy.com</a>.', 'Propuesta de diseño de LKM’r. El sitio oficial es <a href="https://miraclesurrogacy.com/">miraclesurrogacy.com</a>.')}</aside>
+  const idiomas = `<div class="langs" role="group" aria-label="${t('Language', 'Idioma')}"><button type="button" data-lang="en" lang="en" aria-pressed="${L === 'en'}" aria-label="English">EN</button><button type="button" data-lang="es" lang="es" aria-pressed="${L === 'es'}" aria-label="Español">ES</button></div>`;
+  const cabeza = `<a class="skip" href="#main">${t('Skip to content', 'Saltar al contenido')}</a>
 <header class="top"><div class="wrap top__in">
   <a class="top__logo" href="${l || './'}"><img src="${r}img/logo.webp" width="566" height="106" alt="${t('Miracle Surrogacy, home', 'Miracle Surrogacy, inicio')}"></a>
-  <button class="menu" type="button" aria-expanded="false" aria-controls="nav">${t('Menu', 'Menú')}</button>
   <nav class="nav" id="nav" aria-label="${t('Main', 'Principal')}"><ul>
     ${NAV.map(([h, n]) => `<li><a href="${l}${h}"${h === p ? ' aria-current="page"' : ''}>${n}</a></li>`).join('\n    ')}
-    <li><a href="${r}${L === 'en' ? 'es/' : ''}${p}" hreflang="${t('es', 'en')}" lang="${t('es', 'en')}">${t('Español', 'English')}</a></li>
-  </ul></nav>
+  </ul><div class="nav__more">${agenda()}<p data-hours></p></div></nav>
+  ${idiomas}
   <span class="top__cta">${agenda()}</span>
+  <button class="menu" type="button" aria-expanded="false" aria-controls="nav">${t('Menu', 'Menú')}</button>
 </div></header>`;
-  const cierre = () => `<section class="section start" id="start"><div class="wrap start__grid">
+  const cierre = `<section class="section start" id="start"><div class="wrap start__grid">
   <div>
     <h2>${t('Tell us about the family you’re hoping for', 'Cuéntanos de la familia que esperas')}</h2>
     <p class="lead">${t('The first call is free. Bring your questions, your budget and your doubts.', 'La primera llamada es gratis. Trae tus preguntas, tu presupuesto y tus dudas.')}</p>
     <div class="actions">${agenda('btn btn--white')}</div>
     <dl class="contact">
-      <dt>${t('Phone, 10 am to 6 pm Eastern', 'Teléfono, 10:00 a 18:00 hora del Este')}</dt><dd><a href="tel:${TEL}">${TELV}</a></dd>
+      <dt>${t('Phone', 'Teléfono')}</dt><dd><a href="tel:${TEL}">${TELV}</a><small data-hours>${t('10 am to 6 pm Eastern', '10:00 a 18:00, hora del Este')}</small></dd>
       <dt>${t('Email', 'Correo')}</dt><dd><a href="mailto:${CORREO}">${CORREO}</a></dd>
       <dt>${t('Main office', 'Oficina principal')}</dt><dd>Av. Acanceh, Mz 2, Lt 3, ${t('3rd floor', 'piso 3')}, SM 11<br>77504 Cancún, ${t('Mexico', 'México')}</dd>
     </dl>
   </div>
   <form id="write" novalidate action="mailto:${CORREO}" method="post" enctype="text/plain">
-    <h3 style="color:var(--indigo)">${t('Prefer to write first?', '¿Prefieres escribir primero?')}</h3>
+    <h3 >${t('Prefer to write first?', '¿Prefieres escribir primero?')}</h3>
     <div><label for="name">${t('Your name', 'Tu nombre')}</label><input type="text" id="name" name="name" autocomplete="name" required aria-describedby="name-err"><p class="err" id="name-err" role="alert"></p></div>
     <div><label for="country">${t('Country you live in', 'País donde vives')}</label><input type="text" id="country" name="country" autocomplete="country-name" required aria-describedby="country-err"><p class="err" id="country-err" role="alert"></p></div>
     <div><label for="from">${t('Where you’re starting from', 'Tu punto de partida')}</label><select id="from" name="from">
@@ -133,128 +148,132 @@ function sitio(L) {
     </select></div>
     <div><label for="msg">${t('What would you like to know? (optional)', '¿Qué te gustaría saber? (opcional)')}</label><textarea id="msg" name="msg" rows="4"></textarea></div>
     <button class="btn" type="submit">${t('Write the email', 'Armar el correo')}</button>
-    <p class="small">${t('This opens your email app with the message ready to send. Nothing is stored on this site. Leave out medical details until you speak with the team.', 'Abre tu aplicación de correo con el mensaje listo para enviar. Este sitio no guarda nada. Deja los datos médicos para cuando hables con el equipo.')}</p>
+    <p class="small">${t('This opens your email app with the message ready to send. This site doesn’t send or keep what you write. Leave out medical details until you speak with the team.', 'Abre tu aplicación de correo con el mensaje listo para enviar. Este sitio no envía ni guarda lo que escribes. Deja los datos médicos para cuando hables con el equipo.')}</p>
     <div id="write-done" hidden role="status"><label for="write-text">${t(`Didn’t open? Copy this and send it to ${CORREO}`, `¿No se abrió? Copia esto y envíalo a ${CORREO}`)}</label><textarea id="write-text" readonly rows="5"></textarea></div>
   </form>
 </div></section>`;
-  const pie = (p) => `<footer class="foot"><div class="wrap">
+  const pie = `<footer class="foot"><div class="wrap">
   <div class="foot__top"><img src="${r}img/logo.webp" width="226" height="42" alt="Miracle Surrogacy" loading="lazy">
-  <ul>${NAV.map(([h, n]) => `<li><a href="${l}${h}">${n}</a></li>`).join('')}
-    <li><a href="https://instagram.com/miraclesurrogacy">Instagram</a></li><li><a href="https://www.facebook.com/miraclesurrogacy/">Facebook</a></li><li><a href="https://www.youtube.com/@miraclesurrogacyllc">YouTube</a></li><li><a href="https://www.tiktok.com/@miraclesurrogacy">TikTok</a></li>
-    <li><a href="${r}card/">${t('Contact card', 'Tarjeta de contacto (en inglés)')}</a></li>
-    <li><a href="https://miraclesurrogacy.com/privacy-policy/">${t('Privacy', 'Privacidad')}</a></li></ul></div>
-  <div class="prose">
+  <ul>${NAV.map(([h, n]) => `<li><a href="${l}${h}">${n}</a></li>`).join('')}<li><a href="${l}card/">${t('Contact card', 'Tarjeta de contacto')}</a></li></ul>
+  <ul><li><a href="https://instagram.com/miraclesurrogacy">Instagram</a></li><li><a href="https://www.facebook.com/miraclesurrogacy/">Facebook</a></li><li><a href="https://www.youtube.com/@miraclesurrogacyllc">YouTube</a></li><li><a href="https://www.tiktok.com/@miraclesurrogacy">TikTok</a></li><li><a href="https://miraclesurrogacy.com/privacy-policy/">${t('Privacy', 'Privacidad')}</a></li></ul></div>
+  <div class="foot__notes">
     <p>${t('Prices in U.S. dollars, as published by MIRACLE and checked on December 24, 2026. They can change until you sign a contract. This site gives general information, not medical or legal advice.', 'Precios en dólares estadounidenses, publicados por MIRACLE y revisados el 24 de diciembre de 2026. Pueden cambiar hasta que firmes contrato. Este sitio da información general, no consejo médico ni legal.')}</p>
-    <p>${t('MIRACLE Surrogacy® and its logo are trademarks of MIRACLE Surrogacy, LLC. Photos from its official website. Site design by <a href="https://lukoffmon.github.io/WebDesignLKM/">LKM’r Company</a>.', 'MIRACLE Surrogacy® y su logotipo son marcas de MIRACLE Surrogacy, LLC. Fotos de su sitio oficial. Diseño del sitio: <a href="https://lukoffmon.github.io/WebDesignLKM/">LKM’r Company</a>.')}</p>
-  </div></div></footer>`;
+    <p>${t('Your language and your last estimate stay on this device. We suggest a language from your device’s time zone, and nobody receives it.', 'Tu idioma y tu último estimado se quedan en este dispositivo. Sugerimos el idioma según su zona horaria, y nadie la recibe.')} <button type="button" class="linkish" id="forget">${t('Forget them', 'Olvidarlos')}</button></p>
+    <p>${t('MIRACLE Surrogacy® and its logo are trademarks of MIRACLE Surrogacy, LLC. Design proposal by <a href="https://lukoffmon.github.io/WebDesignLKM/">LKM’r Company</a>.', 'MIRACLE Surrogacy® y su logotipo son marcas de MIRACLE Surrogacy, LLC. Propuesta de diseño de <a href="https://lukoffmon.github.io/WebDesignLKM/">LKM’r Company</a>.')}</p>
+  </div></div></footer>
+<div class="dock" hidden><a href="tel:${TEL}">${t('Call', 'Llamar')}</a>${agenda()}</div>
+${GLOSARIO.map(([id, n, d]) => `<div popover id="g-${id}" class="glosa" role="dialog" aria-label="${esc(n)}"><h2>${n}</h2><p>${d}</p><button type="button" class="btn btn--line" popovertarget="g-${id}" popovertargetaction="hide">${t('Got it', 'Entendido')}</button></div>`).join('\n')}`;
   const ORG = { '@type': 'Organization', '@id': 'https://miraclesurrogacy.com/#org', name: 'MIRACLE Surrogacy', legalName: 'MIRACLE Surrogacy, LLC', url: 'https://miraclesurrogacy.com/', logo: URL_BASE + 'img/logo.webp', foundingDate: '2014', founder: [{ '@type': 'Person', name: 'Brian Yaden' }, { '@type': 'Person', name: 'Henry Yaden' }], telephone: TELV, email: CORREO, address: { '@type': 'PostalAddress', streetAddress: 'Av. Acanceh, Mz 2, Lt 3, 3rd floor, SM 11', addressLocality: 'Cancún', addressRegion: 'Quintana Roo', postalCode: '77504', addressCountry: 'MX' }, sameAs: ['https://instagram.com/miraclesurrogacy', 'https://www.facebook.com/miraclesurrogacy/', 'https://www.youtube.com/@miraclesurrogacyllc', 'https://www.tiktok.com/@miraclesurrogacy'] };
 
-  const ETAPAS = [
-    [t('When you sign', 'Al firmar'), 6900, t('First embryo transfer and your surrogate’s screening and preparation', 'Primera transferencia y la evaluación y preparación de tu gestante')],
-    [t('When there is a heartbeat, week 6 to 7', 'Con latido, semana 6 a 7'), 28150, t('Balance deferred from signing, nine months of care, and monthly food support for your surrogate', 'Saldo diferido de la firma, nueve meses de atención y apoyo mensual de alimentación a la gestante')],
-    [t('Week 16', 'Semana 16'), 3850, t('Agency fee', 'Honorarios de la agencia')],
-    [t('Week 24', 'Semana 24'), 19900, t('Your surrogate’s final payment, held in escrow, and the delivery', 'Pago final a la gestante, que queda en depósito, y el parto')],
-  ];
-  const usd = (n) => '$' + n.toLocaleString('en-US');
-  if (ETAPAS.reduce((a, e) => a + e[1], 0) !== 58800) throw new Error('Las etapas no suman 58,800');
-
-  /* ---------- Páginas ---------- */
-  const caminos = [
-    ['embryos', t('I have embryos', 'Ya tengo embriones'), t('Embryos you already have', 'Con embriones que ya tienes'), '$58,800', 'embryos',
-      [t('$6,900 plus shipping when you sign. The rest waits until there is a heartbeat.', '$6,900 más el envío al firmar. El resto espera hasta que haya latido.'), t('A licensed shipper brings them to a partner clinic in Mexico. From the continental U.S. it costs about $4,900.', 'Un transportista autorizado los lleva a una clínica aliada en México. Desde EE. UU. continental cuesta unos $4,900.'), t('Matching and transfer usually take 8 to 10 weeks from the day they arrive.', 'La asignación y la transferencia suelen tomar de 8 a 10 semanas desde que llegan.')]],
-    ['eggs', t('I’ll use my own eggs', 'Usaré mis óvulos'), t('Your own eggs', 'Con tus propios óvulos'), '$65,650', 'own',
-      [t('You start at home with an ultrasound and a hormone panel, so the doctor can approve the plan.', 'Empiezas en casa con un ultrasonido y un perfil hormonal, para que el médico apruebe el plan.'), t('Egg collection, embryology and the first transfer are in the price.', 'El precio incluye la obtención de óvulos, la embriología y la primera transferencia.'), t('This is also the route for single women, with a sperm donor if needed.', 'También es el camino para mujeres solteras, con donante de semen si hace falta.')]],
-    ['donor', t('I need an egg donor', 'Necesito donante de óvulos'), t('A MIRACLE egg donor', 'Con una donante de MIRACLE'), '$65,650', 'donor',
-      [t('Add your donor’s compensation, usually $9,900 to $12,900.', 'Suma la compensación de la donante, por lo general de $9,900 a $12,900.'), t('Nearly 300 screened donors who work only with MIRACLE, or frozen eggs ready to use.', 'Casi 300 donantes evaluadas que trabajan solo con MIRACLE, u óvulos congelados listos para usar.'), t('You pick five in order of preference. Your choice is held for 7 days.', 'Eliges cinco en orden de preferencia. Tu elección se aparta por 7 días.')]],
-    ['hiv', t('I’m living with HIV', 'Vivo con VIH'), t('HIV+ parents, with embryos from washed sperm', 'Padres con VIH, con embriones de semen lavado'), '$63,800', 'embryos&amp;hiv=1',
-      [t('Need new embryos? The program starts at $65,650 plus your donor, sperm washing ($6,500) and $5,000 for your surrogate.', '¿Necesitas embriones nuevos? El programa inicia en $65,650 más la donante, el lavado de semen ($6,500) y $5,000 para la gestante.'), t('You show 6 months of viral load history and a recent undetectable result.', 'Presentas 6 meses de historial de carga viral y un resultado reciente indetectable.'), t('Plan 3 business days in Mexico for the deposit.', 'Calcula 3 días hábiles en México para el depósito.')]],
-  ];
-
-  const parada = (cuando, titulo, cuerpo, guia = '') => `<li class="stop"><p class="stop__when">${cuando}</p><span class="stop__dot" aria-hidden="true"></span><div class="stop__body"><h3>${titulo}</h3>${cuerpo}${guia}</div></li>`;
+  /* Recorrido: foto fija a un lado, pasos que avanzan al otro */
+  const paso = (i, cuando, titulo, cuerpo, guia = '', pago = '') => `<li class="paso" data-i="${i}"${pago ? ` data-paid="${pago[0]}"` : ''}><p class="paso__when">${cuando}</p><h3>${titulo}</h3>${cuerpo}${pago && pago[1] ? `<p class="paso__pay">${pago[1]}</p>` : ''}${guia}</li>`;
+  const ruta = (fotos, pasos, medidor = '') => `<div class="ruta"><div class="ruta__media"><div class="ruta__fotos">${fotos.map(([n, alt], i) => foto(n, alt, '(max-width:900px) 100vw, 46vw', `loading="lazy" data-i="${i}"${i ? '' : ' class="on"'}`)).join('')}</div>${medidor}</div><ol class="ruta__pasos">
+  ${pasos}
+</ol></div>`;
   const G = {
-    get jessika() { return persona('p-jessika', 'Jessika Tiscareño', t('leads the journey ambassadors, your first call', 'dirige a los embajadores, tu primera llamada')); },
-    get frida() { return persona('p-frida', 'Frida Tejeda', t('coordinates egg donors', 'coordina a las donantes de óvulos')); },
-    get karla() { return persona('p-karla', 'Karla Moncada', t('manages clinical services', 'dirige los servicios clínicos')); },
-    get diego() { return persona('p-diego', 'Diego Martos', t('manages the journey coordinators, with you until you’re home', 'dirige a los coordinadores, contigo hasta que llegues a casa')); },
-    get jesus() { return persona('p-jesus', 'Jesús Herrera', t('manages the legal liaison and exit process', 'dirige el enlace legal y el proceso de salida')); },
+    jessika: persona('p-jessika', 'Jessika Tiscareño', t('leads the journey ambassadors, your first call', 'dirige a los embajadores, tu primera llamada')),
+    frida: persona('p-frida', 'Frida Tejeda', t('coordinates egg donors', 'coordina a las donantes de óvulos')),
+    karla: persona('p-karla', 'Karla Moncada', t('manages clinical services', 'dirige los servicios clínicos')),
+    diego: persona('p-diego', 'Diego Martos', t('manages the journey coordinators, with you until you’re home', 'dirige a los coordinadores, contigo hasta que llegues a casa')),
+    jesus: persona('p-jesus', 'Jesús Herrera', t('manages the legal liaison and exit process', 'dirige el enlace legal y el proceso de salida')),
   };
+  const F_CONSULT = ['consult', t('A couple talks with a MIRACLE advisor across a table', 'Una pareja platica con un asesor de MIRACLE en una mesa')];
+  const F_GARDEN = ['garden', t('Surrogates share a meal in a garden with a MIRACLE team member', 'Gestantes comparten la mesa en un jardín con alguien del equipo')];
+  const F_PLAN = ['planning', t('MIRACLE coordinators in a planning meeting', 'Coordinadores de MIRACLE en una junta de trabajo')];
+  const F_SHOWER = ['shower', t('Women talk at a table decorated with MIRACLE balloons', 'Mujeres platican en una mesa con globos de MIRACLE')];
+  const F_FOREHEAD = ['dad-forehead', t('A dad rests his forehead against his baby’s', 'Un papá junta su frente con la de su bebé')];
+  const F_BEACH = ['twins-beach', t('A couple by the sea in Cancún with their twins', 'Una pareja junto al mar en Cancún con sus gemelos')];
+  const F_BED = ['dads-bed', t('Two dads sit on a bed with their newborn', 'Dos papás sentados en una cama con su recién nacido')];
+  const F_TWINS = ['twins-dads', t('Two dads lean over their newborn twins on a bed', 'Dos papás se inclinan sobre sus gemelos recién nacidos en una cama')];
+  const F_RED = ['couple-red', t('A mother and father hold their newborn wrapped in the MIRACLE blanket', 'Una mamá y un papá cargan a su recién nacido envuelto en la mantita de MIRACLE')];
+
+  const PROGRAMAS = [
+    ['embryos', t('Your own embryos', 'Tus embriones'), '$58,800', t('plus shipping', 'más envío'), t('You already have embryos. They travel to a partner clinic in Mexico, and you sign with $6,900 plus shipping.', 'Ya tienes embriones. Viajan a una clínica aliada en México y firmas con $6,900 más el envío.')],
+    ['own', t('Your own eggs', 'Tus óvulos'), '$65,650', t('all in U.S. dollars', 'todo en dólares'), t('For couples and single women. Egg collection, embryology and the first transfer are in the price.', 'Para parejas y mujeres solteras. Incluye la obtención de óvulos, la embriología y la primera transferencia.')],
+    ['donor', t('An egg donor', 'Una donante'), '$65,650', t('plus donor, $9,900 to $12,900', 'más donante, $9,900 a $12,900'), t('The most chosen program. Nearly 300 screened donors who work only with MIRACLE, or frozen eggs ready to use.', 'El programa más elegido. Casi 300 donantes evaluadas que trabajan solo con MIRACLE, u óvulos congelados listos para usar.')],
+    ['guaranteed', 'Guaranteed Baby', '$83,700', t('plus donor', 'más donante'), t('Fixed fee for up to two egg collections and unlimited transfers of those embryos. Medical requirements and limits apply.', 'Cuota fija por hasta dos obtenciones de óvulos y transferencias ilimitadas de esos embriones. Aplican requisitos médicos y límites.')],
+  ];
+  const cita = (txt, quien) => `<li class="tira__cita"><figure><blockquote><p>${txt}</p></blockquote><figcaption>${quien}</figcaption></figure></li>`;
+  const cuadro = (n, alt) => `<li>${foto(n, alt, '(max-width:700px) 80vw, 40rem')}</li>`;
+  const sel = (id, label, ops) => `<select id="${id}" name="${id.slice(3)}" aria-label="${label}">${ops.map(([v, n]) => `<option value="${v}">${n}</option>`).join('')}</select>`;
 
   const P = {
     '': {
       title: t('Surrogacy in Mexico, led by parents | MIRACLE Surrogacy', 'Gestación subrogada en México | MIRACLE Surrogacy'),
       desc: t('Surrogacy programs in Cancún, Mexico City and Mérida from $58,800. Founded in 2014 by two dads who built their own family this way. See every payment before you call.', 'Programas de gestación subrogada en Cancún, Ciudad de México y Mérida desde $58,800 USD. Fundada en 2014 por dos papás que formaron así su familia.'),
-      body: () => `<section class="hero"><div class="wrap hero__in">
-  <div class="hero__txt">
-    <h1>${t('Surrogacy in Mexico, led by parents who did it first', 'Gestación subrogada en México, de la mano de papás que ya la vivieron')}</h1>
-    <p class="lead">${t('Brian and Henry Yaden became dads through surrogacy in 2014 and started MIRACLE that year. Today their team walks you from the first call to the flight home with your baby.', 'Brian y Henry Yaden se convirtieron en papás por gestación subrogada en 2014 y ese año fundaron MIRACLE. Hoy su equipo te acompaña desde la primera llamada hasta el vuelo a casa con tu bebé.')}</p>
-    <div class="actions">${agenda()}<a class="btn btn--line" href="${l}costs/#estimate">${t('Estimate your cost', 'Calcula tu costo')}</a></div>
-    <p class="hero__call">${t('Or call', 'O llama al')} <a href="tel:${TEL}">${TELV}</a>${t(', 10&nbsp;am to 6&nbsp;pm Eastern', ', de 10:00 a 18:00 hora del&nbsp;Este')}</p>
+      body: () => `<section class="hero">
+  <picture class="hero__foto"><source media="(max-width:1080px)" srcset="${r}img/dad-kiss-480.webp 480w, ${r}img/dad-kiss-960.webp 960w" sizes="100vw">${foto('kiss-wide', t('A dad kisses his newborn, wrapped in the MIRACLE blanket', 'Un papá besa a su recién nacido, envuelto en la mantita de MIRACLE'), '100vw', 'fetchpriority="high"')}</picture>
+  <div class="wrap hero__in"><div class="hero__txt">
+    <h1>${t('Surrogacy in Mexico, led by parents who did it first', 'Gestación subrogada en México, con papás que ya la vivieron')}</h1>
+    <p class="lead">${t('Brian and Henry Yaden became dads through surrogacy in 2014 and started MIRACLE that year. Their team walks with you from the first call to the flight home.', 'Brian y Henry Yaden se convirtieron en papás por gestación subrogada en 2014 y ese año fundaron MIRACLE. Su equipo te acompaña desde la primera llamada hasta el vuelo a casa.')}</p>
+    <div class="actions">${agenda()}<a class="btn btn--line" href="#plan">${t('See your cost and dates', 'Ver tu costo y tus fechas')}</a></div>
+    <p class="hero__call"><a href="tel:${TEL}">${TELV}</a><span data-hours>${t('10 am to 6 pm Eastern', '10:00 a 18:00, hora del Este')}</span></p>
+  </div></div>
+  <span class="fold fold--br" aria-hidden="true"></span>
+</section>
+
+<section class="section plan" id="plan"><div class="wrap">
+  <h2>${t('Start with where you are', 'Empieza por donde estás')}</h2>
+  <form id="frase" class="solo-js"><p class="frase">
+    ${t('I have', 'Tengo')} ${sel('fr-program', t('What you have', 'Qué tienes'), [['embryos', t('embryos ready', 'embriones listos')], ['own', t('my own eggs', 'mis propios óvulos')], ['donor', t('no eggs yet, I need a donor', 'que buscar donante de óvulos')]])}${t(', I live in', ', vivo en')} ${sel('fr-country', t('Where you live', 'Dónde vives'), [['us', t('the United States', 'Estados Unidos')], ['ca', t('Canada', 'Canadá')], ['au', 'Australia'], ['other', t('another country', 'otro país')]])}
+    ${t('and I’m', 'y')} ${sel('fr-hiv', t('HIV status of the biological father', 'Situación del padre biológico respecto al VIH'), [['', t('not living with HIV', 'no vivo con VIH')], ['1', t('living with HIV', 'vivo con VIH')]])}${t('. On the birth certificate I want', '. En el acta quiero')} <span class="junto">${sel('fr-route', t('Names on the birth certificate', 'Nombres en el acta'), [['judicial', t('only our names', 'solo nuestros nombres')], ['standard', t('the biological father and surrogate', 'al padre biológico y la gestante')]])}.</span>
+  </p></form>
+  <div class="plan__out solo-js" id="plan-out" aria-live="polite">
+    <div><p class="label">${t('Estimated total', 'Total estimado')}</p><b id="pl-total"></b><p id="pl-total-n"></p></div>
+    <div><p class="label">${t('To sign', 'Para firmar')}</p><b id="pl-sign"></b><p id="pl-sign-n"></p></div>
+    <div><p class="label">${t('Your baby could be born', 'Tu bebé podría nacer')}</p><b id="pl-born"></b><p id="pl-born-n"></p></div>
   </div>
-  <div class="hero__media"><div class="swaddle">${foto('dads-sofa', t('Two dads on a sofa hold their newborn, with the MIRACLE blanket over one shoulder', 'Dos papás en un sofá cargan a su recién nacido, con la mantita de MIRACLE al hombro'), '(max-width:860px) 100vw, 55vw', 'fetchpriority="high"')}</div></div>
+  <div class="plan__pie solo-js"><div id="pl-guia" class="guide"></div><div class="actions"><a class="btn" id="pl-link" href="${l}costs/#estimate">${t('See every payment', 'Ver cada pago')}</a>${agenda('btn btn--line')}</div></div>
+  <p class="small solo-js">${t('U.S. dollars. Dates assume you sign today and the first transfer works, adding up MIRACLE’s average times. It is an estimate, not a quote or a medical forecast.', 'Dólares estadounidenses. Las fechas suponen que firmas hoy y que funciona la primera transferencia, sumando los tiempos promedio de MIRACLE. Es un estimado, no una cotización ni un pronóstico médico.')}</p>
+  <noscript><ul class="ticks">${PROGRAMAS.map(([, n, pr, s]) => `<li>${n}: ${pr}, ${s}</li>`).join('')}</ul><p><a href="${l}costs/">${t('Compare programs', 'Compara programas')}</a></p></noscript>
 </div></section>
 
-<section class="section section--sky" id="paths"><div class="wrap">
-  <div class="head"><h2>${t('Where are you starting from?', '¿Desde dónde empiezas?')}</h2><p class="lead">${t('Your price and first steps depend on this.', 'De esto dependen tu precio y tus primeros pasos.')}</p></div>
-  <div class="paths">
-    <div class="paths__tabs" role="tablist" aria-orientation="vertical" aria-label="${t('Starting point', 'Punto de partida')}">${caminos.map(([id, n]) => `<button type="button" role="tab" id="t-${id}" aria-controls="p-${id}">${n}</button>`).join('')}</div>
-    <div>${caminos.map(([id, , h, precio, q, li]) => `<div class="path" role="tabpanel" id="p-${id}" aria-labelledby="t-${id}"><h3>${h}</h3><p class="path__price"><small>${t('Program from, in U.S. dollars', 'Programa desde, en dólares')}</small>${precio}</p><ul class="ticks">${li.map((x) => `<li>${x}</li>`).join('')}</ul><div class="actions"><a class="btn btn--line" href="${l}costs/?p=${q}#estimate">${t('See every payment', 'Ver cada pago')}</a></div></div>`).join('\n')}</div>
-  </div>
-</div></section>
-
-<section class="section"><div class="wrap duo duo--photo">
-  <figure>${foto('founders', t('Brian and Henry Yaden holding their newborn daughter Patricia', 'Brian y Henry Yaden cargan a su hija recién nacida, Patricia'), '(max-width:820px) 92vw, 46vw')}<figcaption>${t('Brian, Henry and their first daughter, Patricia, born in November 2014.', 'Brian, Henry y su primera hija, Patricia, nacida en noviembre de 2014.')}</figcaption></figure>
+<section class="fundadores"><div class="wrap fundadores__in">
+  <figure>${foto('founders', t('Brian and Henry Yaden holding their newborn daughter Patricia', 'Brian y Henry Yaden cargan a su hija recién nacida, Patricia'), '(max-width:900px) 100vw, 50vw')}<figcaption>${t('Brian, Henry and their first daughter, Patricia, born in November 2014.', 'Brian, Henry y su primera hija, Patricia, nacida en noviembre de 2014.')}</figcaption></figure>
   <div class="duo__txt"><h2>${t('They’ve waited for the same phone call', 'Ellos también esperaron esa llamada')}</h2>
     <div class="prose"><p>${t('Brian and Henry have two daughters, both born through surrogacy. There were bumps along the way, and those are the reason MIRACLE exists.', 'Brian y Henry tienen dos hijas, las dos por gestación subrogada. Hubo tropiezos en el camino, y por eso existe MIRACLE.')}</p>
     <p>${t('The agency now counts more than 75 people in Cancún, Mexico City and Mérida, and reports over 250 births a year. You reach your team any day by Zoom, phone, text or email.', 'Hoy la agencia suma más de 75 personas en Cancún, Ciudad de México y Mérida, y reporta más de 250 nacimientos al año. Tu equipo responde todos los días por Zoom, teléfono, mensaje o correo.')}</p></div>
-    <a class="btn btn--line" href="${l}about/">${t('Meet the team', 'Conoce al equipo')}</a></div>
+    <a class="btn btn--line" href="${l}about/">${t('Meet the team', 'Conoce al equipo')}</a>
+    <a class="sello" href="https://www.growingfamilies.org/partner/miracle-surrogacy/"><img src="${r}img/growing-families.webp" width="300" height="300" alt="" loading="lazy"><span>${t('Verified by Growing Families, an independent organization', 'Verificada por Growing Families, organización independiente')}</span></a></div>
 </div></section>
 
-<section class="section section--sky"><div class="wrap">
-  <div class="head"><h2>${t('From first call to flight home', 'De la primera llamada al vuelo a casa')}</h2><p class="lead">${t('Someone different leads each part. You’ll know who, and when.', 'Cada parte la lleva alguien distinto. Vas a saber quién y cuándo.')}</p></div>
-  <div class="along"><ol class="trail">
-    ${parada(t('Week one', 'Primera semana'), t('Call, tests and contract', 'Llamada, estudios y contrato'), `<p>${t('You talk through your options, send your lab results and choose a program.', 'Hablan de tus opciones, mandas tus estudios y eliges programa.')}</p>`, G.jessika)}
-    ${parada(t('4 to 6 weeks', '4 a 6 semanas'), t('Your embryos', 'Tus embriones'), `<p>${t('Two business days in Mexico for the sperm deposit. If you already have embryos, they are shipped and you skip this trip.', 'Dos días hábiles en México para el depósito de semen. Si ya tienes embriones, se envían y te ahorras este viaje.')}</p>`, G.karla)}
-    ${parada(t('8 to 10 weeks', '8 a 10 semanas'), t('Your surrogate and the transfer', 'Tu gestante y la transferencia'), `<p>${t('You receive her name, photo and profile. The transfer follows once she is ready.', 'Recibes su nombre, foto y perfil. La transferencia se hace cuando ella está lista.')}</p>`)}
-    ${parada(t('Nine months', 'Nueve meses'), t('The pregnancy', 'El embarazo'), `<p>${t('You join ultrasounds by video and can visit her on a checkup day.', 'Te conectas a los ultrasonidos por video y puedes visitarla un día de consulta.')}</p>`, G.diego)}
-    ${parada(t('2 to 4 weeks', '2 a 4 semanas'), t('Papers and home', 'Papeles y a casa'), `<p>${t('Birth certificate, then passport, then your flight. Times depend on your country.', 'Acta, pasaporte y vuelo, en ese orden. Los tiempos dependen de tu país.')}</p>`, G.jesus)}
-  </ol>${foto('dads-close', t('Two dads look down at their newborn asleep on a MIRACLE blanket', 'Dos papás miran a su recién nacida dormida sobre la mantita de MIRACLE'), '21rem')}</div>
-  <a class="btn btn--line" href="${l}journey/">${t('See each step in detail', 'Ver cada paso a detalle')}</a>
+<section class="section noche"><div class="wrap">
+  <div class="head"><h2>${t('You pay as the pregnancy moves forward', 'Pagas conforme avanza el embarazo')}</h2><p class="lead">${t('This is the program with your own embryos. If there is no pregnancy, you don’t owe the balance.', 'Así va el programa con tus embriones. Si no hay embarazo, no debes el saldo.')}</p></div>
+  ${ruta([F_CONSULT, F_GARDEN, F_PLAN, F_SHOWER, F_FOREHEAD, F_BEACH], [
+    paso(0, t('Week one', 'Primera semana'), t('You sign', 'Firmas'), `<p>${t('You talk through your options, send your lab results and choose a program. Your embryos travel to a partner clinic in Mexico.', 'Hablan de tus opciones, mandas tus estudios y eliges programa. Tus embriones viajan a una clínica aliada en México.')}</p>`, G.jessika, [6900, t('$6,900 plus shipping', '$6,900 más el envío')]),
+    paso(1, t('8 to 10 weeks', '8 a 10 semanas'), t('You meet your surrogate', 'Conoces a tu gestante'), `<p>${t('You receive her name, photo and profile. The transfer follows once she is ready.', 'Recibes su nombre, foto y perfil. La transferencia se hace cuando ella está lista.')}</p>`, G.karla, [6900, t('Nothing due', 'Sin pago')]),
+    paso(2, t('Week 6 to 7', 'Semana 6 a 7'), t('There’s a heartbeat', 'Hay latido'), `<p>${t('An ultrasound confirms the pregnancy. Now you pay the balance from signing, nine months of care and your surrogate’s monthly food support.', 'Un ultrasonido confirma el embarazo. Ahora pagas el saldo de la firma, nueve meses de atención y el apoyo mensual de alimentación a la gestante.')}</p>`, G.diego, [35050, '$28,150']),
+    paso(3, t('Weeks 16 and 24', 'Semanas 16 y 24'), t('You follow the pregnancy', 'Sigues el embarazo'), `<p>${t('You join ultrasounds by video and can visit on a checkup day. The agency fee comes at week 16. Week 24 covers the delivery and your surrogate’s final payment, held in escrow.', 'Te conectas a los ultrasonidos por video y puedes ir un día de consulta. En la semana 16 van los honorarios. La semana 24 cubre el parto y el pago final a la gestante, que queda en depósito.')}</p>`, '', [58800, t('$3,850, then $19,900', '$3,850 y luego $19,900')]),
+    paso(4, t('Birth', 'Nacimiento'), t('Your baby is born', 'Nace tu bebé'), `<p>${t('At a partner hospital in the city of your program.', 'En un hospital aliado de la ciudad de tu programa.')}</p>`, '', [58800, t('Program paid in full', 'Programa pagado')]),
+    paso(5, t('2 to 4 weeks later', '2 a 4 semanas después'), t('You fly home', 'Vuelas a casa'), `<p>${t('Birth certificate, then passport, then your flight. Times depend on your country.', 'Acta, pasaporte y vuelo, en ese orden. Los tiempos dependen de tu país.')}</p>`, G.jesus, [58800, '']),
+  ].join('\n  '), `<div class="medidor"><p><span>${t('Paid so far', 'Llevas pagado')}</span><b id="medidor-n">$6,900</b></p><div class="medidor__bar" aria-hidden="true"><i id="medidor-i" style="width:12%"></i></div><p class="medidor__de">${t('of $58,800', 'de $58,800')}</p></div>`)}
+  <p class="small">${t('Outside this total:', 'Fuera de este total:')} ${term('escrow', t('a $4,000 refundable escrow', 'un fondo reembolsable de $4,000'))}, ${t('shipping', 'el envío')}, ${term('glue', 'embryo glue')} ${t('($1,426 per transfer), your travel and the', '($1,426 por transferencia), tu viaje y el')} ${term('judicial', t('judicial process', 'proceso judicial'))}.</p>
+  <div class="actions"><a class="btn btn--white" href="${l}journey/">${t('See each step in detail', 'Ver cada paso a detalle')}</a></div>
 </div></section>
 
-<section class="section"><div class="wrap duo">
-  <div class="duo__txt"><h2>${t('You pay as the pregnancy moves forward', 'Pagas conforme avanza el embarazo')}</h2>
-    <div class="prose"><p>${t('If you bring your own embryos, you sign with $6,900 plus shipping. The next payment comes only after a heartbeat. No pregnancy, no balance due.', 'Si traes tus embriones, firmas con $6,900 más el envío. El siguiente pago llega solo cuando hay latido. Si no hay embarazo, no debes el saldo.')}</p>
-    <p>${t('Outside this total: a $4,000 refundable medical escrow, shipping, embryo glue ($1,426 per transfer), your travel and the judicial process.', 'Fuera de este total: un fondo médico reembolsable de $4,000, el envío, el embryo glue ($1,426 por transferencia), tu viaje y el proceso judicial.')}</p></div>
-    <a class="btn btn--line" href="${l}costs/">${t('Compare programs and extras', 'Compara programas y extras')}</a></div>
-  <div><ul class="stages">${ETAPAS.map(([n, a, w]) => `<li class="stage"><span class="stage__name">${n}</span><span class="stage__amt">${usd(a)}</span><span class="stage__bar" aria-hidden="true"><i style="--w:${(a / 28150 * 100).toFixed(1)}%"></i></span><span class="stage__what">${w}</span></li>`).join('')}</ul>
-  <p class="total"><span>${t('Program with your own embryos', 'Programa con tus embriones')}</span><b>$58,800</b></p></div>
-</div></section>
+<section class="section familias"><div class="wrap familias__head"><div class="head"><h2>${t('The blanket goes home with them', 'La mantita se va a casa con ellos')}</h2><p class="lead">${t('You’ll spot it in every one of these photos. MIRACLE can also put you in touch with parents who have been through its programs.', 'La vas a encontrar en cada una de estas fotos. MIRACLE también puede ponerte en contacto con padres que ya pasaron por sus programas.')}</p></div>
+  <div class="flechas solo-js"><button type="button" data-tira="-1" aria-label="${t('Previous photos', 'Fotos anteriores')}"></button><button type="button" data-tira="1" aria-label="${t('Next photos', 'Fotos siguientes')}"></button></div></div>
+  <ul class="tira" id="tira" tabindex="0" aria-label="${t('Families and what they say', 'Familias y lo que dicen')}">
+    ${cuadro('dad-bed', t('A smiling dad lies next to his sleeping baby', 'Un papá sonríe acostado junto a su bebé dormido'))}
+    ${cita(t('“They have always made us feel like we are family. It makes such a difference choosing an agency whose owners have been through their own surrogacy journey.”', '«Siempre nos han hecho sentir de la familia. Hace mucha diferencia elegir una agencia cuyos dueños vivieron su propio proceso».'), `Alex ${t('and', 'y')} Michael Thompson, ${t('USA', 'EE. UU.')}`)}
+    ${cuadro(...F_RED)}
+    ${cuadro('dads-close', t('Two dads look down at their newborn asleep on a MIRACLE blanket', 'Dos papás miran a su recién nacida dormida sobre la mantita de MIRACLE'))}
+    ${cuadro('couple-close', t('A mother and father lean over their newborn', 'Una mamá y un papá se inclinan sobre su recién nacido'))}
+    ${cita(t('“Every surrogacy journey is stressful, even when everything goes perfectly to plan. The entire MIRACLE Surrogacy team took away my anxiety at every step.”', '«Todo proceso de gestación subrogada estresa, aun cuando todo sale según el plan. El equipo de MIRACLE Surrogacy me quitó la ansiedad en cada paso».'), `Tony Farley, ${t('USA', 'EE. UU.')}`)}
+    ${cuadro(...F_TWINS)}
+    ${cuadro('dads-sofa', t('Two dads on a sofa hold their newborn, with the MIRACLE blanket over one shoulder', 'Dos papás en un sofá cargan a su recién nacido, con la mantita de MIRACLE al hombro'))}
+    ${cita(t('“My husband and I were keen to do surrogacy in Mexico and MIRACLE Surrogacy was the obvious choice after we met Brian and the clinic staff in Cancun.”', '«Mi esposo y yo queríamos hacerlo en México, y MIRACLE Surrogacy fue la opción obvia después de conocer a Brian y al personal de la clínica en Cancún».'), 'Simon Romeo, Australia')}
+    ${cuadro(...F_BED)}
+  </ul>
+  <div class="wrap"><p class="small">${t('Quotes from MIRACLE’s website, shortened. The people quoted are not the ones pictured.', 'Citas del sitio de MIRACLE, resumidas y traducidas del inglés. Quienes opinan no son las personas de las fotos.')}</p></div>
+</section>
 
-<section class="section section--sky"><div class="wrap">
-  <div class="head"><h2>${t('The blanket goes home with them', 'La mantita se va a casa con ellos')}</h2><p class="lead">${t('You’ll spot it in every one of these photos. MIRACLE can also put you in touch with parents who have been through its programs.', 'La vas a encontrar en cada una de estas fotos. MIRACLE también puede ponerte en contacto con padres que ya pasaron por sus programas.')}</p></div>
-  <div class="album">
-    ${foto('couple-close', t('A mother and father lean over their newborn', 'Una mamá y un papá se inclinan sobre su recién nacido'), '(max-width:700px) 92vw, 32rem')}
-    ${foto('dad-forehead', t('A dad rests his forehead against his baby’s', 'Un papá junta su frente con la de su bebé'), '(max-width:700px) 46vw, 19rem')}
-    ${foto('twins-beach', t('A couple by the sea in Cancún with their twins', 'Una pareja junto al mar en Cancún con sus gemelos'), '(max-width:700px) 46vw, 25rem')}
-    ${foto('twins-dads', t('Two dads lean over their newborn twins on a bed', 'Dos papás se inclinan sobre sus gemelos recién nacidos en una cama'), '(max-width:700px) 92vw, 44rem')}
-    ${foto('dad-bed', t('A smiling dad lies next to his sleeping baby', 'Un papá sonríe acostado junto a su bebé dormido'), '(max-width:700px) 92vw, 32rem')}
-  </div>
-  <div class="quotes">
-    <figure class="quote"><blockquote${L === 'es' ? '' : ''}><p>${t('“Every surrogacy journey is stressful, even when everything goes perfectly to plan. The entire MIRACLE Surrogacy team took away my anxiety at every step.”', '«Todo proceso de gestación subrogada estresa, aun cuando todo sale según el plan. El equipo de MIRACLE Surrogacy me quitó la ansiedad en cada paso».')}</p></blockquote><figcaption>Tony Farley, ${t('USA', 'EE. UU.')}</figcaption></figure>
-    <figure class="quote"><blockquote><p>${t('“They have always made us feel like we are family. It makes such a difference choosing an agency whose owners have been through their own surrogacy journey.”', '«Siempre nos han hecho sentir de la familia. Hace mucha diferencia elegir una agencia cuyos dueños vivieron su propio proceso».')}</p></blockquote><figcaption>Alex ${t('and', 'y')} Michael Thompson, ${t('USA', 'EE. UU.')}</figcaption></figure>
-    <figure class="quote"><blockquote><p>${t('“My husband and I were keen to do surrogacy in Mexico and MIRACLE Surrogacy was the obvious choice after we met Brian and the clinic staff in Cancun.”', '«Mi esposo y yo queríamos hacerlo en México, y MIRACLE Surrogacy fue la opción obvia después de conocer a Brian y al personal de la clínica en Cancún».')}</p></blockquote><figcaption>Simon Romeo, Australia</figcaption></figure>
-  </div>
-  <p class="small" style="margin-top:2rem">${t('Quotes from MIRACLE’s website, shortened. The people quoted are not the ones pictured.', 'Citas del sitio de MIRACLE, resumidas y traducidas del inglés. Quienes opinan no son las personas de las fotos.')}</p>
-</div></section>
-
-<section class="section"><div class="wrap duo duo--photo">
-  <figure>${foto('lunch', t('Surrogates and MIRACLE staff at a garden gathering in Cancún', 'Gestantes y equipo de MIRACLE reunidos en un jardín en Cancún'), '(max-width:820px) 92vw, 46vw')}<figcaption>${t('Some of MIRACLE’s surrogates, with staff, in Cancún.', 'Algunas gestantes de MIRACLE con el equipo, en Cancún.')}</figcaption></figure>
-  <div class="duo__txt"><h2>${t('How she is treated matters to your story too', 'Cómo la tratan a ella también es parte de tu historia')}</h2>
+<section class="ellas"><figure>${foto('lunch', t('Surrogates and MIRACLE staff at a garden gathering in Cancún', 'Gestantes y equipo de MIRACLE reunidos en un jardín en Cancún'), '100vw')}</figure>
+  <div class="wrap"><div class="ellas__in"><h2>${t('How she is treated matters to your story too', 'Cómo la tratan a ella también es parte de tu historia')}</h2>
     <ul class="ticks"><li>${t('She already has children and lives at home with her family throughout.', 'Ya tiene hijos y vive en su casa, con su familia, todo el embarazo.')}</li><li>${t('A licensed social worker visits her home before she is accepted.', 'Una trabajadora social titulada visita su casa antes de aceptarla.')}</li><li>${t('She has counseling during the pregnancy and after the birth.', 'Tiene apoyo psicológico durante el embarazo y después del parto.')}</li><li>${t('A foundation funded by the Yadens helps with study, maternity clothes and school supplies.', 'Una fundación que pagan los Yaden apoya con estudios, ropa de maternidad y útiles escolares.')}</li></ul>
-    <a class="btn btn--line" href="${l}questions/#g-surrogate">${t('Questions about your surrogate', 'Preguntas sobre tu gestante')}</a></div>
-</div></section>
+    <a class="btn btn--line" href="${l}questions/#g-surrogate">${t('Questions about your surrogate', 'Preguntas sobre tu gestante')}</a></div></div></section>
 
-<section class="section section--sky"><div class="wrap duo" style="align-items:start">
+<section class="section"><div class="wrap duo duo--faq">
   <div class="duo__txt"><h2>${t('The questions people ask last', 'Las preguntas que se dejan al final')}</h2><p class="lead">${t('Start with them. They decide everything else.', 'Empieza por ellas. De ahí depende todo lo demás.')}</p><a class="btn btn--line" href="${l}questions/">${t('Read all the answers', 'Leer todas las respuestas')}</a></div>
   <div class="faq">${['legal', 'certificate', 'mind', 'no-pregnancy'].map((id) => pregunta(buscar(id), 'h-')).join('\n')}</div>
 </div></section>`,
@@ -263,13 +282,8 @@ function sitio(L) {
     'costs/': {
       title: t('Cost of surrogacy in Mexico, payment by payment | MIRACLE', 'Costo de la gestación subrogada en México | MIRACLE'),
       desc: t('MIRACLE Surrogacy programs from $58,800. Build your own estimate and see what is due when you sign, at the heartbeat and at weeks 16 and 24.', 'Programas de MIRACLE Surrogacy desde $58,800 USD. Arma tu estimado y ve qué pagas al firmar, con el latido y en las semanas 16 y 24.'),
-      body: () => `<section class="pagehead"><div class="wrap"><h1>${t('What it costs, and when you pay it', 'Cuánto cuesta y cuándo lo pagas')}</h1><p class="lead">${t('Four programs, all in U.S. dollars. Each one covers the first embryo transfer, standard pregnancy care, your surrogate’s payments and an uncomplicated delivery.', 'Cuatro programas, todos en dólares. Cada uno cubre la primera transferencia de embrión, la atención estándar del embarazo, los pagos a la gestante y un parto sin complicaciones.')}</p></div></section>
-<section class="wrap"><table class="stack"><thead><tr><th scope="col">${t('Program', 'Programa')}</th><th scope="col">${t('Who it’s for', 'Para quién')}</th><th scope="col">${t('Price', 'Precio')}</th></tr></thead><tbody>
-  <tr><th scope="row">${t('Shipped embryos', 'Embriones enviados')}</th><td>${t('You already have embryos. You sign with $6,900 plus shipping.', 'Ya tienes embriones. Firmas con $6,900 más el envío.')}</td><td class="num">$58,800<small>${t('plus shipping', 'más envío')}</small></td></tr>
-  <tr><th scope="row">${t('Your own eggs', 'Tus propios óvulos')}</th><td>${t('Couples and single women who will use their own eggs.', 'Parejas y mujeres solteras que usarán sus óvulos.')}</td><td class="num">$65,650</td></tr>
-  <tr><th scope="row">${t('MIRACLE egg donor', 'Donante de MIRACLE')}</th><td>${t('The most chosen program. Donors from Mexico, Argentina, Brazil, Colombia, Europe and beyond.', 'El programa más elegido. Donantes de México, Argentina, Brasil, Colombia, Europa y más.')}</td><td class="num">$65,650<small>${t('plus donor, $9,900 to $12,900', 'más donante, $9,900 a $12,900')}</small></td></tr>
-  <tr><th scope="row">Guaranteed Baby</th><td>${t('A fixed fee for up to two egg collections and unlimited transfers of those embryos. Medical requirements and limits apply.', 'Cuota fija por hasta dos obtenciones de óvulos y transferencias ilimitadas de esos embriones. Aplican requisitos médicos y límites.')}</td><td class="num">$83,700<small>${t('plus donor', 'más donante')}</small></td></tr>
-</tbody></table></section>
+      body: () => `<section class="pagehead"><div class="wrap"><h1>${t('What it costs, and when you pay it', 'Cuánto cuesta y cuándo lo pagas')}</h1><p class="lead">${t('Every program covers the first embryo transfer, standard pregnancy care, your surrogate’s payments and an uncomplicated delivery. Prices in U.S. dollars.', 'Todos los programas cubren la primera transferencia de embrión, la atención estándar del embarazo, los pagos a la gestante y un parto sin complicaciones. Precios en dólares.')}</p></div></section>
+<section class="wrap" aria-label="${t('Programs', 'Programas')}"><ul class="programas">${PROGRAMAS.map(([v, n, pr, s, d]) => `<li><h2>${n}</h2><p class="programas__p"><b>${pr}</b><span>${s}</span></p><p>${d}</p><a class="btn btn--line solo-js" href="#estimate" data-program="${v}">${t('Estimate this one', 'Calcular este')}</a></li>`).join('\n')}</ul></section>
 
 <section class="section" id="estimate"><div class="wrap"><div class="head"><h2>${t('Build your estimate', 'Arma tu estimado')}</h2><p class="lead">${t('Change the options and watch each payment move.', 'Cambia las opciones y ve cómo se mueve cada pago.')}</p></div>
 <noscript><p class="lead">${t('The estimate needs JavaScript. Every price is in the lists on this page.', 'El estimado necesita JavaScript. Todos los precios están en las listas de esta página.')}</p></noscript>
@@ -287,12 +301,14 @@ function sitio(L) {
     <p class="total"><span>${t('Estimated total, USD', 'Total estimado, USD')}</span><b id="calc-total" aria-live="polite"></b></p>
     <p class="small" id="calc-note"></p>
     <p class="small">${t('Published prices, not a quote. Your contract sets the final amounts. Travel, newborn intensive care and special medical care are not included.', 'Son precios publicados, no una cotización. Tu contrato fija los montos finales. No incluye viaje, cuidados intensivos del recién nacido ni atención médica especial.')}</p>
-    <div class="actions">${agenda()}<a class="btn btn--line" id="calc-send" href="mailto:${CORREO}">${t('Email this estimate', 'Enviar este estimado')}</a></div></div>
+    <div class="actions">${agenda()}<a class="btn btn--line" id="calc-send" href="mailto:${CORREO}">${t('Email this estimate', 'Enviar este estimado')}</a></div>
+    <div class="mini"><button type="button" class="linkish" id="calc-copy">${t('Copy a link to it', 'Copiar enlace')}</button><button type="button" class="linkish" id="calc-print">${t('Print it', 'Imprimir')}</button></div></div>
 </form></div></section>
+
 
 <section class="section section--sky"><div class="wrap duo" style="align-items:start">
   <div><h2>${t('What can add to the price', 'Lo que puede subir el precio')}</h2><p class="lead" style="margin-top:1.2rem">${t('Better to see it here than halfway through.', 'Mejor verlo aquí que a medio camino.')}</p></div>
-  <table><tbody>${[[t('Second or third transfer', 'Segunda o tercera transferencia'), '$6,900', t('each', 'cada una')], [t('Fourth transfer onward', 'Cuarta transferencia en adelante'), t('Free or $3,450', 'Gratis o $3,450'), t('free with PGT-tested embryos, embryo glue every time and one clinic', 'gratis con embriones con PGT, embryo glue cada vez y una sola clínica')], [t('Another egg collection', 'Otra obtención de óvulos'), '$11,500', t('plus donor. The second is included if the first gives 0 or 1 embryo with a MIRACLE donor.', 'más donante. La segunda se incluye si la primera da 0 o 1 embrión con donante de MIRACLE.')], [t('C-section', 'Cesárea'), t('About $2,500', 'Unos $2,500'), t('taken from your refundable escrow', 'sale de tu fondo reembolsable')], [t('Twins', 'Gemelos'), '$7,000', t('plus $5,000 in refundable escrow', 'más $5,000 de fondo reembolsable')], [t('Judicial process', 'Proceso judicial'), t('About $7,500', 'Unos $7,500'), t('paid directly to the attorney', 'se paga directo al abogado')], [t('Newborn intensive care', 'Cuidados intensivos del bebé'), t('Not included', 'No incluido'), t('ask your insurer before you sign', 'pregunta a tu aseguradora antes de firmar')]].map(([a, b, c]) => `<tr><th scope="row">${a}</th><td class="num" style="white-space:normal">${b}<small>${c}</small></td></tr>`).join('')}</tbody></table>
+  <table><tbody>${[[t('Second or third transfer', 'Segunda o tercera transferencia'), '$6,900', t('each', 'cada una')], [t('Fourth transfer onward', 'Cuarta transferencia en adelante'), t('Free or $3,450', 'Gratis o $3,450'), t('free with ', 'gratis con embriones con ') + term('pgt', t('PGT-tested', 'PGT')) + t(' embryos, ', ', ') + term('glue', 'embryo glue') + t(' every time and one clinic', ' cada vez y una sola clínica')], [t('Another egg collection', 'Otra obtención de óvulos'), '$11,500', t('plus donor. The second is included if the first gives 0 or 1 embryo with a MIRACLE donor.', 'más donante. La segunda se incluye si la primera da 0 o 1 embrión con donante de MIRACLE.')], [t('C-section', 'Cesárea'), t('About $2,500', 'Unos $2,500'), t('taken from your ', 'sale de tu ') + term('escrow', t('refundable escrow', 'fondo reembolsable'))], [t('Twins', 'Gemelos'), '$7,000', t('plus $5,000 in refundable escrow', 'más $5,000 de fondo reembolsable')], [term('judicial', t('Judicial process', 'Proceso judicial')), t('About $7,500', 'Unos $7,500'), t('paid directly to the attorney', 'se paga directo al abogado')], [t('Newborn intensive care', 'Cuidados intensivos del bebé'), t('Not included', 'No incluido'), t('ask your insurer before you sign', 'pregunta a tu aseguradora antes de firmar')]].map(([a, b, c]) => `<tr><th scope="row">${a}</th><td class="num" style="white-space:normal">${b}<small>${c}</small></td></tr>`).join('')}</tbody></table>
 </div></section>
 <section class="section"><div class="wrap duo" style="align-items:start"><div class="duo__txt"><h2>${t('Included at no extra cost', 'Incluido sin costo extra')}</h2></div>
   <ul class="ticks"><li>${t('A DNA test during the pregnancy.', 'Una prueba de ADN durante el embarazo.')}</li><li>${t('A second egg collection cycle if a MIRACLE donor’s first gives no embryos or only one. You cover the donor.', 'Un segundo ciclo de obtención de óvulos si el primero con donante de MIRACLE da cero o un embrión. Tú cubres a la donante.')}</li><li>${t('A $3,500 credit and free embryo glue if a standard match takes more than 12 weeks once embryos are ready.', 'Un crédito de $3,500 y embryo glue gratis si una asignación estándar pasa de 12 semanas con embriones listos.')}</li><li>${t('Help with birth certificate, passport and embassy appointments.', 'Apoyo con acta, pasaporte y citas en la embajada.')}</li></ul></div></section>`,
@@ -301,18 +317,17 @@ function sitio(L) {
     'journey/': {
       title: t('How surrogacy in Mexico works, step by step | MIRACLE', 'Cómo funciona la gestación subrogada en México | MIRACLE'),
       desc: t('Tests, embryos, your surrogate, the pregnancy and the papers to fly home. What happens at each step with MIRACLE Surrogacy and how long it takes.', 'Estudios, embriones, gestante, embarazo y papeles para volver a casa. Qué pasa en cada paso con MIRACLE Surrogacy y cuánto tarda.'),
-      body: () => `<section class="pagehead"><div class="wrap"><h1>${t('How it works, step by step', 'Cómo funciona, paso a paso')}</h1><p class="lead">${t('You travel to Mexico once or twice before the birth, then stay a few weeks with your baby while the papers are done.', 'Viajas a México una o dos veces antes del parto, y luego te quedas unas semanas con tu bebé mientras salen los papeles.')}</p></div></section>
-<section class="wrap" style="padding-bottom:var(--gap)"><h2 class="vh">${t('The steps', 'Los pasos')}</h2><div class="along along--tall"><ol class="trail">
-  ${parada(t('At home', 'En casa'), t('Free call and lab tests', 'Llamada gratis y estudios'), `<p>${t('You talk with a journey ambassador. If you go ahead, your own doctor can run the tests:', 'Hablas con un embajador. Si decides seguir, tu propio médico puede hacerte los estudios:')}</p><ul class="ticks"><li>${t('Semen analysis, no more than 3 months before your deposit', 'Análisis de semen, máximo 3 meses antes del depósito')}</li><li>${t('HIV, syphilis, hepatitis B and C, no more than 6 months before', 'VIH, sífilis, hepatitis B y C, máximo 6 meses antes')}</li><li>${t('With your own eggs: day 2 or 3 ultrasound, hormone panel, thyroid, prolactin and vaginal cultures', 'Con tus óvulos: ultrasonido del día 2 o 3, perfil hormonal, tiroides, prolactina y cultivos vaginales')}</li><li>${t('A copy of your passport and a client information form', 'Copia de tu pasaporte y un formulario de datos')}</li></ul>`, G.jessika)}
-  ${parada(t('About one week', 'Cerca de una semana'), t('Egg donor and contract', 'Donante y contrato'), `<p>${t('If you need a donor, you choose five from the database in order of preference. Your pick is held for 7 days while you sign and make the first payment. She then has a final medical check.', 'Si necesitas donante, eliges cinco de la base de datos en orden de preferencia. Se aparta 7 días mientras firmas y haces el primer pago. Después ella pasa una última revisión médica.')}</p>`, G.frida)}
-  ${parada(t('2 business days in Mexico', '2 días hábiles en México'), t('Sperm deposit', 'Depósito de semen'), `<p>${t('At a partner clinic in Cancún, Mexico City or Mérida. Plan 3 days if you are in the HIV+ program. With shipped embryos you skip this step.', 'En una clínica aliada de Cancún, Ciudad de México o Mérida. Calcula 3 días si estás en el programa VIH+. Con embriones enviados te saltas este paso.')}</p>`)}
-  ${parada(t('4 to 6 weeks', '4 a 6 semanas'), t('Eggs become embryos', 'De óvulos a embriones'), `<p>${t('The donor is prepared, eggs are collected and fertilized, and embryos grow for up to 6 days. You can add chromosome testing (PGT).', 'Se prepara a la donante, se obtienen y fecundan los óvulos, y los embriones crecen hasta 6 días. Puedes sumar el estudio cromosómico (PGT).')}</p>`, G.karla)}
-  ${parada(t('8 to 10 weeks', '8 a 10 semanas'), t('Your surrogate and the transfer', 'Tu gestante y la transferencia'), `<p>${t('MIRACLE assigns a surrogate who has passed every screening and sends you her name, photo and profile. One embryo is transferred. Special conditions can take longer.', 'MIRACLE asigna a una gestante que ya pasó todas las evaluaciones y te manda su nombre, foto y perfil. Se transfiere un embrión. Las condiciones especiales pueden tardar más.')}</p>`)}
-  ${parada(t('Week 6 to 7', 'Semana 6 a 7'), t('The heartbeat', 'El latido'), `<p>${t('An ultrasound confirms the pregnancy. Your coordinator stays with you from here, and you join appointments by video.', 'Un ultrasonido confirma el embarazo. Tu coordinador sigue contigo desde aquí y te conectas a las consultas por video.')}</p>`, G.diego)}
-  ${parada(t('Week 12 to 15', 'Semana 12 a 15'), t('Legal papers begin', 'Empiezan los papeles legales'), `<p>${t('If you choose the judicial process, the file is put together now so it can be submitted within 3 days of the birth.', 'Si eliges el proceso judicial, el expediente se arma ahora para presentarlo en los 3 días siguientes al parto.')}</p>`, G.jesus)}
-  ${parada(t('Second trimester', 'Segundo trimestre'), t('Meet her in person', 'Conócela en persona'), `<p>${t('Most parents visit around now, on a day she has a checkup.', 'La mayoría de los padres la visita por estas fechas, un día que ella tiene consulta.')}</p>`)}
-  ${parada(t('Birth', 'Nacimiento'), t('Your baby is born', 'Nace tu bebé'), `<p>${t('At a partner hospital in the city of your program. Births are usually by scheduled C-section. Ask the doctor what that means for your surrogate.', 'En un hospital aliado de la ciudad de tu programa. Suelen ser cesáreas programadas. Pregunta al médico qué implica para tu gestante.')}</p>`)}
-</ol>${foto('dad-kiss', t('A dad kisses his newborn’s forehead', 'Un papá besa la frente de su recién nacido'), '21rem')}</div></section>
+      body: () => `<section class="pagehead"><div class="wrap"><h1>${t('How it works, step by step', 'Cómo funciona, paso a paso')}</h1><p class="lead">${t('You travel to Mexico once or twice before the birth, then stay a few weeks with your baby while the papers are done.', 'Viajas a México una o dos veces antes del parto, y luego te quedas unas semanas con tu bebé mientras salen los papeles.')}</p>
+<div class="actions"><a class="btn btn--line" href="#home">${t('How long until you fly home?', '¿Cuánto falta para volver a casa?')}</a></div></div></section>
+<section class="wrap" style="padding-bottom:var(--gap)"><h2 class="vh">${t('The steps', 'Los pasos')}</h2>${ruta([F_CONSULT, ['team', t('The MIRACLE team around a meeting table', 'El equipo de MIRACLE alrededor de una mesa de juntas')], ['dad-kiss', t('A dad kisses his newborn’s forehead', 'Un papá besa la frente de su recién nacido')], F_PLAN, F_GARDEN, F_RED, F_TWINS, F_SHOWER, F_FOREHEAD], `  ${paso(0, t('At home', 'En casa'), t('Free call and lab tests', 'Llamada gratis y estudios'), `<p>${t('You talk with a journey ambassador. If you go ahead, your own doctor can run the tests:', 'Hablas con un embajador. Si decides seguir, tu propio médico puede hacerte los estudios:')}</p><ul class="ticks"><li>${t('Semen analysis, no more than 3 months before your deposit', 'Análisis de semen, máximo 3 meses antes del depósito')}</li><li>${t('HIV, syphilis, hepatitis B and C, no more than 6 months before', 'VIH, sífilis, hepatitis B y C, máximo 6 meses antes')}</li><li>${t('With your own eggs: day 2 or 3 ultrasound, hormone panel, thyroid, prolactin and vaginal cultures', 'Con tus óvulos: ultrasonido del día 2 o 3, perfil hormonal, tiroides, prolactina y cultivos vaginales')}</li><li>${t('A copy of your passport and a client information form', 'Copia de tu pasaporte y un formulario de datos')}</li></ul>`, G.jessika)}
+  ${paso(1, t('About one week', 'Cerca de una semana'), t('Egg donor and contract', 'Donante y contrato'), `<p>${t('If you need a donor, you choose five from the database in order of preference. Your pick is held for 7 days while you sign and make the first payment. She then has a final medical check.', 'Si necesitas donante, eliges cinco de la base de datos en orden de preferencia. Se aparta 7 días mientras firmas y haces el primer pago. Después ella pasa una última revisión médica.')}</p>`, G.frida)}
+  ${paso(2, t('2 business days in Mexico', '2 días hábiles en México'), t('Sperm deposit', 'Depósito de semen'), `<p>${t('At a partner clinic in Cancún, Mexico City or Mérida. Plan 3 days if you are in the HIV+ program. With shipped embryos you skip this step.', 'En una clínica aliada de Cancún, Ciudad de México o Mérida. Calcula 3 días si estás en el programa VIH+. Con embriones enviados te saltas este paso.')}</p>`)}
+  ${paso(3, t('4 to 6 weeks', '4 a 6 semanas'), t('Eggs become embryos', 'De óvulos a embriones'), `<p>${t('The donor is prepared, eggs are collected and fertilized, and embryos grow for up to 6 days. You can add chromosome testing (PGT).', 'Se prepara a la donante, se obtienen y fecundan los óvulos, y los embriones crecen hasta 6 días. Puedes sumar el estudio cromosómico (PGT).')}</p>`, G.karla)}
+  ${paso(4, t('8 to 10 weeks', '8 a 10 semanas'), t('Your surrogate and the transfer', 'Tu gestante y la transferencia'), `<p>${t('MIRACLE assigns a surrogate who has passed every screening and sends you her name, photo and profile. One embryo is transferred. Special conditions can take longer.', 'MIRACLE asigna a una gestante que ya pasó todas las evaluaciones y te manda su nombre, foto y perfil. Se transfiere un embrión. Las condiciones especiales pueden tardar más.')}</p>`)}
+  ${paso(5, t('Week 6 to 7', 'Semana 6 a 7'), t('The heartbeat', 'El latido'), `<p>${t('An ultrasound confirms the pregnancy. Your coordinator stays with you from here, and you join appointments by video.', 'Un ultrasonido confirma el embarazo. Tu coordinador sigue contigo desde aquí y te conectas a las consultas por video.')}</p>`, G.diego)}
+  ${paso(6, t('Week 12 to 15', 'Semana 12 a 15'), t('Legal papers begin', 'Empiezan los papeles legales'), `<p>${t('If you choose the judicial process, the file is put together now so it can be submitted within 3 days of the birth.', 'Si eliges el proceso judicial, el expediente se arma ahora para presentarlo en los 3 días siguientes al parto.')}</p>`, G.jesus)}
+  ${paso(7, t('Second trimester', 'Segundo trimestre'), t('Meet her in person', 'Conócela en persona'), `<p>${t('Most parents visit around now, on a day she has a checkup.', 'La mayoría de los padres la visita por estas fechas, un día que ella tiene consulta.')}</p>`)}
+  ${paso(8, t('Birth', 'Nacimiento'), t('Your baby is born', 'Nace tu bebé'), `<p>${t('At a partner hospital in the city of your program. Births are usually by scheduled C-section. Ask the doctor what that means for your surrogate.', 'En un hospital aliado de la ciudad de tu programa. Suelen ser cesáreas programadas. Pregunta al médico qué implica para tu gestante.')}</p>`)}`)}</section>
 
 <section class="section section--sky" id="home"><div class="wrap duo" style="align-items:start">
   <div class="duo__txt"><h2>${t('How long until you fly home?', '¿Cuánto falta para volver a casa?')}</h2><p class="lead">${t('It depends on your citizenship and on the birth certificate you choose.', 'Depende de tu nacionalidad y del acta de nacimiento que elijas.')}</p>
@@ -325,6 +340,7 @@ function sitio(L) {
   <div class="home-out" aria-live="polite"><p class="label">${t('In Mexico after the birth', 'En México después del parto')}</p><b class="big" id="way-time">${t('2 to 4 weeks', '2 a 4 semanas')}</b><p id="way-names">${t('With the judicial process, about 4 weeks. Without it, 2 to 3 weeks for the U.S. and Canada and about 3 for Australia.', 'Con el proceso judicial, unas 4 semanas. Sin él, 2 a 3 semanas para EE. UU. y Canadá, y unas 3 para Australia.')}</p><p id="way-note"></p><p class="small">${t('Averages from MIRACLE. Courts, registries and consulates set their own pace, so book flexible flights.', 'Promedios de MIRACLE. Juzgados, registros y consulados llevan su ritmo: reserva vuelos flexibles.')}</p></div>
 </div></section>
 
+
 <section class="section"><div class="wrap duo" style="align-items:start">
   <div class="duo__txt"><h2>${t('Where the law stands', 'Cómo está la ley')}</h2>${persona('p-jesus', 'Jesús Herrera', t('manages the legal liaison and exit process', 'dirige el enlace legal y el proceso de salida'))}</div>
   <div class="prose">${buscar('legal')[2]}<p><a href="https://miraclesurrogacy.com/2026/10/is-surrogacy-legal-in-mexico-2026/">${t('Read MIRACLE’s full article on the 2026 ruling', 'Lee el artículo de MIRACLE sobre el fallo de 2026 (en inglés)')}</a></p></div>
@@ -334,13 +350,12 @@ function sitio(L) {
     'about/': {
       title: t('Brian, Henry and the MIRACLE Surrogacy team', 'Brian, Henry y el equipo de MIRACLE Surrogacy'),
       desc: t('Two dads with two daughters born through surrogacy, and a team of more than 75 in Cancún, Mexico City and Mérida. Verified by Growing Families.', 'Dos papás con dos hijas nacidas por gestación subrogada y un equipo de más de 75 personas en Cancún, Ciudad de México y Mérida.'),
-      body: () => `<section class="pagehead"><div class="wrap"><h1>${t('A family first, then an agency', 'Primero una familia, después una agencia')}</h1></div></section>
-<section class="wrap" style="padding-bottom:var(--gap)"><div class="duo duo--photo" style="align-items:start"><figure>${foto('yaden-family', t('Brian, Henry and Patricia with newborn Lourdes in November 2019', 'Brian, Henry y Patricia con Lourdes recién nacida en noviembre de 2019'), '(max-width:820px) 92vw, 46vw', 'fetchpriority="high"')}<figcaption>${t('The Yadens with newborn Lourdes, November 2019.', 'Los Yaden con Lourdes recién nacida, noviembre de 2019.')}</figcaption></figure>
-  <div class="prose lead" style="color:var(--ink)"><p>${t('Patricia was born through surrogacy in Thailand in November 2014. Her sister Lourdes arrived in November 2019.', 'Patricia nació por gestación subrogada en Tailandia en noviembre de 2014. Su hermana Lourdes llegó en noviembre de 2019.')}</p><p>${t('Between the two births, their dads, Brian and Henry Yaden, had started helping other people do the same in Mexico. They knew the waiting and the paperwork from the inside, including the parts that went wrong.', 'Entre un nacimiento y otro, sus papás, Brian y Henry Yaden, ya ayudaban a otras personas a hacer lo mismo en México. Conocían por dentro la espera y el papeleo, también lo que salió mal.')}</p><p>${t('MIRACLE recruits and screens its own surrogates and egg donors, without middlemen, and works with couples of any orientation, single parents and people living with HIV.', 'MIRACLE recluta y evalúa a sus propias gestantes y donantes, sin intermediarios, y trabaja con parejas de cualquier orientación, madres y padres solteros y personas que viven con VIH.')}</p></div></div></section>
+      body: () => `<section class="pagehead pagehead--foto">${foto('team', t('The MIRACLE team, in blue shirts, around a meeting table', 'El equipo de MIRACLE, de camisa azul, alrededor de una mesa de juntas'), '100vw', 'fetchpriority="high"')}<div class="wrap"><h1>${t('A family first, then an agency', 'Primero una familia, después una agencia')}</h1></div></section>
+<section class="section"><div class="wrap duo duo--photo"><figure>${foto('yaden-family', t('Brian, Henry and Patricia with newborn Lourdes in November 2019', 'Brian, Henry y Patricia con Lourdes recién nacida en noviembre de 2019'), '(max-width:820px) 92vw, 46vw')}<figcaption>${t('The Yadens with newborn Lourdes, November 2019.', 'Los Yaden con Lourdes recién nacida, noviembre de 2019.')}</figcaption></figure>
+  <ol class="hitos"><li><b>2014</b><p>${t('Patricia is born through surrogacy in Thailand. Her dads, Brian and Henry Yaden, start MIRACLE that same year.', 'Patricia nace por gestación subrogada en Tailandia. Sus papás, Brian y Henry Yaden, fundan MIRACLE ese mismo año.')}</p></li><li><b>2019</b><p>${t('Her sister Lourdes arrives. By then they knew the waiting and the paperwork from the inside, including the parts that went wrong.', 'Llega su hermana Lourdes. Para entonces ya conocían por dentro la espera y el papeleo, también lo que salió mal.')}</p></li><li><b>${t('Today', 'Hoy')}</b><p>${t('MIRACLE recruits and screens its own surrogates and egg donors, without middlemen. It works with couples of any orientation, single parents and people living with HIV.', 'MIRACLE recluta y evalúa a sus propias gestantes y donantes, sin intermediarios. Trabaja con parejas de cualquier orientación, madres y padres solteros y personas que viven con VIH.')}</p></li></ol></div></section>
 <section class="section section--sky"><div class="wrap"><div class="head"><h2>${t('The people who’ll guide you', 'Quienes te van a acompañar')}</h2><p class="lead">${t('They lead a team of more than 75 on the ground in Mexico.', 'Encabezan un equipo de más de 75 personas en México.')}</p></div>
   <div class="people">${[['p-mario', 'Mario Lara', t('Chief Operating Officer', 'Director de operaciones')], ['p-jessika', 'Jessika Tiscareño', t('Journey ambassadors, your first call', 'Embajadores, tu primera llamada')], ['p-justin', 'Justin Khoo', t('Advisor for parents in Australia and New Zealand', 'Asesor para padres en Australia y Nueva Zelanda')], ['p-diego', 'Diego Martos', t('Journey coordination, until you’re home', 'Coordinación, hasta que llegues a casa')], ['p-karla', 'Karla Moncada', t('Clinical services', 'Servicios clínicos')], ['p-frida', 'Frida Tejeda', t('Egg donor coordination', 'Coordinación de donantes')], ['p-jesus', 'Jesús Herrera', t('Legal liaison and exit process', 'Enlace legal y proceso de salida')], ['p-alex', 'Alex Garcia', t('Concierge while you’re in Mexico', 'Concierge durante tu estancia en México')]].map(([f, n, p]) => `<div class="person">${foto(f, t('Portrait of ', 'Retrato de ') + n, '(max-width:560px) 45vw, 18rem')}<h3>${n}</h3><p>${p}</p></div>`).join('\n')}</div>
 </div></section>
-<section class="section"><div class="wrap"><figure>${foto('team', t('The MIRACLE team, in blue shirts, around a meeting table', 'El equipo de MIRACLE, de camisa azul, alrededor de una mesa de juntas'), '(max-width:1300px) 92vw, 75rem')}<figcaption>${t('Part of the MIRACLE team in a planning session.', 'Parte del equipo de MIRACLE en una sesión de trabajo.')}</figcaption></figure></div></section>
 <section class="section section--sky"><div class="wrap"><div class="badge"><img src="${r}img/growing-families.webp" width="300" height="300" alt="${t('Growing Families Verified badge', 'Sello Verified de Growing Families')}" loading="lazy"><div class="duo__txt"><h2>${t('Checked by someone outside', 'Revisada por alguien de fuera')}</h2><p>${t('Growing Families, an independent organization that guides intended parents, reviewed MIRACLE’s costs, processes, legal compliance and treatment of surrogates before giving it its Verified badge.', 'Growing Families, organización independiente que orienta a futuros padres, revisó los costos, los procesos, el cumplimiento legal y el trato a las gestantes antes de darle su sello Verified.')}</p><a href="https://www.growingfamilies.org/partner/miracle-surrogacy/">${t('Verify it on the Growing Families site', 'Compruébalo en el sitio de Growing Families')}</a></div></div></div></section>
 <section class="section"><div class="wrap duo duo--photo"><figure>${foto('lunch', t('Surrogates and MIRACLE staff at a garden gathering in Cancún', 'Gestantes y equipo de MIRACLE reunidos en un jardín en Cancún'), '(max-width:820px) 92vw, 46vw')}</figure><div class="duo__txt"><h2>${t('A foundation for the women who make it possible', 'Una fundación para las mujeres que lo hacen posible')}</h2><p>${t('The Miracle Surrogacy Foundation is a Florida non-profit funded by the Yaden family. It gives surrogates financial help beyond their program payments, maternity clothes, school supplies for their children and support to study.', 'La Miracle Surrogacy Foundation es una organización sin fines de lucro de Florida que financia la familia Yaden. Da a las gestantes apoyo económico aparte de sus pagos, ropa de maternidad, útiles escolares para sus hijos y ayuda para estudiar.')}</p><a class="btn btn--line" href="https://miraclesurrogacy.com/foundation/">${t('See the foundation’s work', 'Ver el trabajo de la fundación')}</a></div></div></section>
 <section class="section section--sky" id="cities"><div class="wrap"><div class="head"><h2>${t('Three cities in Mexico', 'Tres ciudades en México')}</h2></div><div class="cities">
@@ -353,60 +368,100 @@ function sitio(L) {
     'questions/': {
       title: t('Surrogacy in Mexico: your questions answered | MIRACLE', 'Preguntas sobre gestación subrogada en México | MIRACLE'),
       desc: t('Is it legal? Whose name is on the birth certificate? What if the transfer fails? Plain answers about surrogacy in Mexico with MIRACLE.', '¿Es legal? ¿Qué nombre va en el acta? ¿Y si falla la transferencia? Respuestas claras sobre la gestación subrogada en México con MIRACLE.'),
-      body: () => `<section class="pagehead"><div class="wrap"><h1>${t('Plain answers to hard questions', 'Respuestas claras a preguntas difíciles')}</h1></div></section>
-<section class="wrap faq" style="padding-bottom:var(--gap)"><div class="find"><label for="find">${t('Search the answers', 'Busca en las respuestas')}</label><input type="search" id="find" placeholder="${t('twins, passport, HIV', 'gemelos, pasaporte, VIH')}" autocomplete="off"><p class="small" id="find-n" role="status" style="margin-top:.5rem"></p></div>
+      body: () => `<section class="pagehead"><div class="wrap"><h1>${t('Plain answers to hard questions', 'Respuestas claras a preguntas difíciles')}</h1>
+<div class="find solo-js"><label for="find">${t('Search the answers', 'Busca en las respuestas')}</label><input type="search" id="find" placeholder="${t('twins, passport, HIV', 'gemelos, pasaporte, VIH')}" autocomplete="off"><p class="small" id="find-n" role="status"></p></div></div></section>
+<section class="wrap faq faq--indice"><nav class="indice" aria-label="${t('Topics', 'Temas')}"><ul>${F.map(([id, n]) => `<li><a href="#g-${id}">${n}</a></li>`).join('')}</ul></nav><div>
 ${F.map(([id, n, qs]) => `<section class="faq__group" id="g-${id}"><h2>${n}</h2>${qs.map((x) => pregunta(x)).join('\n')}</section>`).join('\n')}
-</section>`,
+</div></section>`,
       ld: () => ({ '@type': 'FAQPage', mainEntity: F.flatMap((g) => g[2]).map(([, q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: plano(a) } })) }),
     },
-  };
 
-  for (const p of PAGINAS) {
-    const x = P[p], hondo = (p ? 1 : 0) + (L === 'es' ? 1 : 0);
-    r = '../'.repeat(hondo); l = p ? '../' : '';
-    const url = URL_BASE + (L === 'es' ? 'es/' : '') + p;
-    const grafo = [ORG, { '@type': 'WebPage', '@id': url, url, name: x.title, description: x.desc, inLanguage: t('en-US', 'es-MX'), about: { '@id': ORG['@id'] } }];
-    if (p) grafo.push({ '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: t('Home', 'Inicio'), item: URL_BASE + (L === 'es' ? 'es/' : '') }, { '@type': 'ListItem', position: 2, name: NAV.find((n) => n[0] === p)[1], item: url }] });
-    if (x.ld) grafo.push(x.ld());
-    const html = `<!DOCTYPE html>
-<html lang="${t('en', 'es-MX')}">
+    'card/': {
+      title: t('Contact card | MIRACLE Surrogacy', 'Tarjeta de contacto | MIRACLE Surrogacy'),
+      desc: t('Save MIRACLE Surrogacy’s contact details, book a free call or estimate your cost.', 'Guarda el contacto de MIRACLE Surrogacy, agenda una llamada gratis o calcula tu costo.'),
+      sola: true,
+      body: () => `<div class="carta">
+  <div class="carta__top"><a href="${l}">${t('Visit the site', 'Ver el sitio')}</a>${idiomas}</div>
+  <h1 class="vh">MIRACLE Surrogacy</h1>
+  <div class="tarjeta" id="tarjeta"><div class="tarjeta__in">
+    <div class="cara cara--a"><span class="fold fold--tr" aria-hidden="true"></span><img class="cara__logo" src="${r}img/logo-white.webp" width="566" height="106" alt="Miracle Surrogacy"><p>${t('Surrogacy in Mexico,<br>led by parents', 'Gestación subrogada en México,<br>de la mano de papás')}</p><p class="cara__pie">Cancún, ${t('Mexico City', 'Ciudad de México')}, Mérida</p></div>
+    <div class="cara cara--b"><img src="${r}img/qr-card.svg" width="330" height="330" alt="${t('QR code that opens this card', 'Código QR que abre esta tarjeta')}"><div><b>MIRACLE Surrogacy</b><p>${TELV}<br>${CORREO.replace('@', '@<wbr>')}</p><p>${t('Scan to open this card', 'Escanea para abrir esta tarjeta')}</p></div></div>
+  </div></div>
+  <button type="button" class="voltear solo-js" id="voltear" aria-pressed="false">${t('Turn it over for the QR', 'Voltéala para ver el QR')}</button>
+  <div class="carta__acc">
+    <a class="btn" id="guardar" href="miracle.vcf" download="MIRACLE-Surrogacy.vcf">${t('Save contact', 'Guardar contacto')}</a>
+    ${agenda('btn btn--white')}
+    <ul class="accesos">
+      <li><a href="tel:${TEL}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 3.5 9 4l1.2 4-2 1.6a13 13 0 0 0 6.200 6.200l1.600-2 4 1.200.5 2.500c.2 1.500-1 3-2.500 3C10.500 20.500 3.500 13.500 3.500 6c0-1.500 1.500-2.700 3-2.500Z"/></svg>${t('Call', 'Llamar')}</a></li>
+      <li><a href="mailto:${CORREO}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.500 6h17v12.500h-17zM4 6.500l8 6.500 8-6.500"/></svg>${t('Email', 'Correo')}</a></li>
+      <li><a href="${MAPA}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.300 7-11.500a7 7 0 0 0-14 0C5 14.700 12 21 12 21ZM12 12a2.500 2.500 0 1 0 0-5 2.500 2.500 0 0 0 0 5Z"/></svg>${t('Map', 'Mapa')}</a></li>
+      <li><button type="button" id="compartir"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3.500M7.500 7.500 12 3l4.500 4.500M5 12v8.500h14V12"/></svg>${t('Share', 'Compartir')}</button></li>
+    </ul>
+    <p class="carta__hora" data-hours>${t('10 am to 6 pm Eastern', '10:00 a 18:00, hora del Este')}</p>
+    <p class="carta__links"><button type="button" class="linkish solo-js" id="grande">${t('Show the QR full screen', 'Ver el QR en pantalla completa')}</button><a href="miracle-qr.png" download="MIRACLE-QR.png">${t('Download the QR image', 'Descargar la imagen del QR')}</a><a href="${l}#plan">${t('See your cost and dates', 'Ver tu costo y tus fechas')}</a><a href="https://instagram.com/miraclesurrogacy">Instagram</a></p>
+    <p class="carta__cred">${t('Design proposal by', 'Propuesta de diseño de')} <a href="https://lukoffmon.github.io/WebDesignLKM/">LKM’r Company</a></p>
+  </div>
+  <dialog id="qr-grande" aria-label="${t('QR code', 'Código QR')}"><img src="${r}img/qr-card.svg" width="600" height="600" alt="${t('QR code that opens this card', 'Código QR que abre esta tarjeta')}"><p>${t('Point a phone camera here', 'Apunta aquí la cámara del teléfono')}</p><form method="dialog"><button class="btn btn--line">${t('Close', 'Cerrar')}</button></form></dialog>
+</div>`,
+    },
+  };
+  const x = P[p], cuerpo = x.body();
+  return { ...x, ORG, NAV, inicio: t('Home', 'Inicio'), html: x.sola ? `<main id="main">\n${cuerpo}\n</main>` : `${cabeza}\n<main id="main">\n${cuerpo}\n${cierre}\n</main>\n${pie}` };
+}
+
+for (const p of PAGINAS) {
+  const x = contenido('en', p), y = contenido('es', p), r = p ? '../' : '', url = URL_BASE + p;
+  const grafo = [x.ORG, { '@type': 'WebPage', '@id': url, url, name: x.title, description: x.desc, inLanguage: ['en-US', 'es-MX'], about: { '@id': x.ORG['@id'] } }];
+  const nombre = x.NAV.find((n) => n[0] === p);
+  if (nombre) grafo.push({ '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: x.inicio, item: URL_BASE }, { '@type': 'ListItem', position: 2, name: nombre[1], item: url }] });
+  if (x.ld) grafo.push(x.ld());
+  const html = `<!DOCTYPE html>
+<html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>${esc(x.title)}</title>
 <meta name="description" content="${esc(x.desc)}">
 <meta name="robots" content="noindex"><!-- quitar al cerrar trato con MIRACLE Surrogacy -->
 <link rel="canonical" href="${url}">
-<link rel="alternate" hreflang="en" href="${URL_BASE}${p}">
-<link rel="alternate" hreflang="es" href="${URL_BASE}es/${p}">
-<link rel="alternate" hreflang="x-default" href="${URL_BASE}${p}">
-<meta name="theme-color" content="#1f1f9a">
-<meta property="og:type" content="website"><meta property="og:site_name" content="MIRACLE Surrogacy"><meta property="og:locale" content="${t('en_US', 'es_MX')}">
+<link rel="alternate" hreflang="en" href="${url}">
+<link rel="alternate" hreflang="es" href="${url}?lang=es">
+<link rel="alternate" hreflang="x-default" href="${url}">
+<meta name="theme-color" content="${x.sola ? '#1f1f9a' : '#ffffff'}">
+<meta property="og:type" content="website"><meta property="og:site_name" content="MIRACLE Surrogacy"><meta property="og:locale" content="en_US"><meta property="og:locale:alternate" content="es_MX">
 <meta property="og:title" content="${esc(x.title)}"><meta property="og:description" content="${esc(x.desc)}"><meta property="og:url" content="${url}">
-<meta property="og:image" content="${URL_BASE}img/og${t('', '-es')}.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="${t('Two dads with their newborn', 'Dos papás con su recién nacido')}">
+<meta property="og:image" content="${URL_BASE}img/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="A dad kisses his newborn">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="${r}img/icon-32.png" sizes="32x32"><link rel="apple-touch-icon" href="${r}img/icon-180.png">
 <link rel="preload" href="${r}fonts/familjen.woff2" as="font" type="font/woff2" crossorigin>
-<script>document.documentElement.classList.add('js')</script>
+<script>${ARRANQUE}</script>
 <link rel="stylesheet" href="${r}styles.css">
+<script src="${r}zonas.js" defer></script>
 <script src="${r}app.js" defer></script>
 <script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@graph': grafo }).replace(/</g, '\\u003c')}</script>
 </head>
-<body>
-${cabeza(p)}
-<main id="main">
-${x.body()}
-${cierre()}
-</main>
-${pie(p)}
+<body${x.sola ? ' class="es-carta"' : ''}>
+<div id="page">
+${x.html}
+</div>
+<template id="t-es" data-title="${esc(y.title)}" data-desc="${esc(y.desc)}">
+${y.html}
+</template>
+<script>${CAMBIO}</script>
+<div id="avisos" role="status"></div>
 </body>
 </html>
 `;
-    const dir = path.join(RAIZ, L === 'es' ? 'es' : '', p);
-    fs.mkdirSync(dir, { recursive: true });
-    fs.writeFileSync(path.join(dir, 'index.html'), html);
-    if (x.desc.length > 170 || x.title.length > 62) console.warn('largo:', L, p, x.title.length, x.desc.length);
+  fs.mkdirSync(path.join(RAIZ, p), { recursive: true });
+  fs.writeFileSync(path.join(RAIZ, p, 'index.html'), html);
+  for (const [L, q] of [['en', x], ['es', y]]) if (q.desc.length > 170 || q.title.length > 62) console.warn('largo:', L, p, q.title.length, q.desc.length);
+  // Direcciones de la primera versión (es/…): llevan a la misma página en español.
+  if (p !== 'card/') {
+    const a = '../'.repeat(p ? 2 : 1) + p + '?lang=es';
+    fs.mkdirSync(path.join(RAIZ, 'es', p), { recursive: true });
+    fs.writeFileSync(path.join(RAIZ, 'es', p, 'index.html'), `<!DOCTYPE html>
+<html lang="es-MX"><head><meta charset="utf-8"><title>${esc(y.title)}</title><meta name="robots" content="noindex"><link rel="canonical" href="${url}"><script>location.replace(${JSON.stringify(a)}+location.hash)</script><meta http-equiv="refresh" content="0;url=${a}"></head><body><p><a href="${a}">MIRACLE Surrogacy en español</a></p></body></html>
+`);
   }
 }
-sitio('en'); sitio('es');
-console.log('Listo:', PAGINAS.length * 2, 'páginas');
+console.log('Listo:', PAGINAS.length, 'páginas con dos idiomas');
