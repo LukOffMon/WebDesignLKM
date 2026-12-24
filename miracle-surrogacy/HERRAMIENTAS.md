@@ -104,6 +104,8 @@ Construido el 24 de diciembre de 2026 y rehecho ese mismo día como un solo siti
 
 De la base: «WhatsApp con mensaje armado» se cambió por correo armado, por la misma razón que la reserva. El sitio abre en inglés, porque la mayoría de sus clientes vive fuera de México, y cambia a español (`es-MX`) en la misma dirección. Recomienda el idioma según la zona horaria, sin pedir ubicación. Los avisos emergentes salen de uno en uno y se cierran.
 
+Fuera del catálogo, la portada abre con su mantita «Miracle Baby», que se jala para descubrir al bebé, y sigue con «la espera», un latido que se mantiene presionado para oírlo (ver `LEEME.md`).
+
 De «conviene después»: Sillaviva no hace falta mientras usen su agenda actual. Del PDF de imprenta ya va la tarjeta de presentación; volantes, si van a ferias o clínicas.
 
 ## Notas
