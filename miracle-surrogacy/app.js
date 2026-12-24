@@ -171,7 +171,7 @@
       corren.forEach(function (x) { var q = x.parentNode.getBoundingClientRect(); if (q.bottom < 0 || q.top > innerHeight) return; x.style.setProperty("--x", ((innerHeight - q.top) / (innerHeight + q.height) * -(x.offsetWidth - innerWidth) * .62).toFixed(0) + "px"); });
     }; en("scroll", corre); en("resize", corre); corre();
     /* Estrellas */
-    $$(".astros").forEach(function (a, k) { var f = d.createDocumentFragment(), al = function (x) { return (Math.random() * x); }; for (var i = 0; i < (k % 2 ? 16 : 60); i++) { var b = d.createElement("b"), g = k % 2 || i % 12 === 0; if (g) b.className = "g"; b.style.cssText = "left:" + (g ? (i % 2 ? al(9) + 4 : 87 + al(9)) : al(100)).toFixed(1) + "%;top:" + (g ? 14 + al(72) : al(100)).toFixed(1) + "%;--t:" + (g ? 8 + al(14) : 1.2 + al(1.8)).toFixed(1) + "px;--s:" + (1.8 + al(3)).toFixed(1) + "s;--d:-" + al(4).toFixed(1) + "s"; f.append(b); } a.append(f); });
+    $$(".astros").forEach(function (a, k) { var f = d.createDocumentFragment(), al = function (x) { return (Math.random() * x); }; for (var i = 0; i < (k % 2 ? 16 : 60); i++) { var b = d.createElement("b"), g = k % 2 || i % 12 === 0; if (g) b.className = "g"; b.style.cssText = "left:" + (g ? (innerWidth < 861 ? (i % 2 ? 8 + al(2) : 88.5 + al(2)) : i % 2 ? al(9) + 4 : 87 + al(9)) : al(100)).toFixed(1) + "%;top:" + (g ? 14 + al(72) : al(100)).toFixed(1) + "%;--t:" + (g ? 8 + al(14) : 1.2 + al(1.8)).toFixed(1) + "px;--s:" + (1.8 + al(3)).toFixed(1) + "s;--d:-" + al(4).toFixed(1) + "s"; f.append(b); } a.append(f); });
   }
 
   /* Apertura: la foto se aleja hasta quedar entre las demás familias */
