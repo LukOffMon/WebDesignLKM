@@ -1,0 +1,47 @@
+{
+  "v": 1,
+  "tipo": "personal",
+  "slug": "beto-salas-k5rg",
+  "publicado": true,
+  "datos": {
+    "prefijo": "",
+    "nombre": "Beto Salas",
+    "puesto": "Barbero",
+    "empresa": "Corte y navaja",
+    "frase": "",
+    "whatsapp": "4490000107",
+    "telefono": "",
+    "correo": "",
+    "sitio": "",
+    "direccion": "",
+    "cedula": "",
+    "instagram": "",
+    "facebook": "",
+    "tiktok": "",
+    "linkedin": "",
+    "cobro": "",
+    "logo": null
+  },
+  "diseno": {
+    "estructura": "retrato",
+    "estilo": "navaja",
+    "colores": {
+      "fondo": "#141A2E",
+      "texto": "#F7F3EA",
+      "acento": "#D4202C",
+      "papel": "#F7F3EA",
+      "tinta": "#141A2E"
+    },
+    "fuente": "Bebas Neue",
+    "patron": "rayas",
+    "logoForma": "libre",
+    "logoTam": 1,
+    "imgX": 0,
+    "imgY": 0,
+    "imgZoom": 1
+  },
+  "qr": {
+    "destino": "pagina"
+  },
+  "ejemplo": true
+}

@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Clabeo · Tarjetas personales digitales: diseña la tuya</title>
+<meta name="description" content="Diseña tu tarjeta de presentación digital: frente, reverso y QR. Quien la escanea guarda tu contacto, te escribe por WhatsApp o llega a tu dirección. Lista también para imprenta.">
+<link rel="canonical" href="https://lukoffmon.github.io/WebDesignLKM/clabeo/personal/">
+<meta name="theme-color" content="#14151F">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_MX">
+<meta property="og:site_name" content="Clabeo">
+<meta property="og:title" content="Clabeo · Tu tarjeta personal, en papel y en el celular">
+<meta property="og:description" content="Diseña frente, reverso y QR. Quien la escanea guarda tu contacto en un toque.">
+<meta property="og:url" content="https://lukoffmon.github.io/WebDesignLKM/clabeo/personal/">
+<meta property="og:image" content="https://lukoffmon.github.io/WebDesignLKM/clabeo/img/og-personal.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../img/icono.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../img/icono-192.png">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="stylesheet" href="../fuentes.css">
+<link rel="stylesheet" href="../estilos.css">
+<link rel="stylesheet" href="estilos.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Clabeo · Tarjetas personales",
+  "description": "Editor de tarjetas de presentación digitales con QR, contacto descargable y archivo para imprenta.",
+  "url": "https://lukoffmon.github.io/WebDesignLKM/clabeo/personal/",
+  "applicationCategory": "DesignApplication",
+  "operatingSystem": "Web",
+  "inLanguage": "es-MX",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "MXN" },
+  "publisher": { "@type": "Organization", "name": "LKM’r Company", "telephone": "+524492094034" }
+}
+</script>
+<script src="../vendor/qrcode-generator.js" defer></script>
+<script src="../vendor/jsQR.js" defer></script>
+<script type="module" src="editor.js"></script>
+</head>
+<body>
+<a class="saltar" href="#crear">Ir al editor</a>
+<header class="barra">
+  <a class="marca" href="../" aria-label="Clabeo, inicio">
+    <svg class="marca-icono" viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="12" fill="#FF5A36"/><rect x="8" y="13" width="32" height="22" rx="5" fill="#fff"/><rect x="12" y="18" width="11" height="3.4" rx="1.7" fill="#14151F"/><rect x="12" y="25" width="24" height="3.4" rx="1.7" fill="#14151F" opacity=".5"/><circle cx="35" cy="19.7" r="2.6" fill="#2EC4B6"/></svg>
+    <span>clabeo</span>
+  </a>
+  <nav class="modos" aria-label="Tipo de tarjeta"><a href="../">Para cobrar</a><a href="./" aria-current="page">Para presentarte</a></nav>
+</header>
+
+<main>
+<section class="seccion p-intro">
+  <h1>Tu tarjeta personal, en papel y en el celular.</h1>
+  <p>Diseña frente, reverso y QR. Quien la escanea guarda tu contacto, te escribe por WhatsApp o llega a tu puerta.</p>
+</section>
+
+<section class="editor seccion" id="crear" aria-labelledby="t-crear">
+  <h2 id="t-crear" class="oculto">Diseña tu tarjeta</h2>
+  <div class="editor-herramientas">
+    <button type="button" class="boton boton-claro boton-chico" id="btn-mis">Mis tarjetas <span id="n-mis">0</span></button>
+    <button type="button" class="boton boton-claro boton-chico" id="btn-nueva">Nueva</button>
+    <p class="guardado" id="guardado">Se guarda solo en este dispositivo.</p>
+  </div>
+  <p class="aviso-distribuidor" id="aviso-dist" hidden>Modo distribuidor activo: publicar, archivo para imprenta y PNG sin marca de agua. <button type="button" class="enlace" id="btn-salir-dist">Salir</button></p>
+
+  <div class="editor-cuerpo">
+    <div class="ed-vista">
+      <div class="caras"><canvas id="vFrente" role="img" aria-label="Frente de la tarjeta"></canvas><canvas id="vReverso" role="img" aria-label="Reverso de la tarjeta"></canvas></div>
+      <p class="alerta" id="alerta" hidden></p>
+    </div>
+    <div class="ed-panel">
+      <div class="pestanas tres" role="tablist" aria-label="Pasos del editor">
+        <button role="tab" id="tab-datos" aria-controls="panel-datos" aria-selected="true">Datos</button>
+        <button role="tab" id="tab-diseno" aria-controls="panel-diseno" aria-selected="false" tabindex="-1">Diseño</button>
+        <button role="tab" id="tab-entregar" aria-controls="panel-entregar" aria-selected="false" tabindex="-1">Compartir</button>
+      </div>
+
+      <div class="panel" role="tabpanel" id="panel-datos" aria-labelledby="tab-datos">
+        <fieldset><legend>Quién eres</legend>
+          <div class="fila-nombre">
+            <label class="campo"><span>Título</span><input data-k="datos.prefijo" maxlength="12" placeholder="Lic."></label>
+            <label class="campo"><span>Nombre completo</span><input data-k="datos.nombre" maxlength="60" autocomplete="name" placeholder="Raúl Esparza Durán"></label>
+          </div>
+          <label class="campo"><span>Puesto o profesión</span><input data-k="datos.puesto" maxlength="50" autocomplete="organization-title" placeholder="Contador público"></label>
+          <label class="campo"><span>Empresa o despacho</span><input data-k="datos.empresa" maxlength="50" autocomplete="organization" placeholder="Esparza y Asociados"></label>
+          <div class="campo"><span>Logo o foto <i>opcional</i></span>
+            <div class="logo-fila"><canvas id="mini" class="mini" width="144" height="144" aria-hidden="true"></canvas>
+              <div><label class="boton boton-claro boton-chico subir">Subir imagen<input type="file" id="imagen" accept="image/png,image/jpeg,image/webp,image/svg+xml"></label>
+              <button type="button" class="enlace" id="btn-quitar" hidden>Quitar</button>
+              <small class="ayuda">Sin imagen usamos tus iniciales. Un logo en PNG sin fondo se ve mejor.</small></div></div></div>
+        </fieldset>
+        <fieldset><legend>Cómo te encuentran</legend>
+          <label class="campo"><span>WhatsApp <i>10 dígitos</i></span><input data-k="datos.whatsapp" inputmode="tel" maxlength="16" autocomplete="tel" placeholder="449 123 4567"><small class="aviso" id="av-whatsapp" aria-live="polite"></small></label>
+          <label class="campo"><span>Otro teléfono <i>opcional</i></span><input data-k="datos.telefono" inputmode="tel" maxlength="16"><small class="aviso" id="av-telefono" aria-live="polite"></small></label>
+          <label class="campo"><span>Correo <i>opcional</i></span><input data-k="datos.correo" type="email" maxlength="60" autocomplete="email"></label>
+          <label class="campo"><span>Sitio web <i>opcional</i></span><input data-k="datos.sitio" inputmode="url" maxlength="160" placeholder="tusitio.mx"><small class="aviso" id="av-sitio" aria-live="polite"></small></label>
+          <label class="campo"><span>Dirección <i>opcional</i></span><input data-k="datos.direccion" maxlength="120" autocomplete="street-address"></label>
+          <label class="campo"><span>Cédula profesional <i>opcional</i></span><input data-k="datos.cedula" maxlength="20" inputmode="numeric"></label>
+        </fieldset>
+        <details class="mas"><summary>Redes, frase y cobro</summary>
+          <label class="campo"><span>Instagram</span><input data-k="datos.instagram" maxlength="120" placeholder="@usuario"><small class="aviso" id="av-instagram" aria-live="polite"></small></label>
+          <label class="campo"><span>Facebook</span><input data-k="datos.facebook" maxlength="120" placeholder="usuario o enlace"><small class="aviso" id="av-facebook" aria-live="polite"></small></label>
+          <label class="campo"><span>TikTok</span><input data-k="datos.tiktok" maxlength="120" placeholder="@usuario"><small class="aviso" id="av-tiktok" aria-live="polite"></small></label>
+          <label class="campo"><span>LinkedIn</span><input data-k="datos.linkedin" maxlength="120" placeholder="usuario o enlace"><small class="aviso" id="av-linkedin" aria-live="polite"></small></label>
+          <label class="campo"><span>Frase <i>sale en tu página</i></span><input data-k="datos.frase" maxlength="110"></label>
+          <label class="campo"><span>Tu tarjeta de cobro <i>enlace de Clabeo</i></span><input data-k="datos.cobro" maxlength="160" placeholder="…/clabeo/t/?id=tu-tarjeta"><small class="aviso" id="av-cobro" aria-live="polite"></small><small class="ayuda">Agrega el botón «Datos para transferir». ¿No tienes? <a href="../#crear">Créala aquí</a>.</small></label>
+        </details>
+      </div>
+
+      <div class="panel" role="tabpanel" id="panel-diseno" aria-labelledby="tab-diseno" hidden>
+        <fieldset><legend>Estructura</legend><div class="rejilla-opciones" id="op-estructuras"></div></fieldset>
+        <fieldset><legend>Estilo</legend><div class="rejilla-temas" id="op-estilos"></div></fieldset>
+        <fieldset><legend>Colores</legend>
+          <div class="colores">
+            <label><input type="color" data-k="diseno.colores.fondo"><span>Frente</span></label>
+            <label><input type="color" data-k="diseno.colores.texto"><span>Texto</span></label>
+            <label><input type="color" data-k="diseno.colores.acento"><span>Acento</span></label>
+            <label><input type="color" data-k="diseno.colores.papel"><span>Reverso</span></label>
+            <label><input type="color" data-k="diseno.colores.tinta"><span>Tinta</span></label>
+          </div>
+          <label class="campo"><span>Letra</span><select data-k="diseno.fuente" id="op-fuente"></select></label>
+          <label class="campo"><span>Fondo</span><select data-k="diseno.patron" id="op-patron"></select></label>
+        </fieldset>
+        <fieldset id="ajustes-imagen" hidden><legend>Tu imagen</legend>
+          <label class="campo"><span>Forma</span><select data-k="diseno.logoForma"><option value="libre">Completa, como es</option><option value="circulo">En círculo</option></select></label>
+          <label class="campo-rango"><span>Tamaño</span><input type="range" min="0.6" max="1.4" step="0.02" data-k="diseno.logoTam" data-num></label>
+          <label class="campo-rango"><span>Acercar</span><input type="range" min="1" max="3" step="0.02" data-k="diseno.imgZoom" data-num></label>
+          <label class="campo-rango"><span>Mover a los lados</span><input type="range" min="-1" max="1" step="0.02" data-k="diseno.imgX" data-num></label>
+          <label class="campo-rango"><span>Mover arriba o abajo</span><input type="range" min="-1" max="1" step="0.02" data-k="diseno.imgY" data-num></label>
+          <p class="ayuda">Acercar y mover funcionan con foto (estructura Retrato) o imagen en círculo.</p>
+        </fieldset>
+      </div>
+
+      <div class="panel" role="tabpanel" id="panel-entregar" aria-labelledby="tab-entregar" hidden>
+        <fieldset><legend>Tu QR</legend><p class="qr-estado" id="qr-estado" aria-live="polite"></p>
+          <label class="campo solo-dist" hidden><span>Al escanearlo</span><select data-k="qr.destino"><option value="pagina">Abre la página de la tarjeta</option><option value="contacto">Guarda el contacto directo (sin internet)</option></select></label></fieldset>
+        <fieldset><legend>Ver y compartir</legend>
+          <div class="fila-botones"><a class="boton boton-claro boton-chico" id="btn-abrir" target="_blank" rel="noopener" href="../p/">Ver mi página</a><button type="button" class="boton boton-claro boton-chico" id="btn-copiar">Copiar enlace</button></div>
+          <p class="ayuda" id="nota-vista"></p></fieldset>
+        <fieldset><legend>Descargar</legend>
+          <div class="fila-botones"><button type="button" class="boton boton-claro boton-chico" data-bajar="frente">Frente</button><button type="button" class="boton boton-claro boton-chico" data-bajar="reverso">Reverso</button><button type="button" class="boton boton-claro boton-chico" data-bajar="contacto">Contacto (.vcf)</button></div>
+          <p class="ayuda" id="ayuda-agua">Las imágenes llevan una marca discreta. La versión final va sin marca, con enlace corto y archivo para imprenta.</p></fieldset>
+        <fieldset class="solo-dist" hidden><legend>Publicar y entregar</legend>
+          <p class="ayuda">Enlace público: <code id="url-publica"></code></p>
+          <div class="fila-botones"><button type="button" class="boton boton-chico" id="btn-publicar">Publicar (descargar JSON)</button><button type="button" class="boton boton-claro boton-chico" id="btn-zip">ZIP de entrega</button></div>
+          <ol class="pasos-publicar"><li>Descarga el JSON con «Publicar».</li><li>Súbelo a <code>clabeo/p/data/</code> y haz commit.</li><li>El ZIP trae las dos caras, el archivo de imprenta con sangrado de 3 mm, el QR y el contacto.</li></ol></fieldset>
+        <a class="boton" id="btn-pedir" href="https://wa.me/524492094034" target="_blank" rel="noopener">Pedir la versión final por WhatsApp</a>
+      </div>
+    </div>
+  </div>
+  <dialog id="dlg-mis" aria-labelledby="t-mis"><form method="dialog" class="dlg"><h3 id="t-mis">Mis tarjetas</h3><p class="ayuda">Se guardan en este navegador. Si borras sus datos, se borran.</p><ul id="lista-mis" class="lista-mis"></ul><button class="boton boton-claro boton-chico">Cerrar</button></form></dialog>
+</section>
+
+<section class="seccion" aria-labelledby="t-ej">
+  <h2 id="t-ej">Empieza con una de estas</h2>
+  <p class="intro">Personas y datos ficticios. Toca una y cámbiala por la tuya.</p>
+  <div class="galeria" id="galeria"></div>
+</section>
+</main>
+<footer class="pie"><p><b>clabeo</b></p><p class="pie-legal">Lo que escribes no sale de tu navegador hasta que tú o tu distribuidor publican la tarjeta. Las páginas publicadas no aparecen en Google.</p><p class="pie-legal">Clabeo es un producto de LKM’r Company · <a href="https://wa.me/524492094034" target="_blank" rel="noopener">WhatsApp 449 209 4034</a></p></footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

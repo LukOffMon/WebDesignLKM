@@ -1,0 +1,47 @@
+{
+  "v": 1,
+  "tipo": "personal",
+  "slug": "lic-raul-esparza-n8cv",
+  "publicado": true,
+  "datos": {
+    "prefijo": "Lic.",
+    "nombre": "Raúl Esparza Durán",
+    "puesto": "Contador público",
+    "empresa": "Esparza y Asociados",
+    "frase": "",
+    "whatsapp": "4490000104",
+    "telefono": "4490000105",
+    "correo": "raul@ejemplo.mx",
+    "sitio": "",
+    "direccion": "Calle Muestra 45, Centro, Aguascalientes",
+    "cedula": "0000000",
+    "instagram": "",
+    "facebook": "",
+    "tiktok": "",
+    "linkedin": "",
+    "cobro": "",
+    "logo": null
+  },
+  "diseno": {
+    "estructura": "despacho",
+    "estilo": "notaria",
+    "colores": {
+      "fondo": "#12382F",
+      "texto": "#EFE9D8",
+      "acento": "#C9D8A8",
+      "papel": "#F7F5EC",
+      "tinta": "#12382F"
+    },
+    "fuente": "Fraunces",
+    "patron": "ondas",
+    "logoForma": "libre",
+    "logoTam": 1,
+    "imgX": 0,
+    "imgY": 0,
+    "imgZoom": 1
+  },
+  "qr": {
+    "destino": "pagina"
+  },
+  "ejemplo": true
+}

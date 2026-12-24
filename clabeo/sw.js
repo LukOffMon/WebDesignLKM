@@ -1,10 +1,11 @@
 // Service worker de Clabeo: el sitio, el editor y la página pública funcionan sin conexión.
 // Al cambiar cualquier archivo precacheado, sube VERSION.
-const VERSION = 'clabeo-v6';
+const VERSION = 'clabeo-v7';
 
 const ARCHIVOS = [
   './', 'index.html', 'estilos.css', 'fuentes.css', 'manifest.webmanifest',
   'config.js', 'bancos.js', 'plantillas.js', 'render.js', 'qr.js', 'compartir.js', 'zip.js', 'ejemplos.js', 'editor.js', 'sitio.js',
+  'personales.js', 'personal/', 'personal/index.html', 'personal/editor.js', 'personal/estilos.css', 'p/', 'p/index.html', 'p/pagina.js', 'p/estilos.css',
   'vendor/qrcode-generator.js', 'vendor/jsQR.js',
   'img/icono.svg', 'img/icono-192.png', 'img/icono-512.png',
   't/', 't/index.html', 't/tarjeta.js', 't/estilos.css', 't/menu.css', 't/iconos.js',
@@ -17,6 +18,7 @@ const ARCHIVOS = [
   'fonts/montserrat-latin-900-normal.woff2', 'fonts/oswald-latin-700-normal.woff2',
   'fonts/poppins-latin-400-normal.woff2', 'fonts/poppins-latin-500-normal.woff2', 'fonts/poppins-latin-600-normal.woff2', 'fonts/poppins-latin-700-normal.woff2', 'fonts/poppins-latin-800-normal.woff2',
   'fonts/dancing-script-latin-600-normal.woff2', 'fonts/dancing-script-latin-700-normal.woff2',
+  'fonts/besley-latin-400-normal.woff2', 'fonts/besley-latin-700-normal.woff2',
 ];
 
 self.addEventListener('install', (ev) => {
@@ -51,7 +53,7 @@ async function cachePrimero(req) {
     if (res.ok && new URL(req.url).origin === location.origin) cache.put(req, res.clone());
     return res;
   } catch {
-    if (req.mode === 'navigate') return (await cache.match(new URL(req.url).pathname.includes('/t/') ? 't/index.html' : 'index.html')) || Response.error();
+    if (req.mode === 'navigate') return (await cache.match((new URL(req.url).pathname.match(/\/(t|p|personal)\//)?.[1] ?? '.') + '/index.html')) || Response.error();
     return Response.error();
   }
 }
@@ -60,5 +62,5 @@ self.addEventListener('fetch', (ev) => {
   const url = new URL(ev.request.url);
   if (ev.request.method !== 'GET' || url.origin !== location.origin) return;
   // Las tarjetas publicadas cambian: red primero, caché de respaldo.
-  ev.respondWith(url.pathname.includes('/t/data/') ? redPrimero(ev.request) : cachePrimero(ev.request));
+  ev.respondWith(/\/[tp]\/data\//.test(url.pathname) ? redPrimero(ev.request) : cachePrimero(ev.request));
 });

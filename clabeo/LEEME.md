@@ -27,6 +27,16 @@ Para cambiar una tarjeta ya publicada: ábrela en *Mis tarjetas* (mismo navegado
 
 > El modo distribuidor **no es seguridad**: el sitio es estático y cualquiera que conozca `?modo=distribuidor` puede activarlo. Solo esconde herramientas. Lo que protege la publicación es que solo quien tiene acceso al repositorio puede subir JSON a `t/data/`.
 
+## Tarjetas personales (para presentarse)
+
+La contraparte de la tarjeta de cobro: frente, reverso, QR y página de contacto. El editor está en `clabeo/personal/` y comparte con el de cobro el modo distribuidor.
+
+1. **Diseñar:** datos, 6 estructuras, 10 estilos, letra, colores, líneas de fondo y logo. También se puede enlazar una tarjeta de cobro ya publicada.
+2. **Publicar:** en modo distribuidor se descarga `<slug>.json`. Súbelo a `clabeo/p/data/`; queda en `p/?id=<slug>`.
+3. **Imprimir:** el frente y el reverso salen a 90 × 50 mm con 3 mm de sangrado. Mientras la tarjeta no esté publicada, su QR lleva el contacto completo (vCard) y sirve sin internet; ya publicada, abre su página.
+
+Las que se hacen a la medida, como la de Markos Macías (`mk-abogados/tarjeta/`), viven en la carpeta del cliente.
+
 ## Archivos
 
 | Archivo | Qué hace |
@@ -44,8 +54,10 @@ Para cambiar una tarjeta ya publicada: ábrela en *Mis tarjetas* (mismo navegado
 | `ejemplos.js` | Tarjetas de ejemplo con datos ficticios y CLABE válida. |
 | `editor.js`, `sitio.js` | Interfaz del editor y del sitio de venta. |
 | `t/` | Página pública (`?id=<slug>` o `#<hash>`) y `t/data/*.json`. |
+| `personales.js` | Modelo, estructuras, estilos, dibujo, vCard y ejemplos (ficticios) de las tarjetas personales. |
+| `personal/`, `p/` | Editor de tarjetas personales y página pública (`p/data/*.json`). |
 | `vendor/` | `qrcode-generator` 2.0.4 y `jsQR` 1.4.0 (MIT y Apache 2.0). |
-| `fonts/` | Bricolage Grotesque, Inter, JetBrains Mono, Fraunces, Pacifico, Bebas Neue y League Spartan (OFL). |
+| `fonts/` | Bricolage Grotesque, Inter, JetBrains Mono, Fraunces, Pacifico, Bebas Neue, League Spartan y Besley (OFL). |
 | `tests/` | Pruebas (`verificar.cjs`) y generadores de ejemplos e imágenes. |
 
 ## Mantenimiento
@@ -53,7 +65,8 @@ Para cambiar una tarjeta ya publicada: ábrela en *Mis tarjetas* (mismo navegado
 - Al cambiar cualquier archivo del sitio, sube `VERSION` en `sw.js`; si no, los visitantes siguen viendo la versión en caché.
 - Ejemplos publicados: `node clabeo/tests/generar-ejemplos.mjs` (desde la raíz del repo) regenera `t/data/` a partir de `ejemplos.js`.
 - Imágenes: con el repo servido (`python3 -m http.server 8765`), `node clabeo/tests/generar-imagenes.cjs` rehace `img/og.png` y los íconos de la PWA.
-- Pruebas: con el repo servido, `node clabeo/tests/verificar.cjs` (requiere Playwright con Chromium). Las capturas se guardan fuera del repo (variable `SALIDA`).
+- Imagen para compartir del editor personal: `node clabeo/tests/og-personal.cjs`.
+- Pruebas: con el repo servido, `node clabeo/tests/personales.cjs` y `node clabeo/tests/verificar.cjs` (requiere Playwright con Chromium). Las capturas se guardan fuera del repo (variable `SALIDA`).
 
 ## Por confirmar
 

@@ -1,0 +1,47 @@
+{
+  "v": 1,
+  "tipo": "personal",
+  "slug": "mariana-lozano-t6xb",
+  "publicado": true,
+  "datos": {
+    "prefijo": "",
+    "nombre": "Mariana Lozano",
+    "puesto": "Asesora inmobiliaria",
+    "empresa": "Casa y Raíz",
+    "frase": "",
+    "whatsapp": "4490000106",
+    "telefono": "",
+    "correo": "mariana@ejemplo.mx",
+    "sitio": "",
+    "direccion": "",
+    "cedula": "",
+    "instagram": "",
+    "facebook": "",
+    "tiktok": "",
+    "linkedin": "",
+    "cobro": "",
+    "logo": null
+  },
+  "diseno": {
+    "estructura": "monograma",
+    "estilo": "buganvilia",
+    "colores": {
+      "fondo": "#B0175F",
+      "texto": "#FFF3F8",
+      "acento": "#FFD1E4",
+      "papel": "#FFF7FA",
+      "tinta": "#5A0B32"
+    },
+    "fuente": "League Spartan",
+    "patron": "ondas",
+    "logoForma": "libre",
+    "logoTam": 1,
+    "imgX": 0,
+    "imgY": 0,
+    "imgZoom": 1
+  },
+  "qr": {
+    "destino": "pagina"
+  },
+  "ejemplo": true
+}

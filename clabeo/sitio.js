@@ -4,6 +4,7 @@ import { EJEMPLOS } from './ejemplos.js';
 import { dibujarTarjeta, prepararRecursos, formatearTelefono } from './render.js';
 import { plantillaPorId, temaPorId } from './plantillas.js';
 import { urlPublica } from './compartir.js';
+import { EJEMPLOS_P, prepararPersonal, dibujarCara, contenidoQR } from './personales.js';
 import { iniciarEditor, cargarEjemplo, pintarBotonPedido } from './editor.js';
 
 const $ = (s) => document.querySelector(s);
@@ -57,6 +58,13 @@ function pintarWhatsApp() {
   if (url) { placa.href = url; placa.target = '_blank'; placa.rel = 'noopener'; }
 }
 
+async function pintarHermanas() {
+  const [a, b] = [EJEMPLOS_P[3], EJEMPLOS_P[2]];
+  dibujarCara($('#hermana-1'), 'frente', a, { img: await prepararPersonal(a), ancho: 1000 });
+  await prepararPersonal(b);
+  dibujarCara($('#hermana-2'), 'reverso', b, { qr: contenidoQR(b, true), ancho: 1000 });
+}
+
 function registrarSW() {
   if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
 }
@@ -65,6 +73,7 @@ function arrancar() {
   iniciarEditor();
   pintarEjemplo($('#hero-canvas'), EJEMPLOS[0], 800, 500);
   pintarGaleria();
+  pintarHermanas();
   pintarPaquetes();
   pintarWhatsApp();
   registrarSW();
