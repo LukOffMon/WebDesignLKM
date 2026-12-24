@@ -151,13 +151,13 @@ function contenido(L, p) {
     <div id="write-done" hidden role="status"><label for="write-text">${t(`Didn’t open? Copy this and send it to ${CORREO}`, `¿No se abrió? Copia esto y envíalo a ${CORREO}`)}</label><textarea id="write-text" readonly rows="5"></textarea></div>
   </form>
 </div></section>`;
-  const pie = `<footer class="foot"><div class="wrap">
+  const pie = `<footer class="foot"><p class="foot__hola" aria-hidden="true">H<span class="sol-o">o</span>${t('me', 'gar')}</p><div class="wrap">
   <div class="foot__top"><img src="${r}img/logo-white.webp" width="566" height="106" alt="Miracle Surrogacy" loading="lazy">
   <ul>${NAV.map(([h, n]) => `<li><a href="${l}${h}">${n}</a></li>`).join('')}<li><a href="${l}card/">${t('Contact card', 'Tarjeta de contacto')}</a></li></ul>
   <ul><li><a href="https://instagram.com/miraclesurrogacy">Instagram</a></li><li><a href="https://www.facebook.com/miraclesurrogacy/">Facebook</a></li><li><a href="https://www.youtube.com/@miraclesurrogacyllc">YouTube</a></li><li><a href="https://www.tiktok.com/@miraclesurrogacy">TikTok</a></li><li><a href="https://miraclesurrogacy.com/privacy-policy/">${t('Privacy', 'Privacidad')}</a></li></ul></div>
   <div class="foot__notes">
     <p>${t('Prices in U.S. dollars, as published by MIRACLE and checked on December 24, 2026. They can change until you sign a contract. This site gives general information, not medical or legal advice.', 'Precios en dólares estadounidenses, publicados por MIRACLE y revisados el 24 de diciembre de 2026. Pueden cambiar hasta que firmes contrato. Este sitio da información general, no consejo médico ni legal.')}</p>
-    <p>${t('Your language and your last estimate stay on this device. We suggest a language from your device’s time zone, and nobody receives it.', 'Tu idioma y tu último estimado se quedan en este dispositivo. Sugerimos el idioma según su zona horaria, y nadie la recibe.')} <button type="button" class="linkish" id="forget">${t('Forget them', 'Olvidarlos')}</button></p>
+    <p>${t('Your language, city and last estimate stay on this device. We suggest a language from your device’s time zone, and nobody receives it.', 'Tu idioma, tu ciudad y tu último estimado se quedan en este dispositivo. Sugerimos el idioma según su zona horaria, y nadie la recibe.')} <button type="button" class="linkish" id="forget">${t('Forget them', 'Olvidarlos')}</button></p>
     <p>${t('MIRACLE Surrogacy® and its logo are trademarks of MIRACLE Surrogacy, LLC. Design proposal by <a href="https://lukoffmon.github.io/WebDesignLKM/">LKM’r Company</a>.', 'MIRACLE Surrogacy® y su logotipo son marcas de MIRACLE Surrogacy, LLC. Propuesta de diseño de <a href="https://lukoffmon.github.io/WebDesignLKM/">LKM’r Company</a>.')}</p>
   </div></div></footer>
 <div class="dock" hidden><a href="tel:${TEL}">${t('Call', 'Llamar')}</a>${agenda()}</div>
@@ -206,9 +206,9 @@ ${GLOSARIO.map(([id, n, d]) => `<div popover id="g-${id}" class="glosa" role="di
       desc: t('Surrogacy programs in Cancún, Mexico City and Mérida from $58,800. Founded in 2014 by two dads who built their own family this way. See every payment before you call.', 'Programas de gestación subrogada en Cancún, Ciudad de México y Mérida desde $58,800 USD. Fundada en 2014 por dos papás que formaron así su familia.'),
       body: () => `<section class="apertura"><div class="escena">
   <div class="album" role="group" aria-label="${t('Families with their newborns', 'Familias con sus recién nacidos')}">
-    ${[F_SOFA, F_BEACH, F_CLOSE, F_TWINS, F_FOREHEAD, F_COUPLE, F_RED, F_BED].map(([n, alt]) => foto(n, alt, '(max-width:860px) 45vw, 28vw', 'loading="lazy"')).join('\n    ')}
+    ${[F_SOFA, F_BEACH, F_CLOSE, F_TWINS, F_FOREHEAD, F_COUPLE, F_RED, F_BED].map(([n, alt]) => foto(n, alt, '(max-width:860px) 45vw, 28vw', 'loading="lazy" fetchpriority="low"')).join('\n    ')}
   </div>
-  <div class="hero__foto">${foto('smile', t('A dad smiles, cheek to cheek with his sleeping newborn, who is wrapped in the MIRACLE blanket', 'Un papá sonríe mejilla con mejilla con su recién nacido dormido, envuelto en la mantita de MIRACLE'), '(max-width:860px) 170vw, 100vw', 'fetchpriority="high"')}</div>
+  <div class="hero__foto">${foto('smile', t('A dad smiles, cheek to cheek with his sleeping newborn, who is wrapped in the MIRACLE blanket', 'Un papá sonríe mejilla con mejilla con su recién nacido dormido, envuelto en la mantita de MIRACLE'), '(max-width:860px) 170vw, 100vw', `fetchpriority="high" onload="document.documentElement.classList.add('listo')" onerror="this.onload()"`)}</div>
   <div class="hero__txt">
     <h1 data-letras>${t('Let’s bring your baby home', 'Vamos a traer a tu bebé a casa')}</h1>
     <p class="lead">${t('Surrogacy in Mexico, guided by two dads who built their own family this way.', 'Gestación subrogada en México, de la mano de dos papás que formaron así su familia.')}</p>
@@ -246,6 +246,13 @@ ${GLOSARIO.map(([id, n, d]) => `<div popover id="g-${id}" class="glosa" role="di
   <p class="small solo-js">${t('U.S. dollars. Dates assume you sign today and the first transfer works, adding up MIRACLE’s average times. It is an estimate, not a quote or a medical forecast.', 'Dólares estadounidenses. Las fechas suponen que firmas hoy y que funciona la primera transferencia, sumando los tiempos promedio de MIRACLE. Es un estimado, no una cotización ni un pronóstico médico.')}</p>
   <noscript><ul class="ticks">${PROGRAMAS.map(([, n, pr, s]) => `<li>${n}: ${pr}, ${s}</li>`).join('')}</ul><p><a href="${l}costs/">${t('Compare programs', 'Compara programas')}</a></p></noscript>
 </div></section>
+
+<section class="amanecer solo-js" id="sunrise" data-ciudad="cun" aria-labelledby="am-frase">
+  <div class="am-escena" aria-hidden="true"><i class="am-noche"></i><i class="am-sol"></i><p class="am-hora" id="am-hora"></p>
+    <div class="am-tierra"><svg class="am-mex" viewBox="0 0 1440 130" preserveAspectRatio="xMidYMax slice"><path d="M0 118L120 104 260 88C330 74 360 44 420 38 450 32 470 48 500 42 540 26 575 30 610 52 650 74 720 98 800 102 860 98 930 64 985 16L1000 9 1022 11 1036 18C1090 68 1160 102 1250 112L1440 122V131H0Z"/></svg><svg class="am-mid" viewBox="0 0 1440 130" preserveAspectRatio="xMidYMax slice"><path d="M0 131V112${Array.from({ length: 48 }, (_, k) => `q15 ${-(9 + (k * 37) % 17)} 30 ${[3, -4, 2, -3, 4, -2][k % 6]}`).join('')}V131Z"/></svg><span class="am-mar"><b></b><b></b><b></b><b></b><b></b><b></b></span></div></div>
+  <div class="wrap"><div class="am-txt"><h2 id="am-frase"></h2><p>${t('It’s the month your baby could be born, going by MIRACLE’s average times. Nobody can promise a date. The sunrise, we can work out.', 'Es el mes en que podría nacer tu bebé, según los tiempos promedio de MIRACLE. Nadie puede prometer una fecha. El amanecer sí se puede calcular.')}</p></div>
+    <div class="am-pie"><fieldset><legend>${t('City of your program', 'Ciudad de tu programa')}</legend><div>${[['cun', 'Cancún'], ['mex', t('Mexico City', 'Ciudad de México')], ['mid', 'Mérida']].map(([v, n], k) => `<label><input type="radio" name="ciudad" value="${v}"${k ? '' : ' checked'}><span>${n}</span></label>`).join('')}</div></fieldset><button type="button" class="btn btn--white" id="am-guarda">${t('Save this sunrise', 'Guardar este amanecer')}</button></div></div>
+</section>
 
 <section class="noche" data-parto="4">${CIELO}<div class="wrap">
   <div class="head"><h2>${t('You pay as the pregnancy moves forward', 'Pagas conforme avanza el embarazo')}</h2><p class="lead">${t('This is the program with your own embryos. If there is no pregnancy, you don’t owe the balance.', 'Así va el programa con tus embriones. Si no hay embarazo, no debes el saldo.')}</p></div>
@@ -438,11 +445,13 @@ for (const p of PAGINAS) {
 <meta property="og:image" content="${URL_BASE}img/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="A dad smiles, cheek to cheek with his newborn">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="${r}img/icon-32.png" sizes="32x32"><link rel="apple-touch-icon" href="${r}img/icon-180.png">
-<link rel="preload" href="${r}fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="${r}fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="${r}fonts/figtree.woff2" as="font" type="font/woff2" crossorigin>${p ? '' : `
+<link rel="preload" as="image" href="img/smile-1400.webp" imagesrcset="${FOTOS.smile[0].map((w) => `img/smile-${w}.webp ${w}w`).join(', ')}" imagesizes="(max-width:860px) 170vw, 100vw" fetchpriority="high">`}
 <script>${ARRANQUE}</script>
 <link rel="stylesheet" href="${r}styles.css">
 <script src="${r}zonas.js" defer></script>
 <script src="${r}app.js" defer></script>
+<script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"${r || './'}*"},{"not":{"href_matches":"${r || './'}*.*"}}]},"eagerness":"moderate"}]}</script>
 <script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@graph': grafo }).replace(/</g, '\\u003c')}</script>
 </head>
 <body${x.sola ? ' class="es-carta"' : ''}>

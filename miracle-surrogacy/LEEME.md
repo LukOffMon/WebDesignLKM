@@ -13,9 +13,18 @@ El índigo y el magenta del logotipo son colores de amanecer, y los nueve meses 
 - **Portada.** Una familia a pantalla completa; al bajar, la foto se aleja y queda entre otras ocho. La «o» del título es un sol que sale, y con ratón las letras engruesan al acercarse.
 - **Fundadores.** La frase se entinta al leerla; debajo corren las tres ciudades.
 - **Recorrido.** El cielo cambia con cada pago: noche con estrellas, luego magenta y, el día del nacimiento, amanece. La foto es el sol y a su alrededor flotan saludos en siete idiomas.
+- **El amanecer que esperas** (`#sunrise`). Con las respuestas de la portada calcula el mes en que podría nacer el bebé y dice a qué hora sale el sol ese mes en Cancún, Ciudad de México o Mérida. La hora es real (posición del sol, sin consultar a nadie): contra la librería `astral` difiere 1.4 minutos como máximo en 72 fechas, y por eso el texto dice «cerca de las». Cada ciudad tiene su horizonte y se guarda como imagen de 1080 × 1920, dibujada en el dispositivo. La fecha del bebé nunca se promete.
+- **Encabezado y pie.** Un sol pequeño recorre el encabezado conforme se lee; el pie cierra con «Hogar» / «Home», con el sol en la «o».
 - **Páginas interiores.** El mismo sol con una foto real.
 
 La animación depende del scroll o ocurre una vez; solo flotan los saludos, las estrellas y el sol. Con «reducir movimiento» activado, o sin JavaScript, el sitio se ve completo y quieto. En lectores de pantalla el título se lee entero, no letra por letra.
+
+## Fluidez
+
+- Lo que se mueve con el scroll son animaciones de CSS (`animation-timeline: view()`), que el navegador corre aparte del JavaScript. Donde no existen, `app.js` hace lo mismo. Solo se animan `transform` y `opacity`, y lo que está fuera de pantalla se pausa.
+- El álbum espera a que cargue la foto de portada (clase `listo`), así la portada aparece antes.
+- Las estrellas fijas van pintadas en el cielo; solo unas cuantas titilan, y nunca detrás del texto.
+- Las fuentes van recortadas a los caracteres y pesos que se usan (62 KB entre las dos). **Si agregas un carácter raro o un peso nuevo, hay que volver a recortarlas.**
 
 ## Un solo sitio, dos idiomas
 
@@ -36,12 +45,12 @@ Salen de uno en uno, sin tapar la página, y se cierran con el botón (o con Esc
 | Llamada gratis | Tras 25 segundos y media página | 7 días |
 | Confirmaciones | Al copiar un enlace, cambiar idioma o guardar contacto | Se quitan solas |
 
-Se guarda solo en el dispositivo (`localStorage.miracle`): idioma, último estimado y avisos cerrados. El pie tiene «Olvidarlos».
+Se guarda solo en el dispositivo (`localStorage.miracle`): idioma, ciudad, último estimado y avisos cerrados. El pie tiene «Olvidarlos».
 
 ## Archivos
 
 - `_tools/construir.mjs` · **aquí se editan los textos**, cada uno en inglés y español (`t('en', 'es')`). Genera las 6 páginas y las redirecciones con `node miracle-surrogacy/_tools/construir.mjs`. No edites a mano los `index.html`: se sobrescriben. Lo publicado es HTML plano.
-- `app.js` · idioma, avisos, frase de la portada, calculadora (cifras en `P`), recorrido, regreso a casa, buscador, correo y tarjeta. **Si cambia un precio, cámbialo en `P` y también en `construir.mjs`, `llms.txt` y `entrega/src/imagenes.html`.**
+- `app.js` · idioma, avisos, frase de la portada, calculadora (cifras en `P`), recorrido, amanecer, regreso a casa, buscador, correo y tarjeta. **Si cambia un precio, cámbialo en `P` y también en `construir.mjs`, `llms.txt` y `entrega/src/imagenes.html`.**
 - `zonas.js` · zona horaria → país.
 - `styles.css` · mobile first. Fuentes propias en `fonts/`: Newsreader (títulos) y Figtree (texto), ambas OFL.
 - `card/` · tarjeta digital: se voltea, muestra el QR a pantalla completa, guarda el contacto con logotipo (`miracle.vcf`) y se comparte. `miracle-qr.png` es el QR descargable.
@@ -64,7 +73,7 @@ Textos, precios, equipo, citas y fotos: miraclesurrogacy.com, consultado el 24 d
 - [ ] Teléfono, horario y correo. No publican los días: el «en horario ahora» supone lunes a viernes. El correo sale de su aviso de privacidad.
 - [ ] Originales de las fotos de Instagram, si quieren sumarlas.
 - [ ] Direcciones de Ciudad de México y Mérida, y WhatsApp si tienen uno para clientes.
-- [ ] Fechas de la portada: suman los tiempos promedio que publica MIRACLE más 38 semanas de embarazo. Que las valide su equipo.
+- [ ] Fechas de la portada: suman los tiempos promedio que publica MIRACLE más 38 semanas de embarazo. Que las valide su equipo; de ahí sale también el mes del amanecer.
 
 Se dejaron fuera por no poder comprobarlas: «100 % legal», «la única agencia» y «más que todas las demás juntas».
 
