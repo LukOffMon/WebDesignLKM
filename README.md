@@ -3,7 +3,7 @@
 | Sitio | Carpeta | Descripción |
 |---|---|---|
 | Cantina Real Ags | `cantina-real/` | Cantina y bar en Jesús María. Menú con comanda, reservaciones y posadas (WhatsApp 449 415 9466). |
-| MK Firma de Abogados | `mk-abogados/` | Bufete penal (MK Nacional · Bogacia). Áreas de práctica, urgencias 24/7 y consultas confidenciales. |
+| MK Firma de Abogados | `mk-abogados/` | Bufete penal (MK Nacional · Bogacia). Balanza interactiva, seis situaciones con qué hacer y qué no, reloj de las 48 horas, guías para reenviar (`guias/`), consulta por WhatsApp y tarjeta digital de Markos Macías (`tarjeta/`). Se genera con `node mk-abogados/_tools/construir.mjs`; ver `mk-abogados/LEEME.md`. |
 | JkJ Stock | `jkj-stock/` | Perfumería (diseñador y árabes) con carrito, 5 % de descuento desde $2,000 y pedidos por WhatsApp (449 209 4034). |
 | MiCarpintero | `micarpintero/` | Taller digital de muebles a medida (Next.js + Three.js): diseño paramétrico en 3D, despiece, plano de corte optimizado, presupuesto, PDF de fabricación y guía de armado desde manuales PDF. Todo en el navegador. |
 | Ki'jaw Cochinita Pibil | `kijaw/` | Cochinita pibil yucateca a domicilio (zona norte). Noche yucateca con GSAP + Lenis: vapor en canvas, escena fija de la tradición del pib, calculadora por personas, armador de pedido que abre WhatsApp (449 439 0199), medidor de habanero, ideas para servir y QR para compartir. |
