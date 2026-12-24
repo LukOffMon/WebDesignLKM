@@ -1,0 +1,47 @@
+{
+  "v": 1,
+  "tipo": "personal",
+  "slug": "dra-elena-rios-p4kd",
+  "publicado": true,
+  "datos": {
+    "prefijo": "Dra.",
+    "nombre": "Elena Ríos Cervantes",
+    "puesto": "Pediatra",
+    "empresa": "Consultorio Arándano",
+    "frase": "",
+    "whatsapp": "4490000101",
+    "telefono": "",
+    "correo": "elena@ejemplo.mx",
+    "sitio": "",
+    "direccion": "Av. de Ejemplo 120, Aguascalientes",
+    "cedula": "0000000",
+    "instagram": "",
+    "facebook": "",
+    "tiktok": "",
+    "linkedin": "",
+    "cobro": "",
+    "logo": null
+  },
+  "diseno": {
+    "estructura": "banda",
+    "estilo": "clinica",
+    "colores": {
+      "fondo": "#F4FAF9",
+      "texto": "#0E3B43",
+      "acento": "#0F7C80",
+      "papel": "#FFFFFF",
+      "tinta": "#0E3B43"
+    },
+    "fuente": "Poppins",
+    "patron": "ondas",
+    "logoForma": "libre",
+    "logoTam": 1,
+    "imgX": 0,
+    "imgY": 0,
+    "imgZoom": 1
+  },
+  "qr": {
+    "destino": "pagina"
+  },
+  "ejemplo": true
+}

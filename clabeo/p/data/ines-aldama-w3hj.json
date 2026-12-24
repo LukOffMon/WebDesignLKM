@@ -1,0 +1,47 @@
+{
+  "v": 1,
+  "tipo": "personal",
+  "slug": "ines-aldama-w3hj",
+  "publicado": true,
+  "datos": {
+    "prefijo": "",
+    "nombre": "Inés Aldama",
+    "puesto": "Fotógrafa",
+    "empresa": "bodas y retrato",
+    "frase": "",
+    "whatsapp": "4490000103",
+    "telefono": "",
+    "correo": "ines@ejemplo.mx",
+    "sitio": "",
+    "direccion": "",
+    "cedula": "",
+    "instagram": "",
+    "facebook": "",
+    "tiktok": "",
+    "linkedin": "",
+    "cobro": "",
+    "logo": null
+  },
+  "diseno": {
+    "estructura": "editorial",
+    "estilo": "estudio",
+    "colores": {
+      "fondo": "#F3F0EA",
+      "texto": "#17171A",
+      "acento": "#E5391B",
+      "papel": "#FFFFFF",
+      "tinta": "#17171A"
+    },
+    "fuente": "Bricolage Grotesque",
+    "patron": "liso",
+    "logoForma": "libre",
+    "logoTam": 1,
+    "imgX": 0,
+    "imgY": 0,
+    "imgZoom": 1
+  },
+  "qr": {
+    "destino": "pagina"
+  },
+  "ejemplo": true
+}

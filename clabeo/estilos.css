@@ -47,6 +47,23 @@ i { font-style: normal; color: var(--tinta-3); font-weight: 400; font-size: .85e
 .barra > .boton { margin-left: auto; }
 @media (min-width: 900px) { .barra nav { display: flex; } .barra > .boton { margin-left: 0; } }
 
+/* Dos productos: para cobrar y para presentarte */
+.modos { display: inline-flex !important; margin-left: auto; gap: 0 !important; border: 1.5px solid var(--tinta); border-radius: 999px; overflow: hidden; background: var(--papel); }
+.barra .modos a { display: flex; align-items: center; min-height: 40px; padding: 0 13px; font-size: .86rem; color: var(--tinta); white-space: nowrap; }
+.barra .modos a[aria-current] { background: var(--tinta); color: #fff; }
+.barra .modos ~ nav { margin-left: 0; }
+.barra .modos ~ .boton { margin-left: 0; display: none; }
+@media (min-width: 640px) { .barra .modos ~ .boton { display: inline-flex; } }
+@media (min-width: 900px) and (max-width: 1099px) { .barra .modos ~ nav { display: none; } }
+@media (max-width: 380px) { .marca span { display: none; } }
+
+.hermana { display: grid; gap: 28px; align-items: center; }
+.hermana canvas { width: 100%; height: auto; aspect-ratio: 9 / 5; border-radius: 12px; box-shadow: var(--sombra); }
+.hermana-par { position: relative; padding: 0 10% 22% 0; }
+.hermana-par canvas + canvas { position: absolute; right: 0; bottom: 0; width: 72%; }
+.hermana p { color: var(--tinta-2); max-width: 36em; }
+@media (min-width: 900px) { .hermana { grid-template-columns: 1fr 1.1fr; gap: 56px; } }
+
 /* ---------- Botones ---------- */
 .boton { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 12px 22px; border-radius: 999px; border: 2px solid var(--tinta); background: var(--coral); color: var(--tinta); font: 700 1rem/1.1 var(--texto); text-decoration: none; cursor: pointer; box-shadow: 0 3px 0 var(--tinta); transition: transform .12s, box-shadow .12s; }
 .boton:hover { transform: translateY(-1px); box-shadow: 0 4px 0 var(--tinta); }
