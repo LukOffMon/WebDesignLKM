@@ -270,6 +270,7 @@ html:not(.js) .medidor{display:none}
 
 /* Avisos */
 #avisos{position:fixed;z-index:60;left:max(1rem,env(safe-area-inset-left));bottom:calc(1rem + var(--dock,0px) + env(safe-area-inset-bottom));width:min(25rem,calc(100vw - 2rem));display:grid;gap:.75rem;pointer-events:none}
+@media(min-width:861px){#avisos{left:auto;right:1.5rem;bottom:1.5rem;justify-items:end}}
 .aviso{pointer-events:auto;position:relative;background:#fff;color:var(--ink);border-radius:14px;box-shadow:0 .75rem 2.75rem rgb(23 23 74/.3);padding:1.25rem 1.25rem 1.25rem 1.4rem;overflow:hidden;font:400 1rem/1.45 var(--sans);animation:sube .35s cubic-bezier(.2,.8,.2,1)}
 .aviso h2{font-size:1.25rem;line-height:1.2;letter-spacing:-.015em;padding-right:2.5rem}
 .aviso p{margin-top:.4rem;color:var(--soft)}
