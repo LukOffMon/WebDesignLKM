@@ -2,18 +2,41 @@
 
 Agencia de gestación subrogada en México (Cancún, Ciudad de México y Mérida) con clientes de todo el mundo. Instagram: @miraclesurrogacy. Sitio actual: https://miraclesurrogacy.com/
 
-Propuesta sin cerrar: `noindex`, franja de aviso arriba y fuera de `sitemap.xml` y del portafolio. URL cuando llegue a `gh-pages`: https://lukoffmon.github.io/WebDesignLKM/miracle-surrogacy/
+Propuesta sin cerrar: `noindex`, crédito discreto en el pie y fuera de `sitemap.xml` y del portafolio. URL: https://lukoffmon.github.io/WebDesignLKM/miracle-surrogacy/
 
 - Ficha de herramientas: [HERRAMIENTAS.md](HERRAMIENTAS.md) (de [entorno.json](entorno.json) con `desarrollo-web/diagnostico.mjs`).
 
+## Un solo sitio, dos idiomas
+
+- Cada página es una sola dirección con el inglés y el español dentro. El botón EN / ES cambia al instante, sin recargar, y conserva lo que la persona ya eligió o escribió.
+- Qué idioma abre: primero `?lang=es` o `?lang=en`; si no, el último que eligió; si no, español cuando el navegador está en español; si no, inglés.
+- La ubicación sale de la **zona horaria del equipo** (`zonas.js`), sin GPS, sin pedir permiso y sin consultar a ningún servicio. Con ella se recomienda el idioma, se elige el país en las herramientas y se muestra el horario telefónico en la hora local. Puede fallar con VPN o con el reloj mal puesto: por eso se recomienda y no se impone.
+- Las direcciones viejas `es/…` redirigen a la misma página con `?lang=es`.
+- Costo de la decisión: un buscador ve primero el inglés; el español se comparte con `?lang=es`. Si al cerrar trato quieren posicionar en español, conviene volver a publicar páginas `es/` completas.
+
+## Avisos emergentes
+
+Salen de uno en uno, sin tapar la página, y se cierran con el botón (o con Escape si el foco está en el aviso). Se configuran al final de `app.js`.
+
+| Aviso | Cuándo | Si se cierra |
+|---|---|---|
+| Recomendación de idioma | Navegador en otro idioma y zona horaria de un país de habla hispana, o español puesto automáticamente | 30 días |
+| «Tu estimado sigue aquí» | Vuelve en otra visita con un estimado guardado | 1 día |
+| Llamada gratis | Tras 25 segundos y media página | 7 días |
+| Confirmaciones | Al copiar un enlace, cambiar idioma o guardar contacto | Se quitan solas |
+
+Se guarda solo en el dispositivo (`localStorage.miracle`): idioma, último estimado y avisos cerrados. El pie tiene «Olvidarlos».
+
 ## Archivos
 
-- `_tools/construir.mjs` · **aquí se editan los textos**, cada uno en inglés y español (`t('en', 'es')`). Genera las 10 páginas con `node miracle-surrogacy/_tools/construir.mjs`. No edites a mano los `index.html` que genera: se sobrescriben. Lo publicado es HTML plano.
-- `index.html`, `costs/`, `journey/`, `about/`, `questions/` y lo mismo en `es/` · páginas generadas.
-- `app.js` · calculadora (cifras en `P`), tiempos para volar a casa, buscador de preguntas, pestañas, menú y formulario que arma el correo. **Si cambia un precio, cámbialo en `P` y también en `construir.mjs`, `llms.txt` y `entrega/src/imagenes.html`.**
+- `_tools/construir.mjs` · **aquí se editan los textos**, cada uno en inglés y español (`t('en', 'es')`). Genera las 6 páginas y las redirecciones con `node miracle-surrogacy/_tools/construir.mjs`. No edites a mano los `index.html`: se sobrescriben. Lo publicado es HTML plano.
+- `app.js` · idioma, avisos, frase de la portada, calculadora (cifras en `P`), recorrido, regreso a casa, buscador, correo y tarjeta. **Si cambia un precio, cámbialo en `P` y también en `construir.mjs`, `llms.txt` y `entrega/src/imagenes.html`.**
+- `zonas.js` · zona horaria → país.
 - `styles.css` · mobile first. Fuentes propias en `fonts/`: Familjen Grotesk y Source Serif 4 (OFL).
-- `card/` · tarjeta de contacto con `miracle.vcf` y QR (`img/qr-card.svg`). Se escribe a mano.
-- `entrega/redes/` · 3 publicaciones y 1 historia. Se regeneran junto con las miniaturas `img/og*.jpg` con `node miracle-surrogacy/entrega/src/render.cjs`.
+- `card/` · tarjeta digital: se voltea, muestra el QR a pantalla completa, guarda el contacto con logotipo (`miracle.vcf`) y se comparte. `miracle-qr.png` es el QR descargable.
+- `_tools/qr.py` · dibuja el QR y mete el logotipo al contacto. **Si cambia la URL, cámbiala ahí y vuelve a generar todo.** Se probó con ZXing y OpenCV; las tres esquinas van rectas porque redondeadas algunos lectores no las reconocen.
+- `entrega/tarjeta-impresa.pdf` · tarjeta de 90 × 55 mm con 3 mm de rebase, dos caras (RGB, sin marcas de corte).
+- `entrega/redes/` · 3 publicaciones y 1 historia. Redes, miniaturas, QR en PNG y PDF se regeneran con `node miracle-surrogacy/entrega/src/render.cjs`.
 
 ## De dónde salen los datos
 
@@ -27,12 +50,13 @@ Textos, precios, equipo, citas y fotos: miraclesurrogacy.com, consultado el 24 d
 - [ ] **Revisión legal y médica** de `journey/`, `questions/` y la calculadora, incluido lo que dice de la Suprema Corte (2021 y 2026).
 - [ ] Autorización para usar el logotipo, la marca y el sello de Growing Families.
 - [ ] Vigencia de las citas de clientes. Están resumidas, y en español traducidas.
-- [ ] Teléfono, horario y correo. El correo sale de su aviso de privacidad.
+- [ ] Teléfono, horario y correo. No publican los días: el «en horario ahora» supone lunes a viernes. El correo sale de su aviso de privacidad.
 - [ ] Originales de las fotos de Instagram, si quieren sumarlas.
 - [ ] Direcciones de Ciudad de México y Mérida, y WhatsApp si tienen uno para clientes.
+- [ ] Fechas de la portada: suman los tiempos promedio que publica MIRACLE más 38 semanas de embarazo. Que las valide su equipo.
 
 Se dejaron fuera por no poder comprobarlas: «100 % legal», «la única agencia» y «más que todas las demás juntas».
 
 ## Al cerrar trato
 
-Quitar `noindex` y la franja (en `construir.mjs` y `card/index.html`), cambiar la URL base por su dominio, regenerar el QR y agregar la URL a `sitemap.xml` y a `GROUPS` del portafolio.
+Quitar `noindex` y el crédito de propuesta (en `construir.mjs`), cambiar la URL base por su dominio (también en `_tools/qr.py`), regenerar el QR y agregar la URL a `sitemap.xml` y a `GROUPS` del portafolio.

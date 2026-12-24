@@ -20,7 +20,7 @@ Facts below were published on the official site and checked on December 24, 2026
 - [How it works](https://lukoffmon.github.io/WebDesignLKM/miracle-surrogacy/journey/)
 - [Who we are](https://lukoffmon.github.io/WebDesignLKM/miracle-surrogacy/about/)
 - [Questions](https://lukoffmon.github.io/WebDesignLKM/miracle-surrogacy/questions/)
-- [En español](https://lukoffmon.github.io/WebDesignLKM/miracle-surrogacy/es/)
+- [En español](https://lukoffmon.github.io/WebDesignLKM/miracle-surrogacy/?lang=es)
 
 ## Contact
 
