@@ -6,21 +6,32 @@ Propuesta sin cerrar: `noindex`, crédito discreto en el pie y fuera de `sitemap
 
 - Ficha de herramientas: [HERRAMIENTAS.md](HERRAMIENTAS.md) (de [entorno.json](entorno.json) con `desarrollo-web/diagnostico.mjs`).
 
-## Idea de diseño: de la noche al amanecer
+## Idea de diseño: la mantita, la espera y el amanecer
 
-El índigo y el magenta del logotipo son colores de amanecer, y los nueve meses se cuentan así. Todo sale de esa idea:
+Quien llega aquí no compra un servicio: lleva años esperando a alguien. El sitio lo dice con lo que MIRACLE ya tiene, sin ilustraciones: su mantita «Miracle Baby», que sale en casi todas sus fotos, luz y fotos reales.
 
-- **Portada.** Una familia a pantalla completa; al bajar, la foto se aleja y queda entre otras ocho. La «o» del título es un sol que sale, y con ratón las letras engruesan al acercarse.
+- **La mantita** (`manta.js`). La portada abre tapada por la mantita, que respira. Se jala con el dedo o el ratón, o se quita con el botón, la rueda o el teclado, y debajo está un recién nacido envuelto en esa misma manta. Es tela simulada, así que cada vez cae distinto.
+  - No sale si se llega a un ancla (`#plan`), desde otra página del sitio, con «reducir movimiento», sin WebGL2 o en pantallas muy bajitas. Si el equipo es muy lento o tarda más de 5 segundos, se entra directo.
+  - Para compartir la portada sin ella: `?directo`.
+- **La espera** (`#waiting`, `escenas.js`). Lo que se piensa y no se dice, encendido palabra por palabra al bajar. Las estrellas se juntan en un latido que se oye y vibra mientras se mantiene el botón (el sonido es recreado y así lo dice), y se vuelven «Hola» en cinco idiomas.
+
+Es una decisión enorme para quien la toma: el sitio emociona, pero no mete prisa, no promete fechas ni resultados y enseña los costos completos.
+
+Lo demás sale de la misma historia, contada de la noche al amanecer. El índigo y el magenta del logotipo son colores de amanecer, y los nueve meses se cuentan así. Todo sale de esa idea:
+
+- **Portada, ya sin la mantita.** Una familia a pantalla completa; al bajar, la foto se aleja y queda entre otras ocho. La «o» del título es un sol que sale, y con ratón las letras engruesan al acercarse.
 - **Fundadores.** La frase se entinta al leerla; debajo corren las tres ciudades.
 - **Recorrido.** El cielo cambia con cada pago: noche con estrellas, luego magenta y, el día del nacimiento, amanece. La foto es el sol y a su alrededor flotan saludos en siete idiomas.
-- **El amanecer que esperas** (`#sunrise`). Con las respuestas de la portada calcula el mes en que podría nacer el bebé y dice a qué hora sale el sol ese mes en Cancún, Ciudad de México o Mérida. La hora es real (posición del sol, sin consultar a nadie): contra la librería `astral` difiere 1.4 minutos como máximo en 72 fechas, y por eso el texto dice «cerca de las». Cada ciudad tiene su horizonte y se guarda como imagen de 1080 × 1920, dibujada en el dispositivo. La fecha del bebé nunca se promete.
+- **El amanecer que esperas** (`#sunrise`). Con las respuestas de la portada calcula el mes en que podría nacer el bebé y dice a qué hora sale el sol ese mes en Cancún, Ciudad de México o Mérida. La hora es real (posición del sol, sin consultar a nadie): contra la librería `astral` difiere 1.4 minutos como máximo en 72 fechas, y por eso el texto dice «cerca de las». Cada ciudad tiene su cielo, calculado al momento: el mar en Cancún, los volcanes en Ciudad de México y la selva llana en Mérida. Se guarda como imagen de 1080 × 1920, dibujada en el dispositivo. La fecha del bebé nunca se promete.
 - **Encabezado y pie.** Un sol pequeño recorre el encabezado conforme se lee; el pie cierra con «Hogar» / «Home», con el sol en la «o».
 - **Páginas interiores.** El mismo sol con una foto real.
 
-La animación depende del scroll o ocurre una vez; solo flotan los saludos, las estrellas y el sol. Con «reducir movimiento» activado, o sin JavaScript, el sitio se ve completo y quieto. En lectores de pantalla el título se lee entero, no letra por letra.
+La animación depende del scroll o ocurre una vez; solo se mueven solos la mantita, las estrellas, los saludos, el sol y el cielo. Con «reducir movimiento» activado, o sin JavaScript, el sitio se ve completo y quieto. En lectores de pantalla el título se lee entero, no letra por letra.
 
 ## Fluidez
 
+- La mantita y las escenas usan WebGL2 directo, sin librerías. Solo trabajan mientras se ven y bajan su resolución si el equipo va lento. Si ni así alcanza, queda la versión quieta.
+- CSS y JS llevan `?v=` con la huella del archivo (la pone `construir.mjs`), así un cambio se ve sin esperar la copia del navegador. **Corre `construir.mjs` después de editar cualquier CSS o JS.**
 - Lo que se mueve con el scroll son animaciones de CSS (`animation-timeline: view()`), que el navegador corre aparte del JavaScript. Donde no existen, `app.js` hace lo mismo. Solo se animan `transform` y `opacity`, y lo que está fuera de pantalla se pausa.
 - El álbum espera a que cargue la foto de portada (clase `listo`), así la portada aparece antes.
 - Las estrellas fijas van pintadas en el cielo; solo unas cuantas titilan, y nunca detrás del texto.
@@ -45,12 +56,16 @@ Salen de uno en uno, sin tapar la página, y se cierran con el botón (o con Esc
 | Llamada gratis | Tras 25 segundos y media página | 7 días |
 | Confirmaciones | Al copiar un enlace, cambiar idioma o guardar contacto | Se quitan solas |
 
+Esperan mientras la mantita tapa la portada, y se ocultan cuando la espera o el amanecer llenan la pantalla.
+
 Se guarda solo en el dispositivo (`localStorage.miracle`): idioma, ciudad, último estimado y avisos cerrados. El pie tiene «Olvidarlos».
 
 ## Archivos
 
 - `_tools/construir.mjs` · **aquí se editan los textos**, cada uno en inglés y español (`t('en', 'es')`). Genera las 6 páginas y las redirecciones con `node miracle-surrogacy/_tools/construir.mjs`. No edites a mano los `index.html`: se sobrescriben. Lo publicado es HTML plano.
 - `app.js` · idioma, avisos, frase de la portada, calculadora (cifras en `P`), recorrido, amanecer, regreso a casa, buscador, correo y tarjeta. **Si cambia un precio, cámbialo en `P` y también en `construir.mjs`, `llms.txt` y `entrega/src/imagenes.html`.**
+- `manta.js` · la mantita de la entrada. `escenas.js` · la espera y el cielo del amanecer. Solo se cargan en la portada; sus textos están en `construir.mjs`.
+- `_tools/tela.py` · dibuja el estampado `img/cloth.webp` a partir del logotipo.
 - `zonas.js` · zona horaria → país.
 - `styles.css` · mobile first. Fuentes propias en `fonts/`: Newsreader (títulos) y Figtree (texto), ambas OFL.
 - `card/` · tarjeta digital: se voltea, muestra el QR a pantalla completa, guarda el contacto con logotipo (`miracle.vcf`) y se comparte. `miracle-qr.png` es el QR descargable.
@@ -73,6 +88,7 @@ Textos, precios, equipo, citas y fotos: miraclesurrogacy.com, consultado el 24 d
 - [ ] Teléfono, horario y correo. No publican los días: el «en horario ahora» supone lunes a viernes. El correo sale de su aviso de privacidad.
 - [ ] Originales de las fotos de Instagram, si quieren sumarlas.
 - [ ] Direcciones de Ciudad de México y Mérida, y WhatsApp si tienen uno para clientes.
+- [ ] **Estampado de la mantita.** Se redibujó con su logotipo a partir de las fotos. Que lo validen o manden el original.
 - [ ] Fechas de la portada: suman los tiempos promedio que publica MIRACLE más 38 semanas de embarazo. Que las valide su equipo; de ahí sale también el mes del amanecer.
 
 Se dejaron fuera por no poder comprobarlas: «100 % legal», «la única agencia» y «más que todas las demás juntas».

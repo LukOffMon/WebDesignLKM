@@ -5,6 +5,7 @@
 // Todo el texto vive aquí como t(inglés, español). Las cifras de la calculadora viven en app.js (objeto P).
 import fs from 'node:fs';
 import path from 'node:path';
+import { createHash } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 const RAIZ = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 const URL_BASE = 'https://lukoffmon.github.io/WebDesignLKM/miracle-surrogacy/';
@@ -15,6 +16,9 @@ const PAGINAS = ['', 'costs/', 'journey/', 'about/', 'questions/', 'card/'];
 // Antes de pintar: idioma elegido (?lang, lo guardado, o un navegador en español) y la entrada de la mantita, una vez por visita.
 const ARRANQUE = `(function(d,w){var h=d.documentElement,q=(/[?&]lang=(en|es)/.exec(location.search)||[])[1],s={};try{s=JSON.parse(localStorage.miracle||'{}')}catch(e){}
 var a=!q&&!s.lang&&/^es/i.test(navigator.language||''),l=q||s.lang||(a?'es':'en');w.MIRACLE_INI={lang:l,auto:a,q:!!q};h.classList.add('js');if(l==='es'){h.lang='es-MX';h.classList.add('espera')}})(document,window)`.replace(/\n/g, '');
+// Solo en la portada: la mantita cubre desde el primer cuadro. Si algo falla o tarda, se quita sola.
+const ENTRADA = `(function(d,w){var h=d.documentElement,v=d.referrer,b=location.href.split(/[?#]/)[0];if(!w.WebGL2RenderingContext||location.hash||matchMedia('(prefers-reduced-motion:reduce)').matches||innerHeight<=480||(v&&v.indexOf(b)===0)||/[?&]directo/.test(location.search))return;h.classList.add('manta','conmanta');setTimeout(function(){if(!h.classList.contains('manta-lista')){h.classList.remove('manta');h.classList.add('destapa')}},5000)})(document,window)`;
+const version = (f) => f + '?v=' + createHash('md5').update(fs.readFileSync(path.join(RAIZ, f))).digest('hex').slice(0, 8); // un cambio se ve al instante, sin esperar la copia del navegador
 const CAMBIO = `(function(d,w){var g=d.getElementById('page'),t=d.getElementById('t-es'),e=d.createElement('template');e.innerHTML=g.innerHTML;w.MIRACLE_L={en:{c:e.content,t:d.title,d:d.querySelector('[name=description]').content},es:{c:t.content,t:t.dataset.title,d:t.dataset.desc}};
 if(w.MIRACLE_INI.lang==='es'){g.replaceChildren(t.content.cloneNode(true));d.title=t.dataset.title;d.documentElement.classList.remove('espera')}})(document,window)`.replace(/\n/g, '');
 const esc = (s) => s.replace(/&(?!\w+;|#)/g, '&amp;').replace(/"/g, '&quot;');
@@ -217,6 +221,13 @@ ${GLOSARIO.map(([id, n, d]) => `<div popover id="g-${id}" class="glosa" role="di
   <div class="album__txt"><h2>${t('One blanket, every kind of family', 'Una mantita, todo tipo de familias')}</h2><p>${t('Couples, single parents, parents of twins. You’ll spot it in photo after photo.', 'Parejas, mamás y papás solteros, papás de gemelos. La vas a ver foto tras foto.')}</p></div>
 </div></section>
 
+<section class="aguarda" id="waiting" aria-labelledby="late-h"><div class="ag__fijo"><canvas aria-hidden="true"></canvas>
+  <div class="letra-c">${[t('You already know the name.', 'Ya sabes cómo se va a llamar.'), t('You know which room it is.', 'Ya sabes cuál va a ser su cuarto.'), t('You’ve held everyone else’s baby', 'Has cargado a los bebés de todos'), t('and smiled all the way home.', 'y sonreíste hasta llegar a casa.'), t('You’ve run the numbers at two in the morning.', 'Has hecho cuentas a las dos de la mañana.'), t('And you still want this.', 'Y lo sigues queriendo.')].map((x) => `<p>${x}</p>`).join('')}</div>
+  <div class="late"><h2 id="late-h">${t('Then, one day, this.', 'Y un día, esto.')}</h2><p>${t('In week 6 to 7, an ultrasound picks up a heartbeat.', 'En la semana 6 a 7, un ultrasonido encuentra un latido.')}</p>
+    <button type="button" class="late__btn"><span>${t('Hold to listen', 'Mantén presionado para oírlo')}</span></button><p class="late__nota">${t('Recreated sound', 'Sonido recreado')}</p></div>
+  <p class="dice">${t('It’s a short word. You’ve been waiting a long time to say it.', 'Es una palabra corta. Llevas mucho esperando decirla.')}</p>
+</div></section>
+
 <section class="section fundadores"><div class="wrap">
   <h2 class="frase-grande" data-tinta>${t('Brian and Henry know what it is to wait for that phone call.', 'Brian y Henry saben lo que es esperar esa llamada.')}</h2>
   <div class="fundadores__in">
@@ -248,7 +259,7 @@ ${GLOSARIO.map(([id, n, d]) => `<div popover id="g-${id}" class="glosa" role="di
 </div></section>
 
 <section class="amanecer solo-js" id="sunrise" data-ciudad="cun" aria-labelledby="am-frase">
-  <div class="am-escena" aria-hidden="true"><i class="am-noche"></i><i class="am-sol"></i><p class="am-hora" id="am-hora"></p>
+  <div class="am-escena" aria-hidden="true"><canvas></canvas><i class="am-noche"></i><i class="am-sol"></i><p class="am-hora" id="am-hora"></p>
     <div class="am-tierra"><svg class="am-mex" viewBox="0 0 1440 130" preserveAspectRatio="xMidYMax slice"><path d="M0 118L120 104 260 88C330 74 360 44 420 38 450 32 470 48 500 42 540 26 575 30 610 52 650 74 720 98 800 102 860 98 930 64 985 16L1000 9 1022 11 1036 18C1090 68 1160 102 1250 112L1440 122V131H0Z"/></svg><svg class="am-mid" viewBox="0 0 1440 130" preserveAspectRatio="xMidYMax slice"><path d="M0 131V112${Array.from({ length: 48 }, (_, k) => `q15 ${-(9 + (k * 37) % 17)} 30 ${[3, -4, 2, -3, 4, -2][k % 6]}`).join('')}V131Z"/></svg><span class="am-mar"><b></b><b></b><b></b><b></b><b></b><b></b></span></div></div>
   <div class="wrap"><div class="am-txt"><h2 id="am-frase"></h2><p>${t('It’s the month your baby could be born, going by MIRACLE’s average times. Nobody can promise a date. The sunrise, we can work out.', 'Es el mes en que podría nacer tu bebé, según los tiempos promedio de MIRACLE. Nadie puede prometer una fecha. El amanecer sí se puede calcular.')}</p></div>
     <div class="am-pie"><fieldset><legend>${t('City of your program', 'Ciudad de tu programa')}</legend><div>${[['cun', 'Cancún'], ['mex', t('Mexico City', 'Ciudad de México')], ['mid', 'Mérida']].map(([v, n], k) => `<label><input type="radio" name="ciudad" value="${v}"${k ? '' : ' checked'}><span>${n}</span></label>`).join('')}</div></fieldset><button type="button" class="btn btn--white" id="am-guarda">${t('Save this sunrise', 'Guardar este amanecer')}</button></div></div>
@@ -447,15 +458,18 @@ for (const p of PAGINAS) {
 <link rel="icon" href="${r}img/icon-32.png" sizes="32x32"><link rel="apple-touch-icon" href="${r}img/icon-180.png">
 <link rel="preload" href="${r}fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="${r}fonts/figtree.woff2" as="font" type="font/woff2" crossorigin>${p ? '' : `
 <link rel="preload" as="image" href="img/smile-1400.webp" imagesrcset="${FOTOS.smile[0].map((w) => `img/smile-${w}.webp ${w}w`).join(', ')}" imagesizes="(max-width:860px) 170vw, 100vw" fetchpriority="high">`}
-<script>${ARRANQUE}</script>
-<link rel="stylesheet" href="${r}styles.css">
-<script src="${r}zonas.js" defer></script>
-<script src="${r}app.js" defer></script>
+<script>${ARRANQUE}</script>${p ? '' : `<script>${ENTRADA}</script>`}
+<link rel="stylesheet" href="${r}${version('styles.css')}">
+<script src="${r}${version('zonas.js')}" defer></script>
+<script src="${r}${version('app.js')}" defer></script>${p ? '' : `
+<script src="${version('manta.js')}" defer></script>
+<script src="${version('escenas.js')}" defer></script>`}
 <script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"${r || './'}*"},{"not":{"href_matches":"${r || './'}*.*"}}]},"eagerness":"moderate"}]}</script>
 <script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@graph': grafo }).replace(/</g, '\\u003c')}</script>
 </head>
 <body${x.sola ? ' class="es-carta"' : ''}>
-<div id="page">
+${p ? '' : `<section id="manta" aria-labelledby="manta-h"><canvas aria-hidden="true"></canvas><h2 id="manta-h" data-es="Hay alguien que queremos presentarte">There’s someone we’d like you to meet</h2><button type="button" class="btn manta__abre" data-es="Levanta la mantita">Lift the blanket</button></section>
+`}<div id="page">
 ${x.html}
 </div>
 <template id="t-es" data-title="${esc(y.title)}" data-desc="${esc(y.desc)}">

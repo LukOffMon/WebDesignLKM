@@ -45,12 +45,13 @@
   function postal(o) {
     var logo = new Image(); logo.src = raiz + "img/logo-white.webp";
     Promise.all([logo.decode().catch(function () {}), d.fonts.load("300 100px Newsreader"), d.fonts.load("500 40px Figtree")]).then(function () {
-      var W = 1080, A = 1920, Y = 1240, k = d.createElement("canvas"), x = k.getContext("2d"), g, pinta = function (y0, y1, v) { g = x.createLinearGradient(0, y0, 0, y1); v.forEach(function (p) { g.addColorStop(p[0], p[1]); }); x.fillStyle = g; };
-      k.width = W; k.height = A; pinta(0, Y, [[0, "#a9bcf6"], [.45, "#dcc3ec"], [.8, "#f9b3bb"], [1, "#ffd3a6"]]); x.fillRect(0, 0, W, A);
+      var alto = 0, W = 1080, A = 1920, Y = 1240, k = d.createElement("canvas"), x = k.getContext("2d"), g, pinta = function (y0, y1, v) { g = x.createLinearGradient(0, y0, 0, y1); v.forEach(function (p) { g.addColorStop(p[0], p[1]); }); x.fillStyle = g; };
+      k.width = W; k.height = A; var real = window.MIRACLE_CIELO && MIRACLE_CIELO(W, A, o.c, .27, 1 - Y / A); if (real) x.drawImage(real, 0, 0); else { pinta(0, Y, [[0, "#a9bcf6"], [.45, "#dcc3ec"], [.8, "#f9b3bb"], [1, "#ffd3a6"]]); x.fillRect(0, 0, W, A);
       g = x.createRadialGradient(W / 2, Y - 170, 200, W / 2, Y - 170, 620); g.addColorStop(0, "rgba(255,226,170,.9)"); g.addColorStop(1, "rgba(255,226,170,0)"); x.fillStyle = g; x.fillRect(0, 0, W, Y);
       pinta(Y - 510, Y + 170, [[0, "#ffe9b8"], [.45, "#ffb27a"], [1, "#f2718a"]]); x.beginPath(); x.arc(W / 2, Y - 170, 340, 0, 7); x.fill();
       pinta(Y, A, [[0, "#2d2170"], [1, "#0e0a33"]]); x.fillRect(0, Y, W, A - Y);
-      var alto = 0, svg = o.c !== "cun" && $(".am-" + o.c + " path"); if (svg) { x.save(); x.translate(-180, Y - 130); x.fillStyle = "#2d2170"; x.fill(new Path2D(svg.getAttribute("d"))); x.restore(); alto = o.c === "mex" ? 95 : 40; } else [620, 460, 540, 330, 400, 190].forEach(function (a, i) { x.fillStyle = "rgba(255,185,138," + (1 - i * .15) + ")"; x.beginPath(); x.ellipse(W / 2, Y + 24 + i * 34, a / 2, 5, 0, 0, 7); x.fill(); });
+      alto = 0; var svg = o.c !== "cun" && $(".am-" + o.c + " path"); if (svg) { x.save(); x.translate(-180, Y - 130); x.fillStyle = "#2d2170"; x.fill(new Path2D(svg.getAttribute("d"))); x.restore(); alto = o.c === "mex" ? 95 : 40; } else [620, 460, 540, 330, 400, 190].forEach(function (a, i) { x.fillStyle = "rgba(255,185,138," + (1 - i * .15) + ")"; x.beginPath(); x.ellipse(W / 2, Y + 24 + i * 34, a / 2, 5, 0, 0, 7); x.fill(); });
+      } if (real) alto = o.c === "mex" ? 150 : o.c === "mid" ? 70 : 0;
       x.fillStyle = "#221b45"; x.textAlign = "center"; try { x.letterSpacing = "-20px"; } catch (e) {} x.font = "300 440px Newsreader"; x.fillText(o.h, W / 2 - 10, Y - 14 - alto); try { x.letterSpacing = "0px"; } catch (e) {}
       x.font = "330 78px Newsreader"; x.fillText(t("The sunrise we’re waiting for", "El amanecer que esperamos"), W / 2, 260); x.font = "500 40px Figtree"; x.fillText(o.l + ", " + o.m, W / 2, 340);
       x.fillStyle = "#fff"; x.font = "500 32px Figtree"; x.fillText(t("Estimated month. The time is the real sunrise.", "Mes estimado. La hora es la del amanecer real."), W / 2, 1640); if (logo.naturalWidth) x.drawImage(logo, W / 2 - 210, 1720, 420, 420 * logo.naturalHeight / logo.naturalWidth);
@@ -65,7 +66,7 @@
   /* ---------- Avisos ---------- */
   var caja = $("#avisos"), fila = [], actual = null;
   function brinda() { // uno a la vez, y nunca encima del menú
-    if (actual || !fila.length || $(".nav.is-open")) return;
+    if (actual || !fila.length || $(".nav.is-open") || H.classList.contains("manta")) return;
     var a = fila.shift(); if (a.si && !a.si()) return brinda();
     var x = d.createElement("section"), h = d.createElement("h2"), p = d.createElement("p"), b = d.createElement("div"), c = d.createElement("button");
     x.className = "aviso"; x.dataset.id = a.id; x.lang = a.lang || L; h.textContent = a.titulo; h.id = "aviso-h"; x.setAttribute("aria-labelledby", h.id); p.textContent = a.texto; b.className = "actions"; c.className = "aviso__x"; c.type = "button"; c.setAttribute("aria-label", a.cerrar || t("Close notice", "Cerrar aviso"));
@@ -73,6 +74,7 @@
     a.botones.forEach(function (y, i) { var e = d.createElement(y.href ? "a" : "button"); e.className = "btn" + (i ? " btn--line" : ""); e.textContent = y.txt; if (y.lang) e.lang = y.lang; if (y.href) e.href = y.href; else e.type = "button"; e.addEventListener("click", function () { fin(); if (y.fn) y.fn(); }); b.append(e); });
     c.addEventListener("click", fin); x.append(h, p, b, c); caja.append(x); actual = { el: x, fin: fin };
   }
+  addEventListener("miracle:abierto", function () { setTimeout(brinda, 3500); });
   function avisa(a) { var v = mem.visto && mem.visto[a.id]; if (v && Date.now() - v < (a.dias || 30) * 864e5) return; if (fila.some(function (x) { return x.id === a.id; })) return; fila.push(a); brinda(); }
   function breve(txt) { $$(".aviso--breve").forEach(function (x) { x.remove(); }); var x = d.createElement("p"); x.className = "aviso aviso--breve"; x.textContent = txt; caja.append(x); setTimeout(function () { x.remove(); }, 3500); }
   function copia(txt, ok) { var f = function () { prompt(t("Copy this link", "Copia este enlace"), txt); }; if (navigator.clipboard) navigator.clipboard.writeText(txt).then(function () { breve(ok); }, f); else f(); }
@@ -90,7 +92,7 @@
       $("#page").replaceChildren(d.importNode(g.c, true));
       Object.keys(campos).forEach(function (id) { var f = d.getElementById(id); if (f) [].forEach.call(f.elements, function (e, i) { var o = campos[id][i]; if (!o || o.n !== e.name) return; if (/radio|checkbox/.test(e.type)) e.checked = o.c; else if (e.tagName === "SELECT") e.selectedIndex = o.i; else if (e.name && !o.a) e.value = o.v; }); });
       abiertos.forEach(function (id) { var x = d.getElementById(id); if (x) x.open = true; });
-      iniciar(true);
+      iniciar(true); dispatchEvent(new Event("miracle:idioma"));
       var s = $$("#main>section, .foot")[n]; if (s && scrollY > 80) scrollTo({ top: s.getBoundingClientRect().top + scrollY + dentro * s.offsetHeight, behavior: "instant" });
       if (foco) $('[data-lang="' + l + '"]').focus({ preventScroll: true });
       if (new URLSearchParams(location.search).get("lang")) { var u = new URL(location.href); u.searchParams.delete("lang"); history.replaceState(null, "", u); }
@@ -98,6 +100,9 @@
     if (d.startViewTransition && !quieto) d.startViewTransition(cambia); else cambia();
     if (!callado) setTimeout(function () { breve(l === "es" ? "Listo, el sitio está en español." : "Done. The site is in English."); }, 350);
   }
+  /* Mientras una escena llena la pantalla, los avisos esperan */
+  var llenas = {}, mira = function () { $$("#waiting,#sunrise").forEach(function (x) { var r = x.getBoundingClientRect(); llenas[x.id] = r.top < innerHeight * .5 && r.bottom > innerHeight * .5; }); caja.classList.toggle("calla", !!(llenas.waiting || llenas.sunrise)); };
+  addEventListener("scroll", function () { if (!llenas._) { llenas._ = 1; requestAnimationFrame(function () { llenas._ = 0; mira(); }); } }, { passive: true });
   d.addEventListener("click", function (e) {
     var b = e.target.closest("[data-lang],[data-copy],[data-program],#forget"); if (!b) return;
     if (b.dataset.lang) { if (actual && /^idioma/.test(actual.el.dataset.id || "")) actual.fin(); idioma(b.dataset.lang); }
@@ -171,7 +176,7 @@
 
   /* Barra de contacto: aparece al pasar la portada y se quita junto al cierre y la calculadora */
   var dock = $(".dock"), tapa = {}, dAlto = -1, dVer, ajusta = function (e) { var ver = scrollY > ($(".apertura.viva") ? $(".apertura").offsetHeight - 80 : innerHeight * .8) && !tapa.start && !tapa.estimate && !tapa.sunrise; if (ver === dVer && innerWidth === dAlto) return; dVer = ver; dAlto = innerWidth; dock.hidden = !ver; H.style.setProperty("--dock", dock.offsetHeight + "px"); };
-  if (dock) { var vd = new IntersectionObserver(function (es) { es.forEach(function (e) { tapa[e.target.id] = e.isIntersecting; }); ajusta(); }); ["start", "estimate", "sunrise"].forEach(function (id) { var x = d.getElementById(id); if (x) vd.observe(x); }); vigias.push(vd); en("scroll", ajusta); en("resize", ajusta); ajusta(); } else H.style.removeProperty("--dock");
+  if (dock) { var vd = new IntersectionObserver(function (es) { es.forEach(function (e) { tapa[e.target.id] = e.isIntersecting; }); ajusta(); }); ["start", "estimate", "sunrise", "waiting"].forEach(function (id) { var x = d.getElementById(id); if (x) vd.observe(x); }); vigias.push(vd); en("scroll", ajusta); en("resize", ajusta); ajusta(); } else H.style.removeProperty("--dock");
 
   /* Letras vivas. El texto real queda para lectores de pantalla; las letras sueltas son adorno. */
   var palabras = function (el, clase) { var n = 0, w = d.createTreeWalker(el, 4), nodos = []; while (w.nextNode()) nodos.push(w.currentNode); nodos.forEach(function (x) { var f = d.createDocumentFragment(); x.data.split(/(\s+)/).forEach(function (p) { if (!p.trim()) return f.append(p); var s = d.createElement("span"); s.className = "palabra"; s.style.setProperty("--n", n++); s.textContent = p; f.append(s); }); x.replaceWith(f); }); if (clase) el.classList.add(clase); return $$(".palabra", el); };
@@ -195,7 +200,7 @@
     });
     /* Títulos que suben palabra por palabra y fotos que se abren al llegar */
     var ver = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("visto"); ver.unobserve(e.target); } }); }, { rootMargin: "0px 0px -12% 0px" }); vigias.push(ver);
-    $$("#main h2:not([data-tinta]):not(.vh):not(.album__txt h2):not(.glosa h2):not(.faq h2):not(.programas h2), .tira blockquote p").forEach(function (h) { palabras(h, "sube"); if (otra && h.getBoundingClientRect().top < innerHeight) h.classList.add("visto"); ver.observe(h); });
+    $$("#main h2:not([data-tinta]):not(.vh):not(#waiting h2):not(.album__txt h2):not(.glosa h2):not(.faq h2):not(.programas h2), .tira blockquote p").forEach(function (h) { palabras(h, "sube"); if (otra && h.getBoundingClientRect().top < innerHeight) h.classList.add("visto"); ver.observe(h); });
     $$(".f1 img, .f2 img, .ellas figure img, .duo figure img").forEach(function (m) { var c = d.createElement("div"); c.className = "abre-foto"; m.replaceWith(c); c.append(m); ver.observe(c); });
     /* La frase se entinta y la banda corre con el scroll */
     var tintas = $$("[data-tinta]").map(function (h) { return [h, palabras(h), -1]; }), corren = LIGADO ? [] : $$("[data-corre]"), corre = function () {

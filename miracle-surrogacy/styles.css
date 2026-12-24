@@ -199,9 +199,62 @@ html:not(.js) .langs,html:not(.js) .menu,.menu{display:none}
 .fundadores .sello img{width:5.5rem;border-radius:0}
 @media(max-width:860px){.fundadores__in{display:grid;grid-template-columns:3fr 2fr;gap:2.25rem 1.25rem}.f1,.fundadores__txt{grid-column:1/-1;grid-row:auto}.fundadores__txt{font-size:1.15rem}.f2,.sello{grid-column:auto;margin-top:0}}
 
+/* La mantita que cubre la entrada (manta.js) */
+#manta{display:none}
+.manta #manta{display:block;position:fixed;inset:0;z-index:28;touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab;background:#f3eff4 url(img/cloth.webp) 50% 50%/27rem}
+.manta-lista #manta{background:none}
+#manta.jala{cursor:grabbing}
+#manta canvas{position:absolute;inset:0;width:100%;height:100%;opacity:0}
+#manta.lista canvas{opacity:1}
+#manta h2{position:absolute;left:50%;top:max(6.5rem,19svh);width:min(100% - 2.5rem,11.5em);transform:translateX(-50%);text-align:center;font-size:clamp(3rem,min(1.2rem + 5.4vw,12svh),6.5rem);line-height:1;letter-spacing:-.028em;color:transparent;pointer-events:none}
+#manta .btn{position:absolute;left:50%;bottom:max(2.5rem,7svh);transform:translateX(-50%);min-height:4rem;padding-inline:2.4rem;font-size:1.1875rem;white-space:nowrap;opacity:0;transition:opacity .4s,background-color .2s;box-shadow:0 1rem 2.5rem -.75rem rgb(120 10 70/.6)}
+#manta.lista .btn{opacity:1}
+#manta.abre .btn{opacity:0;pointer-events:none}
+.conmanta .hero__foto img{animation:none}
+.conmanta .entra .letra,.conmanta .entra .sol-o::before{animation-play-state:paused}
+.conmanta.destapa .entra .letra,.conmanta.destapa .entra .sol-o::before{animation-play-state:running}
+.conmanta .hero__txt :is(.lead,.actions){opacity:0;transform:translateY(1rem);transition:opacity .9s .75s,transform 1.1s .75s cubic-bezier(.16,.9,.3,1)}
+.conmanta.destapa .hero__txt :is(.lead,.actions){opacity:1;transform:none}
+
+/* La espera: lo que trae en la cabeza quien llega, un latido y un saludo (escenas.js) */
+.aguarda{position:relative;background:#120d33;color:#fff}
+.ag__fijo{padding:var(--gap) var(--pad);text-align:center;display:grid;gap:3rem}
+.aguarda canvas,.aguarda:not(.activa) :is(.late__btn,.late__nota){display:none}
+.aguarda h2{color:inherit}
+.letra-c p{font:330 clamp(2rem,1.2rem + 2.6vw,3.75rem)/1.25 var(--display);letter-spacing:-.025em;text-wrap:balance}
+.late>p:first-of-type,.dice{font-size:clamp(1.2rem,1.08rem + .5vw,1.45rem);line-height:1.5;margin-top:1rem;text-wrap:balance}
+.aguarda.activa{height:680svh}
+.activa .ag__fijo{position:sticky;top:0;height:100svh;overflow:hidden;padding:0;display:block}
+.activa canvas{display:block;position:absolute;inset:0;width:100%;height:100%}
+.activa .letra-c p{position:absolute;left:50%;top:50%;width:min(100% - 2.5rem,11em);font-size:clamp(3rem,1.4rem + 5.6vw,7rem);line-height:1.02;transform:translate(-50%,-50%);opacity:0;transition:opacity .55s,transform .9s cubic-bezier(.2,.75,.2,1)}
+.activa .letra-c .sig{transform:translate(-50%,calc(-50% + 34svh)) scale(.62);opacity:.55}
+.activa .letra-c .sig~.sig{opacity:0}
+.activa .letra-c .fue{transform:translate(-50%,calc(-50% - 34svh)) scale(.62);opacity:0}
+.activa .letra-c .fue:has(+.va){opacity:.32}
+.activa .letra-c .va{opacity:1}
+.activa .letra-c span{display:inline-block;padding-bottom:.12em;background:linear-gradient(100deg,#fff 0 calc(var(--c,0)*150% - 50%),#ffb9a0 calc(var(--c,0)*150% - 25%),rgb(255 255 255/.3) calc(var(--c,0)*150%)) 0/100% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;transform:translateY(calc((1 - var(--c,0))*.06em));filter:drop-shadow(0 0 calc(var(--c,0)*(1 - var(--c,0))*4*.22em) rgb(255 150 150/.95))}
+.activa[data-fase=late] .letra-c p{opacity:0}
+.activa :is(.late,.dice){position:absolute;left:0;right:0;padding-inline:var(--pad);text-align:center;opacity:0;pointer-events:none;transition:opacity .7s}
+.activa .late{inset-block:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding-block:7rem max(2.25rem,5svh)}
+.activa .late h2{position:absolute;top:max(6.75rem,12svh);left:var(--pad);right:var(--pad);font-size:clamp(2.2rem,1.4rem + 2.6vw,4rem)}
+.activa .late>p:first-of-type{margin:0 0 1.25rem}
+.activa[data-fase=late]:not(.hola) .late{opacity:1}
+.activa[data-fase=late]:not(.hola) .late__btn{pointer-events:auto}
+.late__btn{position:relative;min-height:4rem;padding:0 2.2rem;border:0;border-radius:4rem;background:rgb(255 255 255/.14);color:#fff;font:600 1.125rem/1.2 var(--sans);cursor:pointer;overflow:hidden;touch-action:pan-y;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;box-shadow:inset 0 0 0 1.5px rgb(255 255 255/.6)}
+.late__btn::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#cc0f6d,#ef6f86);transform:scaleX(var(--lleno,0));transform-origin:0 50%}
+.late__btn span{position:relative}
+.late__nota{margin-top:.8rem;font-size:1rem;opacity:.8}
+.activa .dice{bottom:max(3rem,14svh);margin:0}
+.activa.hola .dice{opacity:1;transition-delay:.5s}
+.aguarda :focus-visible{outline-color:#fff}
+
 /* El amanecer que esperas: la hora es la real del mes y la ciudad */
 .amanecer{--h:34%;position:relative;overflow:hidden;min-height:max(100svh,44rem);display:flex;background:linear-gradient(#a9bcf6,#dcc3ec 34%,#f9b3bb 58%,#ffd3a6 70%)}
 .am-escena,.am-noche{position:absolute;inset:0}
+.am-escena canvas{position:absolute;inset:0;width:100%;height:100%;display:none}
+.vivo .am-escena canvas{display:block}
+.vivo .am-hora{bottom:calc(var(--h) + .02em)!important}
+.vivo .am-noche,.vivo .am-sol,.vivo .am-tierra{display:none}
 .am-noche{background:linear-gradient(#150f42,#52308c 45%,#c04a7c 72%);opacity:0}
 .am-sol{position:absolute;left:50%;bottom:calc(var(--h) - min(15vw,9rem));width:min(56vw,33rem);aspect-ratio:1;translate:-50% 0;border-radius:50%;background:linear-gradient(#ffe9b8,#ffb27a 45%,#f2718a)}
 .am-sol::before{content:"";position:absolute;inset:-45%;border-radius:50%;background:radial-gradient(closest-side,rgb(255 226 170/.85) 50%,rgb(255 226 170/0))}
@@ -407,6 +460,8 @@ html:not(.js) .medidor{display:none}
 .glosa .btn{min-height:2.9rem;padding:.5rem 1.3rem}
 
 /* Avisos */
+#avisos.calla{opacity:0;visibility:hidden}
+#avisos{transition:opacity .4s,visibility .4s}
 #avisos{position:fixed;z-index:60;left:1rem;bottom:calc(1rem + var(--dock,0px) + env(safe-area-inset-bottom));width:min(25rem,calc(100vw - 2rem));display:grid;gap:.75rem;pointer-events:none}
 @media(min-width:861px){#avisos{left:auto;right:1.5rem;bottom:1.5rem;justify-items:end}}
 .aviso{pointer-events:auto;position:relative;background:#fff;color:var(--ink);border-radius:1.5rem;box-shadow:0 1.25rem 3.5rem rgb(23 17 47/.28);padding:1.5rem;font-size:1rem;line-height:1.5;animation:sube .45s cubic-bezier(.2,.8,.2,1)}
@@ -625,4 +680,6 @@ td small{display:block;font-weight:400;font-size:1rem;color:var(--soft)}
 @media(max-width:360px){.accesos{grid-template-columns:1fr 1fr}}
 
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}.saludos span{opacity:1!important}.noche:not(.nace) .saludos{display:none}}
-@media print{.amanecer,.foot__hola,.banda{display:none!important}.sube .palabra,.letra{opacity:1!important;transform:none!important;animation:none!important}.solar{display:none}.top,.start,.menu,.dock,#avisos,.mini,.calc__in,.programas,.actions{display:none!important}.calc{display:block}.section{padding-block:1.5rem}}
+@media print{#manta,.aguarda,.amanecer,.foot__hola,.banda{display:none!important}.sube .palabra,.letra{opacity:1!important;transform:none!important;animation:none!important}.solar{display:none}.top,.start,.menu,.dock,#avisos,.mini,.calc__in,.programas,.actions{display:none!important}.calc{display:block}.section{padding-block:1.5rem}}
+
+.vivo legend{text-shadow:0 0 .5em #1b1240,0 0 1em #1b1240,0 1px 2px #1b1240}

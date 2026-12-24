@@ -18,14 +18,17 @@
 <link rel="icon" href="img/icon-32.png" sizes="32x32"><link rel="apple-touch-icon" href="img/icon-180.png">
 <link rel="preload" href="fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="fonts/figtree.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" as="image" href="img/smile-1400.webp" imagesrcset="img/smile-800.webp 800w, img/smile-1400.webp 1400w, img/smile-2100.webp 2100w, img/smile-2800.webp 2800w" imagesizes="(max-width:860px) 170vw, 100vw" fetchpriority="high">
-<script>(function(d,w){var h=d.documentElement,q=(/[?&]lang=(en|es)/.exec(location.search)||[])[1],s={};try{s=JSON.parse(localStorage.miracle||'{}')}catch(e){}var a=!q&&!s.lang&&/^es/i.test(navigator.language||''),l=q||s.lang||(a?'es':'en');w.MIRACLE_INI={lang:l,auto:a,q:!!q};h.classList.add('js');if(l==='es'){h.lang='es-MX';h.classList.add('espera')}})(document,window)</script>
-<link rel="stylesheet" href="styles.css">
-<script src="zonas.js" defer></script>
-<script src="app.js" defer></script>
+<script>(function(d,w){var h=d.documentElement,q=(/[?&]lang=(en|es)/.exec(location.search)||[])[1],s={};try{s=JSON.parse(localStorage.miracle||'{}')}catch(e){}var a=!q&&!s.lang&&/^es/i.test(navigator.language||''),l=q||s.lang||(a?'es':'en');w.MIRACLE_INI={lang:l,auto:a,q:!!q};h.classList.add('js');if(l==='es'){h.lang='es-MX';h.classList.add('espera')}})(document,window)</script><script>(function(d,w){var h=d.documentElement,v=d.referrer,b=location.href.split(/[?#]/)[0];if(!w.WebGL2RenderingContext||location.hash||matchMedia('(prefers-reduced-motion:reduce)').matches||innerHeight<=480||(v&&v.indexOf(b)===0)||/[?&]directo/.test(location.search))return;h.classList.add('manta','conmanta');setTimeout(function(){if(!h.classList.contains('manta-lista')){h.classList.remove('manta');h.classList.add('destapa')}},5000)})(document,window)</script>
+<link rel="stylesheet" href="styles.css?v=9c7541ac">
+<script src="zonas.js?v=c72dee41" defer></script>
+<script src="app.js?v=60d2c02d" defer></script>
+<script src="manta.js?v=a6693df7" defer></script>
+<script src="escenas.js?v=c2d253dc" defer></script>
 <script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"./*"},{"not":{"href_matches":"./*.*"}}]},"eagerness":"moderate"}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://miraclesurrogacy.com/#org","name":"MIRACLE Surrogacy","legalName":"MIRACLE Surrogacy, LLC","url":"https://miraclesurrogacy.com/","logo":"https://lukoffmon.github.io/WebDesignLKM/miracle-surrogacy/img/logo.webp","foundingDate":"2014","founder":[{"@type":"Person","name":"Brian Yaden"},{"@type":"Person","name":"Henry Yaden"}],"telephone":"+1 (786) 789-3080","email":"info@miraclesurrogacy.com","address":{"@type":"PostalAddress","streetAddress":"Av. Acanceh, Mz 2, Lt 3, 3rd floor, SM 11","addressLocality":"Cancún","addressRegion":"Quintana Roo","postalCode":"77504","addressCountry":"MX"},"sameAs":["https://instagram.com/miraclesurrogacy","https://www.facebook.com/miraclesurrogacy/","https://www.youtube.com/@miraclesurrogacyllc","https://www.tiktok.com/@miraclesurrogacy"]},{"@type":"WebPage","@id":"https://lukoffmon.github.io/WebDesignLKM/miracle-surrogacy/","url":"https://lukoffmon.github.io/WebDesignLKM/miracle-surrogacy/","name":"Surrogacy in Mexico, led by parents | MIRACLE Surrogacy","description":"Surrogacy programs in Cancún, Mexico City and Mérida from $58,800. Founded in 2014 by two dads who built their own family this way. See every payment before you call.","inLanguage":["en-US","es-MX"],"about":{"@id":"https://miraclesurrogacy.com/#org"}}]}</script>
 </head>
 <body>
+<section id="manta" aria-labelledby="manta-h"><canvas aria-hidden="true"></canvas><h2 id="manta-h" data-es="Hay alguien que queremos presentarte">There’s someone we’d like you to meet</h2><button type="button" class="btn manta__abre" data-es="Levanta la mantita">Lift the blanket</button></section>
 <div id="page">
 <a class="skip" href="#main">Skip to content</a>
 <header class="top"><div class="wrap top__in">
@@ -61,6 +64,13 @@
   <div class="album__txt"><h2>One blanket, every kind of family</h2><p>Couples, single parents, parents of twins. You’ll spot it in photo after photo.</p></div>
 </div></section>
 
+<section class="aguarda" id="waiting" aria-labelledby="late-h"><div class="ag__fijo"><canvas aria-hidden="true"></canvas>
+  <div class="letra-c"><p>You already know the name.</p><p>You know which room it is.</p><p>You’ve held everyone else’s baby</p><p>and smiled all the way home.</p><p>You’ve run the numbers at two in the morning.</p><p>And you still want this.</p></div>
+  <div class="late"><h2 id="late-h">Then, one day, this.</h2><p>In week 6 to 7, an ultrasound picks up a heartbeat.</p>
+    <button type="button" class="late__btn"><span>Hold to listen</span></button><p class="late__nota">Recreated sound</p></div>
+  <p class="dice">It’s a short word. You’ve been waiting a long time to say it.</p>
+</div></section>
+
 <section class="section fundadores"><div class="wrap">
   <h2 class="frase-grande" data-tinta>Brian and Henry know what it is to wait for that phone call.</h2>
   <div class="fundadores__in">
@@ -92,7 +102,7 @@
 </div></section>
 
 <section class="amanecer solo-js" id="sunrise" data-ciudad="cun" aria-labelledby="am-frase">
-  <div class="am-escena" aria-hidden="true"><i class="am-noche"></i><i class="am-sol"></i><p class="am-hora" id="am-hora"></p>
+  <div class="am-escena" aria-hidden="true"><canvas></canvas><i class="am-noche"></i><i class="am-sol"></i><p class="am-hora" id="am-hora"></p>
     <div class="am-tierra"><svg class="am-mex" viewBox="0 0 1440 130" preserveAspectRatio="xMidYMax slice"><path d="M0 118L120 104 260 88C330 74 360 44 420 38 450 32 470 48 500 42 540 26 575 30 610 52 650 74 720 98 800 102 860 98 930 64 985 16L1000 9 1022 11 1036 18C1090 68 1160 102 1250 112L1440 122V131H0Z"/></svg><svg class="am-mid" viewBox="0 0 1440 130" preserveAspectRatio="xMidYMax slice"><path d="M0 131V112q15 -9 30 3q15 -12 30 -4q15 -15 30 2q15 -18 30 -3q15 -21 30 4q15 -24 30 -2q15 -10 30 3q15 -13 30 -4q15 -16 30 2q15 -19 30 -3q15 -22 30 4q15 -25 30 -2q15 -11 30 3q15 -14 30 -4q15 -17 30 2q15 -20 30 -3q15 -23 30 4q15 -9 30 -2q15 -12 30 3q15 -15 30 -4q15 -18 30 2q15 -21 30 -3q15 -24 30 4q15 -10 30 -2q15 -13 30 3q15 -16 30 -4q15 -19 30 2q15 -22 30 -3q15 -25 30 4q15 -11 30 -2q15 -14 30 3q15 -17 30 -4q15 -20 30 2q15 -23 30 -3q15 -9 30 4q15 -12 30 -2q15 -15 30 3q15 -18 30 -4q15 -21 30 2q15 -24 30 -3q15 -10 30 4q15 -13 30 -2q15 -16 30 3q15 -19 30 -4q15 -22 30 2q15 -25 30 -3q15 -11 30 4q15 -14 30 -2V131Z"/></svg><span class="am-mar"><b></b><b></b><b></b><b></b><b></b><b></b></span></div></div>
   <div class="wrap"><div class="am-txt"><h2 id="am-frase"></h2><p>It’s the month your baby could be born, going by MIRACLE’s average times. Nobody can promise a date. The sunrise, we can work out.</p></div>
     <div class="am-pie"><fieldset><legend>City of your program</legend><div><label><input type="radio" name="ciudad" value="cun" checked><span>Cancún</span></label><label><input type="radio" name="ciudad" value="mex"><span>Mexico City</span></label><label><input type="radio" name="ciudad" value="mid"><span>Mérida</span></label></div></fieldset><button type="button" class="btn btn--white" id="am-guarda">Save this sunrise</button></div></div>
@@ -211,6 +221,13 @@
   <div class="album__txt"><h2>Una mantita, todo tipo de familias</h2><p>Parejas, mamás y papás solteros, papás de gemelos. La vas a ver foto tras foto.</p></div>
 </div></section>
 
+<section class="aguarda" id="waiting" aria-labelledby="late-h"><div class="ag__fijo"><canvas aria-hidden="true"></canvas>
+  <div class="letra-c"><p>Ya sabes cómo se va a llamar.</p><p>Ya sabes cuál va a ser su cuarto.</p><p>Has cargado a los bebés de todos</p><p>y sonreíste hasta llegar a casa.</p><p>Has hecho cuentas a las dos de la mañana.</p><p>Y lo sigues queriendo.</p></div>
+  <div class="late"><h2 id="late-h">Y un día, esto.</h2><p>En la semana 6 a 7, un ultrasonido encuentra un latido.</p>
+    <button type="button" class="late__btn"><span>Mantén presionado para oírlo</span></button><p class="late__nota">Sonido recreado</p></div>
+  <p class="dice">Es una palabra corta. Llevas mucho esperando decirla.</p>
+</div></section>
+
 <section class="section fundadores"><div class="wrap">
   <h2 class="frase-grande" data-tinta>Brian y Henry saben lo que es esperar esa llamada.</h2>
   <div class="fundadores__in">
@@ -242,7 +259,7 @@
 </div></section>
 
 <section class="amanecer solo-js" id="sunrise" data-ciudad="cun" aria-labelledby="am-frase">
-  <div class="am-escena" aria-hidden="true"><i class="am-noche"></i><i class="am-sol"></i><p class="am-hora" id="am-hora"></p>
+  <div class="am-escena" aria-hidden="true"><canvas></canvas><i class="am-noche"></i><i class="am-sol"></i><p class="am-hora" id="am-hora"></p>
     <div class="am-tierra"><svg class="am-mex" viewBox="0 0 1440 130" preserveAspectRatio="xMidYMax slice"><path d="M0 118L120 104 260 88C330 74 360 44 420 38 450 32 470 48 500 42 540 26 575 30 610 52 650 74 720 98 800 102 860 98 930 64 985 16L1000 9 1022 11 1036 18C1090 68 1160 102 1250 112L1440 122V131H0Z"/></svg><svg class="am-mid" viewBox="0 0 1440 130" preserveAspectRatio="xMidYMax slice"><path d="M0 131V112q15 -9 30 3q15 -12 30 -4q15 -15 30 2q15 -18 30 -3q15 -21 30 4q15 -24 30 -2q15 -10 30 3q15 -13 30 -4q15 -16 30 2q15 -19 30 -3q15 -22 30 4q15 -25 30 -2q15 -11 30 3q15 -14 30 -4q15 -17 30 2q15 -20 30 -3q15 -23 30 4q15 -9 30 -2q15 -12 30 3q15 -15 30 -4q15 -18 30 2q15 -21 30 -3q15 -24 30 4q15 -10 30 -2q15 -13 30 3q15 -16 30 -4q15 -19 30 2q15 -22 30 -3q15 -25 30 4q15 -11 30 -2q15 -14 30 3q15 -17 30 -4q15 -20 30 2q15 -23 30 -3q15 -9 30 4q15 -12 30 -2q15 -15 30 3q15 -18 30 -4q15 -21 30 2q15 -24 30 -3q15 -10 30 4q15 -13 30 -2q15 -16 30 3q15 -19 30 -4q15 -22 30 2q15 -25 30 -3q15 -11 30 4q15 -14 30 -2V131Z"/></svg><span class="am-mar"><b></b><b></b><b></b><b></b><b></b><b></b></span></div></div>
   <div class="wrap"><div class="am-txt"><h2 id="am-frase"></h2><p>Es el mes en que podría nacer tu bebé, según los tiempos promedio de MIRACLE. Nadie puede prometer una fecha. El amanecer sí se puede calcular.</p></div>
     <div class="am-pie"><fieldset><legend>Ciudad de tu programa</legend><div><label><input type="radio" name="ciudad" value="cun" checked><span>Cancún</span></label><label><input type="radio" name="ciudad" value="mex"><span>Ciudad de México</span></label><label><input type="radio" name="ciudad" value="mid"><span>Mérida</span></label></div></fieldset><button type="button" class="btn btn--white" id="am-guarda">Guardar este amanecer</button></div></div>
