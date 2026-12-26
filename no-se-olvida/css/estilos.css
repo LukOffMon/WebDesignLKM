@@ -470,3 +470,32 @@ body[data-imprime=derechos] .tarjeta-d{width:90mm;font-size:3.1mm;padding:4mm}
 .lista-horas label{padding-block:.35rem}
 #horas .bajada{margin-top:.5rem}
 }
+/* documental */
+.cine{background:var(--tinta);color:var(--cal);padding:clamp(0rem,2vw,2rem) 0 1.4rem}
+.cine video{display:block;width:min(100%,calc((100svh - 9rem)*16/9));min-width:min(100%,30rem);height:auto;aspect-ratio:16/9;margin:0 auto;background:#0b0e29}
+.cine video::cue{background:rgba(11,14,41,.86);color:#fff;font-family:Texto,system-ui,sans-serif}
+.cine-acc{display:flex;flex-wrap:wrap;gap:.7rem;align-items:center;padding-top:1.2rem}
+.cine-dice{flex:1 1 14rem;overflow-wrap:anywhere}
+.caps-s,.doc-hecho,.guion-s{padding-top:clamp(3rem,7vw,5.5rem);padding-bottom:clamp(3rem,7vw,5.5rem)}
+.caps{list-style:none;margin:1.6rem 0 0;padding:0;border-top:2px solid var(--tinta);counter-reset:none}
+@media(min-width:56rem){.caps{columns:2;column-gap:3rem;border-top:0}}
+.caps li{break-inside:avoid}
+.caps a{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;padding:.7rem 0;min-height:3.4rem;border-bottom:2px solid var(--tinta);text-decoration:none}
+.caps b{font:900 clamp(1.7rem,3.4vw,2.5rem)/.95 var(--pared)}
+.caps a:hover b{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:.08em}
+.caps span,.guion-s summary span{font-variant-numeric:tabular-nums}
+.caps [aria-current]{background:var(--ama);box-shadow:-.8rem 0 0 var(--ama),.8rem 0 0 var(--ama)}
+.avance{background:var(--anil);color:var(--cal);padding:clamp(3rem,7vw,5rem) 0}
+.avance-in{display:grid;gap:2rem}
+@media(min-width:56rem){.avance-in{grid-template-columns:1fr 1.25fr;align-items:center}}
+.avance video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#0b0e29}
+.doc-hecho h3{margin-top:1.4rem;font:800 1.5rem/1.1 var(--pared)}
+.guion-s details{border-bottom:2px solid var(--tinta)}
+.guion-s summary{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;padding:.7rem 0;cursor:pointer;min-height:3.4rem}
+.guion-s summary h3{font:900 clamp(1.6rem,3vw,2.2rem)/1 var(--pared)}
+.guion{max-width:40rem;padding:.4rem 0 1.8rem;display:grid;gap:1rem}
+.g-of{border-left:0;background:var(--tinta);color:var(--cal);padding:.7rem 1rem}
+@media print{.cine,.avance{display:none}}
+.avance .acciones{margin-top:1.6rem}
+.doc-hecho{padding-bottom:0}
+.guion-s .bajada{margin-bottom:1.4rem}

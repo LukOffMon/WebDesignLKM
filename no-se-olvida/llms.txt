@@ -2,6 +2,7 @@
 > Línea del tiempo de abusos de poder en México (68 casos) y el mundo (20). Cada caso separa la versión oficial de los hechos documentados, dice cómo quedó y cita fuentes. «Condenado» se usa solo con sentencia; las cifras en disputa llevan rango.
 - [Datos completos en JSON](https://lukoffmon.github.io/WebDesignLKM/no-se-olvida/datos/casos.json)
 - [Datos en CSV](https://lukoffmon.github.io/WebDesignLKM/no-se-olvida/datos/casos.csv)
+- [Documental de 60 minutos, con transcripción](https://lukoffmon.github.io/WebDesignLKM/no-se-olvida/documental/)
 - [Reglas y método](https://lukoffmon.github.io/WebDesignLKM/no-se-olvida/acerca/)
 ## Casos de México
 - [Vendidos como esclavos (1900)](https://lukoffmon.github.io/WebDesignLKM/no-se-olvida/casos/yaquis/): El gobierno sacó a miles de yaquis de su tierra y los mandó a trabajar a la fuerza en las haciendas de henequén de Yucatán.

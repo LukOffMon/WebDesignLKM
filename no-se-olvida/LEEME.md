@@ -21,6 +21,8 @@ El HTML está escrito completo en el repo; no hay build al publicar. Los datos v
 | `_tools/datos/extras.mjs` | Mapa, aniversarios, rutas, juego, glosario, preguntas, bitácora, clase |
 | `_tools/genera.mjs` | Escribe todas las páginas, `datos/`, `js/datos.js`, `canal.xml`, `sw.js`, `manifest.webmanifest` y `llms.txt` |
 | `js/correo.js` | El correo de contacto y el formato ASCII del mensaje. Se cambia aquí y en `CORREO`, en `extras.mjs` |
+| `_tools/documental/` | Guion, voces, música, dibujo y montaje del documental (ver abajo) |
+| `js/documental.js` | Capítulos, seguir donde te quedaste y compartir el minuto |
 | `_tools/iconos.mjs` | Dibuja los íconos PNG |
 | `_tools/og.mjs` | Dibuja las imágenes para compartir (necesita Playwright) |
 | `_tools/prueba.mjs` | Revisa enlaces, anclas, desbordes, consola y funciones |
@@ -33,6 +35,22 @@ No edites a mano nada de lo que escribe `genera.mjs`: se vuelve a escribir.
 2. `node no-se-olvida/_tools/genera.mjs` y `node no-se-olvida/_tools/og.mjs`.
 3. `python3 -m http.server 8123` en la raíz y `node no-se-olvida/_tools/prueba.mjs`.
 4. Copia al `sitemap.xml` de la raíz lo nuevo de `_tools/sitemap-fragmento.xml`.
+
+## El documental
+
+`documental/no-se-olvida.mp4` dura 60:00 y se hace completo con código, desde `_tools/documental/`:
+
+| Archivo | Qué hace |
+| --- | --- |
+| `guion.mjs` | Lo que se dice, quién lo dice y qué se ve |
+| `voces.py` | Voces sintéticas (Supertonic) con pronunciación mexicana |
+| `linea.mjs` | Junta guion y voces en una línea de tiempo de 3,600 segundos |
+| `trazo.mjs`, `ilus.mjs`, `escenas.mjs` | Papel recortado, 82 ilustraciones y tipos de escena |
+| `cuadros.mjs` | Dibuja los cuadros (`--hoja` saca una hoja de contacto) |
+| `musica.py`, `sonido.py` | Música, efectos y mezcla |
+| `tiempos.mjs`, `cartel.mjs` | Subtítulos, capítulos, `tiempos.json` para la página, y portadas |
+
+`hazlo.sh` tiene los pasos en orden y lo que hay que instalar. Si cambia un hecho de un caso, revisa si el guion lo dice y corrige las dos cosas. GitHub no acepta archivos de más de 100 MiB (104,857,600 bytes) y este pesa 96.3: no hay mucho margen. Cada versión nueva del video se queda para siempre en el historial del repo, así que conviene juntar correcciones.
 
 ## Reglas de contenido
 
