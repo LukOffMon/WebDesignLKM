@@ -2,6 +2,10 @@
 
 Sitios web de LKM’r Company (Aguascalientes, México). Publica GitHub Pages desde la rama `gh-pages`, no desde `main`: un cambio no está en línea hasta que llega a `gh-pages`.
 
+## Siempre que se toque un sitio
+
+Antes de diseñar, construir, rediseñar o mejorar cualquier página de este repo, carga la skill `sitio-maestro` (`.claude/skills/sitio-maestro/SKILL.md`), sin esperar a que la pidan. Antes de entregar, `node desarrollo-web/_tools/revisar.mjs <carpeta>` debe salir sin errores.
+
 ## Al construir o proponer un sitio para un cliente
 
 Sigue `desarrollo-web/METODO.md`. En corto:
