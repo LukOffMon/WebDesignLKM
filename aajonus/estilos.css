@@ -61,7 +61,7 @@ ol.lista{counter-reset:n}ol.lista li{counter-increment:n;padding-left:2rem}ol.li
 .linea>li{border-top:2px solid var(--raya);padding:1rem 0 1.4rem}.linea>li:first-child{border:0}
 .linea h2{font-size:1.5rem}.linea p{max-width:62ch}.anio{font:400 1.7rem/1.1 Caprasimo,serif;color:var(--res);margin:0 0 .3rem}
 .dia .anio{font-size:1.15rem}.segun{display:inline-block;background:var(--grasa);color:var(--res);font-weight:650;border-radius:.3rem;padding:.05rem .55rem;margin:.45rem 0 0}
-.indice ol{columns:16rem;counter-reset:n}.indice li{counter-increment:n;break-inside:avoid}.indice a{display:block;padding:.55rem 0}.indice a::before{content:counter(n) '. ';color:var(--humo)}
+.indice ol{columns:16rem}.indice{counter-reset:n}.indice li{counter-increment:n;break-inside:avoid}.indice a{display:block;padding:.55rem 0}.indice a::before{content:counter(n) '. ';color:var(--humo)}
 .recetas{max-width:80rem;margin:0 auto;padding:2rem 1rem 0;display:grid;gap:1rem;grid-template-columns:repeat(auto-fill,minmax(min(100%,19rem),1fr))}
 .receta{background:#fff;border:1px solid var(--linea);border-radius:.6rem;padding:1.1rem 1.15rem;display:flex;flex-direction:column}
 .receta:target{outline:3px solid var(--miel);border-color:var(--raya)}
@@ -104,6 +104,18 @@ th,td,caption{overflow-wrap:anywhere}th,td{text-align:left;padding:.65rem .8rem;
 .fuentes li{padding:.6rem 0;border-top:1px solid var(--linea);max-width:50rem}.fuentes li:target{background:#fff;outline:3px solid var(--miel)}.fuentes a{font-weight:650;display:inline-block;padding:.2rem 0}.fuentes p{margin:.1rem 0}
 #armador .resultados{margin-bottom:1rem}
 .pie{margin-top:clamp(3rem,8vw,5rem);background:var(--tinta);color:#F3E9E6;padding:2rem max(1rem,calc((100% - var(--ancho))/2 + 1rem)) calc(2rem + env(safe-area-inset-bottom))}.pie a{color:#FFD9A0}.pie p{max-width:68ch}
+.dicho{font-size:1.15rem;max-width:62ch}
+.aviso{border:2px solid var(--raya);border-radius:.5rem;background:#fff;padding:1rem 1.2rem;max-width:none!important}
+.nota{background:var(--hojita);border-radius:.5rem;padding:.75rem 1rem;max-width:62ch;font-size:1rem}
+blockquote{margin:1rem 0 1.2rem;max-width:46rem}blockquote p{font:400 1.3rem/1.32 Caprasimo,serif;color:var(--res);margin:0;text-wrap:balance}
+blockquote footer{color:var(--humo);font-size:.92rem;margin-top:.45rem}blockquote footer a{color:inherit;display:inline-block;padding:.15rem 0}
+.cita-grande{max-width:none;background:var(--grasa);border-radius:.6rem;padding:clamp(1.4rem,5vw,3rem)}.cita-grande p{font-size:clamp(1.6rem,1.1rem + 2.6vw,3rem);line-height:1.14}
+.parte{background:var(--res);color:#fff;margin-top:clamp(2.6rem,6vw,4.5rem);padding:1.7rem max(1rem,calc((100% - var(--ancho))/2 + 1rem))}.parte p{margin:.2rem 0}.parte h2{font-size:clamp(2rem,1.3rem + 3vw,3.4rem)}
+.idea{padding-top:2.4rem}.idea h3{font-size:clamp(1.5rem,1.2rem + 1.2vw,2rem)}.idea>p{font-size:1.1rem}.idea>.nota{font-size:1rem}
+.indice h2{font-size:1.3rem;margin-top:1.2rem}.indice .hoja{padding:0}
+.linea h3{font-size:1.35rem}.reglas h3{font-size:1.1rem;margin-top:.6rem}.receta .modo{margin:.35rem 0 0;font-size:.95rem;color:var(--hoja)}.receta .modo.adapta{color:var(--res)}
+.receta .cita{margin-top:.7rem}.faq h3{font-size:1.3rem}
+.libros a{color:#fff}
 @media(min-width:44rem){.dos{grid-template-columns:1fr 1fr}.mosaico{grid-template-columns:repeat(4,minmax(0,1fr))}.linea>li{display:grid;grid-template-columns:11rem 1fr;gap:1.5rem}.libros{grid-template-columns:1fr 1fr}.caminos ul{display:grid;grid-template-columns:1fr 1fr;gap:0 2rem}.grande dl{grid-template-columns:1fr 1fr}}
 @media(min-width:66rem){.barra{display:flex;align-items:center;padding:0 1rem}.marca{padding:0 1rem}.barra ul{padding:0}html{scroll-padding-top:4.5rem}.mosaico a{min-height:11rem}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
