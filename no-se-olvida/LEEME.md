@@ -50,7 +50,7 @@ No edites a mano nada de lo que escribe `genera.mjs`: se vuelve a escribir.
 | `musica.py`, `sonido.py` | Música, efectos y mezcla |
 | `tiempos.mjs`, `cartel.mjs` | Subtítulos, capítulos, `tiempos.json` para la página, y portadas |
 
-`hazlo.sh` tiene los pasos en orden y lo que hay que instalar. Si cambia un hecho de un caso, revisa si el guion lo dice y corrige las dos cosas. GitHub no acepta archivos de más de 100 MB: el video tiene que quedar abajo de eso. Cada versión nueva del video se queda para siempre en el historial del repo, así que conviene juntar correcciones.
+`hazlo.sh` tiene los pasos en orden y lo que hay que instalar. Si cambia un hecho de un caso, revisa si el guion lo dice y corrige las dos cosas. GitHub no acepta archivos de más de 100 MiB (104,857,600 bytes) y este pesa 96.3: no hay mucho margen. Cada versión nueva del video se queda para siempre en el historial del repo, así que conviene juntar correcciones.
 
 ## Reglas de contenido
 

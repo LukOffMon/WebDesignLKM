@@ -26,7 +26,7 @@ for (const p of pags) {
     let f = ruta ? path.posix.normalize(path.posix.join(path.posix.dirname(p), ruta)) : p;
     if (f === '.' || f === './') f = 'index.html'; if (f.endsWith('/')) f += 'index.html';
     ok(fs.existsSync(path.join(RAIZ, f)), `${p} enlace roto ${u}`);
-    if (ancla) ok(ids[f]?.includes(ancla), `${p} ancla rota ${u}`);
+    if (ancla && !(f.endsWith(".mp4") && /^t=\d+$/.test(ancla))) ok(ids[f]?.includes(ancla), `${p} ancla rota ${u}`);
   }
 }
 
