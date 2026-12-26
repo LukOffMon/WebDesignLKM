@@ -15,18 +15,21 @@ node aajonus/_tools/imagenes.cjs      # og.jpg e íconos; después, otra vez con
 python3 aajonus/_tools/materias.py    # texturas (numpy y Pillow)
 ```
 
-Receta nueva: una línea `Nombre|minutos|ingrediente; ingrediente|Preparación sin punto final`. El manejo seguro, los filtros y los enlaces a salsas salen solos de los ingredientes. Si un ingrediente nombra una salsa que no existe, la construcción se detiene.
+Receta nueva: una línea `Nombre|minutos|ingrediente; ingrediente|Preparación sin punto final`. El manejo seguro, los filtros y los enlaces a salsas salen solos de los ingredientes. En `formulas.txt` se agrega `|rec:146` (fuente y página; las claves están en `FUENTES` de `datos.mjs`). En las demás, `|!motivo` la marca como adaptación. Si un ingrediente nombra una salsa que no existe, la construcción se detiene.
 
 ## Decisiones
 
-- **Lo que él decía va junto a lo que se sabe.** Hacía afirmaciones de salud sin pruebas (cáncer, desintoxicación). Se cuentan, no se recomiendan.
-- **Solo diez recetas son suyas**, con fuente. Las otras 331 son nuestras: su recetario tiene derechos de autor.
-- **Sin instrucciones de «high meat»** (carne fermentada en frasco), por riesgo de botulismo. Tampoco hay aves, cerdo, venado, ostión ni camarón crudos.
+- **Habla él.** Las enseñanzas, los planes y las respuestas se cuentan desde sus dos libros, sus artículos y sus charlas, leídos en AajonusNET, con página o fecha. No se le discute en cada renglón: el contraste vive en `riesgos/`, y solo hay una nota corta donde seguirlo puede matar o dañar.
+- **Sus afirmaciones de salud son suyas.** Se cuentan con «decía» o «para él»; no se recomiendan.
+- **Tres clases de receta.** «De su libro» (61, con página), «A su manera» (309, nuestras con sus reglas: crudas, sin sal, sin azúcar, con grasa, sin fruta dulce con carne roja) y «Adaptación» (22, dicen en qué se apartan). La clase se calcula en `construir.mjs`.
+- **Derechos de autor.** Sus recetas van resumidas con palabras nuestras y son una parte; de las demás solo damos nombre y página.
+- **Lo que no se publica:** cómo hacer «high meat», fórmulas crudas para bebés, métodos anticonceptivos o abortivos, remedios contra el cáncer, vacunas o hemorragias, y usos de orina o excremento. `ensenanzas/` lo dice al final.
+- **Las aves de nuestras recetas van cocidas**; las suyas se muestran crudas, como las escribió, con la línea «Con menos riesgo».
 - **Sin fotos de él.** Las texturas son dibujos hechos con ruido.
 - **Sin nombres de personas arrestadas o acusadas** en el caso Rawesome.
 
 ## Por comprobar
 
-- [ ] Las diez fórmulas contra los libros impresos. La red de la sesión no dejó abrir aajonus.net, primalmeetup.com, cdc.gov ni fda.gov; se trabajó con lo que mostró el buscador (marcado en `fuentes/`).
+- [ ] La numeración de páginas contra los libros impresos: se usó la de las transcripciones de AajonusNET.
 - [ ] Probar las recetas en cocina. No todas se han hecho.
 - [ ] Que un profesional de nutrición o medicina lea `riesgos/` y `ensenanzas/`.

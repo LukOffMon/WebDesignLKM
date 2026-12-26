@@ -52,8 +52,8 @@
     D.recetas.forEach(function (r) { r.x = norm(r.n + ' ' + r.g.join(' ') + ' ' + D.cats[r.c]); });
     var raiz = function (p) { return p.length > 4 ? p.replace(/(es|s)$/, '') : p; };
     function buscar() {
-      var ps = norm(q.value.trim()).split(/\s+/).filter(Boolean).map(raiz), sin = $$('input[name=sin]:checked', bus).map(function (i) { return i.value; });
-      var hay = D.recetas.filter(function (r) { return r.m <= +tiempo.value && ps.every(function (p) { return r.x.indexOf(p) >= 0; }) && !sin.some(function (s) { return r.t.indexOf(s) >= 0; }); });
+      var ps = norm(q.value.trim()).split(/\s+/).filter(Boolean).map(raiz), modo = $('#modo').value, sin = $$('input[name=sin]:checked', bus).map(function (i) { return i.value; });
+      var hay = D.recetas.filter(function (r) { return r.m <= +tiempo.value && (!modo || r.k === modo) && ps.every(function (p) { return r.x.indexOf(p) >= 0; }) && !sin.some(function (s) { return r.t.indexOf(s) >= 0; }); });
       if (ps.length) { var en = function (r) { return ps.every(function (p) { return norm(r.n).indexOf(p) >= 0; }) ? 0 : 1; }; hay.sort(function (a, b) { return en(a) - en(b); }); }
       lista.textContent = ''; hay.slice(0, tope).forEach(function (r) { lista.appendChild(ficha(r, D.cats, mias)); });
       $('#cuantas').textContent = hay.length ? hay.length + (hay.length === 1 ? ' receta' : ' recetas') : 'Ninguna receta con eso. Prueba con un solo ingrediente o quita un filtro.';
@@ -81,7 +81,7 @@
   // Arma tu día
   var otro = $('#otro');
   if (otro) pedir().then(function (D) {
-    var T = [['Al empezar', ['jugos']], ['Desayuno', ['huevos', 'licuados']], ['Comida', ['aves', 'res', 'pescado', 'cordero']], ['Colación', ['quesos', 'nueces', 'hidratacion']], ['Cena ligera', ['sopas']], ['Dulce', ['postres']]], ol = $('#menu');
+    var T = [['Al despertar', ['jugos']], ['Primera carne', ['res', 'cordero']], ['Después', ['licuados', 'huevos']], ['Mediodía', ['postres']], ['Segunda carne', ['aves', 'pescado']], ['Al final', ['quesos', 'nueces', 'hidratacion']]], ol = $('#menu');
     var armar = function () {
       var sin = $$('#a-f input:checked').map(function (i) { return i.value; }); ol.textContent = '';
       T.forEach(function (t) {
