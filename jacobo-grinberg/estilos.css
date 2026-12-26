@@ -25,9 +25,9 @@ cite,em{font-style:italic}
 button,input,textarea{font:inherit;color:inherit}
 button{cursor:pointer}
 
-.barra{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:0 20px;padding:14px var(--margen) 0}
+.barra{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:0 20px;padding:14px var(--margen) 0}
 .marca{font-weight:800;font-size:1.6rem;text-decoration:none;line-height:1}
-.mandos{justify-self:end;display:flex;gap:2px}
+.mandos{justify-self:end;display:flex;flex-wrap:wrap;justify-content:end;gap:2px;min-width:0}
 .mandos button{background:none;border:0;min-height:44px;padding:0 10px;font-size:1rem}
 .mandos button:hover{color:var(--atencion)}
 .mandos button[aria-pressed=true]{color:var(--atencion);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.3em}
@@ -214,8 +214,18 @@ dialog h2{margin:0 0 .4em}
 #br a{display:block;padding:10px 0;border-top:1px solid var(--hilo);text-decoration:none}
 #br strong{display:block}#br span{color:var(--suave);font-size:1rem;display:block;line-height:1.4}
 
-@media(max-width:900px){.dial{padding:4px 0 calc(4px + env(safe-area-inset-bottom));gap:0}.dial fieldset{width:100%;padding:0 var(--margen)}.dial legend{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}.dial label{flex:1 1 auto;padding:0 4px 0 11px;font-size:.98rem;line-height:1.1}.dial output{width:100%;padding:0 var(--margen) 2px;font-size:.95rem;margin:0}}
+@media(max-width:900px){.dial{padding:4px 0 calc(4px + env(safe-area-inset-bottom));gap:0}.dial fieldset{width:100%;flex-wrap:wrap;padding:0 var(--margen)}.dial legend{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}.dial label{flex:1 1 auto;padding:0 4px 0 11px;font-size:.98rem;line-height:1.1}.dial output{width:100%;padding:0 var(--margen) 2px;font-size:.95rem;margin:0}}
 @media(max-width:640px){.dias{display:block}.dias li{padding-bottom:34px}.dias li:nth-child(2){padding-bottom:70px}.mandos button{padding:0 7px}.barra{gap:0 4px}.marca{font-size:1.35rem}}
 @media(max-width:400px){.mandos button{padding:0 5px;font-size:.95rem}.marca{font-size:1.15rem}.dial label{font-size:.9rem;padding-left:9px}}
 @media(prefers-reduced-motion:reduce){*,::before,::after{transition:none!important;animation:none!important}@view-transition{navigation:none}}
-@media print{:root,body{--fondo:#fff;--hondo:#fff;--tela:#fff;--texto:#000;--suave:#333;--hilo:#777;--atencion:#000}html,body{background:#fff}.barra,.telar,.dial,.sigue,.pie ul,.simulador,.guia,.filtros,.traza,.boton,.heredada,.exp,.pestanas{display:none!important}.nivel[hidden]{display:block!important}body{font-size:11pt}h1{font-size:30pt}h2{font-size:18pt;break-after:avoid}.dicho,.nota{break-inside:avoid}.nota{border:1px solid #777}.vida h2{display:block}.cuerpo,.dicta{padding-left:0;padding-right:0}}
+@media print{:root,body{--fondo:#fff;--hondo:#fff;--tela:#fff;--texto:#000;--suave:#333;--hilo:#777;--atencion:#000}html,body{background:#fff}.barra,.telar,.dial,.sigue,.pie ul,.simulador,.guia,.filtros,.traza,.boton,.heredada,.exp,.carta form,.pestanas{display:none!important}.nivel[hidden]{display:block!important}body{font-size:11pt}h1{font-size:30pt}h2{font-size:18pt;break-after:avoid}.dicho,.nota{break-inside:avoid}.nota{border:1px solid #777}.vida h2{display:block}.cuerpo,.dicta{padding-left:0;padding-right:0}}
+
+.carta{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:40px 56px;margin-bottom:90px}
+.carta fieldset{border:0;padding:0;margin:0 0 22px}
+.carta legend{font-weight:700;padding:0;margin-bottom:.3em}
+.tipos label{display:flex;gap:12px;align-items:center;min-height:44px}
+.tipos input{width:20px;height:20px;margin:0;flex:none;accent-color:var(--atencion)}
+.campo{display:block;margin-bottom:20px}
+.campo input,.campo textarea,.campo select{display:block;width:100%;font:inherit;color:inherit;background:var(--hondo);border:2px solid var(--hilo);border-radius:0;padding:10px 12px;margin-top:6px;min-height:48px}
+.carta figure{margin:0;min-width:0}
+.carta pre{margin:0;padding:20px 0 20px 12px;background:var(--hondo);border-left:4px solid var(--atencion);overflow-x:auto;font:400 clamp(.58rem,2.8vw,.95rem)/1.4 ui-monospace,Consolas,Menlo,monospace}

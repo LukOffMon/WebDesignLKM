@@ -4,10 +4,12 @@ import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { dirname, join, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { createRequire } from 'node:module';
 import * as D from './datos.mjs';
 const RAIZ = join(dirname(fileURLToPath(import.meta.url)), '..');
 const { BASE, ESTADOS, FUENTES, SALAS, EXTRAS, GLOSARIO, LIBROS, TEMAS } = D;
 const errores = [];
+const Carta = createRequire(import.meta.url)('../js/contacto.js');
 const pelar = s => s.replace(/<[^>]+>/g, '');
 const attr = s => pelar(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;');
 const slug = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
@@ -38,7 +40,8 @@ function cuerpo(p, r) {
   if (p.biblioteca) o += biblioteca(r);
   if (p.glosario) o += `<dl class="glosario">${GLOSARIO.map(([t, d, e, f]) => `<div id="${slug(t)}"><dt>${t}</dt><dd>${dicho({ estado: e, texto: d, fuentes: f }, r)}</dd></div>`).join('')}</dl>`;
   if (p.experimento) o += readFileSync(join(RAIZ, '_tools/experimento.html'), 'utf8');
-  if (p.fuentes) o += fuentes();
+  if (p.fuentes) o += fuentes(r);
+  if (p.contacto) o += contacto();
   if (p.secciones) o += p.secciones.map(s => seccion(s, r)).join('');
   return o;
 }
@@ -52,11 +55,21 @@ function biblioteca(r) {
 <ol class="libros" id="libros">${LIBROS.map(([t, a, e, k, n, s]) => `<li id="${slug(t)}" data-t="${k}"><details><summary><span class="lt">${t}</span><time datetime="${a}">${a}</time></summary><p>${e}, ${a}. ${TEMAS[k]}.${n ? ' ' + n : ''}</p>${s ? '<p class="hoy">Reeditado: se consigue en librerías.</p>' : '<p>Búscalo en bibliotecas universitarias o de segunda mano.</p>'}</details></li>`).join('')}</ol>
 <section class="bloque"><h2>Sobre esta lista</h2><div><div class="nota"><p class="cert"><span>Comentario</span> <small>de este sitio</small></p><p>Son ${LIBROS.length} títulos, tomados sobre todo de ${citas(['wes', 'psi'], r)}. Los años pueden variar entre ediciones, el tema lo asignamos nosotros por el título y la reedición la vimos en ${citas(['prh'], r)}. No ofrecemos copias: su obra tiene dueños y se consigue legalmente.</p></div></div></section>`;
 }
-function fuentes() {
+function contacto() {
+  const K = Object.entries(D.CARTAS), base = Carta.arma({ carta: D.CARTAS.duda, datos: {} });
+  return `<script type="application/json" id="cartas">${JSON.stringify({ correo: D.CORREO, cartas: D.CARTAS, salas: todas.map(t => [t.id || 'umbral', t.nombre]) })}</script>
+<noscript><p>Escribe a <a href="${attr(Carta.enlace(D.CORREO, base))}">${D.CORREO}</a>. El enlace abre tu correo con el mensaje empezado.</p></noscript>
+<section class="carta" id="carta" hidden><form id="carta-f"><fieldset class="tipos"><legend>¿De qué se trata?</legend>${K.map(([k, c], i) => `<label><input type="radio" name="tipo" value="${k}"${i ? '' : ' checked'}><span>${c[0]}</span></label>`).join('')}</fieldset>
+<label class="campo">¿De qué sala? <select name="sala"><option value="">De todo el sitio</option>${todas.map(t => `<option value="${t.id || 'umbral'}">${t.nombre}</option>`).join('')}</select></label>
+<div id="carta-c"></div><label class="campo">Tu nombre, si quieres <input name="nombre" maxlength="80" autocomplete="name"></label>
+<div class="roles"><a class="boton" id="carta-m" href="#">Abrir mi correo</a><button type="button" class="boton suave" id="carta-k">Copiar el mensaje</button></div><p class="ayuda" id="carta-e" role="status">Va para ${D.CORREO}.</p></form>
+<figure><pre id="carta-v" tabindex="0" aria-label="Así se verá tu correo"></pre><figcaption>Así llega. Los hilos de arriba son 48, y al último siempre le falta un tramo.</figcaption></figure></section>`;
+}
+function fuentes(r) {
   return `<ol class="fuentes">${Object.entries(FUENTES).map(([k, f]) => `<li id="${k}"><p>${f.u ? `<a href="${f.u}" rel="noopener">${f.t}</a>` : f.t}</p><p class="ayuda">${f.n}</p></li>`).join('')}</ol>
 <section class="bloque"><h2>Lo que falta comprobar</h2><div><ul class="falta"><li>El artículo de 1994 en su versión original.</li><li>Los textos completos de May (2001) y Sabell (2001): los conocemos por Ambach.</li><li>Si hubo uno o dos doctorados.</li><li>El expediente de la desaparición. Lo que se dice de él viene de prensa y familia.</li><li>Los años y editoriales de los libros contra el catálogo de la Biblioteca Nacional.</li></ul></div></section>
 <section class="bloque"><h2>Cómo leer las cuatro certezas</h2><div><ul class="falta"><li><strong>Consta:</strong> lo afirma al menos una de estas fuentes y no encontramos otra que lo contradiga. No es lo mismo que probado en un tribunal o un laboratorio.</li><li><strong>Él lo sostuvo:</strong> es una idea o un resultado suyo, contado por quien lo leyó.</li><li><strong>Se cuenta:</strong> testimonios y rumores.</li><li><strong>No se sabe:</strong> buscamos y no apareció, o las fuentes se contradicen.</li></ul></div></section>
-<section class="bloque" id="correcciones"><h2>Correcciones</h2><div><p>Si eres de su familia, trabajaste con él o encontraste un error, escríbenos. Lo de la familia se atiende primero.</p><p><a class="boton" href="https://wa.me/524492094034?text=${encodeURIComponent('Hola, tengo una corrección para el sitio de Jacobo Grinberg: ')}">Pedir una corrección</a></p><p class="ayuda">No usamos fotografías suyas porque no tenemos permiso de nadie. Este sitio no representa a la familia ni a sus editoriales.</p></div></section>`;
+<section class="bloque" id="correcciones"><h2>Correcciones</h2><div><p>Si eres de su familia, trabajaste con él o encontraste un error, escríbenos a ${D.CORREO}. Lo de la familia se atiende primero.</p><p><a class="boton" href="${r}contacto/?tipo=correccion">Escribir una corrección</a></p><p class="ayuda">No usamos fotografías suyas porque no tenemos permiso de nadie. Este sitio no representa a la familia ni a sus editoriales.</p></div></section>`;
 }
 function ld(p) {
   const url = BASE + (p.id ? p.id + '/' : '');
@@ -73,7 +86,7 @@ function pagina(p) {
   const r = p.id ? '../' : './', url = BASE + (p.id ? p.id + '/' : '');
   const i = SALAS.indexOf(p), sig = i >= 0 && i < SALAS.length - 1 ? SALAS[i + 1] : null;
   const contenido = cuerpo(p, r), hayDial = /class="dicho"/.test(contenido);
-  const js = ['red', 'app', ...(p.simulador ? ['simulador'] : []), ...(p.biblioteca ? ['biblioteca'] : []), ...(p.experimento ? ['experimento'] : [])];
+  const js = ['red', 'app', ...(p.simulador ? ['simulador'] : []), ...(p.biblioteca ? ['biblioteca'] : []), ...(p.experimento ? ['experimento'] : []), ...(p.contacto ? ['contacto'] : [])];
   const nav = `<nav class="salas" aria-label="Salas"><ol>${SALAS.map(s => `<li><a href="${s.id ? r + s.id + '/' : r}" data-sala="${s.id || 'umbral'}"${s === p ? ' aria-current="page"' : ''}>${s.nombre}</a></li>`).join('')}</ol></nav>`;
   const portada = !p.id ? `<section class="entradas" aria-label="Por dónde seguir"><ul>
 <li><a href="teoria/">¿Qué es la teoría sintérgica?</a><p>En tres niveles, desde los diez años.</p></li>
@@ -120,7 +133,7 @@ function pagina(p) {
 ${sig ? `<p class="sigue"><a href="${r}${sig.id}/"><small>Sigue el hilo</small> ${sig.nombre}</a></p>` : p.id === 'eco' ? `<p class="final" id="final">El hilo 48 no se termina de tejer.</p>` : `<p class="sigue"><a href="${r}"><small>Regresa al</small> Umbral</a></p>`}
 </main>
 ${dial}
-<footer class="pie"><ul>${EXTRAS.map(e => `<li><a href="${r}${e.id}/"${e === p ? ' aria-current="page"' : ''}>${e.nombre}</a></li>`).join('')}</ul><p>Sitio cultural independiente. No representa a la familia ni a las editoriales de Jacobo Grinberg, y nada aquí es consejo médico. <a href="${r}fuentes/#correcciones">Pedir una corrección</a>.</p><p>Hecho en Aguascalientes por <a href="https://lukoffmon.github.io/LKMLPR/">LKM’r Company</a>. Sin cookies ni rastreo.</p></footer>
+<footer class="pie"><ul>${EXTRAS.map(e => `<li><a href="${r}${e.id}/"${e === p ? ' aria-current="page"' : ''}>${e.nombre}</a></li>`).join('')}</ul><p>Sitio cultural independiente. No representa a la familia ni a las editoriales de Jacobo Grinberg, y nada aquí es consejo médico. <a href="${r}contacto/?sala=${p.id || 'umbral'}">Dudas y correcciones</a>.</p><p>Hecho en Aguascalientes por <a href="https://lukoffmon.github.io/LKMLPR/">LKM’r Company</a>. Sin cookies ni rastreo.</p></footer>
 <dialog id="buscador" aria-labelledby="bt"><form method="dialog"><h2 id="bt">Buscar</h2><button class="cerrar" value="x">Cerrar</button></form><label for="bq">Palabra, libro, año o persona</label><input id="bq" type="search" autocomplete="off" spellcheck="false"><ul id="br"></ul><p id="bn" class="ayuda" aria-live="polite"></p></dialog>
 ${js.map(j => `<script src="${r}js/${j}.js" defer></script>`).join('\n')}
 </body>
