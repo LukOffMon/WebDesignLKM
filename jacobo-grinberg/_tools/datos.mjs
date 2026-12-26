@@ -223,6 +223,13 @@ export const EXTRAS = [
     ]
   },
   {
+    id: 'contacto', nombre: 'Contacto', figura: 'CARTA',
+    title: 'Contacto: dudas y correcciones del sitio de Jacobo Grinberg',
+    desc: 'Escribe al sitio sobre Jacobo Grinberg: dudas, correcciones, familia, escuelas y permisos de fotos. El correo se arma solo y tú lo envías.',
+    h1: 'Escríbenos y el correo se teje solo', intro: 'Elige de qué se trata, llena lo que sepas y se abre tu correo con el mensaje listo. Nada se envía hasta que tú lo mandes.',
+    contacto: true
+  },
+  {
     id: 'fuentes', nombre: 'Fuentes', figura: 'FUENTES',
     title: 'Fuentes del sitio sobre Jacobo Grinberg y qué falta verificar',
     desc: 'De dónde sale cada dato de este sitio sobre Jacobo Grinberg, qué tanto confiar en cada fuente, qué falta comprobar y cómo pedir una corrección.',
@@ -243,6 +250,16 @@ export const GLOSARIO = [
   ['Visión extraocular', 'La supuesta capacidad de percibir imágenes sin usar los ojos.', 2, ['psi']],
   ['INPEC', 'Instituto Nacional para el Estudio de la Conciencia. Lo fundó en 1987. Ya no existe.', 1, ['psi', 'wes']]
 ];
+
+export const CORREO = 'tacosdonjorgeavenida112@gmail.com';
+// clave: [botón, asunto, [[etiqueta del correo, pregunta del formulario, renglones]]]
+export const CARTAS = {
+  duda: ['Tengo una duda', 'Duda', [['PREGUNTA', '¿Qué quieres saber?', 4], ['YA BUSQUE EN', '¿Dónde ya buscaste?', 2]]],
+  correccion: ['Encontré un error', 'Corrección', [['DICE', '¿Qué dice el sitio?', 3], ['DEBERIA DECIR', '¿Qué debería decir?', 3], ['FUENTE', '¿Dónde se comprueba? Libro y página, enlace o testimonio', 2]]],
+  familia: ['Soy de su familia o lo conocí', 'PRIORIDAD: familia o cercanos', [['RELACION', '¿Cuál es tu relación con él?', 2], ['MENSAJE', '¿Qué quieres decirnos, corregir o retirar?', 5]]],
+  escuela: ['Soy docente', 'Escuela', [['ESCUELA Y GRADO', '¿En qué escuela y grado das clase?', 2], ['ACTIVIDAD', '¿Qué actividad vas a usar o qué te falta?', 4]]],
+  material: ['Tengo una foto o un documento', 'Material', [['QUE ES', '¿Qué es y de qué año?', 3], ['DE QUIEN ES', '¿Quién lo hizo y quién tiene los derechos?', 2], ['PERMISO', '¿Autorizas que se publique aquí? ¿Con qué crédito?', 2]]]
+};
 
 // título, año, editorial, tema, [nota], [se consigue hoy: 1]
 export const TEMAS = { cerebro: 'Cerebro y aprendizaje', conciencia: 'Conciencia y teoría', chamanes: 'Chamanes', interior: 'Meditación y búsqueda' };
