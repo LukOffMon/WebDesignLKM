@@ -1,0 +1,8 @@
+const VERSION = 'aajonus-022937b7df';
+const ARCHIVOS = ["conocete/","despensa/","ensenanzas/","estilos.css","fonts/caprasimo.woff2","fonts/hanken.woff2","fuentes/","img/icono-180.png","img/icono-192.png","img/icono-512.png","img/icono.svg","img/m-ave.webp","img/m-cordero.webp","img/m-huevo.webp","img/m-jitomate.webp","img/m-leche.webp","img/m-mantequilla.webp","img/m-miel.webp","img/m-nuez.webp","img/m-pescado.webp","img/m-queso.webp","img/m-res.webp","img/m-suero.webp","img/m-verde.webp","img/portada.webp","./","js/app.js","js/recetas.json","legado/","manifest.webmanifest","preguntas/","recetas/aderezos/","recetas/aves/","recetas/cordero/","recetas/formulas/","recetas/hidratacion/","recetas/huevos/","recetas/","recetas/jugos/","recetas/licuados/","recetas/mantequillas/","recetas/nueces/","recetas/pescado/","recetas/postres/","recetas/quesos/","recetas/res/","recetas/salsas/","recetas/sopas/","riesgos/","su-dia/","vida/"];
+self.addEventListener('install', (e) => e.waitUntil(caches.open(VERSION).then((c) => c.addAll(ARCHIVOS)).then(() => self.skipWaiting())));
+self.addEventListener('activate', (e) => e.waitUntil(caches.keys().then((k) => Promise.all(k.filter((n) => n.startsWith('aajonus-') && n !== VERSION).map((n) => caches.delete(n)))).then(() => self.clients.claim())));
+self.addEventListener('fetch', (e) => {
+  if (e.request.method !== 'GET' || !e.request.url.startsWith(self.registration.scope)) return;
+  e.respondWith(fetch(e.request).then((r) => { if (r.ok) { const k = r.clone(); e.waitUntil(caches.open(VERSION).then((c) => c.put(e.request, k))); } return r; }).catch(() => caches.match(e.request, { ignoreSearch: true }).then((r) => r || Response.error())));
+});

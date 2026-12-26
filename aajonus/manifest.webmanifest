@@ -1,0 +1,23 @@
+{
+ "name": "Aajonus en crudo",
+ "short_name": "En crudo",
+ "description": "Vida, enseñanzas y 341 recetas",
+ "lang": "es-MX",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#F3F6F4",
+ "theme_color": "#8E0E24",
+ "icons": [
+  {
+   "src": "img/icono-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "img/icono-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  }
+ ]
+}
