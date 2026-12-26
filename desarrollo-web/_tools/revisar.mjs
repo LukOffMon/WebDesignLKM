@@ -104,7 +104,8 @@ async function revisar(pag) {
             anclas: [...document.querySelectorAll('a[href^="#"]')].map((a) => a.getAttribute('href').slice(1)).filter((i) => i && i !== 'top' && !/^[/!]/.test(i) && !document.getElementById(decodeURIComponent(i))),
           };
         });
-        if (d.lang !== 'es-MX') error(`lang="${d.lang}" (debe ser es-MX)`);
+        const traducida = d.lang === 'en' && await p.locator('link[rel=alternate][hreflang=es-MX]').count(); // traducción declarada con hreflang
+        if (d.lang !== 'es-MX' && !traducida) error(`lang="${d.lang}" (debe ser es-MX)`);
         if (!d.titulo) error('falta <title>');
         if (!d.desc) error('falta meta description');
         if (!/width=device-width/.test(d.vista)) error('falta viewport');

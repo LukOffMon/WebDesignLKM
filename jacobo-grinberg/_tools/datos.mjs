@@ -1,6 +1,7 @@
 // Fuente única del contenido. Cada afirmación lleva un estado:
 // 1 Consta · 2 Él lo sostuvo · 3 Se cuenta · 4 No se sabe
 // construir.mjs falla si una afirmación 1, 2 o 3 no cita fuente.
+import * as T from './textos.mjs';
 export const BASE = 'https://lukoffmon.github.io/WebDesignLKM/jacobo-grinberg/';
 export const FECHA = '2026-12-26';
 export const ESTADOS = { 1: 'Consta', 2: 'Él lo sostuvo', 3: 'Se cuenta', 4: 'No se sabe' };
@@ -17,10 +18,11 @@ export const FUENTES = {
   uni: { t: 'Adame, Á. G. «El caso Grinberg», El Universal, 28 de diciembre de 2024', u: 'https://www.eluniversal.com.mx/opinion/angel-gilberto-adame/el-caso-grinberg/', n: 'Leída completa. Columna de opinión.' },
   inf: { t: '«¿Qué pasó con Jacobo Grinberg? Familiares revelaron detalles de su desaparición», Infobae, 12 de junio de 2025', u: 'https://www.infobae.com/mexico/2025/06/12/que-paso-con-jacobo-grinberg-familiares-revelaron-detalles-de-su-desaparicion-en-entrevista-inedita/', n: 'Leída completa. Recoge una entrevista a su familia. Aquí se omiten las acusaciones contra personas concretas.' },
   jor: { t: 'Garcés, J. H. «La teoría sintérgica de Jacobo Grinberg Zylberbaum», La Jornada Veracruz, 2 de mayo de 2024', u: 'https://jornadaveracruz.com.mx/la-teoria-sintergica-de-jacobo-grinberg-zylberbaum/', n: 'Leída completa. Columna de opinión que resume la teoría.' },
-  amb: { t: 'Ambach, W. «Correlations between the EEGs of two spatially separated subjects: a replication study», European Journal of Parapsychology 23(2), 2008', u: 'https://ejp.wyrdwise.com/EJP%20v23-2.pdf', n: 'Se leyeron el resumen, la introducción y la muestra. Es la réplica mejor documentada que consultamos.' },
+  amb: { t: 'Ambach, W. «Correlations between the EEGs of two spatially separated subjects: a replication study», European Journal of Parapsychology 23(2), 2008', u: 'https://ejp.wyrdwise.com/EJP%20v23-2.pdf', n: 'Se leyeron el resumen, la introducción y la muestra. Es la réplica mejor documentada que consultamos.', p: 1 },
   tha: { t: 'Thaheld, F. H. «Biological nonlocality and the mind-brain interaction problem», arXiv q-bio/0510039, 2005', u: 'https://arxiv.org/abs/q-bio/0510039', n: 'Se leyó el repaso de los experimentos. El autor es favorable a la hipótesis.' },
-  phy: { t: 'Grinberg-Zylberbaum, J., Delaflor, M., Attie, L. y Goswami, A. «The Einstein-Podolsky-Rosen Paradox in the Brain: The Transferred Potential», Physics Essays 7(4), 422-428, 1994', n: 'No se leyó el artículo original. Lo que se dice de él viene de quienes lo describen.' },
-  prh: { t: 'Penguin Random House, catálogo de Jacobo Grinberg-Zylberbaum', u: 'https://www.penguinrandomhouse.com/books/811737/la-teoria-sintergica--the-syntergic-theory-by-jacobo-grinberg-zylberbaum/', n: 'Consultado en resultados de búsqueda, para saber qué títulos se consiguen hoy.' }
+  phy: { t: 'Grinberg-Zylberbaum, J., Delaflor, M., Attie, L. y Goswami, A. «The Einstein-Podolsky-Rosen Paradox in the Brain: The Transferred Potential», Physics Essays 7(4), 422-428, 1994', n: 'No se leyó el artículo original. Lo que se dice de él viene de quienes lo describen.', u: 'https://doi.org/10.4006/1.3029159', p: 1 },
+  prh: { t: 'Penguin Random House, catálogo de Jacobo Grinberg-Zylberbaum', u: 'https://www.penguinrandomhouse.com/books/811737/la-teoria-sintergica--the-syntergic-theory-by-jacobo-grinberg-zylberbaum/', n: 'Consultado en resultados de búsqueda, para saber qué títulos se consiguen hoy.' },
+  ...T.FUENTES2
 };
 
 export const SALAS = [
@@ -44,12 +46,18 @@ export const SALAS = [
       [1970, 'Nueva York', c(1, 'Viaja a estudiar psicofisiología al Brain Research Institute, en el laboratorio de E. Roy John. Investiga qué hace el cerebro ante figuras geométricas.', 'wen', 'wes')],
       [1975, 'Primeros libros', c(1, 'Trillas publica <cite>La construcción de la realidad</cite> y <cite>La experiencia interna</cite>. El título del primero ya es el tema de toda su vida.', 'wes', 'psi')],
       [1979, 'Dos laboratorios', c(1, 'De regreso en México había fundado un laboratorio de psicofisiología en la Universidad Anáhuac. A fines de los setenta instala otro en la UNAM. Ese año sale <cite>El cerebro consciente</cite>.', 'wes', 'psi')],
-      [1981, 'La teoría, en una revista', c(1, 'Publica «The transformation of neuronal activity into conscious experience: the syntergic theory» en el <cite>Journal of Social and Biological Structures</cite>. También el primer libro sobre Pachita.', 'psi', 'wes')],
+      [1981, 'La teoría, en una revista', c(1, 'Publica «The transformation of neuronal activity into conscious experience: the syntergic theory» en el <cite>Journal of Social and Biological Structures</cite>. También el primer libro sobre Pachita.', 'con', 'psi', 'wes')],
       [1987, 'Funda el INPEC', c(1, 'Inaugura el Instituto Nacional para el Estudio de la Conciencia, con apoyo de la UNAM y del Conacyt. Empieza la serie <cite>Los chamanes de México</cite>.', 'wes', 'psi')],
       [1991, 'La teoría sintérgica', c(1, 'El INPEC publica el libro que lleva el nombre de su teoría, junto con otros cinco títulos ese mismo año.', 'wes', 'psi')],
       [1994, 'El artículo y la ausencia', c(1, '<cite>Physics Essays</cite> publica su experimento más citado. El 8 de diciembre se le pierde el rastro.', 'phy', 'psi')]
     ],
     secciones: [
+      h('Antes de la sintergia, el cerebro a secas',
+        c(1, 'En 1973 y 1974 firma estudios sobre el núcleo caudado, una estructura profunda del cerebro: qué hace en el aprendizaje de un movimiento y al integrar lo que se percibe. Uno se hizo con gatos.', 'cau', 'cor', 'per'),
+        c(1, 'En 1975 participa en un estudio con ratas. Al lesionar esa estructura, su fase de sueño paradójico se alargó cerca de 248 %.', 'sue'),
+        c(1, 'En 1976 publica solo una teoría sobre cómo recuperamos lo aprendido. En 1981, con E. Roy John, un artículo sobre la respuesta del cerebro al formar conceptos.', 'ret', 'evo'),
+        nota('De este Grinberg se habla poco. Conviene conocerlo: quien años después midió parejas en cuartos aislados sabía usar un laboratorio.')),
+      html('<!--mapa-->'),
       h('Lo que las fuentes no logran acordar',
         c(4, '<strong>Dónde se doctoró.</strong> Casi todas dicen que en Nueva York. Pero su propia bibliografía incluye una tesis doctoral en la Facultad de Medicina de la UNAM, de 1987. Pudieron ser dos doctorados; no encontramos quién lo aclare.'),
         c(4, '<strong>Cuántos libros escribió.</strong> Se lee «casi cincuenta», «más de cincuenta» y «54». Nadie ha hecho una edición crítica de su obra.'),
@@ -75,12 +83,19 @@ export const SALAS = [
         c(2, 'Dos cerebros preparados por la meditación podrían mantener correlaciones no locales del tipo Einstein-Podolsky-Rosen. A ese efecto lo llamó <em>potencial transferido</em>, y es la parte que intentó medir.', 'psi', 'phy'),
         c(1, 'La idea se parece al orden implicado del físico David Bohm, donde el espacio es un mar de posibilidades del que se despliega el universo.', 'psi')]]
     ],
-    simulador: true,
+    desarma: true, simulador: true,
     secciones: [
       h('Qué diría hoy un neurocientífico',
-        nota('Le daría la razón en algo importante: la percepción se construye. El cerebro completa, predice y descarta; por eso existen las ilusiones ópticas. Eso no necesita una red en el espacio.'),
+        nota('Le daría la razón en algo importante: la percepción se construye. El cerebro completa, predice y descarta; por eso existen las ilusiones ópticas. Eso no necesita una red en el espacio. <a href="../pruebas/#ciego">Compruébalo con tu punto ciego</a>.'),
+        c(1, 'En 1999 Rao y Ballard describieron un modelo de la corteza visual en el que unas áreas envían predicciones y otras devuelven solo el error.', 'rao'),
+        c(1, 'En 1991 Ramachandran y Gregory mostraron que rellenar un hueco de la visión es un proceso activo del cerebro.', 'ram'),
         nota('Lo detendría en el paso siguiente. Que el cerebro construya su <em>versión</em> del mundo no implica que deforme el espacio mismo. Los campos eléctricos del cerebro existen y se miden, pero son muy débiles a unos centímetros de la cabeza.'),
         nota('Y le haría la pregunta que falta: ¿qué resultado te haría abandonar la teoría? Palabras como «campo», «holograma» o «no local» tienen un significado preciso en física, y la teoría las usa sin las ecuaciones que permitirían comprobarla.')),
+      h('Con quién conversa',
+        c(1, '<strong>David Bohm.</strong> La Psi Encyclopedia relaciona sus ideas con el orden implicado. Es un parecido que señalan otros. No comprobamos que Bohm lo leyera.', 'psi', 'boh'),
+        c(1, '<strong>Karl Pribram.</strong> La Jornada Veracruz lo pone junto a la teoría holográfica del cerebro. También es comparación de otro.', 'jor'),
+        c(1, '<strong>Einstein, Podolsky y Rosen.</strong> Esta sí es suya: puso la paradoja EPR en el título de su artículo de 1994.', 'phy', 'epr'),
+        c(4, '<strong>Aldous Huxley y la filosofía advaita.</strong> Sus lectores los mencionan seguido. No hallamos un documento que diga qué tomó de ellos.')),
       h('Lo que sigue abierto',
         c(4, 'Por qué hay experiencia, en vez de solo actividad eléctrica, sigue sin respuesta. Grinberg no la resolvió. Nadie más lo ha hecho.'))
     ]
@@ -92,6 +107,9 @@ export const SALAS = [
     h1: 'Dos cuartos aislados y una luz en uno solo',
     intro: 'En 1994 Grinberg reportó que, al estimular con destellos a una persona, el cerebro de otra, aislada a más de catorce metros, respondía en cerca de uno de cada cuatro casos. Otros laboratorios lo intentaron, con resultados opuestos.',
     secciones: [
+      h('Lo que venía de antes',
+        c(1, 'En 1965 <cite>Science</cite> publicó un reporte sobre gemelos idénticos: al provocar ritmos alfa en uno, aparecían en el otro. En 1974 <cite>Nature</cite> publicó otro sobre transmisión de información con los sentidos aislados.', 'dua', 'tar'),
+        c(2, 'En 1987, con J. Ramos, reportó que los patrones de correlación entre los dos hemisferios de una persona se parecían más a los de otra durante sesiones de «comunicación directa», sin hablar, verse ni tocarse. Concluyó que apoyaba la teoría sintérgica.', 'com')),
       h('Qué hizo',
         c(1, 'Trabajó con siete parejas. Meditaban juntas veinte minutos y luego cada persona entraba a una cámara de Faraday, un cuarto que bloquea señales electromagnéticas. Las cámaras estaban a más de catorce metros una de otra.', 'psi', 'phy'),
         c(1, 'Una de las dos recibía destellos de luz en momentos al azar. A las dos se les registraba la actividad eléctrica del cerebro.', 'psi', 'phy')),
@@ -102,16 +120,25 @@ export const SALAS = [
       h('Qué pasó cuando otros lo intentaron',
         c(1, '<strong>2001, May y colegas</strong> revisaron el análisis de 1994 y argumentaron que violaba supuestos de la prueba estadística y que eso infló el efecto.', 'amb'),
         c(1, '<strong>2001, Sabell y colegas</strong> no confirmaron el efecto.', 'amb'),
-        c(1, '<strong>2003 y 2004, Wackermann y colegas</strong>, en cuartos blindados, sí vieron variaciones, pero cambiaban de dirección y de lugar entre un estudio y otro, y algunas aparecían también sin estímulo. Aclararon que no era una réplica del potencial transferido.', 'amb', 'tha'),
-        c(1, '<strong>2004, Standish y colegas</strong> reportaron resultados a favor. En el estudio previo de ese grupo, 9 de 20 parejas; los cuartos no eran cámaras de Faraday.', 'amb', 'tha'),
-        c(1, '<strong>2008, Ambach</strong> repitió el diseño de Wackermann con 17 parejas en otro laboratorio. Descubrió que la forma usual de tomar las muestras exageraba los efectos. Al corregirla, no quedó nada distinto del azar.', 'amb')),
+        c(1, '<strong>2003 y 2004, Wackermann y colegas</strong>, en cuartos blindados, sí vieron variaciones, pero cambiaban de dirección y de lugar entre un estudio y otro, y algunas aparecían también sin estímulo. Aclararon que no era una réplica del potencial transferido.', 'wac', 'amb', 'tha'),
+        c(1, '<strong>2004, Standish y colegas</strong> probaron a 60 personas y 5 dieron positivo. Regresaron cuatro parejas y una lo repitió. En un estudio previo del grupo habían sido 9 de 20 parejas. Los cuartos no eran cámaras de Faraday.', 'sta', 'tha'),
+        c(1, '<strong>2004, Radin</strong> midió 13 parejas y reportó una correlación pequeña; tres parejas la mostraban por separado. En 2017 volvió a analizar los mismos datos y la mantuvo.', 'rad', 'ra2'),
+        c(1, '<strong>2005, Richards y colegas</strong> lo intentaron con resonancia magnética y reportaron cambios. Solo una persona los repitió.', 'ric'),
+        c(1, '<strong>2008, Ambach</strong> repitió el diseño de Wackermann con 17 parejas en otro laboratorio. Descubrió que la forma usual de tomar las muestras exageraba los efectos. Al corregirla, no quedó nada distinto del azar.', 'amb'),
+        c(1, '<strong>2015, Giroldini y colegas</strong> midieron 25 parejas. Con el análisis tradicional no vieron nada en quien no recibía el estímulo. Con un algoritmo nuevo, sí.', 'gir'),
+        c(1, '<strong>2019, Bilucaglia y colegas</strong> pusieron a una computadora a distinguir, en esos datos, cuándo había estímulo. Acertó el 50.74 % de las veces.', 'bil')),
+      html(T.CAREO),
       h('Entonces, ¿es cierto?',
         nota('Con lo que consultamos, el efecto no está demostrado. Los resultados favorables no coinciden entre sí y el estudio que corrigió el método no lo encontró. Tampoco es un experimento tonto: la pregunta estaba bien puesta, con cuartos aislados y parejas de control. Le faltó lo que le falta a todo hallazgo grande el primer día: que otros lo repitan.'),
+        nota('Dos cosas ayudan a leer la lista. Los estudios sin resultado suelen quedarse en un cajón, y los campos con muestras chicas y muchas formas de analizar producen más hallazgos falsos. <a href="../pruebas/">Puedes ver las dos trampas en el banco de pruebas</a>.'),
+        c(1, 'Esos dos problemas tienen nombre y estudios propios desde 1979 y 2005.', 'ros', 'ioa'),
         html('<p class="puerta"><a class="boton" href="../experimento/">Haz tu propia versión con dos teléfonos</a></p>')),
       h('Ver sin los ojos',
         c(2, 'En 1983 publicó «Extraocular vision». Niños con los ojos vendados, guiados en ejercicios de meditación, intentaban percibir imágenes impresas pasando los dedos sobre ellas. Escribió que algunos lo lograban con un detalle parecido al de la vista normal.', 'psi'),
         nota('Las pruebas con vendas tienen un problema conocido: es muy difícil impedir que se vea por la rendija junto a la nariz. Sin controles muy estrictos, no se puede descartar. Aquí no se enseña a hacerlo, y menos con niños.'),
-        c(4, 'No encontramos una réplica independiente de estos ensayos.'))
+        c(4, 'No encontramos una réplica independiente de estos ensayos.')),
+      h('Para seguir leyendo',
+        c(1, 'Dos trabajos revisan qué puede decir la imagen cerebral sobre este tipo de fenómenos: Moulton y Kosslyn (2008) y Acunzo, Evrard y Rabeyron (2013).', 'mou', 'acu'))
     ]
   },
   {
@@ -134,7 +161,8 @@ export const SALAS = [
         html('<ol class="tomos"><li>Psicología autóctona mexicana</li><li>Misticismo indígena</li><li>Pachita</li><li>La cosmovisión de los chamanes</li><li>El cerebro y los chamanes</li><li>La voz del ver</li><li>El doble</li></ol>'),
         c(1, 'Los siete tomos de <cite>Los chamanes de México</cite> salieron entre 1987 y 1990.', 'wes')),
       h('Cómo leerlo hoy',
-        nota('«Chamán» es una palabra de Siberia que se le pone encima a oficios muy distintos: cada pueblo tiene los suyos, con nombre y reglas propias. Grinberg los tomó en serio cuando casi nadie en un laboratorio lo hacía. También los tradujo a su teoría, que no era la de ellos. Las dos cosas son ciertas.'))
+        nota('«Chamán» es una palabra de Siberia que se le pone encima a oficios muy distintos: cada pueblo tiene los suyos, con nombre y reglas propias. Grinberg los tomó en serio cuando casi nadie en un laboratorio lo hacía. También los tradujo a su teoría, que no era la de ellos. Las dos cosas son ciertas.')),
+      html(T.VOCES)
     ]
   },
   {
@@ -168,7 +196,11 @@ export const SALAS = [
         c(3, 'En 2023 corrió en redes que vivía con otra identidad. Su hermano Ari Telch lo descartó sin rodeos.', 'wes', 'wen'),
         nota('Algunas versiones señalan a personas con nombre y apellido. No encontramos que nadie haya sido condenado, así que aquí no se repiten. Tampoco decimos «murió»: no consta.')),
       h('Lo único seguro',
-        nota('Detrás del misterio hay una familia que lleva más de treinta años sin respuesta. En México es una historia que comparten muchísimas más.'))
+        nota('Detrás del misterio hay una familia que lleva más de treinta años sin respuesta. En México es una historia que comparten muchísimas más.')),
+      html('<!--contador-->'),
+      h('Si buscas a alguien',
+        c(1, 'El Registro Nacional de Personas Desaparecidas y No Localizadas publica sus cifras y recibe reportes.', 'rnp'),
+        html('<p><a href="https://cnbreportadesaparecidos.segob.gob.mx/" rel="noopener">Reportar a una persona desaparecida</a>, portal de la Comisión Nacional de Búsqueda. Está disponible todo el día. No hay que esperar 72 horas.</p>'))
     ]
   },
   {
@@ -230,10 +262,45 @@ export const EXTRAS = [
     contacto: true
   },
   {
+    id: 'pruebas', nombre: 'Banco de pruebas', figura: 'PRUEBA', grupo: 'usa',
+    title: 'Banco de pruebas: seis trampas de la ciencia para tocar',
+    desc: 'Arma una jaula de Faraday, encuentra el error en cuatro experimentos, simula mil laboratorios y halla tu punto ciego. Seis pruebas a partir de Jacobo Grinberg.',
+    h1: 'Aprende a engañarte, para que cueste más', intro: 'Seis piezas para tocar. Cada una enseña una forma en que un experimento honesto puede dar un resultado falso, o una forma en que tu cerebro inventa.',
+    pruebas: true
+  },
+  {
+    id: 'tapiz', nombre: 'Tu tapiz', figura: 'TAPIZ', grupo: 'usa',
+    title: 'Tu tapiz: la tela que tejes al leer sobre Jacobo Grinberg',
+    desc: 'Cada sala que lees sobre Jacobo Grinberg teje una muestra distinta según tu ritmo. Aquí se juntan las ocho. Se descarga y nunca sale de tu teléfono.',
+    h1: 'Lo que tejiste mientras leías', intro: 'Cada sala deja una muestra. El dibujo depende de dónde te detuviste y qué datos revisaste, así que nadie más tiene la tuya.',
+    tapiz: true
+  },
+  {
+    id: 'en-corto', nombre: 'En corto', figura: 'CORTO', grupo: 'usa',
+    title: 'Jacobo Grinberg en corto: su historia en dos minutos',
+    desc: 'La vida de Jacobo Grinberg, su teoría sintérgica, el experimento de 1994 y su desaparición, contados en tres tamaños según el tiempo que tengas.',
+    h1: '¿Cuánto tiempo tienes?', intro: 'La misma historia en tres tamaños. Cada uno se escribió aparte y se entiende solo.',
+    encorto: true
+  },
+  {
+    id: 'imprimir', nombre: 'Para imprimir', figura: 'PAPEL', grupo: 'usa',
+    title: 'Fanzine y carteles sobre Jacobo Grinberg para imprimir gratis',
+    desc: 'Un fanzine de ocho páginas en una sola hoja carta y tres carteles para el salón: percepción, azar y evidencia. Se imprimen gratis y se regalan.',
+    h1: 'Una hoja, ocho páginas, un regalo', intro: 'Un fanzine que se dobla y tres carteles para el salón. Todo en tamaño carta y en blanco y negro.',
+    imprimir: true
+  },
+  {
+    id: 'familia', nombre: 'Carta a la familia', figura: 'hueco',
+    title: 'Carta a la familia de Jacobo Grinberg',
+    desc: 'Qué publica este sitio sobre Jacobo Grinberg, qué decidió no publicar y cómo puede su familia pedir que se corrija o se retire algo.',
+    h1: 'Esta página es para ustedes', intro: 'Si llegaste por curiosidad, también puedes leerla. Dice qué contamos, qué callamos y por qué.',
+    familia: true
+  },
+  {
     id: 'fuentes', nombre: 'Fuentes', figura: 'FUENTES',
     title: 'Fuentes del sitio sobre Jacobo Grinberg y qué falta verificar',
     desc: 'De dónde sale cada dato de este sitio sobre Jacobo Grinberg, qué tanto confiar en cada fuente, qué falta comprobar y cómo pedir una corrección.',
-    h1: 'De dónde sale cada cosa', intro: 'Consultadas el 26 de diciembre de 2026. La mayoría son secundarias: resumen a otros. Donde solo leímos una parte, lo decimos.',
+    h1: 'De dónde sale cada cosa', intro: 'Consultadas el 26 de diciembre de 2026. Las que dicen «de primera mano» son sus artículos, los de quienes lo pusieron a prueba o registros oficiales. Donde solo leímos el resumen o la ficha, lo decimos.',
     fuentes: true
   }
 ];
@@ -246,7 +313,7 @@ export const GLOSARIO = [
   ['Potencial transferido', 'El nombre que dio a una actividad parecida a un potencial evocado en alguien que no recibió el estímulo. No está demostrado.', 2, ['psi', 'amb']],
   ['Cámara de Faraday', 'Un cuarto o jaula de metal que bloquea campos electromagnéticos externos.', 1, ['tha']],
   ['EEG', 'Electroencefalograma: el registro de la actividad eléctrica del cerebro con electrodos sobre el cuero cabelludo.', 1, ['amb']],
-  ['Paradoja EPR', 'Argumento de Einstein, Podolsky y Rosen, de 1935: si la mecánica cuántica es completa, debe haber correlaciones entre partículas distantes. Que existan entre partículas no implica que existan entre cerebros.', 1, ['psi']],
+  ['Paradoja EPR', 'Argumento de Einstein, Podolsky y Rosen, de 1935: si la mecánica cuántica es completa, debe haber correlaciones entre partículas distantes. Que existan entre partículas no implica que existan entre cerebros.', 1, ['epr', 'psi']],
   ['Visión extraocular', 'La supuesta capacidad de percibir imágenes sin usar los ojos.', 2, ['psi']],
   ['INPEC', 'Instituto Nacional para el Estudio de la Conciencia. Lo fundó en 1987. Ya no existe.', 1, ['psi', 'wes']]
 ];
@@ -309,3 +376,5 @@ export const LIBROS = [
   ['El sabor de la iluminación', 1994, 'Sirio', 'interior'],
   ['El yo como idea', 1994, 'INPEC-UNAM', 'conciencia', 'Del año de su desaparición.']
 ];
+
+export const { BITACORA, FICHAS, REEDICION, RUTAS, PARTES, NUDOS, LUGARES, PERSONAL, FAMILIA, VOZ } = T;

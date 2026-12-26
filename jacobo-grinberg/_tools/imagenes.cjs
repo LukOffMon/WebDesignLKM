@@ -6,8 +6,8 @@ const R = path.join(__dirname, '..'), U = process.env.URL || 'http://localhost:8
   const ps = ['', ...fs.readdirSync(R).filter(d => fs.existsSync(path.join(R, d, 'index.html')))];
   await Promise.all(ps.map(async p => {
     const g = await b.newPage({ viewport: { width: 1200, height: 630 }, reducedMotion: 'reduce' });
-    await g.goto(U + (p && p + '/')); await g.evaluate(() => document.fonts.ready);
-    await g.addStyleTag({ content: '.barra,.intro,.cuerpo,.dial,.sigue,.final,.pie{display:none!important}.telar{height:370px!important}.dicta{padding:34px 56px!important;height:260px}h1{font-size:92px!important;max-width:none}' });
+    await g.goto(U + (p && p + '/') + '?hora=13'); await g.evaluate(() => document.fonts.ready);
+    await g.addStyleTag({ content: '.barra,.silla,.muestra,.intro,.cuerpo,.dial,.sigue,.final,.pie{display:none!important}.telar{height:370px!important}.dicta{padding:34px 56px!important;height:260px}h1{font-size:92px!important;max-width:none}' });
     await g.waitForTimeout(500); await g.evaluate(() => Telares.forEach(t => t.medir()));
     await g.screenshot({ path: path.join(R, 'img', 'og' + (p && '-' + p) + '.jpg'), type: 'jpeg', quality: 84 }); await g.close();
   }));
