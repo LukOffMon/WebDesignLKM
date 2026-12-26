@@ -4,6 +4,7 @@ Sitio cultural independiente sobre Jacobo Grinberg Zylberbaum. HTML, CSS y JS es
 
 - Sitio: https://lukoffmon.github.io/WebDesignLKM/jacobo-grinberg/
 - Encargo completo: [`../prompts/jacobo-grinberg.md`](../prompts/jacobo-grinberg.md)
+- Siguiente versión: [`../prompts/jacobo-grinberg-500.md`](../prompts/jacobo-grinberg-500.md)
 - No es un cliente: no lleva `entorno.json` ni `HERRAMIENTAS.md`.
 
 ## Cambiar algo
@@ -23,8 +24,13 @@ Cada afirmación es `c(estado, texto, ...fuentes)`: 1 Consta, 2 Él lo sostuvo, 
 
 `experimento/?rapido` corre el experimento 60 veces más rápido, para probar.
 
+## Correo de contacto
+
+`contacto/` arma el mensaje y lo abre en el correo de quien escribe; el sitio no envía ni guarda nada. Los tipos de carta están en `CARTAS` y el dibujo en `js/contacto.js`. Enlaces directos: `contacto/?tipo=familia&sala=ausencia`.
+
 ## Decisiones
 
+- **Sin WhatsApp ni teléfono.** El contacto es el correo, también sin JavaScript. Por eso `revisar.mjs` da ese aviso.
 - **Sin nombres de sospechosos.** La prensa acusa a personas concretas. No encontramos condenas, así que no se repiten.
 - **Sin fotos de él.** No tenemos permiso ni comprobamos que exista una con licencia libre.
 - **Sin fecha de muerte** en el texto ni en los datos estructurados.
@@ -35,5 +41,5 @@ Cada afirmación es `c(estado, texto, ...fuentes)`: 1 Consta, 2 Él lo sostuvo, 
 - [ ] Doctorado: Nueva York, UNAM 1987 o ambos.
 - [ ] Años y editoriales de los 44 libros contra la Biblioteca Nacional. La lista viene sobre todo de Wikipedia.
 - [ ] Quién vio a Grinberg el 8 de diciembre de 1994.
-- [ ] Que las correcciones deban llegar al WhatsApp de LKM’r (449 209 4034), que es el que aparece en Fuentes.
+- [ ] Que alguien lea tacosdonjorgeavenida112@gmail.com, el correo público del sitio (`CORREO` en `datos.mjs`). Los mensajes de familia llegan con «PRIORIDAD» en el asunto.
 - [ ] Escribir a la familia y a Penguin Random House para avisarles del sitio y pedir una foto autorizada.

@@ -24,7 +24,7 @@ let ok = 0, mal = 0; const di = (n, c, x) => { c ? ok++ : (mal++, console.log('F
       di(`${p} contraste AA simple=${simple}`, !c.length, c.slice(0, 5));
       const chicos = await k.evaluate(() => [...document.querySelectorAll('button,.boton,.salas a,summary,.dial label')].filter(e => e.checkVisibility()).map(e => [e.textContent.trim().slice(0, 20), e.getBoundingClientRect()]).filter(([, r]) => r.height < 43.5 || r.width < 40).map(([t, r]) => [t, r.width | 0, r.height | 0])); di(p + ' toques de 44 px', !chicos.length, chicos.slice(0, 4)); await k.context().close();
     }
-    const nj = await abre(p, { javaScriptEnabled: false }); const tx = await nj.locator('main').innerText(); di(p + ' contenido sin JS', tx.length > (p === 'experimento/' ? 200 : 500), tx.length); await nj.context().close();
+    const nj = await abre(p, { javaScriptEnabled: false }); const tx = await nj.locator('main').innerText(); di(p + ' contenido sin JS', tx.length > (/^(experimento|contacto)/.test(p) ? 200 : 500), tx.length); await nj.context().close();
   });
 
   const dial = (async () => {
@@ -50,5 +50,14 @@ let ok = 0, mal = 0; const di = (n, c, x) => { c ? ok++ : (mal++, console.log('F
     await e.fill('#e-in', 'ABC'); await e.click('#e-form button'); di('código corto avisa', (await e.textContent('#e-err')).includes('nueve')); await e.fill('#e-in', c); await e.click('#e-form button'); di('dos teléfonos sin red', /^\d+ aciertos de 40$/.test(await e.textContent('#f-t'))); 
     await r.click('[data-paso=codigo] [data-volver]'); await r.click('[data-rol=solo]'); for (let i = 0; i < 40; i++) await r.click(`[data-g="${i % 2}"]`); di('modo solo', /aciertos/.test(await r.textContent('#f-t'))); await e.context().close(); await r.context().close();
   })();
-  await Promise.all([...paginas, dial, varios, exp]); await b.close(); console.log(`${ok} bien, ${mal} mal`); process.exit(mal ? 1 : 0);
+  const carta = (async () => {
+    const z = await abre('contacto/', { javaScriptEnabled: false }); di('carta: sin JS hay enlace de correo', await z.locator('main a[href^="mailto:"]').isVisible()); await z.context().close();
+    const g = await abre('contacto/?tipo=familia&sala=ausencia'), lee = async () => { const u = new URL(await g.getAttribute('#carta-m', 'href')); return { para: u.pathname, asunto: u.searchParams.get('subject'), cuerpo: u.searchParams.get('body') }; };
+    let m = await lee(); di('carta: destinatario', m.para === 'tacosdonjorgeavenida112@gmail.com', m.para); di('carta: tipo y sala desde el enlace', m.asunto === '[48 hilos] PRIORIDAD: familia o cercanos / Ausencia', m.asunto);
+    const h = m.cuerpo.split('\r\n'); di('carta: 48 hilos y el último cortado', h[0] === '|'.repeat(48) && h[2] === '|'.repeat(47), h.slice(0, 3)); di('carta: marco ASCII', /^[\x00-\x7f]*$/.test(m.cuerpo), m.cuerpo);
+    await g.check('[name=tipo][value=correccion]'); const raro = 'Ñandú & café = 100% ¿sí? #1 + "x"\nsegunda línea'; await g.fill('[data-k=DICE]', raro); await g.fill('[name=nombre]', 'Ana'); m = await lee(); di('carta: signos raros llegan enteros', raro.split('\n').every(l => m.cuerpo.includes(l)) && m.cuerpo.includes('Ana'));
+    for (const t of await g.locator('#carta-c textarea').all()) await t.fill('ñ '.repeat(250)); const n = (await g.getAttribute('#carta-m', 'href')).length; di('carta: enlace largo manejable', n < 9000, n);
+    await g.check('[name=tipo][value=duda]'); await g.check('[name=tipo][value=correccion]'); di('carta: no se pierde lo escrito', (await g.inputValue('[data-k=DICE]')).startsWith('ñ')); await g.context().close();
+  })();
+  await Promise.all([...paginas, carta, dial, varios, exp]); await b.close(); console.log(`${ok} bien, ${mal} mal`); process.exit(mal ? 1 : 0);
 })();
