@@ -14,13 +14,14 @@
   var fin = $('#final'); if (fin && n === ligas.length) fin.textContent = 'Recorriste las ocho salas y todos los hilos quedaron teñidos. El 48 sigue sin terminarse de tejer.';
 
   // dial de certeza
-  var dial = $('#dial');
+  var dial = $('#dial'), en = raiz.lang === 'en';
   if (dial) {
     dial.hidden = false;
-    var todos = $$('main .dicho'), out = $('#cuantas'), q = new URLSearchParams(location.search).get('certeza');
+    var todos = $$('main .dicho'), out = $('#cuantas'), fl = d.createElement('span'), q = new URLSearchParams(location.search).get('certeza');
+    fl.className = 'fleco'; fl.setAttribute('aria-hidden', 'true'); todos.forEach(function (x) { fl.append(d.createElement('i')); }); dial.append(fl);
     var pone = function (v, url) {
       raiz.dataset.certeza = v; var k = 0;
-      todos.forEach(function (x) { if (+x.dataset.c <= v) k++; });
+      todos.forEach(function (x, i) { var si = +x.dataset.c <= v; if (si) k++; fl.children[i].className = si ? '' : 'suelto'; });
       out.textContent = 'Ves ' + k + ' de ' + todos.length + (todos.length === 1 ? ' afirmación' : ' afirmaciones');
       $$('label', dial).forEach(function (l) { l.classList.toggle('dentro', +l.dataset.c <= v); });
       $$('.vacio').forEach(function (e) { var p = e.parentNode; p.classList.toggle('nada', !$$('.dicho', p).some(function (x) { return +x.dataset.c <= v; })); });
@@ -34,6 +35,8 @@
       var ancla = $$('main h1,main h2,main h3').filter(function (h) { return h.offsetParent && h.getBoundingClientRect().top < innerHeight * .6; }).pop(), y = ancla && ancla.getBoundingClientRect().top;
       pone(v, true); if (ancla) scrollBy(0, ancla.getBoundingClientRect().top - y);
     });
+    // un enlace a una afirmación siempre la muestra
+    var hash = function () { var h; try { h = d.getElementById(decodeURIComponent(location.hash.slice(1))); } catch (e) {} if (h && h.classList.contains('dicho')) { if (+h.dataset.c > +dial.certeza.value) { dial.certeza.value = h.dataset.c; pone(+h.dataset.c, true); } h.scrollIntoView({ block: 'center' }); } }; addEventListener('hashchange', hash); hash();
     dial.addEventListener('submit', function (e) { e.preventDefault(); });
   }
 
@@ -51,9 +54,20 @@
       if (on && !ac) { ac = new AC(); gan = ac.createGain(); gan.gain.value = 0; gan.connect(ac.destination); osc = [1, 1.5, 2.01].map(function (m, i) { var o = ac.createOscillator(), g = ac.createGain(); o.type = i ? 'sine' : 'triangle'; o.frequency.value = 98 * m; g.gain.value = [.5, .25, .12][i]; o.connect(g); g.connect(gan); o.start(); o.m = m; return o; }); }
       if (ac) { ac.resume(); gan.gain.setTargetAtTime(on ? .05 : 0, ac.currentTime, .4); }
     });
+    // cada hilo que se toca suena y, donde el teléfono puede, vibra
+    var ulti = 0; addEventListener('lkmg-pulsa', function (e) {
+      if (!ac || so.getAttribute('aria-pressed') !== 'true' || ac.currentTime - ulti < .045) return; ulti = ac.currentTime; var i = e.detail[0], fu = e.detail[1], o = ac.createOscillator(), g = ac.createGain();
+      o.type = 'triangle'; o.frequency.value = 196 * Math.pow(2, [0, 3, 5, 7, 10][i % 5] / 12 + Math.floor(i / 5) / 5); g.gain.setValueAtTime(.09 * fu, ulti); g.gain.exponentialRampToValueAtTime(.0001, ulti + (i === 47 ? .12 : .9)); o.connect(g); g.connect(ac.destination); o.start(); o.stop(ulti + 1);
+      if (navigator.vibrate) navigator.vibrate(fu === 1 ? 14 : 5);
+    });
     addEventListener('pointermove', function (e) { if (!ac || so.getAttribute('aria-pressed') !== 'true') return; var h = Math.floor(e.clientX / innerWidth * 48), f = 98 * Math.pow(2, [0, 3, 5, 7, 10][h % 5] / 12 + Math.floor(h / 5) / 6); osc.forEach(function (o) { o.frequency.setTargetAtTime(f * o.m, ac.currentTime, .09); }); });
     d.addEventListener('visibilitychange', function () { if (ac) d.hidden ? ac.suspend() : ac.resume(); });
   }
+
+  // el calendario de su ausencia, en hora de México
+  var hoy = (/[?&]fecha=(\d{4}-\d\d-\d\d)/.exec(location.search) || [])[1]; try { hoy = hoy || new Date().toLocaleDateString('en-CA', { timeZone: 'America/Mexico_City' }); } catch (e) { hoy = new Date().toISOString().slice(0, 10); }
+  var silla = $('#silla'); if (silla && hoy.slice(5) === '12-12') { silla.hidden = false; silla.lastChild.textContent = 'Hoy es su cumpleaños ' + (hoy.slice(0, 4) - 1946) + '. En 1994 la fiesta estaba lista y él no llegó. Este lugar es suyo.'; }
+  var cd = $('#contador'); if (cd) { cd.hidden = false; cd.textContent = Math.round((Date.parse(hoy) - Date.parse('1994-12-08')) / 864e5).toLocaleString('es-MX') + ' días sin respuesta, contados desde el 8 de diciembre de 1994.'; }
 
   // línea de años
   var an = $('#anios');
@@ -102,7 +116,7 @@
   // buscador
   var bb = $('#b-buscar'), dg = $('#buscador'), inp = $('#bq'), ul = $('#br'), idx;
   var norma = function (s) { return s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/gri[mn]g?berg|greenberg/g, 'grinberg').replace(/sinergic/g, 'sintergic').replace(/latice|lattis/g, 'lattice'); };
-  if (dg.showModal) {
+  if (dg && dg.showModal) {
     bb.hidden = false;
     var abre = function () { dg.showModal(); inp.focus(); if (!idx) fetch(R + 'js/indice.json').then(function (r) { return r.json(); }).then(function (j) { idx = j.map(function (x) { return { s: x[0], t: x[1], d: x[2], u: x[3], n: norma(x[1]), m: norma(x[2]) }; }); busca(); }).catch(function () { $('#bn').textContent = 'No se pudo cargar el buscador. Revisa tu conexión.'; }); };
     var busca = function () {
