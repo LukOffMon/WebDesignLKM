@@ -45,6 +45,8 @@ La ficha es un punto de partida, no una orden: si hay una razón del lugar que l
 
 ## 4. Entregar con ficha
 
+Antes de entregar se corre `node desarrollo-web/_tools/revisar.mjs <carpeta>`: revisa las reglas de la casa y las adversidades (sin señal, sin JavaScript, almacenamiento bloqueado, 320 a 1440 px, letra al 200 %, accesibilidad). Los errores se corrigen; los avisos se corrigen o se explican en el `LEEME.md`.
+
 Al terminar se llena la sección «Cómo quedó en el sitio» de `HERRAMIENTAS.md`: dónde vive cada herramienta (sección, archivo, QR) y qué se decidió. La propuesta del cliente (si la hay) resume aplica / después / no aplica con sus costos, y el `LEEME.md` de la carpeta enlaza la ficha.
 
 ## Mantener la caja de herramientas
