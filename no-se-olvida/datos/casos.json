@@ -1,0 +1,2239 @@
+{
+ "nombre": "No se olvida",
+ "url": "https://lukoffmon.github.io/WebDesignLKM/no-se-olvida/",
+ "corte": "2026-12-26",
+ "licencia": "Uso libre citando la página",
+ "casos": [
+  {
+   "id": "yaquis",
+   "region": "México",
+   "anio": 1900,
+   "fecha": "1900 a 1908",
+   "titulo": "Vendidos como esclavos",
+   "lugar": "Sonora y Yucatán",
+   "estados": [
+    "Sonora",
+    "Yucatán"
+   ],
+   "gobierno": "Porfirio Díaz",
+   "temas": [
+    "Pueblos originarios",
+    "Trabajo y tierra"
+   ],
+   "justicia": "Sin castigo",
+   "cifra": "6,000+ yaquis deportados",
+   "resumen": "El gobierno sacó a miles de yaquis de su tierra y los mandó a trabajar a la fuerza en las haciendas de henequén de Yucatán.",
+   "version_oficial": "Que era una campaña de pacificación contra un pueblo rebelde que frenaba el progreso.",
+   "hechos": "El pueblo yaqui defendía sus tierras en Sonora, unas de las más fértiles del norte. El gobierno de Porfirio Díaz las quería para otros dueños. La respuesta fue la guerra y luego la deportación: hombres, mujeres y niños enviados al otro extremo del país.\n\nEl periodista John Kenneth Turner se hizo pasar por inversionista, entró a las haciendas y contó lo que vio en «México bárbaro»: gente comprada, azotada y encerrada de noche.",
+   "situacion": "Las deportaciones terminaron hacia 1908. Ningún responsable fue juzgado.",
+   "fuentes": [
+    "https://www.cndh.org.mx/sites/default/files/documentos/2023-01/FRN_ENE_18-1.pdf"
+   ],
+   "url": "https://lukoffmon.github.io/WebDesignLKM/no-se-olvida/casos/yaquis/"
+  },
+  {
+   "id": "cananea",
+   "region": "México",
+   "anio": 1906,
+   "fecha": "1 y 2 de junio de 1906",
+   "titulo": "Pidieron ocho horas y cinco pesos",
+   "lugar": "Cananea, Sonora",
+   "estados": [
+    "Sonora"
+   ],
+   "gobierno": "Porfirio Díaz",
+   "temas": [
+    "Masacres",
+    "Trabajo y tierra"
+   ],
+   "justicia": "Sin castigo",
+   "cifra": "23 muertos",
+   "resumen": "Los mineros exigieron ganar lo mismo que los estadounidenses. Les dispararon, y desde Arizona entraron hombres armados a ayudar a la empresa.",
+   "version_oficial": "Que era una revuelta contra el orden. Los líderes de la huelga terminaron presos en San Juan de Ulúa.",
+   "hechos": "En la mina de cobre de William Greene, los mexicanos cobraban menos que los estadounidenses por el mismo trabajo. Se fueron a huelga por un salario de cinco pesos y una jornada de ocho horas.\n\nHubo 23 muertos, 22 heridos y unos 50 detenidos. Un grupo de rangers de Arizona cruzó la frontera para defender la propiedad de la compañía.",
+   "situacion": "Los presos salieron con la caída de Díaz. La jornada de ocho horas que pidieron quedó en la Constitución de 1917.",
+   "fuentes": [
+    "https://www.cndh.org.mx/sites/default/files/documentos/2025-06/FRN_JUN_01-1.pdf",
+    "https://en.wikipedia.org/wiki/Cananea_strike"
+   ],
+   "url": "https://lukoffmon.github.io/WebDesignLKM/no-se-olvida/casos/cananea/"
+  },
+  {
+   "id": "rio-blanco",
+   "region": "México",
+   "anio": 1907,
+   "fecha": "7 y 8 de enero de 1907",
+   "titulo": "El Ejército contra los obreros textiles",
+   "lugar": "Río Blanco, Veracruz",
+   "estados": [
+    "Veracruz"
+   ],
+   "gobierno": "Porfirio Díaz",
+   "temas": [
+    "Masacres",
+    "Trabajo y tierra",
+    "Militares"
+   ],
+   "justicia": "Sin castigo",
+   "cifra": "50 a 75 muertos según el INAH",
+   "resumen": "El presidente ordenó volver a la fábrica. Quienes se negaron se encontraron con los soldados.",
+   "version_oficial": "Que se había restablecido el orden.",
+   "hechos": "Los obreros textiles de Río Blanco trabajaban jornadas larguísimas y les pagaban con vales que solo servían en la tienda de la empresa. Porfirio Díaz falló a favor de los patrones y les ordenó regresar.\n\nNo regresaron. Hubo saqueo e incendio de la tienda de raya, y el Ejército abrió fuego.",
+   "situacion": "No hay una cuenta definitiva. El INAH habla de 50 a 75 muertos; la prensa de la época habló de centenares.",
+   "fuentes": [
+    "https://www.inah.gob.mx/images/boletines/2025/7/Boletin%207.pdf",
+    "https://www.cndh.org.mx/sites/default/files/documentos/2026-01/FRN_ENE_7.pdf"
+   ],
+   "url": "https://lukoffmon.github.io/WebDesignLKM/no-se-olvida/casos/rio-blanco/"
+  },
+  {
+   "id": "torreon",
+   "region": "México",
+   "anio": 1911,
+   "fecha": "Mayo de 1911",
+   "titulo": "Tres días para matar a 303 chinos",
+   "lugar": "Torreón, Coahuila",
+   "estados": [
+    "Coahuila"
+   ],
+   "gobierno": "La Revolución y el Maximato",
+   "temas": [
+    "Masacres",
+    "Migrantes"
+   ],
+   "justicia": "Sin castigo",
+   "cifra": "303 personas asesinadas",
+   "resumen": "Tropas maderistas y vecinos de Torreón asesinaron a 303 personas de la comunidad china. Casi nadie lo aprende en la escuela.",
+   "version_oficial": "Los mandos dijeron que los chinos habían disparado primero. La investigación posterior lo desmintió.",
+   "hechos": "Cuando las fuerzas revolucionarias tomaron Torreón, soldados y civiles atacaron a la comunidad china: comerciantes, hortelanos, cocineros. Los sacaron de sus casas y negocios y los mataron.\n\nNo fue un combate. Fue racismo, alimentado durante años por discursos que los culpaban de quitar trabajo.",
+   "situacion": "México prometió una indemnización a China que nunca pagó. El Estado pidió perdón el 17 de mayo de 2021, 110 años después.",
+   "fuentes": [
+    "https://www.eluniversal.com.mx/nacion/politica/amlo-pide-perdon-comunidad-china-por-exterminio-de-1911/",
+    "https://en.wikipedia.org/wiki/Torre%C3%B3n_massacre"
+   ],
+   "url": "https://lukoffmon.github.io/WebDesignLKM/no-se-olvida/casos/torreon/"
+  },
+  {
+   "id": "zapata",
+   "region": "México",
+   "anio": 1919,
+   "fecha": "10 de abril de 1919",
+   "titulo": "A Zapata lo mató el gobierno de la Revolución",
+   "lugar": "Chinameca, Morelos",
+   "estados": [
+    "Morelos"
+   ],
+   "gobierno": "La Revolución y el Maximato",
+   "temas": [
+    "Trabajo y tierra",
+    "Militares",
+    "Pueblos originarios"
+   ],
+   "justicia": "Sin castigo",
+   "cifra": null,
+   "resumen": "Lo citaron para entregarle armas y una alianza. Era una trampa acordada desde arriba.",
+   "version_oficial": "El parte militar lo presentó como una operación exitosa contra un rebelde.",
+   "hechos": "Emiliano Zapata seguía exigiendo lo mismo que en 1911: la tierra para quien la trabaja. El coronel Jesús Guajardo fingió romper con el general Pablo González para ganarse su confianza.\n\nZapata llegó a la hacienda de Chinameca. La guardia le presentó armas, como saludo, y le disparó. Según la CNDH, el plan estaba acordado entre Pablo González y el presidente Venustiano Carranza.",
+   "situacion": "Nadie fue castigado. Hoy su imagen aparece en billetes, escuelas y campañas de todos los partidos.",
+   "fuentes": [
+    "https://www.cndh.org.mx/sites/default/files/documentos/2025-04/FRN_ABR_10-1.pdf",
+    "https://lugares.inah.gob.mx/en/pagina-de-elemento/2448"
+   ],
+   "url": "https://lukoffmon.github.io/WebDesignLKM/no-se-olvida/casos/zapata/"
+  },
+  {
+   "id": "topilejo",
+   "region": "México",
+   "anio": 1930,
+   "fecha": "17 de noviembre de 1929 y 14 de febrero de 1930",
+   "titulo": "La primera elección del partido oficial terminó en fosas",
+   "lugar": "Topilejo, Ciudad de México",
+   "estados": [
+    "Ciudad de México"
+   ],
+   "gobierno": "La Revolución y el Maximato",
+   "temas": [
+    "Elecciones",
+    "Desaparición"
+   ],
+   "justicia": "Sin castigo",
+   "cifra": "30 a 100+ cuerpos, según la fuente",
+   "resumen": "José Vasconcelos denunció fraude en 1929. Meses después, decenas de sus seguidores aparecieron enterrados en Topilejo.",
+   "version_oficial": "Que la victoria había sido aplastante y limpia.",
+   "hechos": "El partido que después se llamó PRI nació en 1929 y ese mismo año compitió por primera vez. Ganó con un resultado que la oposición nunca aceptó.\n\nEn febrero de 1930 hubo detenciones masivas de vasconcelistas. Muchos desaparecieron. Luego se encontraron cuerpos en Topilejo.",
+   "situacion": "La CNDH habla de más de 100 cuerpos; un texto de la UNAM, de unos 30. No hubo castigo.",
+   "fuentes": [
+    "https://www.cndh.org.mx/sites/default/files/documentos/2026-02/FRN_FEB_14-1.pdf"
+   ],
+   "url": "https://lukoffmon.github.io/WebDesignLKM/no-se-olvida/casos/topilejo/"
+  },
+  {
+   "id": "alameda-1952",
+   "region": "México",
+   "anio": 1952,
+   "fecha": "7 de julio de 1952",
+   "titulo": "Celebrar que ganaste también se castigaba",
+   "lugar": "La Alameda, Ciudad de México",
+   "estados": [
+    "Ciudad de México"
+   ],
+   "gobierno": "El PRI de los años buenos",
+   "temas": [
+    "Masacres",
+    "Elecciones"
+   ],
+   "justicia": "Sin castigo",
+   "cifra": "~200 muertos que menciona la CNDH",
+   "resumen": "Los seguidores del general Henríquez Guzmán se juntaron un día después de la elección. La policía y el Ejército los atacaron.",
+   "version_oficial": "La versión oficial redujo los hechos a un disturbio.",
+   "hechos": "Miguel Henríquez Guzmán se salió del PRI para competir por la presidencia. Al día siguiente de la votación, su gente se reunió en la Alameda para defender lo que consideraba su triunfo.\n\nLa concentración fue dispersada a golpes, con caballería y con balas.",
+   "situacion": "La cifra exacta no se conoce: la CNDH recoge alrededor de 200 muertos y 500 heridos. El caso casi desapareció de los libros.",
+   "fuentes": [
+    "https://www.cndh.org.mx/sites/default/files/documentos/2025-07/FRN_JUL_07-1.pdf"
+   ],
+   "url": "https://lukoffmon.github.io/WebDesignLKM/no-se-olvida/casos/alameda-1952/"
+  },
+  {
+   "id": "ferrocarrileros",
+   "region": "México",
+   "anio": 1959,
+   "fecha": "1958 y 1959",
+   "titulo": "Once años de cárcel por una huelga",
+   "lugar": "Todo el país",
+   "estados": [],
+   "gobierno": "El PRI de los años buenos",
+   "temas": [
+    "Trabajo y tierra",
+    "Militares"
+   ],
+   "justicia": "Sin castigo",
+   "cifra": "9,000+ trabajadores despedidos",
+   "resumen": "Los ferrocarrileros pararon por un mejor salario. Corrieron a miles y encerraron a sus líderes más de una década.",
+   "version_oficial": "Que era una conspiración extranjera contra México.",
+   "hechos": "Demetrio Vallejo y Valentín Campa encabezaron un sindicato que se atrevió a elegir a sus propios líderes. En 1959 el Ejército ocupó las instalaciones y detuvo a los trabajadores.\n\nA los dirigentes los acusaron de «disolución social», un delito hecho para castigar ideas.",
+   "situacion": "Vallejo y Campa salieron libres el 29 de julio de 1970, después de unos once años. Derogar el delito de disolución social fue una de las demandas de 1968.",
+   "fuentes": [
+    "https://www.cndh.org.mx/sites/default/files/documentos/2025-12/FRN_DIC_24-2.pdf",
+    "https://www.cndh.org.mx/sites/default/files/documentos/2026-02/FRN_FEB_28-1.pdf"
+   ],
+   "url": "https://lukoffmon.github.io/WebDesignLKM/no-se-olvida/casos/ferrocarrileros/"
+  },
+  {
+   "id": "jaramillo",
+   "region": "México",
+   "anio": 1962,
+   "fecha": "23 de mayo de 1962",
+   "titulo": "Lo mataron con su esposa embarazada y sus tres hijos",
+   "lugar": "Xochicalco, Morelos",
+   "estados": [
+    "Morelos"
+   ],
+   "gobierno": "El PRI de los años buenos",
+   "temas": [
+    "Masacres",
+    "Trabajo y tierra",
+    "Militares"
+   ],
+   "justicia": "Sin castigo",
+   "cifra": "5 personas de una familia",
+   "resumen": "Rubén Jaramillo peleaba tierra para campesinos de Morelos. Soldados y policías lo sacaron de su casa con toda su familia.",
+   "version_oficial": "Tres años antes, el presidente López Mateos lo había amnistiado y se tomó una foto abrazándolo.",
+   "hechos": "Unos 60 soldados rodearon la casa de Rubén Jaramillo en Tlaquiltenango. Se lo llevaron junto con su esposa Epifanía Zúñiga, que estaba embarazada, y sus hijos Enrique, Ricardo y Filemón.\n\nLos cinco aparecieron asesinados a balazos cerca de las ruinas de Xochicalco.",
+   "situacion": "Nadie fue castigado.",
+   "fuentes": [
+    "https://www.cndh.org.mx/sites/default/files/documentos/2025-05/FRN_MAY_23-1.pdf"
+   ],
+   "url": "https://lukoffmon.github.io/WebDesignLKM/no-se-olvida/casos/jaramillo/"
+  },
+  {
+   "id": "tlatelolco",
+   "region": "México",
+   "anio": 1968,
+   "fecha": "2 de octubre de 1968",
+   "titulo": "Tlatelolco",
+   "lugar": "Plaza de las Tres Culturas, Ciudad de México",
+   "estados": [
+    "Ciudad de México"
+   ],
+   "gobierno": "Gustavo Díaz Ordaz",
+   "temas": [
+    "Masacres",
+    "Militares"
+   ],
+   "justicia": "Sin castigo",
+   "cifra": "Sin cifra definitiva, 58 años después",
+   "resumen": "Diez días antes de los Juegos Olímpicos, el Ejército y francotiradores del gobierno dispararon contra un mitin de estudiantes.",
+   "version_oficial": "Que los estudiantes habían disparado primero contra los soldados. El gobierno reconoció alrededor de 26 muertos.",
+   "hechos": "Miles de estudiantes, vecinos y familias escuchaban a los oradores del Consejo Nacional de Huelga. A las seis de la tarde, tras unas bengalas, comenzaron los disparos. Documentos desclasificados y testimonios apuntan a tiradores del Estado Mayor Presidencial y al Batallón Olimpia, que iba de civil con un guante blanco.\n\nHubo muertos, cientos de detenidos y torturados. Al día siguiente la plaza amaneció lavada.",
+   "situacion": "El periódico The Guardian llegó a hablar de 325 muertos; los archivos permiten nombrar a decenas. Nunca hubo una cuenta definitiva. Luis Echeverría, entonces secretario de Gobernación, fue acusado de genocidio y quedó exonerado en 2009. Murió libre, a los 100 años.",
+   "fuentes": [
+    "https://nsarchive2.gwu.edu/NSAEBB/NSAEBB201/",
+    "https://www.cronica.com.mx/nacional/2026/10/01/masacre-de-tlatelolco-cuantos-muertos-hubo-el-2-de-octubre-de-1968/",
+    "https://www.nmas.com.mx/cuantos-muertos-hubo-en-la-matanza-del-2-de-octubre-del-68/",
+    "https://www.jurist.org/news/2009/03/mexico-court-clears-ex-president-of"
+   ],
+   "url": "https://lukoffmon.github.io/WebDesignLKM/no-se-olvida/casos/tlatelolco/"
+  },
+  {
+   "id": "halconazo",
+   "region": "México",
+   "anio": 1971,
+   "fecha": "10 de junio de 1971",
+   "titulo": "El Halconazo",
+   "lugar": "San Cosme, Ciudad de México",
+   "estados": [
+    "Ciudad de México"
+   ],
+   "gobierno": "Luis Echeverría",
+   "temas": [
+    "Masacres"
+   ],
+   "justicia": "Sin castigo",
+   "cifra": "30 a 120 muertos, según la fuente",
+   "resumen": "Un grupo paramilitar entrenado por el gobierno atacó a estudiantes con varas y rifles, frente a la policía.",
+   "version_oficial": "Que fue un pleito entre estudiantes. Echeverría prometió en televisión investigar y castigar a los culpables.",
+   "hechos": "Era la primera marcha grande desde Tlatelolco. Los Halcones, jóvenes reclutados y pagados por el gobierno de la ciudad, llegaron en camiones, golpearon con varas de kendo y luego dispararon. Persiguieron a los heridos hasta el hospital.\n\nLa policía miró y dejó hacer.",
+   "situacion": "Nadie fue condenado. En 2023 la CNDH lo llamó crimen de Estado.",
+   "fuentes": [
+    "https://www.cndh.org.mx/sites/default/files/documentos/2025-06/FRN_JUN_10-1.pdf",
+    "https://en.wikipedia.org/wiki/El_Halconazo"
+   ],
+   "url": "https://lukoffmon.github.io/WebDesignLKM/no-se-olvida/casos/halconazo/"
+  },
+  {
+   "id": "radilla",
+   "region": "México",
+   "anio": 1974,
+   "fecha": "25 de agosto de 1974",
+   "titulo": "Se lo llevaron por cantar corridos",
+   "lugar": "Atoyac, Guerrero",
+   "estados": [
+    "Guerrero"
+   ],
+   "gobierno": "Luis Echeverría",
+   "temas": [
+    "Desaparición",
+    "Militares"
+   ],
+   "justicia": "Castigo a medias",
+   "cifra": "52 años sin saber dónde está",
+   "resumen": "Un retén militar bajó del camión a Rosendo Radilla. Su hija Tita lo sigue buscando.",
+   "version_oficial": "Durante décadas, que no había nada que investigar.",
+   "hechos": "Rosendo Radilla era cafetalero, había sido presidente municipal y componía corridos sobre la guerrilla de Lucio Cabañas. Viajaba con su hijo de once años cuando los soldados lo detuvieron en un retén.\n\nTestigos lo vieron en el cuartel de Atoyac, vendado y golpeado. Nunca volvió.",
+   "situacion": "El 23 de noviembre de 2009 la Corte Interamericana condenó a México. Fue la primera condena de ese tribunal al país por desaparición forzada y obligó a limitar los juicios militares cuando la víctima es civil. Rosendo sigue desaparecido.",
+   "fuentes": [
+    "https://www.corteidh.or.cr/docs/casos/articulos/seriec_209_esp.pdf",
+    "https://expansion.mx/nacional/2014/04/24/fuero-militar-reforma-senado"
+   ],
+   "url": "https://lukoffmon.github.io/WebDesignLKM/no-se-olvida/casos/radilla/"
+  },
+  {
+   "id": "vuelos-de-la-muerte",
+   "region": "México",
+   "anio": 1975,
+   "fecha": "Década de 1970",
+   "titulo": "Los aventaban al mar",
+   "lugar": "Base aérea de Pie de la Cuesta, Guerrero",
+   "estados": [
+    "Guerrero"
+   ],
+   "gobierno": "Luis Echeverría",
+   "temas": [
+    "Desaparición",
+    "Militares"
+   ],
+   "justicia": "Sin castigo",
+   "cifra": null,
+   "resumen": "Aviones militares despegaban de noche, cerca de Acapulco, para tirar personas al Pacífico.",
+   "version_oficial": "Que en México no había guerra sucia. Eso pasaba en Chile y en Argentina.",
+   "hechos": "Durante la llamada guerra sucia, el Estado persiguió a guerrilleros, campesinos, estudiantes y a sus familias. Detenciones sin juez, cárceles clandestinas, tortura y desaparición.\n\nLa investigación oficial de la Comisión de la Verdad documentó los vuelos de la muerte: aviones Aravá que salían de la base de Pie de la Cuesta con personas detenidas.",
+   "situacion": "El informe se titula «Fue el Estado (1965-1990)». Sus autores denunciaron que el Ejército les escondió archivos. No hay condenas por los vuelos.",
+   "fuentes": [
+    "https://abcnews.go.com/International/wireStory/mexicos-truth-commission-reveals-new-evidence-death-flights-112885539",
+    "https://www.elfinanciero.com.mx/nacional/2024/08/16/asi-eran-los-vuelos-de-la-muerte-la-brutal-estrategia-del-pri-para-reprimir-disidentes-y-guerrilleros/",
+    "https://vanguardia.com.mx/noticias/abrir-archivos-de-vuelos-de-la-muerte-pide-la-onu-a-la-sedena-AD11560231"
+   ],
+   "url": "https://lukoffmon.github.io/WebDesignLKM/no-se-olvida/casos/vuelos-de-la-muerte/"
+  },
+  {
+   "id": "excelsior",
+   "region": "México",
+   "anio": 1976,
+   "fecha": "8 de julio de 1976",
+   "titulo": "La página que salió en blanco",
+   "lugar": "Ciudad de México",
+   "estados": [
+    "Ciudad de México"
+   ],
+   "gobierno": "Luis Echeverría",
+   "temas": [
+    "Prensa y espionaje"
+   ],
+   "justicia": "Sin castigo",
+   "cifra": null,
+   "resumen": "El gobierno empujó un golpe dentro del periódico más crítico del país para sacar a su director.",
+   "version_oficial": "Que era un problema interno de la cooperativa.",
+   "hechos": "Excélsior, dirigido por Julio Scherer, publicaba lo que otros callaban. En una asamblea tomada por golpeadores, Scherer y su equipo fueron expulsados del periódico.\n\nEse día la página 22, donde iba un desplegado de colaboradores en su defensa, salió completamente en blanco.",
+   "situacion": "Cuatro meses después, el 6 de noviembre de 1976, los expulsados sacaron el primer número de la revista Proceso.",
+   "fuentes": [
+    "https://www.gaceta.unam.mx/el-8-de-julio-tampoco-se-olvida/",
+    "https://www.excelsior.com.mx/nacional/golpe-excelsior-pagina-blanca-que-cambio-historia"
+   ],
+   "url": "https://lukoffmon.github.io/WebDesignLKM/no-se-olvida/casos/excelsior/"
+  },
+  {
+   "id": "durazo",
+   "region": "México",
+   "anio": 1982,
+   "fecha": "1976 a 1982",
+   "titulo": "El jefe de la policía tenía un Partenón",
+   "lugar": "Ciudad de México",
+   "estados": [
+    "Ciudad de México",
+    "Guerrero",
+    "Hidalgo"
+   ],
+   "gobierno": "José López Portillo",
+   "temas": [
+    "Dinero robado",
+    "Tortura y montajes"
+   ],
+   "justicia": "Castigo a medias",
+   "cifra": null,
+   "resumen": "Arturo Durazo, amigo de infancia del presidente, convirtió a la policía de la capital en un negocio y en una banda.",
+   "version_oficial": "El presidente López Portillo lo nombró general sin que hubiera hecho carrera militar.",
+   "hechos": "Con un sueldo de policía construyó una mansión con columnas griegas en Zihuatanejo y otra en el Ajusco. Los agentes tenían que pagar cuotas hacia arriba.\n\nEn 1982 aparecieron cuerpos con huellas de tortura en el río Tula. La investigación señaló a la División de Investigaciones que dependía de él.",
+   "situacion": "Lo detuvieron en Puerto Rico en 1984 y pasó ocho años en prisión por delitos como extorsión y acopio de armas. Por los muertos del río Tula no fue condenado.",
+   "fuentes": [
+    "https://www.cronica.com.mx/nacional/negro-durazo-simbolo-violencia-corrupcion.html",
+    "https://amp.milenio.com/policia/muerte-corrupcion-caso-rio-tula-1982",
+    "https://en.wikipedia.org/wiki/Arturo_Durazo_Moreno"
+   ],
+   "url": "https://lukoffmon.github.io/WebDesignLKM/no-se-olvida/casos/durazo/"
+  },
+  {
+   "id": "buendia",
+   "region": "México",
+   "anio": 1984,
+   "fecha": "30 de mayo de 1984",
+   "titulo": "El asesino investigó el asesinato",
+   "lugar": "Ciudad de México",
+   "estados": [
+    "Ciudad de México"
+   ],
+   "gobierno": "Miguel de la Madrid",
+   "temas": [
+    "Prensa y espionaje"
+   ],
+   "justicia": "Con sentencia",
+   "cifra": null,
+   "resumen": "A Manuel Buendía, el columnista más leído del país, lo mataron por la espalda. El jefe de la policía política llegó primero a revisar sus archivos.",
+   "version_oficial": "Durante cinco años, que se seguían varias líneas de investigación.",
+   "hechos": "Buendía escribía sobre la CIA, la corrupción en Pemex y los lazos entre políticos y narcotraficantes. Le dispararon en Insurgentes, saliendo de su oficina.\n\nJosé Antonio Zorrilla, director de la Dirección Federal de Seguridad, se hizo cargo de las primeras diligencias. Años después fue detenido como autor intelectual.",
+   "situacion": "Zorrilla fue condenado a 35 años y terminó la pena en su casa. La Dirección Federal de Seguridad desapareció en 1985.",
+   "fuentes": [
+    "https://www.cndh.org.mx/sites/default/files/documentos/2025-05/FRN_MAY_30-1.pdf"
+   ],
+   "url": "https://lukoffmon.github.io/WebDesignLKM/no-se-olvida/casos/buendia/"
+  },
+  {
+   "id": "san-juanico",
+   "region": "México",
+   "anio": 1984,
+   "fecha": "19 de noviembre de 1984",
+   "titulo": "Amaneció ardiendo",
+   "lugar": "San Juan Ixhuatepec, Estado de México",
+   "estados": [
+    "Estado de México"
+   ],
+   "gobierno": "Miguel de la Madrid",
+   "temas": [
+    "Muertes evitables"
+   ],
+   "justicia": "Sin castigo",
+   "cifra": "~500 muertos",
+   "resumen": "Una planta de gas de Pemex explotó junto a un barrio popular mientras la gente dormía.",
+   "version_oficial": "Pemex se deslindó al principio y apuntó hacia las gaseras privadas.",
+   "hechos": "Antes de las seis de la mañana una fuga en la planta de almacenamiento de gas de Pemex se convirtió en una cadena de explosiones. Las casas estaban a unos metros.\n\nEs una de las peores catástrofes industriales del mundo. Muchos cuerpos nunca se identificaron.",
+   "situacion": "En diciembre la Procuraduría responsabilizó a Pemex, que pagó indemnizaciones. Ningún alto funcionario fue a la cárcel.",
+   "fuentes": [
+    "https://en.wikipedia.org/wiki/San_Juanico_disaster",
+    "https://mexiconewsdaily.com/news/one-of-worlds-worst-industrial-disasters/",
+    "https://www.excelsior.com.mx/comunidad/explosion-1984-san-juanico/1752644"
+   ],
+   "url": "https://lukoffmon.github.io/WebDesignLKM/no-se-olvida/casos/san-juanico/"
+  },
+  {
+   "id": "sismo-85",
+   "region": "México",
+   "anio": 1985,
+   "fecha": "19 de septiembre de 1985",
+   "titulo": "La gente rescató; el gobierno contó de menos",
+   "lugar": "Ciudad de México",
+   "estados": [
+    "Ciudad de México"
+   ],
+   "gobierno": "Miguel de la Madrid",
+   "temas": [
+    "Muertes evitables",
+    "Trabajo y tierra",
+    "Mujeres"
+   ],
+   "justicia": "En disputa",
+   "cifra": "12,843 actas de defunción, según el Registro Civil",
+   "resumen": "El gobierno rechazó al principio la ayuda extranjera y dio cifras que nadie creyó. Los vecinos se organizaron solos.",
+   "version_oficial": "El regente de la ciudad habló primero de 1,300 muertos y después de poco más de 3,000. En los primeros días México dijo que podía solo.",
+   "hechos": "Se cayeron hospitales, multifamiliares y talleres de costura levantados sin control. En San Antonio Abad murieron cientos de costureras que trabajaban encerradas en edificios que no aguantaban las máquinas.\n\nMientras el gobierno reaccionaba, miles de personas formaron cadenas humanas para sacar a los vivos con las manos.",
+   "situacion": "Las cifras van de las 12,843 actas del Registro Civil a las 26,000 que estimó la CEPAL. De ahí nacieron el movimiento de damnificados y el sindicato de costureras.",
+   "fuentes": [
+    "https://politica.expansion.mx/cdmx/2025/09/19/40-anos-sismo-19-de-septiembre-1985-fotos",
+    "https://amp.milenio.com/estados/costureras-85-lucha-sindical-surgio-tragedia",
+    "https://en.wikipedia.org/wiki/1985_Mexico_City_earthquake"
+   ],
+   "url": "https://lukoffmon.github.io/WebDesignLKM/no-se-olvida/casos/sismo-85/"
+  },
+  {
+   "id": "caida-del-sistema",
+   "region": "México",
+   "anio": 1988,
+   "fecha": "6 de julio de 1988",
+   "titulo": "Se cayó el sistema",
+   "lugar": "Todo el país",
+   "estados": [],
+   "gobierno": "Miguel de la Madrid",
+   "temas": [
+    "Elecciones"
+   ],
+   "justicia": "Sin castigo",
+   "cifra": null,
+   "resumen": "La noche de la elección presidencial, los resultados dejaron de fluir. Cuando volvieron, había ganado el PRI.",
+   "version_oficial": "Que las líneas de teléfono se habían saturado.",
+   "hechos": "El conteo llegaba y favorecía a Cuauhtémoc Cárdenas en varias zonas. El secretario de Gobernación, Manuel Bartlett, era también el árbitro de la elección. Los datos se detuvieron.\n\nDías después, Carlos Salinas de Gortari fue declarado ganador con la mitad de los votos.",
+   "situacion": "Las boletas se guardaron sin contarse otra vez y el Congreso ordenó quemarlas, con votos del PRI y del PAN. Bartlett niega haber dicho la frase; años después aceptó que Salinas no había ganado. Dirigió la CFE en el gobierno de López Obrador.",
+   "fuentes": [
+    "https://politica.expansion.mx/mexico/2023/09/05/caida-del-sistema-1988",
+    "https://www.sopitas.com/noticias/prep-se-cayo-el-sistema-elecciones-1988-bartlett/amp/"
+   ],
+   "url": "https://lukoffmon.github.io/WebDesignLKM/no-se-olvida/casos/caida-del-sistema/"
+  },
+  {
+   "id": "telmex",
+   "region": "México",
+   "anio": 1990,
+   "fecha": "Diciembre de 1990",
+   "titulo": "Vendieron el teléfono de todos",
+   "lugar": "Todo el país",
+   "estados": [],
+   "gobierno": "Carlos Salinas de Gortari",
+   "temas": [
+    "Dinero robado"
+   ],
+   "justicia": "En disputa",
+   "cifra": "1,760 millones de dólares por el control",
+   "resumen": "El Estado vendió Telmex a un solo grupo, con años de monopolio incluidos.",
+   "version_oficial": "Que privatizar traería competencia, inversión y mejores precios.",
+   "hechos": "El grupo encabezado por Carlos Slim, con dos socios extranjeros, compró 20.4% de Telmex y con eso el control de la empresa. El título le daba años de ventaja sin competencia.\n\nDurante mucho tiempo, México pagó algunas de las tarifas más altas de su tipo. Slim llegó a ser el hombre más rico del mundo.",
+   "situacion": "En 1997 la autoridad de competencia declaró que Telmex tenía poder sustancial en el mercado. La venta fue legal. La pregunta que quedó es a quién le convino.",
+   "fuentes": [
+    "https://www.goldmansachs.com/our-firm/history/moments/1990-telmex-privatization",
+    "https://www.redalyc.org/pdf/313/31340977001.pdf"
+   ],
+   "url": "https://lukoffmon.github.io/WebDesignLKM/no-se-olvida/casos/telmex/"
+  },
+  {
+   "id": "guadalajara",
+   "region": "México",
+   "anio": 1992,
+   "fecha": "22 de abril de 1992",
+   "titulo": "Olía a gasolina desde hacía días",
+   "lugar": "Sector Reforma, Guadalajara",
+   "estados": [
+    "Jalisco"
+   ],
+   "gobierno": "Carlos Salinas de Gortari",
+   "temas": [
+    "Muertes evitables"
+   ],
+   "justicia": "Sin castigo",
+   "cifra": "~210 muertos reconocidos",
+   "resumen": "Los vecinos avisaron que las coladeras olían a gasolina. No los evacuaron. Volaron ocho kilómetros de calles.",
+   "version_oficial": "La víspera, que no había peligro y no hacía falta evacuar.",
+   "hechos": "Una fuga de un ducto de Pemex se metió al drenaje. La gente llamó, reclamó, enseñó el vapor que salía de las alcantarillas.\n\nA las diez de la mañana las calles se abrieron. Los sobrevivientes siempre han dicho que los muertos fueron muchos más.",
+   "situacion": "Hubo funcionarios detenidos y todos fueron exonerados.",
+   "fuentes": [
+    "https://expansion.mx/nacional/2012/04/22/las-dudas-por-las-explosiones-de-guadalajara-continuan-20-anos-despues",
+    "https://en.wikipedia.org/wiki/1992_Guadalajara_explosions"
+   ],
+   "url": "https://lukoffmon.github.io/WebDesignLKM/no-se-olvida/casos/guadalajara/"
+  },
+  {
+   "id": "colosio",
+   "region": "México",
+   "anio": 1994,
+   "fecha": "23 de marzo de 1994",
+   "titulo": "Mataron al candidato",
+   "lugar": "Lomas Taurinas, Tijuana",
+   "estados": [
+    "Baja California"
+   ],
+   "gobierno": "Carlos Salinas de Gortari",
+   "temas": [
+    "Elecciones"
+   ],
+   "justicia": "En disputa",
+   "cifra": null,
+   "resumen": "Al candidato presidencial del PRI le dispararon en un mitin. Hay un condenado y tres décadas de dudas.",
+   "version_oficial": "Que Aburto actuó solo.",
+   "hechos": "Luis Donaldo Colosio había dicho semanas antes que veía «un México con hambre y con sed de justicia». Mario Aburto fue detenido en el lugar.\n\nEl expediente cambió de fiscal y de teoría varias veces: un tirador solitario, un complot, otra vez un tirador solitario.",
+   "situacion": "Aburto sigue preso. En noviembre de 2025 volvieron a detener a un exagente de inteligencia, Jorge Antonio Sánchez Ortega; un tribunal ordenó liberarlo en julio de 2026.",
+   "fuentes": [
+    "https://amp.milenio.com/policia/tribunal-ordena-liberar-jorge-antonio-sanchez-luis-donaldo-colosio"
+   ],
+   "url": "https://lukoffmon.github.io/WebDesignLKM/no-se-olvida/casos/colosio/"
+  },
+  {
+   "id": "aguas-blancas",
+   "region": "México",
+   "anio": 1995,
+   "fecha": "28 de junio de 1995",
+   "titulo": "El video estaba editado",
+   "lugar": "Aguas Blancas, Guerrero",
+   "estados": [
+    "Guerrero"
+   ],
+   "gobierno": "Ernesto Zedillo",
+   "temas": [
+    "Masacres",
+    "Trabajo y tierra",
+    "Tortura y montajes"
+   ],
+   "justicia": "Sin castigo",
+   "cifra": "17 campesinos asesinados",
+   "resumen": "La policía de Guerrero emboscó un camión de campesinos que iba a una protesta. Luego les pusieron armas en las manos.",
+   "version_oficial": "Que los campesinos dispararon primero.",
+   "hechos": "Iban a exigir fertilizante y la aparición con vida de un compañero. En el vado de Aguas Blancas los esperaba la policía estatal. Mataron a 17 e hirieron a 21.\n\nEl gobierno difundió un video cortado. En febrero de 1996 la televisión mostró el original: los campesinos no traían armas.",
+   "situacion": "El gobernador Rubén Figueroa dejó el cargo y nunca fue procesado. La Comisión Interamericana documentó la responsabilidad del Estado.",
+   "fuentes": [
+    "https://cidh.oas.org/annualrep/97eng/Mexico11520.htm",
+    "https://www.cndh.org.mx/sites/default/files/documentos/2025-06/FRN_JUN_28-1.pdf",
+    "https://en.wikipedia.org/wiki/Aguas_Blancas_massacre"
+   ],
+   "url": "https://lukoffmon.github.io/WebDesignLKM/no-se-olvida/casos/aguas-blancas/"
+  },
+  {
+   "id": "acteal",
+   "region": "México",
+   "anio": 1997,
+   "fecha": "22 de diciembre de 1997",
+   "titulo": "Los mataron mientras rezaban",
+   "lugar": "Chenalhó, Chiapas",
+   "estados": [
+    "Chiapas"
+   ],
+   "gobierno": "Ernesto Zedillo",
+   "temas": [
+    "Masacres",
+    "Pueblos originarios",
+    "Mujeres"
+   ],
+   "justicia": "Sin castigo",
+   "cifra": "45 personas asesinadas",
+   "resumen": "Paramilitares asesinaron a 45 indígenas tsotsiles, casi todos mujeres y niños. La policía estaba cerca y no llegó.",
+   "version_oficial": "Que era un conflicto entre comunidades y familias.",
+   "hechos": "Las víctimas eran de Las Abejas, una organización católica y pacifista que simpatizaba con las demandas zapatistas. Estaban en una ermita, en jornada de ayuno y oración.\n\nEl ataque duró horas. Entre los 45 muertos había mujeres embarazadas. Quedaron 26 heridos.",
+   "situacion": "Desde 2009 la Suprema Corte liberó a decenas de condenados porque sus juicios se armaron con pruebas falsas. El Estado reconoció su responsabilidad el 3 de septiembre de 2020. Ningún alto funcionario ha sido condenado.",
+   "fuentes": [
+    "https://sidof.segob.gob.mx/notas/docFuente/5647305",
+    "https://vanguardia.com.mx/noticias/nacional/estado-mexicano-ofrece-disculpa-publica-a-victimas-de-acteal-22-anos-despues-ORVG3545964"
+   ],
+   "url": "https://lukoffmon.github.io/WebDesignLKM/no-se-olvida/casos/acteal/"
+  },
+  {
+   "id": "esterilizaciones",
+   "region": "México",
+   "anio": 1998,
+   "fecha": "1998 en adelante",
+   "titulo": "Les quitaron la posibilidad de tener hijos",
+   "lugar": "Guerrero y otros estados",
+   "estados": [
+    "Guerrero"
+   ],
+   "gobierno": "Ernesto Zedillo",
+   "temas": [
+    "Pueblos originarios",
+    "Mujeres"
+   ],
+   "justicia": "Sin castigo",
+   "cifra": null,
+   "resumen": "Brigadas de salud presionaron a hombres indígenas para operarse. A miles de mujeres les hicieron lo mismo en hospitales públicos.",
+   "version_oficial": "Que era planificación familiar voluntaria.",
+   "hechos": "En comunidades me’phaa de Ayutla, personal de salud ofreció despensas, ropa y dinero, o amenazó con quitar apoyos, para que hombres con más de cuatro hijos aceptaran la vasectomía.\n\nLa CNDH ha documentado también dispositivos y ligaduras impuestos a mujeres durante el parto, sin su consentimiento.",
+   "situacion": "La CNDH emitió recomendaciones en 2002 y 2007. En los casos denunciados que revisó después, 88% ocurrió en el IMSS.",
+   "fuentes": [
+    "https://www.cndh.org.mx/sites/default/files/doc/Recomendaciones/2007/REC_2007_066.pdf",
+    "https://www.yucatan.com.mx/mexico/2024/04/04/imss-esterilizo-sin-consentimiento-en-88-de-casos-denunciados-cndh.html"
+   ],
+   "url": "https://lukoffmon.github.io/WebDesignLKM/no-se-olvida/casos/esterilizaciones/"
+  },
+  {
+   "id": "fobaproa",
+   "region": "México",
+   "anio": 1998,
+   "fecha": "1995 a hoy",
+   "titulo": "Pagamos la fiesta de los bancos",
+   "lugar": "Todo el país",
+   "estados": [],
+   "gobierno": "Ernesto Zedillo",
+   "temas": [
+    "Dinero robado"
+   ],
+   "justicia": "Sin castigo",
+   "cifra": "1.16 billones de pesos se deben todavía",
+   "resumen": "El gobierno convirtió las deudas de los banqueros en deuda de todos. Tres décadas después seguimos pagando y debemos más.",
+   "version_oficial": "Que se rescataba a los ahorradores.",
+   "hechos": "Después de la crisis de 1994, el Fobaproa compró a los bancos créditos que nadie iba a pagar. Había deudas de familias quebradas y también préstamos fraudulentos y de empresarios poderosos.\n\nEn diciembre de 1998 el PRI y el PAN votaron para volverlo deuda pública. Eran 687,844 millones de pesos a diciembre de 1999.",
+   "situacion": "Ya se pagaron alrededor de 2.1 billones y a julio de 2026 se debían 1.165 billones. El gobierno actual la llamó «prácticamente impagable». Los bancos hoy son en su mayoría extranjeros.",
+   "fuentes": [
+    "https://www.jornada.com.mx/2026/09/05/edito",
+    "https://elceo.com/economia/fobaproa-la-deuda-que-mexico-sigue-pagando-y-que-podria-no-terminar-de-saldar/",
+    "https://www.excelsior.com.mx/nacional/sheinbaum-deuda-fobaproa-es-practicamente-impagable-para-mexicanos"
+   ],
+   "url": "https://lukoffmon.github.io/WebDesignLKM/no-se-olvida/casos/fobaproa/"
+  },
+  {
+   "id": "pemexgate",
+   "region": "México",
+   "anio": 2000,
+   "fecha": "Elección de 2000",
+   "titulo": "Los dos hicieron trampa con el dinero",
+   "lugar": "Todo el país",
+   "estados": [],
+   "gobierno": "Vicente Fox",
+   "temas": [
+    "Elecciones",
+    "Dinero robado"
+   ],
+   "justicia": "Castigo a medias",
+   "cifra": "1,000 millones de pesos de multa al PRI",
+   "resumen": "El PRI usó dinero del sindicato de Pemex. Los Amigos de Fox metieron dinero prohibido. Pagaron multas y siguieron.",
+   "version_oficial": "Cada uno, que el tramposo era el otro.",
+   "hechos": "Recursos de Pemex pasaron por el sindicato petrolero y acabaron en la campaña presidencial del PRI.\n\nDel otro lado, la red Amigos de Fox financió la campaña del PAN y el Verde con aportaciones que la ley no permitía. La autoridad los multó con alrededor de 500 millones.",
+   "situacion": "Multas históricas a los partidos, que viven de dinero público. Ningún candidato ni líder sindical fue a prisión por esto.",
+   "fuentes": [
+    "https://archivos.juridicas.unam.mx/www/bjv/libros/11/5015/15.pdf",
+    "https://www.te.gob.mx/editorial_service/media/pdf/090420241738461960.pdf"
+   ],
+   "url": "https://lukoffmon.github.io/WebDesignLKM/no-se-olvida/casos/pemexgate/"
+  },
+  {
+   "id": "digna-ochoa",
+   "region": "México",
+   "anio": 2001,
+   "fecha": "19 de octubre de 2001",
+   "titulo": "Dijeron que Digna se mató sola",
+   "lugar": "Ciudad de México",
+   "estados": [
+    "Ciudad de México"
+   ],
+   "gobierno": "Vicente Fox",
+   "temas": [
+    "Mujeres"
+   ],
+   "justicia": "Sin castigo",
+   "cifra": null,
+   "resumen": "Una abogada que defendía a campesinos torturados apareció muerta en su despacho, después de años de amenazas.",
+   "version_oficial": "Que fue un suicidio disimulado. Usaron su vida personal y su salud mental para sostenerlo.",
+   "hechos": "Digna Ochoa había sido secuestrada y amenazada por defender casos contra militares. La encontraron con disparos en su oficina, junto a otra amenaza para sus compañeros.\n\nLa procuraduría capitalina, con gobierno del PRD, concluyó que se suicidó y simuló un asesinato.",
+   "situacion": "La Corte Interamericana condenó a México el 25 de noviembre de 2021 por una investigación llena de errores y de prejuicios. No se sabe quién la mató.",
+   "fuentes": [
+    "https://www.corteidh.or.cr/docs/casos/articulos/resumen_447_esp.pdf"
+   ],
+   "url": "https://lukoffmon.github.io/WebDesignLKM/no-se-olvida/casos/digna-ochoa/"
+  },
+  {
+   "id": "campo-algodonero",
+   "region": "México",
+   "anio": 2001,
+   "fecha": "6 de noviembre de 2001",
+   "titulo": "«Seguro anda con el novio»",
+   "lugar": "Ciudad Juárez, Chihuahua",
+   "estados": [
+    "Chihuahua"
+   ],
+   "gobierno": "Vicente Fox",
+   "temas": [
+    "Mujeres",
+    "Desaparición"
+   ],
+   "justicia": "Castigo a medias",
+   "cifra": "8 mujeres en un solo lugar",
+   "resumen": "Aparecieron ocho mujeres asesinadas en un campo algodonero. A sus madres les habían dicho que no exageraran.",
+   "version_oficial": "Que andaban con el novio o que eran «voladas».",
+   "hechos": "Juárez llevaba casi una década enterrando mujeres jóvenes, muchas trabajadoras de la maquila. Cuando las familias iban a denunciar, los funcionarios insinuaban que ellas se lo habían buscado.\n\nEntre las víctimas estaban Claudia Ivette González, Esmeralda Herrera Monreal y Laura Berenice Ramos Monárrez.",
+   "situacion": "El 16 de noviembre de 2009 la Corte Interamericana condenó a México por no prevenir ni investigar. La sentencia ayudó a que el feminicidio se nombrara en la ley. En 2025 mataron a 3,338 mujeres en el país.",
+   "fuentes": [
+    "https://www.corteidh.or.cr/docs/casos/articulos/seriec_205_esp.pdf",
+    "https://www.inegi.org.mx/contenidos/saladeprensa/aproposito/2026/EAP_ELIMINVIOLMUJ_26.pdf"
+   ],
+   "url": "https://lukoffmon.github.io/WebDesignLKM/no-se-olvida/casos/campo-algodonero/"
+  },
+  {
+   "id": "montaje-cassez",
+   "region": "México",
+   "anio": 2005,
+   "fecha": "9 de diciembre de 2005",
+   "titulo": "Un arresto actuado para la televisión",
+   "lugar": "Ciudad de México",
+   "estados": [
+    "Ciudad de México"
+   ],
+   "gobierno": "Vicente Fox",
+   "temas": [
+    "Tortura y montajes",
+    "Prensa y espionaje"
+   ],
+   "justicia": "Castigo a medias",
+   "cifra": "~20 años en prisión sin sentencia",
+   "resumen": "La policía federal montó en vivo la captura de unos secuestradores. Israel Vallarta pasó casi 20 años preso sin sentencia.",
+   "version_oficial": "Que el país vio en vivo un rescate.",
+   "hechos": "La Agencia Federal de Investigación, que dirigía Genaro García Luna, detuvo a Israel Vallarta y a Florence Cassez un día antes. Al siguiente los hizo actuar el operativo frente a las cámaras de los noticieros.\n\nVallarta denunció tortura desde el principio.",
+   "situacion": "La Suprema Corte liberó a Cassez en 2013. Vallarta fue absuelto el 31 de julio de 2025 y la absolución se confirmó en junio de 2026. Las víctimas de los secuestros tampoco tuvieron justicia.",
+   "fuentes": [
+    "https://www.elfinanciero.com.mx/nacional/2026/06/18/reafirman-libertad-para-israel-vallarta-tribunal-le-da-segunda-sentencia-absolutoria/",
+    "https://grupoanimal.mx/seguridad/israel-vallarta-absuelto-20-anos-prision"
+   ],
+   "url": "https://lukoffmon.github.io/WebDesignLKM/no-se-olvida/casos/montaje-cassez/"
+  },
+  {
+   "id": "lydia-cacho",
+   "region": "México",
+   "anio": 2005,
+   "fecha": "16 de diciembre de 2005",
+   "titulo": "El gobernador y la periodista",
+   "lugar": "De Cancún a Puebla",
+   "estados": [
+    "Quintana Roo",
+    "Puebla"
+   ],
+   "gobierno": "Vicente Fox",
+   "temas": [
+    "Prensa y espionaje",
+    "Tortura y montajes",
+    "Mujeres"
+   ],
+   "justicia": "Con sentencia",
+   "cifra": "21 años para una sentencia",
+   "resumen": "Lydia Cacho denunció una red de abuso infantil. La policía de Puebla cruzó el país para detenerla y la torturó en el camino.",
+   "version_oficial": "Marín dijo que la voz de la grabación no era la suya.",
+   "hechos": "En «Los demonios del Edén» documentó la red del empresario Jean Succar Kuri y nombró a sus protectores. El empresario Kamel Nacif la demandó y agentes poblanos la llevaron por carretera desde Cancún, entre amenazas.\n\nDespués se difundió una llamada en la que Nacif le agradecía el favor al gobernador Mario Marín.",
+   "situacion": "Marín, exgobernador del PRI, fue condenado por tortura el 15 de diciembre de 2026 a 6 años, 4 meses y 15 días. Puede apelar. Nacif está en Líbano.",
+   "fuentes": [
+    "https://politica.expansion.mx/mexico/2026/12/15/mario-marin-condena-tortura-lydia-cacho",
+    "https://grupoanimal.mx/estados/sentencia-exgobernador-puebla-mario-marin-tortura-periodista-lydia-cacho"
+   ],
+   "url": "https://lukoffmon.github.io/WebDesignLKM/no-se-olvida/casos/lydia-cacho/"
+  },
+  {
+   "id": "pasta-de-conchos",
+   "region": "México",
+   "anio": 2006,
+   "fecha": "19 de febrero de 2006",
+   "titulo": "Los dejaron abajo",
+   "lugar": "Nueva Rosita, Coahuila",
+   "estados": [
+    "Coahuila"
+   ],
+   "gobierno": "Vicente Fox",
+   "temas": [
+    "Muertes evitables",
+    "Trabajo y tierra"
+   ],
+   "justicia": "Sin castigo",
+   "cifra": "65 mineros muertos",
+   "resumen": "Una mina de Grupo México explotó con 65 trabajadores adentro. Suspendieron el rescate y los dejaron ahí.",
+   "version_oficial": "Que la mina cumplía con la seguridad y que bajar era imposible.",
+   "hechos": "Los mineros ya habían reportado gas. Tras la explosión solo se recuperaron dos cuerpos y la empresa detuvo el rescate, alegando que era peligroso.\n\nLas familias pasaron casi dos décadas pidiendo lo mismo: sáquenlos.",
+   "situacion": "El Estado retomó la búsqueda años después. A julio de 2026 había 36 mineros recuperados y 29 seguían abajo. Sí se podía bajar.",
+   "fuentes": [
+    "https://vanguardia.com.mx/coahuila/pasta-de-conchos-a-dos-anos-de-la-primera-entrega-aun-faltan-29-mineros-por-localizar-en-coahuila-BF22504126"
+   ],
+   "url": "https://lukoffmon.github.io/WebDesignLKM/no-se-olvida/casos/pasta-de-conchos/"
+  },
+  {
+   "id": "atenco",
+   "region": "México",
+   "anio": 2006,
+   "fecha": "3 y 4 de mayo de 2006",
+   "titulo": "La tortura fue en los camiones",
+   "lugar": "San Salvador Atenco, Estado de México",
+   "estados": [
+    "Estado de México"
+   ],
+   "gobierno": "Vicente Fox",
+   "temas": [
+    "Mujeres",
+    "Tortura y montajes",
+    "Trabajo y tierra"
+   ],
+   "justicia": "Castigo a medias",
+   "cifra": "11 mujeres llevaron el caso hasta la Corte",
+   "resumen": "Un operativo por unos vendedores de flores acabó con dos jóvenes muertos y mujeres violadas por policías.",
+   "version_oficial": "El gobierno de Enrique Peña Nieto negó los abusos y dijo que denunciar era una estrategia de los detenidos. Él asumió haber ordenado el operativo.",
+   "hechos": "Atenco ya había frenado un aeropuerto en sus tierras. Tras un choque por floristas desalojados en Texcoco, entraron miles de policías estatales y federales. Murieron Javier Cortés, de 14 años, y Alexis Benhumea, de 20.\n\nA las detenidas las abusaron sexualmente en los camiones, rumbo al penal.",
+   "situacion": "La Corte Interamericana condenó a México el 28 de noviembre de 2018 por tortura sexual. Peña ya había sido presidente. No se ha juzgado a la cadena de mando.",
+   "fuentes": [
+    "https://www.corteidh.or.cr/docs/casos/articulos/resumen_371_esp.pdf"
+   ],
+   "url": "https://lukoffmon.github.io/WebDesignLKM/no-se-olvida/casos/atenco/"
+  },
+  {
+   "id": "eleccion-2006",
+   "region": "México",
+   "anio": 2006,
+   "fecha": "2 de julio de 2006",
+   "titulo": "233,831 votos y una duda",
+   "lugar": "Todo el país",
+   "estados": [],
+   "gobierno": "Vicente Fox",
+   "temas": [
+    "Elecciones"
+   ],
+   "justicia": "En disputa",
+   "cifra": "0.56% de diferencia",
+   "resumen": "Calderón ganó por 0.56%. El tribunal aceptó que el presidente Fox se había metido en la elección, y aun así la dio por buena.",
+   "version_oficial": "Que había sido la elección más limpia y vigilada.",
+   "hechos": "Andrés Manuel López Obrador pidió contar voto por voto. El tribunal ordenó recontar una parte de las casillas y rechazó el recuento total.\n\nEn su dictamen reconoció la intervención de Vicente Fox y dijo que puso en riesgo la elección, pero que no alcanzaba para cambiar el resultado.",
+   "situacion": "No se probó un fraude en tribunales y tampoco se abrieron todas las boletas. Medio país se quedó con la duda.",
+   "fuentes": [
+    "https://www.ordenjuridico.gob.mx/Federal/PJ/TEPJF/Dictamen/08092006%281%29.pdf",
+    "https://www.scielo.org.mx/scielo.php?script=sci_arttext&pid=S2448-49112016000100031"
+   ],
+   "url": "https://lukoffmon.github.io/WebDesignLKM/no-se-olvida/casos/eleccion-2006/"
+  },
+  {
+   "id": "guarderia-abc",
+   "region": "México",
+   "anio": 2009,
+   "fecha": "5 de junio de 2009",
+   "titulo": "Guardería ABC",
+   "lugar": "Hermosillo, Sonora",
+   "estados": [
+    "Sonora"
+   ],
+   "gobierno": "Felipe Calderón",
+   "temas": [
+    "Muertes evitables",
+    "Dinero robado"
+   ],
+   "justicia": "Castigo a medias",
+   "cifra": "49 niñas y niños muertos",
+   "resumen": "Una bodega habilitada como guardería, junto a otra con papeles del gobierno estatal, se incendió con los niños adentro.",
+   "version_oficial": "Que la guardería cumplía con las normas.",
+   "hechos": "La guardería trabajaba para el IMSS y había pasado sus inspecciones. El techo tenía material inflamable y las salidas no servían. Un vecino abrió hoyos en la pared con su camioneta para sacar niños.\n\nEntre los dueños había familiares de funcionarios.",
+   "situacion": "En 2016 condenaron a 19 personas, casi todas de nivel medio o bajo. Las familias siguieron. El 18 de junio de 2026 la Suprema Corte resolvió que el caso no prescribe.",
+   "fuentes": [
+    "https://www.infobae.com/mexico/2026/06/20/caso-guarderia-abc-fgr-celebra-fallo-de-la-corte-que-impide-la-prescripcion/",
+    "https://zetatijuana.com/2016/05/condenan-hasta-28-anos-a-22-procesados-por-incendio-de-guarderia-abc/"
+   ],
+   "url": "https://lukoffmon.github.io/WebDesignLKM/no-se-olvida/casos/guarderia-abc/"
+  },
+  {
+   "id": "villas-de-salvarcar",
+   "region": "México",
+   "anio": 2010,
+   "fecha": "30 de enero de 2010",
+   "titulo": "Eran estudiantes en una fiesta",
+   "lugar": "Ciudad Juárez, Chihuahua",
+   "estados": [
+    "Chihuahua"
+   ],
+   "gobierno": "Felipe Calderón",
+   "temas": [
+    "Masacres"
+   ],
+   "justicia": "Castigo a medias",
+   "cifra": "15 muertos, casi todos jóvenes",
+   "resumen": "Sicarios mataron a 15 personas en una fiesta de muchachos. El presidente dijo que era pleito de pandillas.",
+   "version_oficial": "Felipe Calderón, de gira en Japón, los relacionó con pandillas. Después se disculpó.",
+   "hechos": "Celebraban un cumpleaños en una casa de Villas de Salvárcar. Eran estudiantes y deportistas. Los confundieron.\n\nJuárez estaba llena de soldados y policías federales. Nadie llegó a tiempo.",
+   "situacion": "Luz María Dávila, que perdió a sus dos hijos, se le plantó enfrente: «Discúlpeme, señor presidente, no le puedo dar la bienvenida». Hubo sicarios sentenciados.",
+   "fuentes": [
+    "https://www.jornada.com.mx/2010/02/12/",
+    "https://en.wikipedia.org/wiki/Villas_de_Salv%C3%A1rcar_massacre"
+   ],
+   "url": "https://lukoffmon.github.io/WebDesignLKM/no-se-olvida/casos/villas-de-salvarcar/"
+  },
+  {
+   "id": "san-fernando",
+   "region": "México",
+   "anio": 2010,
+   "fecha": "Agosto de 2010 y abril de 2011",
+   "titulo": "72 migrantes, y luego las fosas",
+   "lugar": "San Fernando, Tamaulipas",
+   "estados": [
+    "Tamaulipas"
+   ],
+   "gobierno": "Felipe Calderón",
+   "temas": [
+    "Masacres",
+    "Migrantes",
+    "Desaparición"
+   ],
+   "justicia": "Castigo a medias",
+   "cifra": "72 migrantes asesinados",
+   "resumen": "Los Zetas asesinaron a 72 migrantes. Meses después, en el mismo municipio, aparecieron casi 200 cuerpos más.",
+   "version_oficial": "Que eran ajustes entre criminales y que la zona estaba bajo control.",
+   "hechos": "Eran 58 hombres y 14 mujeres de Centro y Sudamérica que iban hacia Estados Unidos. Un sobreviviente herido caminó hasta un retén y avisó.\n\nEn 2011 se encontraron fosas con alrededor de 193 cuerpos, muchos de pasajeros que bajaron de autobuses. Policías municipales fueron acusados de colaborar.",
+   "situacion": "Hay detenidos y algunas sentencias. Las familias siguen peleando por identificar restos y por saber qué autoridades sabían.",
+   "fuentes": [
+    "https://vanguardia.com.mx/noticias/mexico/se-cumplen-15-anos-de-la-masacre-de-72-migrantes-en-san-fernando-y-la-impunidad-persiste-IH17107197",
+    "https://en.wikipedia.org/wiki/2010_San_Fernando_massacre"
+   ],
+   "url": "https://lukoffmon.github.io/WebDesignLKM/no-se-olvida/casos/san-fernando/"
+  },
+  {
+   "id": "allende",
+   "region": "México",
+   "anio": 2011,
+   "fecha": "Marzo de 2011",
+   "titulo": "Un pueblo desapareció y nadie dijo nada",
+   "lugar": "Allende, Coahuila",
+   "estados": [
+    "Coahuila"
+   ],
+   "gobierno": "Felipe Calderón",
+   "temas": [
+    "Masacres",
+    "Desaparición"
+   ],
+   "justicia": "Castigo a medias",
+   "cifra": "28 a 300 víctimas, según la fuente",
+   "resumen": "Los Zetas arrasaron casas y se llevaron familias enteras durante días. La policía municipal les ayudó. El país se enteró tres años después.",
+   "version_oficial": "Nada. El gobierno de Coahuila no habló del asunto hasta 2014.",
+   "hechos": "La DEA compartió información sensible con una unidad de la policía mexicana. La información llegó a los Zetas, que se vengaron con todos los que llevaran ciertos apellidos.\n\nBomberos y policías recibieron la orden de no contestar los llamados de auxilio. Demolieron casas a plena luz.",
+   "situacion": "La cuenta oficial es de unas decenas de personas; familias y organizaciones hablan de hasta 300. Hubo pocos sentenciados.",
+   "fuentes": [
+    "https://www.propublica.org/article/allende-zetas-cartel-masacre-y-la-dea",
+    "https://nsarchive.gwu.edu/briefing-book/mexico/2021-03-18/allende-massacre-decade-impunity"
+   ],
+   "url": "https://lukoffmon.github.io/WebDesignLKM/no-se-olvida/casos/allende/"
+  },
+  {
+   "id": "garcia-luna",
+   "region": "México",
+   "anio": 2012,
+   "fecha": "2006 a 2012",
+   "titulo": "El jefe de la guerra contra el narco trabajaba para el narco",
+   "lugar": "México y Nueva York",
+   "estados": [],
+   "gobierno": "Felipe Calderón",
+   "temas": [
+    "Dinero robado"
+   ],
+   "justicia": "Con sentencia",
+   "cifra": "460 meses de prisión",
+   "resumen": "Genaro García Luna dirigía la policía federal y cobraba del Cártel de Sinaloa. Lo juzgó Estados Unidos, no México.",
+   "version_oficial": "Que era el mejor policía del país. Felipe Calderón ha dicho que no sabía nada.",
+   "hechos": "Era el hombre más poderoso de la seguridad en México. Mientras 120,463 personas eran asesinadas en el sexenio, un jurado concluyó que él protegía cargamentos a cambio de sobornos.\n\nLo declararon culpable en Nueva York en 2023 y lo sentenciaron en octubre de 2024 a más de 38 años.",
+   "situacion": "Un tribunal de apelaciones confirmó la condena el 7 de diciembre de 2026.",
+   "fuentes": [
+    "https://zetatijuana.com/2026/12/corte-de-apelaciones-de-eu-confirma-condena-de-460-meses-de-prision-contra-garcia-luna/",
+    "https://www.publimetro.com.mx/noticias/2024/02/19/violencia-en-mexico-ha-dejado-456-mil-23-homicidios-dolosos-en-los-ultimos-tres-sexenios/"
+   ],
+   "url": "https://lukoffmon.github.io/WebDesignLKM/no-se-olvida/casos/garcia-luna/"
+  },
+  {
+   "id": "estafa-maestra",
+   "region": "México",
+   "anio": 2013,
+   "fecha": "2013 y 2014",
+   "titulo": "La Estafa Maestra",
+   "lugar": "Once dependencias federales",
+   "estados": [],
+   "gobierno": "Enrique Peña Nieto",
+   "temas": [
+    "Dinero robado"
+   ],
+   "justicia": "Sin castigo",
+   "cifra": "7,670 millones de pesos en contratos ilegales",
+   "resumen": "El gobierno contrató universidades públicas, las universidades contrataron empresas, y las empresas no existían.",
+   "version_oficial": "Que todos los contratos se apegaron a la ley.",
+   "hechos": "Animal Político y Mexicanos contra la Corrupción siguieron el dinero de 11 dependencias. En los domicilios de las empresas había lotes baldíos, casas humildes y oficinas vacías.\n\nParte de ese dinero era para programas contra el hambre.",
+   "situacion": "Rosario Robles, exsecretaria, estuvo presa tres años, fue absuelta en 2023 y la Suprema Corte lo confirmó en 2024. El dinero no volvió.",
+   "fuentes": [
+    "https://www.infobae.com/mexico/2024/10/31/rosario-robles-deja-atras-el-caso-de-la-estafa-maestra-scjn-ratifica-absolucion-en-su-contra/",
+    "https://en.wikipedia.org/wiki/Estafa_Maestra"
+   ],
+   "url": "https://lukoffmon.github.io/WebDesignLKM/no-se-olvida/casos/estafa-maestra/"
+  },
+  {
+   "id": "tlatlaya",
+   "region": "México",
+   "anio": 2014,
+   "fecha": "30 de junio de 2014",
+   "titulo": "La orden decía «abatir»",
+   "lugar": "Tlatlaya, Estado de México",
+   "estados": [
+    "Estado de México"
+   ],
+   "gobierno": "Enrique Peña Nieto",
+   "temas": [
+    "Masacres",
+    "Militares",
+    "Tortura y montajes"
+   ],
+   "justicia": "Sin castigo",
+   "cifra": "22 muertos",
+   "resumen": "El Ejército informó de un enfrentamiento con 22 muertos. Una testigo contó que a varios los mataron cuando ya se habían rendido.",
+   "version_oficial": "Que los soldados repelieron una agresión. El gobernador del Estado de México los felicitó.",
+   "hechos": "La CNDH concluyó que entre 12 y 15 de las víctimas fueron ejecutadas y que la escena se alteró para simular un combate.\n\nDespués se conoció una orden militar que instruía a la tropa a «abatir delincuentes en horas de oscuridad».",
+   "situacion": "A los soldados acusados los absolvieron y luego se ordenó detenerlos otra vez. No encontramos una sentencia condenatoria. A tres testigos las torturaron para que confirmaran la versión oficial.",
+   "fuentes": [
+    "https://eluniversal.com.mx/articulo/english/2015/07/2/tlatlaya-documents-reveal-army-ordered-troops-kill-criminals",
+    "https://zetatijuana.com/2019/10/tribunal-federal-ordena-aprehender-de-nueva-cuenta-a-7-militares-implicados-en-matanza-de-tlatlaya/"
+   ],
+   "url": "https://lukoffmon.github.io/WebDesignLKM/no-se-olvida/casos/tlatlaya/"
+  },
+  {
+   "id": "rio-sonora",
+   "region": "México",
+   "anio": 2014,
+   "fecha": "6 de agosto de 2014",
+   "titulo": "El río se puso naranja",
+   "lugar": "Río Sonora",
+   "estados": [
+    "Sonora"
+   ],
+   "gobierno": "Enrique Peña Nieto",
+   "temas": [
+    "Muertes evitables",
+    "Trabajo y tierra"
+   ],
+   "justicia": "Sin castigo",
+   "cifra": "40 millones de litros de tóxicos",
+   "resumen": "Una mina de Grupo México derramó 40 millones de litros de sulfato de cobre. Doce años después el agua sigue contaminada.",
+   "version_oficial": "La empresa culpó a las lluvias. El gobierno federal lo desmintió.",
+   "hechos": "El derrame de la mina Buenavista del Cobre llegó a los ríos Bacanuchi y Sonora, de donde beben y siembran más de 20 mil personas de siete municipios.\n\nLa gente se enteró por el color y el olor, antes que por la empresa o el gobierno.",
+   "situacion": "La CNDH emitió otra recomendación en 2024. Los comités del río siguen pidiendo agua limpia y atención médica.",
+   "fuentes": [
+    "https://grupoanimal.mx/sociedad/rio-sonora-12-anos-derrame-grupo-mexico-contaminacion",
+    "https://www.cndh.org.mx/sites/default/files/documentos/2024-03/REC_2024_050.pdf"
+   ],
+   "url": "https://lukoffmon.github.io/WebDesignLKM/no-se-olvida/casos/rio-sonora/"
+  },
+  {
+   "id": "ayotzinapa",
+   "region": "México",
+   "anio": 2014,
+   "fecha": "26 de septiembre de 2014",
+   "titulo": "Los 43",
+   "lugar": "Iguala, Guerrero",
+   "estados": [
+    "Guerrero"
+   ],
+   "gobierno": "Enrique Peña Nieto",
+   "temas": [
+    "Desaparición",
+    "Militares",
+    "Tortura y montajes"
+   ],
+   "justicia": "En proceso",
+   "cifra": "43 estudiantes desaparecidos",
+   "resumen": "Policías y criminales atacaron a normalistas de Ayotzinapa y desaparecieron a 43. El gobierno inventó una verdad.",
+   "version_oficial": "«Esta es la verdad histórica», dijo el procurador Jesús Murillo Karam: que los quemaron a todos en un basurero.",
+   "hechos": "Los estudiantes habían tomado autobuses para ir a la marcha del 2 de octubre. Los atacaron durante horas en varios puntos de Iguala. El Ejército seguía los hechos en tiempo real.\n\nLos expertos internacionales demostraron que la versión oficial se construyó con tortura y que marinos manipularon el basurero de Cocula antes de que llegaran los peritos.",
+   "situacion": "Solo hay restos identificados de tres. Los padres siguen exigiendo los archivos militares: 853 páginas que se ordenó entregar. En agosto de 2026 detuvieron al exgobernador Ángel Aguirre, que niega los cargos.",
+   "fuentes": [
+    "https://odim.juridicas.unam.mx/sites/default/files/informe-iii-ayotzinapa-web.pdf",
+    "https://politica.expansion.mx/mexico/2026/09/26/12-anos-desaparicion-de-los-43-estudiantes-de-ayotzinapa",
+    "https://amp.milenio.com/policia/detienen-a-angel-aguirre-exgobernador-de-guerrero-por-ayotzinapa",
+    "https://cnnespanol.cnn.com/2026/09/28/mexico/informe-caso-ayotzinapa-funerarias-iguala-orix"
+   ],
+   "url": "https://lukoffmon.github.io/WebDesignLKM/no-se-olvida/casos/ayotzinapa/"
+  },
+  {
+   "id": "casa-blanca",
+   "region": "México",
+   "anio": 2014,
+   "fecha": "9 de noviembre de 2014",
+   "titulo": "La Casa Blanca",
+   "lugar": "Lomas de Chapultepec, Ciudad de México",
+   "estados": [
+    "Ciudad de México"
+   ],
+   "gobierno": "Enrique Peña Nieto",
+   "temas": [
+    "Dinero robado",
+    "Prensa y espionaje"
+   ],
+   "justicia": "Sin castigo",
+   "cifra": "7 millones de dólares",
+   "resumen": "La casa de la familia presidencial estaba a nombre de un contratista del gobierno. A la periodista que lo publicó la corrieron.",
+   "version_oficial": "Que la primera dama la estaba pagando con su trabajo de actriz.",
+   "hechos": "El equipo de Carmen Aristegui reveló que la mansión era de Grupo Higa, empresa que ganaba contratos con Peña Nieto desde que gobernaba el Estado de México.\n\nMeses después, Aristegui y su equipo salieron de MVS Radio.",
+   "situacion": "A Peña lo investigó un funcionario que él mismo había nombrado, y que lo exoneró en 2015. En 2016 pidió perdón por «la percepción». Nadie fue sancionado.",
+   "fuentes": [
+    "https://politica.expansion.mx/nacional/2016/07/18/pena-nieto-pide-perdon-por-el-caso-de-la-casa-blanca",
+    "https://www.eluniversal.com.mx/nacion/en-2015-eximieron-epn-y-videgaray/"
+   ],
+   "url": "https://lukoffmon.github.io/WebDesignLKM/no-se-olvida/casos/casa-blanca/"
+  },
+  {
+   "id": "tanhuato",
+   "region": "México",
+   "anio": 2015,
+   "fecha": "22 de mayo de 2015",
+   "titulo": "Un policía muerto y 42 del otro lado",
+   "lugar": "Tanhuato, Michoacán",
+   "estados": [
+    "Michoacán"
+   ],
+   "gobierno": "Enrique Peña Nieto",
+   "temas": [
+    "Masacres",
+    "Tortura y montajes"
+   ],
+   "justicia": "Sin castigo",
+   "cifra": "22 ejecuciones, según la CNDH",
+   "resumen": "La Policía Federal reportó un enfrentamiento. La CNDH encontró que al menos 22 fueron ejecutados.",
+   "version_oficial": "Que fue una operación proporcional y legítima contra el crimen organizado.",
+   "hechos": "En el Rancho del Sol murieron 42 civiles y un policía. Un helicóptero disparó miles de tiros.\n\nLa CNDH documentó disparos por la espalda, cuerpos movidos, armas sembradas y tortura.",
+   "situacion": "Las investigaciones contra policías avanzaron muy lento. No encontramos sentencias firmes por las ejecuciones.",
+   "fuentes": [
+    "https://www.cndh.org.mx/sites/default/files/doc/Recomendaciones/ViolacionesGraves/RecVG_004_.pdf"
+   ],
+   "url": "https://lukoffmon.github.io/WebDesignLKM/no-se-olvida/casos/tanhuato/"
+  },
+  {
+   "id": "nochixtlan",
+   "region": "México",
+   "anio": 2016,
+   "fecha": "19 de junio de 2016",
+   "titulo": "Balas contra un bloqueo de maestros",
+   "lugar": "Asunción Nochixtlán, Oaxaca",
+   "estados": [
+    "Oaxaca"
+   ],
+   "gobierno": "Enrique Peña Nieto",
+   "temas": [
+    "Masacres",
+    "Trabajo y tierra",
+    "Pueblos originarios"
+   ],
+   "justicia": "Sin castigo",
+   "cifra": "8 muertos, según la CNDH",
+   "resumen": "Policías federales y estatales dispararon contra maestros y vecinos que bloqueaban una carretera.",
+   "version_oficial": "La Policía Federal dijo primero que sus agentes iban desarmados y que las fotos eran falsas. El mismo día tuvo que corregir.",
+   "hechos": "Era domingo, día de plaza. El desalojo de un bloqueo contra la reforma educativa terminó con más de 150 heridos, muchos de bala.\n\nLa CNDH concluyó que el operativo se planeó mal y se usó la fuerza de forma ilegítima.",
+   "situacion": "Las víctimas siguen esperando que se castigue a los mandos.",
+   "fuentes": [
+    "https://www.oaxaca.gob.mx/wp-content/uploads/2023/04/RecVG_007.pdf",
+    "https://www.jornada.com.mx/2023/11/20/edito"
+   ],
+   "url": "https://lukoffmon.github.io/WebDesignLKM/no-se-olvida/casos/nochixtlan/"
+  },
+  {
+   "id": "duarte",
+   "region": "México",
+   "anio": 2016,
+   "fecha": "2010 a 2016",
+   "titulo": "Un estado saqueado con empresas de papel",
+   "lugar": "Veracruz",
+   "estados": [
+    "Veracruz"
+   ],
+   "gobierno": "Enrique Peña Nieto",
+   "temas": [
+    "Dinero robado"
+   ],
+   "justicia": "Con sentencia",
+   "cifra": "9 años de prisión",
+   "resumen": "Javier Duarte desvió dinero público a empresas fantasma mientras Veracruz se llenaba de fosas.",
+   "version_oficial": "Su partido, el PRI, lo había presentado como ejemplo de una nueva generación.",
+   "hechos": "Una investigación de Animal Político encontró en 2016 una red de compañías sin empleados ni oficinas que cobraban al gobierno por despensas, cobijas y útiles.\n\nSe fugó unos días después de dejar el cargo. Lo detuvieron en Guatemala en abril de 2017.",
+   "situacion": "Se declaró culpable de asociación delictuosa y lavado: 9 años. Cumplió la condena en abril de 2026 y sigue preso por otro proceso, que él impugna.",
+   "fuentes": [
+    "https://grupoanimal.mx/politica/javier-duarte-veracruz-empresas-fantasma-desaparecidos",
+    "https://www.elimparcial.com/mexico/2026/04/14/javier-duarte-concluye-condena-de-9-anos-por-asociacion-delictuosa-pero-seguira-en-prision-por-nuevo-proceso-por-desvio-de-recursos-publicos-la-fgr-busca-hasta-21-anos-de-carcel-mientras-su-defensa-impugna-la-vinculacion-a-proceso/"
+   ],
+   "url": "https://lukoffmon.github.io/WebDesignLKM/no-se-olvida/casos/duarte/"
+  },
+  {
+   "id": "odebrecht",
+   "region": "México",
+   "anio": 2016,
+   "fecha": "2012 a 2016",
+   "titulo": "En otros países cayeron presidentes. Aquí no",
+   "lugar": "México y Brasil",
+   "estados": [],
+   "gobierno": "Enrique Peña Nieto",
+   "temas": [
+    "Dinero robado",
+    "Elecciones"
+   ],
+   "justicia": "En proceso",
+   "cifra": "10 millones de dólares en sobornos",
+   "resumen": "La constructora brasileña confesó sobornos millonarios en México. Seguimos sin una sola sentencia.",
+   "version_oficial": "Lozoya lo negó. Luego aceptó colaborar y acusó a sus jefes. Después volvió a pelear el caso.",
+   "hechos": "Exdirectivos de Odebrecht declararon que pagaron alrededor de 10 millones de dólares a Emilio Lozoya, que después fue director de Pemex.\n\nEl mismo escándalo llevó a la cárcel o a juicio a presidentes en Perú y Brasil.",
+   "situacion": "El juicio se ha aplazado una y otra vez. No hay sentencia.",
+   "fuentes": [
+    "https://www.ejecentral.com.mx/odebrecht-habla-de-propinas-lozoya-por-10-mdd/",
+    "https://www.ejecentral.com.mx/juez-aplaza-audiencia-por-caso-odebrecht"
+   ],
+   "url": "https://lukoffmon.github.io/WebDesignLKM/no-se-olvida/casos/odebrecht/"
+  },
+  {
+   "id": "pegasus",
+   "region": "México",
+   "anio": 2017,
+   "fecha": "2011 a 2022",
+   "titulo": "Tu gobierno en tu teléfono",
+   "lugar": "Todo el país",
+   "estados": [],
+   "gobierno": "Enrique Peña Nieto",
+   "temas": [
+    "Prensa y espionaje",
+    "Militares"
+   ],
+   "justicia": "Sin castigo",
+   "cifra": "~15,000 números mexicanos en la lista",
+   "resumen": "El Estado compró un programa para combatir criminales y lo usó contra periodistas, activistas y familias de víctimas.",
+   "version_oficial": "Peña Nieto aceptó que el gobierno tenía el programa y negó que lo usara contra ciudadanos. López Obrador aseguró que en su gobierno ya no se espiaba.",
+   "hechos": "Pegasus convierte un celular en micrófono, cámara y archivo abierto. Lo encontraron en teléfonos de periodistas, de abogados de los 43 y hasta de científicos que pedían un impuesto al refresco.\n\nSiguió pasando con López Obrador: Citizen Lab y R3D documentaron ataques contra defensores que investigaban al Ejército.",
+   "situacion": "No hay altos funcionarios condenados. El Ejército se ha negado a entregar información completa.",
+   "fuentes": [
+    "https://citizenlab.ca/2022/10/new-pegasus-spyware-abuses-identified-in-mexico/",
+    "https://r3d.mx/gobiernoespia",
+    "https://centroprodh.org.mx/wp-content/uploads/2023/04/EE_Colibri_final.pdf"
+   ],
+   "url": "https://lukoffmon.github.io/WebDesignLKM/no-se-olvida/casos/pegasus/"
+  },
+  {
+   "id": "javier-valdez",
+   "region": "México",
+   "anio": 2017,
+   "fecha": "23 de marzo y 15 de mayo de 2017",
+   "titulo": "«Que nos maten a todos»",
+   "lugar": "Chihuahua y Culiacán",
+   "estados": [
+    "Chihuahua",
+    "Sinaloa"
+   ],
+   "gobierno": "Enrique Peña Nieto",
+   "temas": [
+    "Prensa y espionaje"
+   ],
+   "justicia": "Castigo a medias",
+   "cifra": "176 periodistas asesinados desde 2000",
+   "resumen": "Mataron a Miroslava Breach frente a su hijo. Javier Valdez protestó. Siete semanas después lo mataron a él.",
+   "version_oficial": "Que no habría impunidad.",
+   "hechos": "Miroslava investigaba los lazos entre políticos y narcos en la sierra de Chihuahua. Javier, fundador de Ríodoce, escribió: «Que nos maten a todos, si esa es la condena de muerte por reportear este infierno. No al silencio».\n\nLo bajaron de su carro a mediodía, a unas calles de su redacción.",
+   "situacion": "En el caso de Javier hay dos autores materiales condenados. Al acusado de ordenarlo no lo han juzgado en México. Artículo 19 cuenta además 32 periodistas desaparecidos.",
+   "fuentes": [
+    "https://www.jornada.com.mx/2026/02/05/edito",
+    "https://rsf.org/en/news/mexico-rsf-hails-conviction-mexican-journalists-murder",
+    "https://zetatijuana.com/2026/05/siete-periodistas-asesinados-mexico-verdugo-de-su-propia-prensa-afirma-articulo-19/"
+   ],
+   "url": "https://lukoffmon.github.io/WebDesignLKM/no-se-olvida/casos/javier-valdez/"
+  },
+  {
+   "id": "tlahuelilpan",
+   "region": "México",
+   "anio": 2019,
+   "fecha": "18 de enero de 2019",
+   "titulo": "Los soldados estaban ahí",
+   "lugar": "Tlahuelilpan, Hidalgo",
+   "estados": [
+    "Hidalgo"
+   ],
+   "gobierno": "Andrés Manuel López Obrador",
+   "temas": [
+    "Muertes evitables",
+    "Militares"
+   ],
+   "justicia": "Sin castigo",
+   "cifra": "137 muertos",
+   "resumen": "Un ducto roto lanzaba gasolina y la gente la recogía. Unos 25 militares miraban a unas 800 personas. Explotó.",
+   "version_oficial": "Que se actuó bien y que la culpa era del robo de combustible.",
+   "hechos": "Pemex tardó horas en cerrar el flujo. Había escasez de gasolina en la región por la estrategia contra el robo de combustible.\n\nLos soldados no lograron o no intentaron acordonar la zona. El fuego dejó 194 huérfanos.",
+   "situacion": "Pemex reservó la información del caso por cinco años. No se ha sancionado a mandos.",
+   "fuentes": [
+    "https://www.eluniversal.com.mx/estados/tragedia-en-tlahuelilpan-dejo-137-muertos-y-194-huerfanos/",
+    "https://www.eluniversal.com.mx/nacion/sociedad/pemex-reserva-por-cinco-anos-el-caso-tlahuelilpan/"
+   ],
+   "url": "https://lukoffmon.github.io/WebDesignLKM/no-se-olvida/casos/tlahuelilpan/"
+  },
+  {
+   "id": "samir-flores",
+   "region": "México",
+   "anio": 2019,
+   "fecha": "20 de febrero de 2019",
+   "titulo": "Lo mataron tres días antes de la consulta",
+   "lugar": "Amilcingo, Morelos",
+   "estados": [
+    "Morelos"
+   ],
+   "gobierno": "Andrés Manuel López Obrador",
+   "temas": [
+    "Pueblos originarios",
+    "Trabajo y tierra"
+   ],
+   "justicia": "Sin castigo",
+   "cifra": null,
+   "resumen": "Samir Flores se oponía a una termoeléctrica en tierras de Zapata. Lo asesinaron en la puerta de su casa.",
+   "version_oficial": "Que el crimen no tenía que ver con el proyecto y que quizá buscaban afectar la consulta.",
+   "hechos": "Era campesino nahua y locutor de la radio comunitaria de Amilcingo. Un día antes había cuestionado en público al representante del gobierno federal.\n\nLa consulta sobre la termoeléctrica de Huexca se hizo de todos modos, ese mismo fin de semana.",
+   "situacion": "El proyecto siguió adelante. Al único detenido lo absolvieron en marzo de 2026.",
+   "fuentes": [
+    "https://grupoanimal.mx/estados/absuelven-detenido-asesinato-samir-flores"
+   ],
+   "url": "https://lukoffmon.github.io/WebDesignLKM/no-se-olvida/casos/samir-flores/"
+  },
+  {
+   "id": "segalmex",
+   "region": "México",
+   "anio": 2020,
+   "fecha": "2019 a 2022",
+   "titulo": "Le robaron a la comida de los pobres",
+   "lugar": "Todo el país",
+   "estados": [],
+   "gobierno": "Andrés Manuel López Obrador",
+   "temas": [
+    "Dinero robado"
+   ],
+   "justicia": "En proceso",
+   "cifra": "~15,000 millones de pesos",
+   "resumen": "La empresa creada para dar alimentos baratos a los más pobres acumuló el mayor desfalco del sexenio.",
+   "version_oficial": "López Obrador reconoció la corrupción en Segalmex y dijo que a su director, Ignacio Ovalle, lo habían engañado.",
+   "hechos": "Segalmex debía comprar maíz, frijol y leche a pequeños productores. Se detectaron compras que nunca llegaron, empresas sin capacidad y dinero público invertido en bolsa.\n\nEs cerca del doble de la Estafa Maestra.",
+   "situacion": "Hay al menos 26 acusados. En mayo de 2026 un tribunal administrativo ordenó a exfuncionarios devolver 261 millones y los inhabilitó diez años. Ovalle no fue acusado: le dieron otro cargo.",
+   "fuentes": [
+    "https://www.infobae.com/mexico/2026/05/06/caso-segalmex-tfja-ordena-a-rene-gavira-y-exfuncionarios-resarcir-261-millones-de-pesos/",
+    "https://www.eluniversal.com.mx/nacion/al-menos-26-acusados-pero-ninguno-con-sentencia/"
+   ],
+   "url": "https://lukoffmon.github.io/WebDesignLKM/no-se-olvida/casos/segalmex/"
+  },
+  {
+   "id": "covid",
+   "region": "México",
+   "anio": 2020,
+   "fecha": "Marzo de 2020 a mayo de 2023",
+   "titulo": "Las muertes que se pudieron evitar",
+   "lugar": "Todo el país",
+   "estados": [],
+   "gobierno": "Andrés Manuel López Obrador",
+   "temas": [
+    "Muertes evitables"
+   ],
+   "justicia": "Sin castigo",
+   "cifra": "808,619 muertes en exceso",
+   "resumen": "Una comisión independiente calculó más de 800 mil muertes en exceso. Una parte tenía remedio.",
+   "version_oficial": "En junio de 2020 el subsecretario Hugo López-Gatell dijo que 60,000 muertes sería un escenario «muy catastrófico».",
+   "hechos": "Se hicieron pocas pruebas, los mensajes sobre el cubrebocas se contradecían y hubo gente que murió en su casa después de que la regresaron de un hospital lleno.\n\nLa Comisión Independiente estimó que entre 224 mil y casi 300 mil muertes pudieron evitarse con otro manejo.",
+   "situacion": "El gobierno rechazó el informe. Ningún funcionario ha respondido por esas decisiones.",
+   "fuentes": [
+    "https://politica.expansion.mx/mexico/2024/05/02/224-mil-muertes-covid-en-mexico-pudieron-evitarse",
+    "https://www.milenio.com/ciencia-y-salud/informe-destaca-mortandad-deficiencias-pandemia-mexico"
+   ],
+   "url": "https://lukoffmon.github.io/WebDesignLKM/no-se-olvida/casos/covid/"
+  },
+  {
+   "id": "cienfuegos",
+   "region": "México",
+   "anio": 2020,
+   "fecha": "15 de octubre de 2020",
+   "titulo": "El general que regresó en avión",
+   "lugar": "Los Ángeles y Ciudad de México",
+   "estados": [],
+   "gobierno": "Andrés Manuel López Obrador",
+   "temas": [
+    "Militares",
+    "Dinero robado"
+   ],
+   "justicia": "En disputa",
+   "cifra": "91 días de la detención al carpetazo",
+   "resumen": "Estados Unidos detuvo por narcotráfico al exsecretario de la Defensa. México presionó, lo devolvieron y en dos meses quedó libre de todo.",
+   "version_oficial": "López Obrador dijo que la DEA había fabricado los cargos.",
+   "hechos": "Salvador Cienfuegos dirigió el Ejército con Peña Nieto. Lo arrestaron en el aeropuerto de Los Ángeles. El gobierno de López Obrador protestó y los fiscales estadounidenses retiraron los cargos, por razones de política exterior, para que lo investigara México.\n\nEl 14 de enero de 2021 la Fiscalía mexicana decidió no acusarlo de nada.",
+   "situacion": "No tiene cargos y la ley lo considera inocente. Lo que nunca hubo fue un juicio donde se examinaran las pruebas. En 2023 reapareció en un acto militar.",
+   "fuentes": [
+    "https://www.milenio.com/policia/salvador-cienfuegos-estados-unidos-retira-todos-los-cargos",
+    "https://politica.expansion.mx/mexico/2020/11/18/eu-entrega-a-salvador-cienfuegos-a-mexico-y-la-fgr-lo-deja-libre",
+    "https://www.eltiempo.com/mundo/latinoamerica/general-cienfuegos-justicia-mexicana-no-ejercera-accion-penal-560656",
+    "https://zetatijuana.com/2023/08/reaparece-salvador-cienfuegos-ex-titular-de-la-sedena-con-epn-durante-evento-militar/"
+   ],
+   "url": "https://lukoffmon.github.io/WebDesignLKM/no-se-olvida/casos/cienfuegos/"
+  },
+  {
+   "id": "linea-12",
+   "region": "México",
+   "anio": 2021,
+   "fecha": "3 de mayo de 2021",
+   "titulo": "El metro se cayó",
+   "lugar": "Tláhuac, Ciudad de México",
+   "estados": [
+    "Ciudad de México"
+   ],
+   "gobierno": "Andrés Manuel López Obrador",
+   "temas": [
+    "Muertes evitables",
+    "Dinero robado"
+   ],
+   "justicia": "Sin castigo",
+   "cifra": "26 muertos",
+   "resumen": "Una trabe de la Línea 12 se venció con un tren lleno encima. La construyó un gobierno, la mantuvo otro y no respondió ninguno.",
+   "version_oficial": "Que se llegaría al fondo y habría justicia.",
+   "hechos": "La línea se inauguró en 2012 y tuvo fallas desde el principio. Los peritajes señalaron defectos de construcción: pernos mal puestos, soldaduras malas.\n\nLa gente que iba esa noche volvía del trabajo a Tláhuac.",
+   "situacion": "Cinco años después no hay sentencias. Marcelo Ebrard, que la construyó, y Claudia Sheinbaum, que gobernaba cuando cayó, siguieron su carrera hasta el gabinete y la presidencia.",
+   "fuentes": [
+    "https://www.publimetro.com.mx/noticias/2026/05/03/linea-12-cumple-cinco-anos-del-colapso-y-el-caso-sigue-sin-sentencias/"
+   ],
+   "url": "https://lukoffmon.github.io/WebDesignLKM/no-se-olvida/casos/linea-12/"
+  },
+  {
+   "id": "estacion-migratoria",
+   "region": "México",
+   "anio": 2023,
+   "fecha": "27 de marzo de 2023",
+   "titulo": "No abrieron la reja",
+   "lugar": "Ciudad Juárez, Chihuahua",
+   "estados": [
+    "Chihuahua"
+   ],
+   "gobierno": "Andrés Manuel López Obrador",
+   "temas": [
+    "Muertes evitables",
+    "Migrantes"
+   ],
+   "justicia": "Sin castigo",
+   "cifra": "40 migrantes muertos",
+   "resumen": "Se incendió una estación migratoria con personas encerradas bajo llave. El video muestra a los guardias alejándose.",
+   "version_oficial": "López Obrador dijo al día siguiente que los migrantes habían prendido fuego a unas colchonetas como protesta.",
+   "hechos": "Venían de Guatemala, El Salvador, Honduras, Venezuela y otros países. Estaban bajo custodia del Estado mexicano, detrás de una reja con candado.\n\nHubo 27 heridos más.",
+   "situacion": "Francisco Garduño, director de Migración, siguió dos años en el cargo. Pidió una disculpa pública en 2025 y en octubre de 2026 un juez cerró el proceso penal en su contra.",
+   "fuentes": [
+    "https://www.cronica.com.mx/estados/2026/10/14/exoneran-a-francisco-garduno-por-incendio-que-dejo-40-migrantes-muertos-en-ciudad-juarez/"
+   ],
+   "url": "https://lukoffmon.github.io/WebDesignLKM/no-se-olvida/casos/estacion-migratoria/"
+  },
+  {
+   "id": "censo-desaparecidos",
+   "region": "México",
+   "anio": 2023,
+   "fecha": "Diciembre de 2023",
+   "titulo": "Desaparecer a los desaparecidos",
+   "lugar": "Todo el país",
+   "estados": [],
+   "gobierno": "Andrés Manuel López Obrador",
+   "temas": [
+    "Desaparición"
+   ],
+   "justicia": "En disputa",
+   "cifra": "12,377 de más de 110,000",
+   "resumen": "El registro oficial tenía más de 110 mil personas. El gobierno hizo un nuevo censo y dijo que solo podía confirmar 12,377.",
+   "version_oficial": "López Obrador afirmó que los registros anteriores estaban inflados para dañar a su gobierno. La Secretaría de Gobernación aseguró que no se borró a nadie.",
+   "hechos": "A mitad del sexenio la cifra crecía y pesaba. El gobierno mandó a visitar casas y a cruzar padrones para «actualizar» la lista. Familias contaron que les hablaban para preguntar si su hijo ya había vuelto.\n\nKarla Quintana, que dirigía la Comisión Nacional de Búsqueda, renunció en agosto. Después dijo que la intención era reducir el número.",
+   "situacion": "El registro no se borró. En diciembre de 2026 tenía 130,008 personas.",
+   "fuentes": [
+    "https://politica.expansion.mx/presidencia/2023/12/23/nuevo-censo-de-desaparecidos-amlo",
+    "https://politica.expansion.mx/mexico/2023/11/07/quintana-dice-que-censo-de-gobierno-de-amlo-busca-reducir-cifra-de-desaparecidos",
+    "https://www.pressreader.com/usa/the-guardian-usa/20231222/281784223899727"
+   ],
+   "url": "https://lukoffmon.github.io/WebDesignLKM/no-se-olvida/casos/censo-desaparecidos/"
+  },
+  {
+   "id": "militarizacion",
+   "region": "México",
+   "anio": 2024,
+   "fecha": "2019 a 2024",
+   "titulo": "Los cuarteles eran al revés",
+   "lugar": "Todo el país",
+   "estados": [],
+   "gobierno": "Andrés Manuel López Obrador",
+   "temas": [
+    "Militares"
+   ],
+   "justicia": "En disputa",
+   "cifra": null,
+   "resumen": "Prometió regresar al Ejército a los cuarteles. Le dio la seguridad, las aduanas, un tren y aeropuertos.",
+   "version_oficial": "Que los militares son pueblo uniformado y no se corrompen.",
+   "hechos": "La Guardia Nacional nació en 2019 con mando civil en la Constitución. En septiembre de 2024 una reforma la pasó a la Secretaría de la Defensa.\n\nMientras tanto, militares y marinos recibieron aduanas, puertos, el Tren Maya y varios aeropuertos: obra pública y negocios con menos ojos encima.",
+   "situacion": "Es ley vigente. Amnistía Internacional y otras organizaciones advierten que los abusos militares se investigan menos y peor.",
+   "fuentes": [
+    "https://insightcrime.org/es/noticias/mexico-refuerza-militarizacion-con-reforma-guardia-nacional/",
+    "https://amnistia.org.mx/contenido/wp-content/uploads/2024/09/Research-BriefingGN.pdf",
+    "https://grupoanimal.mx/seguridad/marina-ejercito-aeropuertos-campeche"
+   ],
+   "url": "https://lukoffmon.github.io/WebDesignLKM/no-se-olvida/casos/militarizacion/"
+  },
+  {
+   "id": "inai",
+   "region": "México",
+   "anio": 2025,
+   "fecha": "20 de marzo de 2025",
+   "titulo": "Cerraron la ventanilla de las preguntas",
+   "lugar": "Todo el país",
+   "estados": [],
+   "gobierno": "Claudia Sheinbaum",
+   "temas": [
+    "Prensa y espionaje",
+    "Dinero robado"
+   ],
+   "justicia": "En disputa",
+   "cifra": "99.6% de las quejas rechazadas en los primeros meses",
+   "resumen": "Desapareció el instituto que obligaba al gobierno a contestar. La oficina que lo reemplazó rechazó casi todas las quejas.",
+   "version_oficial": "Que la transparencia sería más barata y del pueblo.",
+   "hechos": "El INAI era autónomo: si una dependencia escondía un dato, la podía obligar a entregarlo. Con solicitudes de información se documentaron la Estafa Maestra y muchos casos de esta página.\n\nSus tareas pasaron a una oficina del propio gobierno federal.",
+   "situacion": "Todavía puedes pedir información en la Plataforma Nacional de Transparencia. Artículo 19 advierte que ganar una queja se volvió casi imposible.",
+   "fuentes": [
+    "https://zetatijuana.com/2025/03/publican-en-dof-decreto-de-extincion-formal-del-inai-llega-transparencia-para-el-pueblo/",
+    "https://www.unotv.com/nacional/prevalece-la-opacidad-en-mexico-tras-la-desaparicion-del-inai-articulo-19/"
+   ],
+   "url": "https://lukoffmon.github.io/WebDesignLKM/no-se-olvida/casos/inai/"
+  },
+  {
+   "id": "teuchitlan",
+   "region": "México",
+   "anio": 2025,
+   "fecha": "Marzo de 2025",
+   "titulo": "Los zapatos del Rancho Izaguirre",
+   "lugar": "Teuchitlán, Jalisco",
+   "estados": [
+    "Jalisco"
+   ],
+   "gobierno": "Claudia Sheinbaum",
+   "temas": [
+    "Desaparición"
+   ],
+   "justicia": "Castigo a medias",
+   "cifra": null,
+   "resumen": "Un colectivo de madres entró a un rancho que la autoridad ya había revisado y encontró cientos de zapatos, ropa y restos.",
+   "version_oficial": "La Fiscalía General dijo que no había pruebas de que fuera un crematorio.",
+   "hechos": "La Guardia Nacional y la fiscalía de Jalisco habían estado ahí en septiembre de 2024. Guerreros Buscadores volvió en marzo con palas y encontró lo que no se había reportado.\n\nEl lugar servía al Cártel Jalisco para reclutar por la fuerza y entrenar jóvenes, muchos enganchados con ofertas falsas de trabajo.",
+   "situacion": "Diez hombres recibieron más de 140 años de prisión en julio de 2025. El entonces alcalde está en proceso y niega los cargos. En julio de 2026 acusaron a diez funcionarios.",
+   "fuentes": [
+    "https://zetatijuana.com/2025/05/vinculan-a-proceso-a-alcalde-de-teuchitlan-por-caso-del-rancho-izaguirre/",
+    "https://www.elimparcial.com/mexico/2025/07/09/dan-mas-de-140-anos-de-prision-a-10-miembros-del-cjng-por-caso-del-rancho-izaguirre/",
+    "https://www.ejecentral.com.mx/nuestro-eje/caso-del-rancho-izaguirre-fiscalia-anticorrupcion-de-jalisco-imputa-a-10-funcionarios"
+   ],
+   "url": "https://lukoffmon.github.io/WebDesignLKM/no-se-olvida/casos/teuchitlan/"
+  },
+  {
+   "id": "eleccion-judicial",
+   "region": "México",
+   "anio": 2025,
+   "fecha": "1 de junio de 2025",
+   "titulo": "Jueces electos con acordeón",
+   "lugar": "Todo el país",
+   "estados": [],
+   "gobierno": "Claudia Sheinbaum",
+   "temas": [
+    "Elecciones"
+   ],
+   "justicia": "En disputa",
+   "cifra": "~13% de participación",
+   "resumen": "Votó 13 de cada 100 personas para elegir a los jueces. Circularon listas impresas con los números que había que marcar.",
+   "version_oficial": "Que el pueblo limpió al Poder Judicial.",
+   "hechos": "México se volvió el primer país en elegir por voto a todo su Poder Judicial. Las boletas traían decenas de nombres desconocidos.\n\nSe repartieron «acordeones» con las combinaciones ganadoras. La autoridad electoral prohibió repartirlos y aun así circularon en todo el país.",
+   "situacion": "El tribunal electoral validó la elección en agosto de 2025. El poder que debe frenar al gobierno se eligió con listas que nadie firmó.",
+   "fuentes": [
+    "https://www.unotv.com/nacional/en-eleccion-judicial-hubo-una-participacion-de-entre-12-57-y-13-32-informa-guadalupe-taddei/",
+    "https://politica.expansion.mx/mexico/2025/06/02/acordeones-manchan-primera-eleccion-del-poder-judicial-en-mexico",
+    "https://www.infobae.com/mexico/2025/08/21/tepjf-valida-eleccion-de-ministros-de-la-scjn-pese-a-uso-masivo-de-acordeones/"
+   ],
+   "url": "https://lukoffmon.github.io/WebDesignLKM/no-se-olvida/casos/eleccion-judicial/"
+  },
+  {
+   "id": "la-barredora",
+   "region": "México",
+   "anio": 2025,
+   "fecha": "2025 y 2026",
+   "titulo": "El secretario de Seguridad y La Barredora",
+   "lugar": "Tabasco",
+   "estados": [
+    "Tabasco"
+   ],
+   "gobierno": "Claudia Sheinbaum",
+   "temas": [
+    "Dinero robado",
+    "Desaparición"
+   ],
+   "justicia": "En proceso",
+   "cifra": null,
+   "resumen": "Al exjefe de la policía de Tabasco lo acusan de dirigir el grupo criminal que debía perseguir.",
+   "version_oficial": "Adán Augusto López dijo que nunca sospechó de él. No tiene una acusación formal.",
+   "hechos": "Hernán Bermúdez fue secretario de Seguridad de Tabasco con el gobernador Adán Augusto López, que después fue secretario de Gobernación y líder de Morena en el Senado.\n\nLo detuvieron en Paraguay en septiembre de 2025. En abril de 2026 lo procesaron también por desaparición forzada.",
+   "situacion": "Bermúdez se declara inocente. No hay sentencia.",
+   "fuentes": [
+    "https://www.adn40.mx/seguridad/2026-04-05/hernan-bermudez-lider-la-barredora-vinculado-proceso-desaparicion-forzada/",
+    "https://grupoanimal.mx/seguridad/fiscalia-inicia-nuevo-proceso-hernan-bermudez-desaparicion-forzada"
+   ],
+   "url": "https://lukoffmon.github.io/WebDesignLKM/no-se-olvida/casos/la-barredora/"
+  },
+  {
+   "id": "huachicol-fiscal",
+   "region": "México",
+   "anio": 2025,
+   "fecha": "2024 a 2026",
+   "titulo": "El marino que avisó",
+   "lugar": "Manzanillo, Tampico y otros puertos",
+   "estados": [
+    "Colima",
+    "Tamaulipas"
+   ],
+   "gobierno": "Claudia Sheinbaum",
+   "temas": [
+    "Dinero robado",
+    "Militares"
+   ],
+   "justicia": "En proceso",
+   "cifra": null,
+   "resumen": "Un contralmirante denunció que dentro de la Marina metían combustible de contrabando. Lo mataron en noviembre de 2024.",
+   "version_oficial": "Que son casos aislados y que la propia institución los descubrió.",
+   "hechos": "Barcos enteros de combustible entraban declarados como aceites o aditivos para no pagar impuestos. Las aduanas estaban en manos de la Marina para acabar con la corrupción.\n\nFernando Rubén Guerrero Alcántar señaló a los hermanos Farías Laguna, sobrinos políticos del entonces secretario de Marina. Lo asesinaron en Manzanillo. La Fiscalía sostiene que fue por su denuncia.",
+   "situacion": "La Fiscalía pidió en diciembre de 2026 una pena de 60 años para el vicealmirante Manuel Roberto Farías Laguna, que niega los cargos. No hay sentencia.",
+   "fuentes": [
+    "https://www.cronica.com.mx/nacional/2026/12/04/fgr-pide-60-anos-de-prision-para-el-vicealmirante-manuel-farias-laguna-por-presunto-huachicol-fiscal/",
+    "https://www.elimparcial.com/mexico/2026/05/12/aunque-sheinbaum-descarto-una-investigacion-contra-rafael-ojeda-la-fgr-sostiene-que-altos-mandos-de-la-marina-protegian-a-los-farias-laguna-y-que-un-contralmirante-fue-asesinado-para-impedir-que-exhibiera-su-red-de-huachicol-fiscal-en-aduanas/",
+    "https://www.yucatan.com.mx/mexico/2025/09/07/matan-a-marino-que-denuncio-huachicol-ligado-a-mando-militar-de-amlo.html"
+   ],
+   "url": "https://lukoffmon.github.io/WebDesignLKM/no-se-olvida/casos/huachicol-fiscal/"
+  },
+  {
+   "id": "carlos-manzo",
+   "region": "México",
+   "anio": 2025,
+   "fecha": "1 de noviembre de 2025",
+   "titulo": "El alcalde que pidió ayuda",
+   "lugar": "Uruapan, Michoacán",
+   "estados": [
+    "Michoacán"
+   ],
+   "gobierno": "Claudia Sheinbaum",
+   "temas": [
+    "Elecciones",
+    "Muertes evitables"
+   ],
+   "justicia": "En proceso",
+   "cifra": null,
+   "resumen": "Carlos Manzo pedía refuerzos en público contra el crimen organizado. Lo mataron en la plaza, en plena fiesta de Día de Muertos.",
+   "version_oficial": "Que contaba con seguridad federal y que no habría impunidad.",
+   "hechos": "Era alcalde independiente de Uruapan, capital del aguacate y de la extorsión. Llevaba meses diciendo que no quería ser un alcalde más en la lista de ejecutados.\n\nTenía protección oficial. Le dispararon frente a familias y niños.",
+   "situacion": "Hay detenidos señalados como autores intelectuales, ligados al Cártel Jalisco. No hay sentencia.",
+   "fuentes": [
+    "https://www.nmas.com.mx/seguridad/asesinatos/cronologia-asesinato-carlos-manzo-mensajes-revelan-como-ocurrio-crimen-conmociono-uruapan/"
+   ],
+   "url": "https://lukoffmon.github.io/WebDesignLKM/no-se-olvida/casos/carlos-manzo/"
+  },
+  {
+   "id": "tren-interoceanico",
+   "region": "México",
+   "anio": 2025,
+   "fecha": "28 de diciembre de 2025",
+   "titulo": "El tren de la Marina se descarriló",
+   "lugar": "Istmo de Tehuantepec, Oaxaca",
+   "estados": [
+    "Oaxaca"
+   ],
+   "gobierno": "Claudia Sheinbaum",
+   "temas": [
+    "Muertes evitables",
+    "Militares"
+   ],
+   "justicia": "En disputa",
+   "cifra": "14 muertos",
+   "resumen": "Murieron 14 personas en una de las obras insignia del gobierno. La Fiscalía culpó a la tripulación.",
+   "version_oficial": "Que la causa fue la velocidad y no la obra.",
+   "hechos": "El Tren Interoceánico, a cargo de la Marina, se salió de la vía con pasajeros a bordo. Hubo más de 100 heridos.\n\nEn abril de 2026 la Fiscalía concluyó que la causa fue el exceso de velocidad.",
+   "situacion": "Las víctimas no aceptan esa conclusión y piden que se revise la obra, los contratos y a los mandos.",
+   "fuentes": [
+    "https://www.razon.com.mx/mexico/2026/04/09/cierra-fgr-pesquisa-por-tren-interoceanico-velocidad-la-causa-de-descarrilamiento/",
+    "https://www.yucatan.com.mx/mexico/2026/04/09/victimas-del-tren-interoceanico-exigen-claridad.html"
+   ],
+   "url": "https://lukoffmon.github.io/WebDesignLKM/no-se-olvida/casos/tren-interoceanico/"
+  },
+  {
+   "id": "onu-desapariciones",
+   "region": "México",
+   "anio": 2026,
+   "fecha": "2 de abril de 2026",
+   "titulo": "México llega a la Asamblea General de la ONU",
+   "lugar": "Ginebra y Nueva York",
+   "estados": [],
+   "gobierno": "Claudia Sheinbaum",
+   "temas": [
+    "Desaparición"
+   ],
+   "justicia": "En proceso",
+   "cifra": "130,008 personas desaparecidas",
+   "resumen": "Por primera vez en su historia, el comité de la ONU contra la desaparición forzada pidió llevar a un país ante la Asamblea General. Fue México.",
+   "version_oficial": "El gobierno lo rechazó. Sostiene que la desaparición la comete el crimen organizado y no es política de Estado.",
+   "hechos": "El Comité activó el artículo 34 de la convención, reservado para cuando hay indicios de una práctica generalizada o sistemática. Nunca lo había usado con nadie.\n\nEl caso se presentó en Nueva York el 20 de octubre de 2026. No es una condena: es la alarma más fuerte que tiene ese órgano.",
+   "situacion": "Abierto. Mientras se discute la palabra correcta, las madres siguen buscando con pala.",
+   "fuentes": [
+    "https://www.ohchr.org/es/press-releases/2026/04/mexico-un-committee-requests-general-assembly-consideration-enforced",
+    "https://www.publimetro.com.mx/nacional/2026/10/21/onu-desapariciones-forzadas-mexico-delitos-lesa-humanidad/",
+    "https://www.posta.com.mx/mexico/que-estados-registraron-mas-homicidios-y-desapariciones-en-2026-asi-quedo-el-balance-nacional/vl2295236"
+   ],
+   "url": "https://lukoffmon.github.io/WebDesignLKM/no-se-olvida/casos/onu-desapariciones/"
+  },
+  {
+   "id": "rocha-moya",
+   "region": "México",
+   "anio": 2026,
+   "fecha": "29 de abril de 2026",
+   "titulo": "Un gobernador acusado en Nueva York",
+   "lugar": "Sinaloa y Nueva York",
+   "estados": [
+    "Sinaloa"
+   ],
+   "gobierno": "Claudia Sheinbaum",
+   "temas": [
+    "Dinero robado"
+   ],
+   "justicia": "En proceso",
+   "cifra": null,
+   "resumen": "Fiscales de Estados Unidos acusaron por narcotráfico a Rubén Rocha Moya, gobernador de Sinaloa, y a otras nueve personas.",
+   "version_oficial": "Rocha Moya niega todos los cargos.",
+   "hechos": "La acusación se presentó en el Distrito Sur de Nueva York mientras Sinaloa llevaba más de un año en guerra entre facciones del cártel. Rocha pidió licencia al cargo.\n\nOtra vez, la investigación a un político mexicano poderoso empezó fuera de México.",
+   "situacion": "Es una acusación, no una sentencia. En agosto volvió al cargo, duró 34 horas y pidió otra licencia, esta vez indefinida.",
+   "fuentes": [
+    "https://www.swissinfo.ch/spa/el-gobernador-de-sinaloa-rocha-moya-pide-licencia-tras-acusaciones-de-ee.uu./91351970",
+    "https://www.nmas.com.mx/politica/las-33-horas-de-rocha-moya-entre-su-regreso-y-su-nueva-licencia/",
+    "https://proceso.com.mx/internacional/2026/12/23/rocha-moya-y-lo-que-viene-en-2027-el-amago-de-la-dea-sobre-los-narcopoliticos-385973.html"
+   ],
+   "url": "https://lukoffmon.github.io/WebDesignLKM/no-se-olvida/casos/rocha-moya/"
+  },
+  {
+   "id": "haiti",
+   "region": "Mundo",
+   "anio": 1825,
+   "fecha": "1825 a 1947",
+   "titulo": "Pagar por haber sido esclavos",
+   "lugar": "Haití",
+   "estados": [],
+   "gobierno": null,
+   "temas": [],
+   "justicia": "Sin castigo",
+   "cifra": "112 millones de francos pagados",
+   "resumen": "Francia amenazó con cañones a Haití para que indemnizara a sus antiguos amos.",
+   "version_oficial": "Que era una compensación justa a los colonos.",
+   "hechos": "Haití fue el primer país fundado por personas que se liberaron de la esclavitud. En 1825 Francia mandó buques de guerra y exigió dinero por la «propiedad» perdida: tierras y seres humanos.\n\nHaití se endeudó con bancos franceses para pagar. Equivale a unos 560 millones de dólares de hoy, sin contar lo que dejó de crecer.",
+   "situacion": "Francia nunca devolvió el dinero.",
+   "fuentes": [
+    "https://news.un.org/en/story/2025/04/1162406"
+   ],
+   "url": "https://lukoffmon.github.io/WebDesignLKM/no-se-olvida/casos/haiti/"
+  },
+  {
+   "id": "congo",
+   "region": "Mundo",
+   "anio": 1885,
+   "fecha": "1885 a 1908",
+   "titulo": "Un país entero como propiedad privada",
+   "lugar": "Congo",
+   "estados": [],
+   "gobierno": null,
+   "temas": [],
+   "justicia": "Sin castigo",
+   "cifra": "1.5 a 13 millones de personas menos, según la estimación",
+   "resumen": "Leopoldo II de Bélgica fue dueño del Congo. A quien no juntaba suficiente caucho le cortaban las manos a él o a su familia.",
+   "version_oficial": "Que llevaban la civilización y combatían la esclavitud.",
+   "hechos": "El rey presentó su colonia como una misión humanitaria. Era una empresa de caucho y marfil sostenida con rehenes, latigazos y mutilaciones.",
+   "situacion": "La presión internacional le quitó la colonia en 1908 y pasó al Estado belga. Leopoldo murió rico y sin juicio.",
+   "fuentes": [
+    "https://www.historytoday.com/archive/contrarian/belgiums-heart-darkness",
+    "https://www.taylorfrancis.com/chapters/oa-mono/10.4324/9781032718897-2/congo-free-state-1885%E2%80%931908-jane-bertrand",
+    "https://en.wikipedia.org/wiki/Atrocities_in_the_Congo_Free_State"
+   ],
+   "url": "https://lukoffmon.github.io/WebDesignLKM/no-se-olvida/casos/congo/"
+  },
+  {
+   "id": "holodomor",
+   "region": "Mundo",
+   "anio": 1932,
+   "fecha": "1932 y 1933",
+   "titulo": "El hambre como arma",
+   "lugar": "Ucrania soviética",
+   "estados": [],
+   "gobierno": null,
+   "temas": [],
+   "justicia": "Sin castigo",
+   "cifra": "~3.9 millones de muertos, según la estimación más citada",
+   "resumen": "El gobierno de Stalin confiscó el grano y cerró las salidas mientras millones morían de hambre.",
+   "version_oficial": "Que no había hambruna. Negarla fue política oficial durante medio siglo.",
+   "hechos": "Las cuotas de grano eran imposibles. A los pueblos que no cumplían les quitaban toda la comida. Se restringió el paso para que los campesinos no pudieran huir a buscarla.",
+   "situacion": "Las estimaciones van de 3.5 a 7 millones. Muchos países lo reconocen como genocidio; Rusia lo rechaza.",
+   "fuentes": [
+    "https://cla.umn.edu/chgs/holocaust-genocide-education/resource-guides/holodomor"
+   ],
+   "url": "https://lukoffmon.github.io/WebDesignLKM/no-se-olvida/casos/holodomor/"
+  },
+  {
+   "id": "holocausto",
+   "region": "Mundo",
+   "anio": 1941,
+   "fecha": "1933 a 1945",
+   "titulo": "El Holocausto",
+   "lugar": "Europa",
+   "estados": [],
+   "gobierno": null,
+   "temas": [],
+   "justicia": "Castigo a medias",
+   "cifra": "6 millones de judíos asesinados",
+   "resumen": "La Alemania nazi y sus aliados asesinaron a seis millones de judíos, con trenes, listas y oficinas.",
+   "version_oficial": "Que los llevaban a trabajar al este.",
+   "hechos": "No empezó con cámaras de gas. Empezó con leyes, discursos y vecinos que miraron a otro lado. Unos 2.7 millones fueron asesinados en centros de exterminio y unos 2 millones en fusilamientos masivos.\n\nTambién mataron a millones de personas más: prisioneros soviéticos, polacos, gitanos y personas con discapacidad.",
+   "situacion": "Hubo juicios en Núremberg y después. La mayoría de quienes participaron nunca pisó un tribunal.",
+   "fuentes": [
+    "https://encyclopedia.ushmm.org/content/en/article/documenting-numbers-of-victims-of-the-holocaust-and-nazi-persecution"
+   ],
+   "url": "https://lukoffmon.github.io/WebDesignLKM/no-se-olvida/casos/holocausto/"
+  },
+  {
+   "id": "iran",
+   "region": "Mundo",
+   "anio": 1953,
+   "fecha": "Agosto de 1953",
+   "titulo": "Tumbaron a un gobierno electo por el petróleo",
+   "lugar": "Irán",
+   "estados": [],
+   "gobierno": null,
+   "temas": [],
+   "justicia": "Sin castigo",
+   "cifra": "60 años tardó la CIA en admitirlo",
+   "resumen": "La CIA y el Reino Unido organizaron el golpe contra Mohammad Mossadegh, que había nacionalizado el petróleo.",
+   "version_oficial": "Que los iraníes se habían levantado solos.",
+   "hechos": "Pagaron a periodistas, militares y manifestantes. El sah volvió con poder absoluto y una policía secreta temida.",
+   "situacion": "La CIA reconoció su papel en documentos publicados en 2013. La dictadura del sah terminó en la revolución de 1979, que trajo otra represión.",
+   "fuentes": [
+    "https://nsarchive2.gwu.edu/NSAEBB/NSAEBB435/",
+    "https://aljazeera.com/news/2013/8/20/cia-admits-organising-1953-iran-coup"
+   ],
+   "url": "https://lukoffmon.github.io/WebDesignLKM/no-se-olvida/casos/iran/"
+  },
+  {
+   "id": "guatemala",
+   "region": "Mundo",
+   "anio": 1954,
+   "fecha": "1954 a 1996",
+   "titulo": "Un golpe, 36 años de guerra y un genocidio",
+   "lugar": "Guatemala",
+   "estados": [],
+   "gobierno": null,
+   "temas": [],
+   "justicia": "Sin castigo",
+   "cifra": "200,000 muertos y desaparecidos",
+   "resumen": "Estados Unidos derrocó a un presidente que repartía tierra. Lo que siguió dejó 200 mil muertos y desaparecidos.",
+   "version_oficial": "Que combatían al comunismo.",
+   "hechos": "Jacobo Árbenz tocó tierras de la United Fruit Company. La CIA organizó su caída. Las dictaduras que siguieron arrasaron aldeas mayas enteras.\n\nLa comisión de la verdad atribuyó 93% de las violaciones al Estado y encontró actos de genocidio.",
+   "situacion": "Efraín Ríos Montt fue condenado por genocidio en 2013; anularon la sentencia diez días después. Murió antes de que terminara el nuevo juicio.",
+   "fuentes": [
+    "https://en.wikipedia.org/wiki/1954_Guatemalan_coup_d%27%C3%A9tat",
+    "https://usip.org/publications/1997/02/truth-commission-guatemala"
+   ],
+   "url": "https://lukoffmon.github.io/WebDesignLKM/no-se-olvida/casos/guatemala/"
+  },
+  {
+   "id": "sharpeville",
+   "region": "Mundo",
+   "anio": 1960,
+   "fecha": "21 de marzo de 1960",
+   "titulo": "Les dispararon por la espalda",
+   "lugar": "Sudáfrica",
+   "estados": [],
+   "gobierno": null,
+   "temas": [],
+   "justicia": "Sin castigo",
+   "cifra": "69 muertos, según la cuenta oficial",
+   "resumen": "La policía del apartheid abrió fuego contra una protesta por los pases que controlaban el movimiento de la población negra.",
+   "version_oficial": "Que la multitud había atacado a la policía.",
+   "hechos": "Muchos recibieron los tiros mientras corrían. Hubo más de 180 heridos. Investigaciones recientes indican que los muertos fueron más.",
+   "situacion": "Ningún policía fue condenado. El apartheid duró 34 años más. Cayó por la lucha de su gente y la presión del mundo.",
+   "fuentes": [
+    "https://humanrights.ca/node/501"
+   ],
+   "url": "https://lukoffmon.github.io/WebDesignLKM/no-se-olvida/casos/sharpeville/"
+  },
+  {
+   "id": "lumumba",
+   "region": "Mundo",
+   "anio": 1961,
+   "fecha": "17 de enero de 1961",
+   "titulo": "Disolvieron el cuerpo en ácido",
+   "lugar": "Congo",
+   "estados": [],
+   "gobierno": null,
+   "temas": [],
+   "justicia": "Sin castigo",
+   "cifra": null,
+   "resumen": "A Patrice Lumumba, primer ministro electo del Congo, lo mataron con participación de oficiales belgas.",
+   "version_oficial": "Que lo habían matado unos aldeanos.",
+   "hechos": "Llevaba meses en el cargo. Quería que las minas sirvieran al Congo. Lo entregaron a sus enemigos, lo fusilaron y destruyeron el cadáver. Un policía belga se quedó con un diente.",
+   "situacion": "Bélgica aceptó una responsabilidad moral y devolvió el diente en 2022. En marzo de 2026 mandaron a juicio al último acusado vivo, Étienne Davignon. Murió en mayo, a los 93 años, sin ser juzgado.",
+   "fuentes": [
+    "https://www.ictj.org/latest-news/top-belgian-diplomat-accused-lumumba-case-dies-93"
+   ],
+   "url": "https://lukoffmon.github.io/WebDesignLKM/no-se-olvida/casos/lumumba/"
+  },
+  {
+   "id": "chile",
+   "region": "Mundo",
+   "anio": 1973,
+   "fecha": "1973 a 1990",
+   "titulo": "El 11 de septiembre de Chile",
+   "lugar": "Chile",
+   "estados": [],
+   "gobierno": null,
+   "temas": [],
+   "justicia": "Castigo a medias",
+   "cifra": "~3,200 muertos y desaparecidos",
+   "resumen": "Augusto Pinochet dio un golpe contra Salvador Allende y gobernó 17 años con tortura y desaparición.",
+   "version_oficial": "Que salvaron al país del marxismo.",
+   "hechos": "Bombardearon el palacio presidencial. Los estadios se volvieron cárceles. Más de 27 mil personas fueron reconocidas como víctimas de tortura en el primer gran registro oficial.\n\nEstados Unidos había trabajado para desestabilizar al gobierno electo.",
+   "situacion": "Pinochet murió en 2006 sin condena. Decenas de sus agentes sí fueron presos.",
+   "fuentes": [
+    "https://cja.org/where-we-work/chile/",
+    "https://nsarchive.gwu.edu/briefing-book/chile/2023-09-08/chiles-coup-50-countdown-toward-coup"
+   ],
+   "url": "https://lukoffmon.github.io/WebDesignLKM/no-se-olvida/casos/chile/"
+  },
+  {
+   "id": "camboya",
+   "region": "Mundo",
+   "anio": 1975,
+   "fecha": "1975 a 1979",
+   "titulo": "La revolución que mató a su propio pueblo",
+   "lugar": "Camboya",
+   "estados": [],
+   "gobierno": null,
+   "temas": [],
+   "justicia": "Castigo a medias",
+   "cifra": "1.7 millones de muertos estimados",
+   "resumen": "Los Jemeres Rojos prometieron igualdad. En menos de cuatro años murió cerca de una cuarta parte del país.",
+   "version_oficial": "Que empezaban de cero, en el año cero, por el bien de los campesinos.",
+   "hechos": "Vaciaron las ciudades, prohibieron el dinero y mandaron a todos al campo. Usar lentes o hablar otro idioma podía costarte la vida.",
+   "situacion": "Un tribunal apoyado por la ONU trabajó 16 años y logró tres condenas.",
+   "fuentes": [
+    "https://news.un.org/en/story/2022/09/1127521",
+    "https://time.com/5467567/cambodia-genocide-verdict-court-last-verdict"
+   ],
+   "url": "https://lukoffmon.github.io/WebDesignLKM/no-se-olvida/casos/camboya/"
+  },
+  {
+   "id": "argentina",
+   "region": "Mundo",
+   "anio": 1976,
+   "fecha": "1976 a 1983",
+   "titulo": "Las madres dieron vueltas a la plaza hasta ganar",
+   "lugar": "Argentina",
+   "estados": [],
+   "gobierno": null,
+   "temas": [],
+   "justicia": "Con sentencia",
+   "cifra": "1,200+ condenados desde 2006",
+   "resumen": "La dictadura desapareció a miles y se robó a sus bebés. Cincuenta años después siguen cayendo condenas.",
+   "version_oficial": "«No están ni vivos ni muertos, están desaparecidos», dijo el dictador Jorge Videla.",
+   "hechos": "Los organismos de derechos humanos hablan de 30 mil desaparecidos. A las embarazadas las mantenían vivas hasta parir y entregaban al bebé a otra familia.\n\nLas Abuelas de Plaza de Mayo han recuperado la identidad de 140 nietos.",
+   "situacion": "Es la prueba de que se puede: anularon las leyes de impunidad y juzgaron a los responsables en tribunales comunes.",
+   "fuentes": [
+    "https://www.elespectador.com/mundo/america/cincuenta-anos-del-golpe-de-estado-en-argentina-la-lucha-por-la-memoria-y-los-desaparecidos/",
+    "https://eldesconcierto.cl/2025/07/07/el-segundo-de-2025-abuelas-de-plaza-de-mayo-identifican-a-nieto-140-robado-durante-dictadura-argentina"
+   ],
+   "url": "https://lukoffmon.github.io/WebDesignLKM/no-se-olvida/casos/argentina/"
+  },
+  {
+   "id": "sankara",
+   "region": "Mundo",
+   "anio": 1987,
+   "fecha": "15 de octubre de 1987",
+   "titulo": "Mataron a Sankara",
+   "lugar": "Burkina Faso",
+   "estados": [],
+   "gobierno": null,
+   "temas": [],
+   "justicia": "Castigo a medias",
+   "cifra": "34 años hasta el juicio",
+   "resumen": "El presidente que vendió los coches de lujo del gobierno fue asesinado en un golpe encabezado por su mejor amigo.",
+   "version_oficial": "El acta de defunción decía «muerte natural».",
+   "hechos": "Thomas Sankara vacunó a millones de niños, impulsó los derechos de las mujeres y pidió a África no pagar la deuda. También suspendió partidos y castigó huelgas.\n\nLo mataron junto con doce personas. Blaise Compaoré gobernó después 27 años.",
+   "situacion": "En abril de 2022 un tribunal militar condenó a Compaoré a cadena perpetua, en ausencia. Vive en Costa de Marfil.",
+   "fuentes": [
+    "https://www.aljazeera.com/news/2022/4/6/hold-burkina-faso-sankara-trial"
+   ],
+   "url": "https://lukoffmon.github.io/WebDesignLKM/no-se-olvida/casos/sankara/"
+  },
+  {
+   "id": "tiananmen",
+   "region": "Mundo",
+   "anio": 1989,
+   "fecha": "3 y 4 de junio de 1989",
+   "titulo": "La fecha que no se puede buscar",
+   "lugar": "Pekín, China",
+   "estados": [],
+   "gobierno": null,
+   "temas": [],
+   "justicia": "Sin castigo",
+   "cifra": "200 a 10,000 muertos, según la fuente",
+   "resumen": "El Ejército entró con tanques a sacar a los estudiantes que pedían libertades. En China está prohibido recordarlo.",
+   "version_oficial": "Que se aplastó un motín contrarrevolucionario.",
+   "hechos": "La protesta llevaba semanas en la plaza. El gobierno habló de unos 200 muertos; un cable diplomático británico, de 10 mil. No hay investigación oficial.",
+   "situacion": "La fecha, las fotos y hasta los números que la insinúan se borran de internet en China.",
+   "fuentes": [
+    "https://www.rnz.co.nz/news/world/346937/tiananmen-square-death-toll-10-000"
+   ],
+   "url": "https://lukoffmon.github.io/WebDesignLKM/no-se-olvida/casos/tiananmen/"
+  },
+  {
+   "id": "ruanda",
+   "region": "Mundo",
+   "anio": 1994,
+   "fecha": "Abril a julio de 1994",
+   "titulo": "Cien días y el mundo mirando",
+   "lugar": "Ruanda",
+   "estados": [],
+   "gobierno": null,
+   "temas": [],
+   "justicia": "Castigo a medias",
+   "cifra": "~800,000 asesinados",
+   "resumen": "Cerca de 800 mil personas, casi todas tutsis, fueron asesinadas mientras la ONU reducía sus tropas.",
+   "version_oficial": "Que era una guerra tribal en la que no había nada que hacer.",
+   "hechos": "La radio daba nombres y direcciones. Los vecinos mataban a vecinos con machetes. Los gobiernos que podían actuar evitaron decir la palabra genocidio para no tener que hacerlo.",
+   "situacion": "La ONU admitió su fracaso en 1999. Un tribunal internacional condenó a decenas de responsables.",
+   "fuentes": [
+    "https://press.un.org/en/1999/19991216.rwanda.doc.html"
+   ],
+   "url": "https://lukoffmon.github.io/WebDesignLKM/no-se-olvida/casos/ruanda/"
+  },
+  {
+   "id": "irak",
+   "region": "Mundo",
+   "anio": 2003,
+   "fecha": "2003",
+   "titulo": "Las armas que no existían",
+   "lugar": "Irak",
+   "estados": [],
+   "gobierno": null,
+   "temas": [],
+   "justicia": "Sin castigo",
+   "cifra": null,
+   "resumen": "Estados Unidos y Reino Unido invadieron un país por unas armas de destrucción masiva que nunca aparecieron.",
+   "version_oficial": "Que Sadam Husein era una amenaza inmediata.",
+   "hechos": "La investigación británica concluyó que se fue a la guerra con inteligencia equivocada, presentada con una certeza que no tenía, y antes de agotar las opciones pacíficas.\n\nMurieron cientos de miles de iraquíes, según distintas estimaciones.",
+   "situacion": "Ningún gobernante ha respondido ante un tribunal por la invasión.",
+   "fuentes": [
+    "https://www.irishtimes.com/news/world/uk/chilcot-report-britan-invaded-iraq-on-flawed-intelligence-1.2712181"
+   ],
+   "url": "https://lukoffmon.github.io/WebDesignLKM/no-se-olvida/casos/irak/"
+  },
+  {
+   "id": "xinjiang",
+   "region": "Mundo",
+   "anio": 2017,
+   "fecha": "2017 en adelante",
+   "titulo": "Campos para «reeducar»",
+   "lugar": "Xinjiang, China",
+   "estados": [],
+   "gobierno": null,
+   "temas": [],
+   "justicia": "Sin castigo",
+   "cifra": null,
+   "resumen": "China encerró a un número enorme de uigures y otras minorías musulmanas en centros de los que no podían salir.",
+   "version_oficial": "Que son centros de capacitación contra el extremismo.",
+   "hechos": "La oficina de derechos humanos de la ONU documentó detención arbitraria, tortura y control de los nacimientos, y concluyó que puede tratarse de crímenes contra la humanidad.",
+   "situacion": "China rechaza el informe. No hay un tribunal que lo examine.",
+   "fuentes": [
+    "https://news.un.org/en/story/2022/08/1125932"
+   ],
+   "url": "https://lukoffmon.github.io/WebDesignLKM/no-se-olvida/casos/xinjiang/"
+  },
+  {
+   "id": "nicaragua",
+   "region": "Mundo",
+   "anio": 2018,
+   "fecha": "2018 en adelante",
+   "titulo": "El revolucionario que se volvió lo que combatía",
+   "lugar": "Nicaragua",
+   "estados": [],
+   "gobierno": null,
+   "temas": [],
+   "justicia": "Sin castigo",
+   "cifra": "355 muertos en la represión",
+   "resumen": "Daniel Ortega ayudó a tirar una dictadura en 1979. En 2018 su gobierno disparó contra los estudiantes.",
+   "version_oficial": "Que era un golpe de Estado pagado desde fuera.",
+   "hechos": "La protesta empezó por la seguridad social. Después vinieron las balas, la cárcel, el destierro y el cierre de universidades, medios e iglesias.",
+   "situacion": "A cientos de opositores les quitaron hasta la nacionalidad.",
+   "fuentes": [
+    "https://oas.org/en/iachr/meseni/lineaTiempo.asp"
+   ],
+   "url": "https://lukoffmon.github.io/WebDesignLKM/no-se-olvida/casos/nicaragua/"
+  },
+  {
+   "id": "cuba",
+   "region": "Mundo",
+   "anio": 2021,
+   "fecha": "11 de julio de 2021",
+   "titulo": "Salieron a la calle a pedir comida y libertad",
+   "lugar": "Cuba",
+   "estados": [],
+   "gobierno": null,
+   "temas": [],
+   "justicia": "Sin castigo",
+   "cifra": "381 sentenciados en el primer año",
+   "resumen": "La protesta más grande en décadas terminó con más de mil detenidos y condenas de cárcel larguísimas.",
+   "version_oficial": "«La orden de combate está dada», dijo el presidente Miguel Díaz-Canel por televisión.",
+   "hechos": "Miles de personas salieron en decenas de ciudades por los apagones, la falta de medicinas y la falta de libertades. Organizaciones civiles contaron alrededor de 1,484 detenciones.\n\nLa isla también vive bajo un embargo de Estados Unidos que la ONU pide levantar cada año. Las dos cosas son ciertas.",
+   "situacion": "Cinco años después sigue habiendo manifestantes en prisión.",
+   "fuentes": [
+    "https://www.elmostrador.cl/noticias/multimedia/2022/06/14/cuba-sentencia-a-381-personas-por-protestas-del-11-de-julio-dice-la-fiscalia/",
+    "https://acento.com.do/rfi/cuba-cinco-anos-despues-del-11j-cientos-de-manifestantes-siguen-en-prision-9716362.html"
+   ],
+   "url": "https://lukoffmon.github.io/WebDesignLKM/no-se-olvida/casos/cuba/"
+  },
+  {
+   "id": "gaza",
+   "region": "Mundo",
+   "anio": 2023,
+   "fecha": "Octubre de 2023 en adelante",
+   "titulo": "Un territorio destruido a la vista de todos",
+   "lugar": "Gaza",
+   "estados": [],
+   "gobierno": null,
+   "temas": [],
+   "justicia": "En proceso",
+   "cifra": "~74,900 palestinos muertos",
+   "resumen": "Tras el ataque de Hamás, que mató a unas 1,200 personas en Israel, la ofensiva israelí ha matado a decenas de miles de palestinos.",
+   "version_oficial": "Que es una guerra contra Hamás y no contra la población.",
+   "hechos": "El 7 de octubre de 2023 Hamás asesinó a civiles y se llevó a unos 250 rehenes. La respuesta de Israel arrasó barrios, hospitales y escuelas, y cortó la entrada de comida.\n\nLa cifra de muertos es del Ministerio de Salud de Gaza, a diciembre de 2026.",
+   "situacion": "Una comisión investigadora de la ONU concluyó en septiembre de 2025 que Israel cometió genocidio. Israel lo rechaza. El caso sigue abierto en la Corte Internacional de Justicia.",
+   "fuentes": [
+    "https://www.npr.org/2025/09/16/g-s1-89014/israel-gaza-genocide-un-inquiry",
+    "https://kchcomunicacion.com/2026/12/14/ofensiva-israeli-deja-mas-de-74-900-palestinos-muertos-en-gaza/"
+   ],
+   "url": "https://lukoffmon.github.io/WebDesignLKM/no-se-olvida/casos/gaza/"
+  },
+  {
+   "id": "venezuela",
+   "region": "Mundo",
+   "anio": 2024,
+   "fecha": "28 de julio de 2024",
+   "titulo": "Las actas que nunca enseñaron",
+   "lugar": "Venezuela",
+   "estados": [],
+   "gobierno": null,
+   "temas": [],
+   "justicia": "En proceso",
+   "cifra": "2,220 detenidos que documentó la ONU",
+   "resumen": "Nicolás Maduro se declaró ganador sin mostrar los resultados por mesa. Luego vinieron las detenciones.",
+   "version_oficial": "Que un ataque informático impidió publicar los resultados.",
+   "hechos": "La oposición juntó y publicó actas que mostraban otro resultado. Quienes protestaron fueron detenidos en sus casas, incluidos adolescentes.\n\nLa misión de la ONU encontró motivos para creer que hubo crímenes de lesa humanidad.",
+   "situacion": "El desglose oficial nunca se publicó. En enero de 2026 fuerzas de Estados Unidos entraron a Venezuela y se llevaron a Maduro, que enfrenta en Nueva York cargos de narcotráfico. No lo juzgan por la represión, y que una potencia ataque un país para llevarse a su presidente es otro abuso, no un remedio.",
+   "fuentes": [
+    "https://digitallibrary.un.org/record/4069503/files/A_HRC_57_57-ES.pdf",
+    "https://www.telemundo.com/noticias/noticias-telemundo/estados-unidos/live-blog/venezuela-maduro-corte-trump-colombia-congreso-ataque-migrantes-delcy-rcna252310"
+   ],
+   "url": "https://lukoffmon.github.io/WebDesignLKM/no-se-olvida/casos/venezuela/"
+  }
+ ]
+}

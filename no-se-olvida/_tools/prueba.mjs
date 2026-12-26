@@ -10,7 +10,7 @@ const B = process.argv[2] || 'http://localhost:8123/no-se-olvida/';
 let mal = 0; const ok = (c, m) => { if (!c) { mal++; console.log('FALLA  ' + m); } else if (process.env.V) console.log('ok  ' + m); };
 
 // 1. estático: enlaces internos, anclas, ids repetidos, imágenes
-const pags = ['index.html', 'mundo/index.html', ...fs.readdirSync(path.join(RAIZ, 'casos')).map((d) => `casos/${d}/index.html`)];
+const pags = ['index.html', ...['mundo', 'rutas', 'juego', 'herramientas', 'escuela', 'acerca', 'contacto'].map((d) => d + '/index.html'), ...fs.readdirSync(path.join(RAIZ, 'casos')).map((d) => `casos/${d}/index.html`)];
 const ids = {};
 for (const p of pags) { const h = fs.readFileSync(path.join(RAIZ, p), 'utf8'); ids[p] = [...h.matchAll(/\sid="([^"]+)"/g)].map((m) => m[1]); ok(new Set(ids[p]).size === ids[p].length, p + ' ids repetidos'); }
 for (const p of pags) {
@@ -20,7 +20,7 @@ for (const p of pags) {
   const og = h.match(/og:image" content="[^"]*?no-se-olvida\/([^"]+)"/)[1]; ok(fs.existsSync(path.join(RAIZ, og)), p + ' imagen ' + og);
   JSON.parse(h.match(/ld\+json">([\s\S]*?)<\/script>/)[1]);
   for (const [, u] of h.matchAll(/(?:href|src)="([^"]+)"/g)) {
-    if (/^(https?:|tel:|mailto:)/.test(u)) { ok(/^(https:|tel:)/.test(u), p + ' http ' + u); continue; }
+    if (/^(https?:|tel:|mailto:)/.test(u)) { ok(/^(https:|tel:|mailto:tacosdonjorgeavenida112@gmail\.com)/.test(u), p + ' http ' + u); continue; }
     const [ruta, ancla] = u.split('?')[0].split('#');
     let f = ruta ? path.posix.normalize(path.posix.join(path.posix.dirname(p), ruta)) : p;
     if (f === '.' || f === './') f = 'index.html'; if (f.endsWith('/')) f += 'index.html';
@@ -76,5 +76,43 @@ await t.goto(B); await t.waitForTimeout(600);
 const cdp = await t.context().newCDPSession(t);
 await cdp.send('Input.synthesizeScrollGesture', { x: 180, y: 400, yDistance: -500, speed: 1500 }); ok(await t.evaluate(() => scrollY) > 300, 'la barda no atrapa el desplazamiento en el celular');
 await t.evaluate(() => scrollTo(0, 0)); await t.locator('.nombres a').first().focus(); ok(await t.locator('.cal').evaluate((e) => e.classList.contains('fuera')), 'con teclado se quita la pintura');
+
+// 3. segunda mano
+const q = await (await nav.newContext({ viewport: { width: 1440, height: 850 }, acceptDownloads: true })).newPage(); errores(q, 'segunda mano');
+const url = () => new URL(q.url());
+await q.goto(B); await q.waitForTimeout(500);
+const suma = await q.evaluate(() => { const c = [...document.querySelectorAll('.linea .caso')]; return { mapa: [...document.querySelectorAll('[data-edo]')].every((b) => (+b.querySelector('b').textContent || 0) === c.filter((x) => x.dataset.donde.split(' ').includes(b.dataset.edo)).length), marca: [...document.querySelectorAll('[data-just]')].reduce((a, b) => a + +b.querySelector('b').textContent, 0) === c.length && [...document.querySelectorAll('[data-just]')].every((b) => +b.querySelector('b').textContent === c.filter((x) => x.dataset.justicia === b.dataset.just).length) }; });
+ok(suma.mapa, 'el mapa cuadra con los datos'); ok(suma.marca, 'el marcador cuadra con los datos');
+await q.click('[data-edo=gro]'); ok(url().searchParams.get('estado') === 'gro' && await q.evaluate(() => [...document.querySelectorAll('.linea .caso:not([hidden])')].every((d) => d.dataset.donde.includes('gro'))), 'el mapa filtra y cambia la dirección');
+await q.reload(); await q.waitForTimeout(700); ok(await q.getAttribute('[data-edo=gro]', 'aria-pressed') === 'true' && await q.isVisible('.activos'), 'la búsqueda se puede compartir');
+ok(await q.evaluate(() => { const r = document.querySelector('.barra').getBoundingClientRect(); return r.top >= -1 && r.top < 200; }), 'la búsqueda compartida cae en los resultados');
+await q.click('[data-limpiar]'); ok(!url().search && await q.locator('.linea .caso:not([hidden])').count() === 68, 'quitar filtros');
+await q.click('[data-just=sentencia]'); ok(url().searchParams.get('quedo') === 'sentencia', 'el marcador filtra'); await q.click('[data-limpiar]');
+await q.fill('.naci input', '1998'); await q.click('.naci button'); ok(/casos pasaron en tu vida/.test(await q.textContent('.vida h3')) && await q.locator('.vida li').count() > 30, 'nací en');
+await q.fill('.naci input', '3000'); await q.evaluate(() => document.querySelector('.naci').requestSubmit()); ok(/cuatro números/.test(await q.textContent('.vida')), 'año imposible se explica');
+ok(await q.isVisible('.memoria a'), 'hoy en la memoria');
+await q.locator('#linea .caso').nth(12).scrollIntoViewIfNeeded(); await q.waitForTimeout(400); ok(await q.isVisible('.riel') && await q.locator('.riel [aria-current]').count() === 1, 'el riel acompaña');
+await q.fill('.tb input', 'Ni perdón ni olvido'); const [db] = await Promise.all([q.waitForEvent('download'), q.click('.tb .boton')]); ok(db.suggestedFilename() === 'mi-barda.png', 'tu barda'); if (process.env.SALIDA) await db.saveAs(process.env.SALIDA + '/barda.png');
+await q.locator('body').press('Escape'); await q.evaluate(() => { document.activeElement.blur(); scrollTo(0, 0); }); await q.keyboard.press('/'); ok(await q.evaluate(() => document.activeElement === document.querySelector('.busca input')), 'tecla /');
+await q.evaluate(() => document.activeElement.blur()); await q.keyboard.press('j'); await q.keyboard.press('j'); ok(await q.evaluate(() => document.activeElement.tagName === 'SUMMARY'), 'tecla J'); await q.keyboard.press('?'); ok(await q.isVisible('.ayuda'), 'ayuda'); await q.keyboard.press('Escape');
+await q.evaluate(() => scrollTo(0, 0)); await q.click('.todo summary'); await q.click('[data-letra="136"]'); await q.click('[data-contraste]'); await q.reload(); ok(await q.evaluate(() => document.documentElement.style.fontSize === '136%' && document.documentElement.classList.contains('contraste')), 'letra y contraste se guardan');
+for (const k of ['', 'contacto/', 'herramientas/', 'juego/', 'casos/ayotzinapa/']) { await q.setViewportSize({ width: 360, height: 800 }); await q.goto(B + k); ok(await q.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'letra muy grande cabe en ' + k); }
+await q.evaluate(() => localStorage.removeItem('no-se-olvida-vista')); await q.setViewportSize({ width: 1280, height: 850 });
+await q.goto(B); await q.waitForTimeout(300); ok(await q.isVisible('.sigue-aqui'), 'sigue donde te quedaste'); await q.click('.sigue-aqui button'); ok(await q.evaluate(() => localStorage.getItem('no-se-olvida-leidos') === null), 'se borra lo leído');
+await q.click('[data-azar]'); await q.waitForURL(/casos\//); ok(true, 'azar');
+await q.goto(B + 'rutas/'); await q.click('#dinero .boton'); for (let i = 0; i < 6; i++) { await q.click('.ruta a'); await q.waitForLoadState(); } ok(/7 de 7/.test(await q.textContent('.ruta')) && /Terminaste/.test(await q.textContent('.ruta')), 'la ruta llega al final');
+await q.goto(B + 'casos/ayotzinapa/'); const [dh] = await Promise.all([q.waitForEvent('download'), q.click('[data-historia]')]); ok(dh.suggestedFilename() === 'no-se-olvida-ayotzinapa.png', 'historia'); if (process.env.SALIDA) await dh.saveAs(process.env.SALIDA + '/historia.png');
+await q.click('.mas-usos a'); ok(/ayotzinapa/.test(await q.textContent('.carta-texto')), 'el reporte llega con el caso');
+await q.locator('.carta textarea').first().fill('Dice 43 & faltó «ñ» #1\n' + 'palabra '.repeat(20)); const men = await q.evaluate(() => { const a = document.querySelector('[data-correo]').href, u = new URL(a), g = new URL(document.querySelector('[data-gmail]').href); return { para: u.pathname, cuerpo: u.searchParams.get('body'), asunto: u.searchParams.get('subject'), g: g.searchParams.get('body') }; });
+ok(men.para === 'tacosdonjorgeavenida112@gmail.com' && men.asunto.startsWith('[No se olvida] Corrección') && men.cuerpo.includes('Dice 43 & faltó «ñ» #1\r\n') && men.g === men.cuerpo.replace(/\r/g, ''), 'el correo conserva todo');
+const correoFijo = createRequire(import.meta.url)('../js/correo.js'); for (const k of Object.keys(correoFijo.TIPOS)) ok(correoFijo.arma({ tipo: k }).cuerpo.split('\n').every((l) => l.length <= 40), 'renglones de 40 en ' + k);
+await q.goto(B + 'juego/'); for (let i = 0; i < 10; i++) { await q.locator('.j-ops button').first().click(); await q.click('.juego > .boton'); } ok(/^\d+ de 10$/.test(await q.textContent('.j-q')), 'el juego termina');
+await q.goto(B + 'herramientas/'); await q.fill('[name=oficina]', 'Ayuntamiento de Toluca'); ok(/Toluca/.test(await q.textContent('.sol-texto')), 'la solicitud se escribe'); await q.check('[data-hora="0"]'); await q.reload(); ok(await q.isChecked('[data-hora="0"]'), 'las marcas se guardan');
+await q.click('[data-guardar]'); await q.waitForFunction(() => /Listo/.test(document.querySelector('.guardado').textContent), null, { timeout: 30000 }).catch(() => ok(false, 'guardar sin conexión: ' ));
+if (process.env.V) console.log('guardado KB:', await q.evaluate(async () => { let n = 0; for (const k of await caches.keys()) { const c = await caches.open(k); for (const r of await c.keys()) n += (await (await c.match(r)).blob()).size; } return Math.round(n / 1024); }));
+await q.context().setOffline(true); await q.goto(B + 'casos/acteal/?ruta=tierra'); ok(await q.isVisible('.dijeron') && await q.isVisible('.ruta'), 'un caso abre sin internet'); await q.goto(B); ok(await q.locator('.caso').count() === 68, 'la portada abre sin internet'); await q.context().setOffline(false);
+await q.goto(B + 'herramientas/'); await q.click('[data-olvidar]'); await q.waitForFunction(() => /Borrado/.test(document.querySelector('.guardado').textContent)); ok(await q.evaluate(async () => (await caches.keys()).length === 0), 'se borra lo guardado');
+await q.route('https://www.google.com/**', (r) => r.fulfill({ body: 'clima' })); q.removeAllListeners('request'); await q.click('.salir-fijo'); await q.waitForURL(/google/); ok(true, 'salir rápido');
+const dat = JSON.parse(fs.readFileSync(path.join(RAIZ, 'datos/casos.json'), 'utf8')); ok(dat.casos.length === 88, 'datos abiertos completos');
 await nav.close();
 console.log(mal ? `${mal} fallas` : `Todo bien: ${pags.length} páginas revisadas`); process.exitCode = mal ? 1 : 0;

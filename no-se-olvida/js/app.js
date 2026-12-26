@@ -12,6 +12,18 @@
     clearTimeout(tAviso); tAviso = setTimeout(function () { aviso.classList.remove('ver'); }, 3200);
   }
 
+  // lo que comparte con extra.js
+  function guardaImagen(k, nombre) {
+    k.toBlob(function (blob) {
+      var file; try { file = new File([blob], nombre, { type: 'image/png' }); } catch (e) { file = null; }
+      if (file && navigator.canShare && navigator.canShare({ files: [file] })) { navigator.share({ files: [file] }).catch(function () {}); return; }
+      var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = nombre;
+      document.body.appendChild(a); a.click(); a.remove(); setTimeout(function () { URL.revokeObjectURL(a.href); }, 4000);
+      avisa('Imagen descargada.');
+    }, 'image/png');
+  }
+  window.NSOU = { avisa: avisa, guardaImagen: guardaImagen, quieto: quieto };
+
   /* ---- la barda que se rasca ---- */
   (function () {
     var barda = $('.barda'), lienzo = $('.cal');
@@ -174,22 +186,53 @@
     var busca = $('.busca input'), tema = $('.tema select'), ir = $('.ir select'), cuantos = $('.cuantos'), vacio = $('.vacio');
     var casos = $$('.linea .caso'), eras = $$('.linea .era'), t;
     var plano = function (s) { return s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim(); };
+    var edos = $$('[data-edo]'), justs = $$('[data-just]'), activos = $('.activos'), edo = '', just = '';
+    function deUrl() {
+      var u = new URLSearchParams(location.search);
+      busca.value = u.get('q') || '';
+      tema.value = u.get('tema') || ''; if (tema.selectedIndex < 0) tema.value = '';
+      edo = edos.some(function (b) { return b.dataset.edo === u.get('estado'); }) ? u.get('estado') : '';
+      just = justs.some(function (b) { return b.dataset.just === u.get('quedo'); }) ? u.get('quedo') : '';
+    }
+    function aUrl() {
+      var u = new URLSearchParams();
+      if (busca.value.trim()) u.set('q', busca.value.trim());
+      if (tema.value) u.set('tema', tema.value);
+      if (edo) u.set('estado', edo);
+      if (just) u.set('quedo', just);
+      var s = u.toString();
+      try { history.replaceState(null, '', location.pathname + (s ? '?' + s : '') + location.hash); } catch (e) { /* sin historial */ }
+      activos.hidden = !s;
+      var p = [];
+      edos.forEach(function (b) { var si = b.dataset.edo === edo; b.setAttribute('aria-pressed', si); if (si) p.push(b.title); });
+      justs.forEach(function (b) { var si = b.dataset.just === just; b.setAttribute('aria-pressed', si); if (si) p.push($('.estado', b).textContent); });
+      if (tema.value) p.unshift(tema.options[tema.selectedIndex].text);
+      if (busca.value.trim()) p.unshift('«' + busca.value.trim() + '»');
+      $('span', activos).textContent = p.join(', ') + ': ' + cuantos.textContent;
+    }
     function filtra() {
       var q = plano(busca.value).split(/\s+/).filter(Boolean), k = tema.value, n = 0;
       casos.forEach(function (c) {
-        var si = (!k || (' ' + c.dataset.temas + ' ').indexOf(' ' + k + ' ') > -1) && q.every(function (p) { return c.dataset.buscar.indexOf(p) > -1; });
+        var si = (!edo || (' ' + c.dataset.donde + ' ').indexOf(' ' + edo + ' ') > -1) && (!just || c.dataset.justicia === just) && (!k || (' ' + c.dataset.temas + ' ').indexOf(' ' + k + ' ') > -1) && q.every(function (p) { return c.dataset.buscar.indexOf(p) > -1; });
         c.hidden = !si; if (si) n++;
       });
       eras.forEach(function (e) { e.hidden = !$('.caso:not([hidden])', e); });
       $('.lema.blanca').hidden = n < casos.length;
       vacio.hidden = n > 0;
       cuantos.textContent = n === 1 ? '1 caso' : n + ' casos';
+      aUrl();
     }
     function alInicio() {
       var y = $('#linea').getBoundingClientRect().top + scrollY + $('.linea-cab').offsetHeight;
       if (scrollY > y) scrollTo({ top: y, behavior: 'instant' });
     }
-    limpia = function () { busca.value = ''; tema.value = ''; filtra(); };
+    function aResultados() { scrollTo({ top: $('#linea').getBoundingClientRect().top + scrollY + $('.linea-cab').offsetHeight, behavior: 'instant' }); }
+    limpia = function () { busca.value = ''; tema.value = ''; edo = just = ''; filtra(); };
+    edos.forEach(function (b) { b.addEventListener('click', function () { var ya = edo === b.dataset.edo; limpia(); if (!ya) { edo = b.dataset.edo; filtra(); aResultados(); } }); });
+    justs.forEach(function (b) { b.addEventListener('click', function () { var ya = just === b.dataset.just; limpia(); if (!ya) { just = b.dataset.just; filtra(); aResultados(); } }); });
+    $('[data-limpiar]').addEventListener('click', function () { limpia(); aResultados(); busca.focus({ preventScroll: true }); });
+    $('[data-copiar-busqueda]').addEventListener('click', function () { comparte({ title: 'No se olvida', text: '', url: location.href.split('#')[0] }); });
+    if (location.search) { deUrl(); filtra(); if (!activos.hidden && !location.hash) { aResultados(); if (document.fonts) document.fonts.ready.then(aResultados); } }
     busca.addEventListener('input', function () { clearTimeout(t); t = setTimeout(function () { filtra(); alInicio(); }, 140); });
     tema.addEventListener('change', function () { filtra(); alInicio(); });
     ir.addEventListener('change', function () {
@@ -199,7 +242,7 @@
     });
     if ('IntersectionObserver' in window) {
       var io = new IntersectionObserver(function (es) {
-        es.forEach(function (e) { if (e.isIntersecting && document.activeElement !== ir) ir.value = e.target.dataset.era; });
+        es.forEach(function (e) { if (e.isIntersecting && document.activeElement !== ir) ir.value = e.target.dataset.era; if (e.isIntersecting) $$('[data-riel]').forEach(function (a) { if (a.dataset.riel === e.target.dataset.era) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); }); });
       }, { rootMargin: '-20% 0px -75% 0px' });
       eras.forEach(function (e) { io.observe(e); });
     }
@@ -264,12 +307,6 @@
     g.fillStyle = '#12163a'; g.fillRect(0, 1150, 1080, 200);
     g.fillStyle = '#ffc728'; g.font = f(900, 96); g.fillText('No se olvida', 70, 1250);
     g.fillStyle = '#eef1f0'; g.font = '500 34px Texto, sans-serif'; g.fillText('lukoffmon.github.io/WebDesignLKM/no-se-olvida', 70, 1308);
-    k.toBlob(function (blob) {
-      var file; try { file = new File([blob], 'no-se-olvida.png', { type: 'image/png' }); } catch (e) { file = null; }
-      if (file && navigator.canShare && navigator.canShare({ files: [file] })) { navigator.share({ files: [file] }).catch(function () {}); return; }
-      var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'no-se-olvida.png';
-      document.body.appendChild(a); a.click(); a.remove(); setTimeout(function () { URL.revokeObjectURL(a.href); }, 4000);
-      avisa('Imagen descargada.');
-    }, 'image/png');
+    guardaImagen(k, 'no-se-olvida.png');
   });
 })();
