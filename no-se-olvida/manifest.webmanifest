@@ -1,0 +1,24 @@
+{
+ "name": "No se olvida",
+ "short_name": "No se olvida",
+ "lang": "es-MX",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#12163a",
+ "theme_color": "#1d2c8f",
+ "icons": [
+  {
+   "src": "img/icono-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any maskable"
+  },
+  {
+   "src": "img/icono-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any maskable"
+  }
+ ]
+}

@@ -2,8 +2,10 @@
 
 Línea del tiempo de los abusos de poder en México (68 casos, de 1900 a 2026) y en el mundo (20 casos). Cada caso dice lo que el gobierno contó, lo que pasó, cómo quedó y de dónde sale.
 
-- En línea: https://lukoffmon.github.io/WebDesignLKM/no-se-olvida/ (cuando el cambio llegue a `gh-pages`)
+- En línea: https://lukoffmon.github.io/WebDesignLKM/no-se-olvida/ 
 - Prompt maestro: [`prompts/no-se-olvida.md`](../prompts/no-se-olvida.md)
+- Las 40 mejoras: [`prompts/no-se-olvida-500.md`](../prompts/no-se-olvida-500.md)
+- Respuestas listas para el correo: [`CORREO.md`](CORREO.md)
 
 No es un sitio de cliente, así que no lleva `entorno.json` ni `HERRAMIENTAS.md`.
 
@@ -16,15 +18,18 @@ El HTML está escrito completo en el repo; no hay build al publicar. Los datos v
 | `_tools/datos/mexico.mjs` | Sexenios y casos de México |
 | `_tools/datos/mundo.mjs` | Casos del mundo |
 | `_tools/datos/secciones.mjs` | El manual, los que no se dejaron, qué hacer |
-| `_tools/genera.mjs` | Escribe `index.html`, `mundo/` y `casos/*/` |
+| `_tools/datos/extras.mjs` | Mapa, aniversarios, rutas, juego, glosario, preguntas, bitácora, clase |
+| `_tools/genera.mjs` | Escribe todas las páginas, `datos/`, `js/datos.js`, `canal.xml`, `sw.js`, `manifest.webmanifest` y `llms.txt` |
+| `js/correo.js` | El correo de contacto y el formato ASCII del mensaje. Se cambia aquí y en `CORREO`, en `extras.mjs` |
+| `_tools/iconos.mjs` | Dibuja los íconos PNG |
 | `_tools/og.mjs` | Dibuja las imágenes para compartir (necesita Playwright) |
 | `_tools/prueba.mjs` | Revisa enlaces, anclas, desbordes, consola y funciones |
 
-No edites a mano `index.html`, `mundo/` ni `casos/`: se vuelven a escribir.
+No edites a mano nada de lo que escribe `genera.mjs`: se vuelve a escribir.
 
 ## Para agregar o corregir un caso
 
-1. Edita `_tools/datos/mexico.mjs` o `mundo.mjs`.
+1. Edita `_tools/datos/mexico.mjs` o `mundo.mjs`. Si es de México, agrega su estado en `DONDE` y su fecha en `DIA`, en `extras.mjs`, y anota el cambio en `BITACORA`.
 2. `node no-se-olvida/_tools/genera.mjs` y `node no-se-olvida/_tools/og.mjs`.
 3. `python3 -m http.server 8123` en la raíz y `node no-se-olvida/_tools/prueba.mjs`.
 4. Copia al `sitemap.xml` de la raíz lo nuevo de `_tools/sitemap-fragmento.xml`.
@@ -44,4 +49,4 @@ Son casos abiertos y cambian: Ayotzinapa, Odebrecht, Segalmex, La Barredora, hua
 
 ## Privacidad
 
-Sin cookies, sin analítica y sin peticiones a otros sitios. Los casos marcados se guardan en `localStorage` del visitante. Las correcciones llegan por los issues de GitHub; el sitio no publica teléfono ni nombre de quien lo hace.
+Sin cookies, sin analítica y sin peticiones a otros sitios. Los casos marcados y leídos, la lista de las primeras horas y los ajustes de letra se guardan en `localStorage` del visitante y se pueden borrar. El sitio solo se guarda sin conexión si la persona lo pide. La voz usa únicamente las que viven en el aparato. El correo se abre en la app de cada quien: la página no envía nada. No se publica teléfono ni nombre de quien lo hace.
