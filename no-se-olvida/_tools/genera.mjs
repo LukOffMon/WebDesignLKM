@@ -20,7 +20,7 @@ const FECHA = '2026-12-26';
 const FECHA_TXT = '26 de diciembre de 2026';
 // cambia solo cuando cambia algo de lo que se guarda en el teléfono
 const AQUI = path.dirname(fileURLToPath(import.meta.url));
-const V = createHash('sha1').update(['../css/estilos.css', '../js/app.js', '../js/extra.js', '../js/correo.js', 'genera.mjs', 'datos/mexico.mjs', 'datos/mundo.mjs', 'datos/secciones.mjs', 'datos/extras.mjs'].map((f) => fs.readFileSync(path.join(AQUI, f))).join('')).digest('hex').slice(0, 8);
+const V = createHash('sha1').update(['../css/estilos.css', '../js/app.js', '../js/extra.js', '../js/correo.js', '../js/documental.js', 'documental/tiempos.json', 'genera.mjs', 'datos/mexico.mjs', 'datos/mundo.mjs', 'datos/secciones.mjs', 'datos/extras.mjs'].map((f) => fs.readFileSync(path.join(AQUI, f))).join('')).digest('hex').slice(0, 8);
 
 const esc = (s) => s.replace(/&(?!#?\w+;)/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const num = (n) => n.toLocaleString('es-MX').replace(/\s/g, ',');
@@ -74,7 +74,7 @@ function cabeza({ titulo, desc, url, img, raiz, ld, tipo = 'website' }) {
 
 const filtros = `<svg class="oculto" aria-hidden="true" width="0" height="0"><filter id="brocha" x="-2%" y="-4%" width="104%" height="108%"><feTurbulence type="fractalNoise" baseFrequency=".035 .09" numOctaves="3" seed="4" result="r"/><feDisplacementMap in="SourceGraphic" in2="r" scale="6"/></filter><filter id="brocha-chica" x="-2%" y="-4%" width="104%" height="108%"><feTurbulence type="fractalNoise" baseFrequency=".05 .12" numOctaves="2" seed="4" result="r"/><feDisplacementMap in="SourceGraphic" in2="r" scale="3"/></filter></svg>`;
 
-const PAGINAS = [['rutas', 'Rutas para leer'], ['juego', '¿Quién lo dijo?'], ['herramientas', 'Herramientas'], ['escuela', 'Para la escuela'], ['mundo', 'El mundo'], ['acerca', 'Cómo se hizo'], ['contacto', 'Escríbenos']];
+const PAGINAS = [['documental', 'El documental'], ['rutas', 'Rutas para leer'], ['juego', '¿Quién lo dijo?'], ['herramientas', 'Herramientas'], ['escuela', 'Para la escuela'], ['mundo', 'El mundo'], ['acerca', 'Cómo se hizo'], ['contacto', 'Escríbenos']];
 const menu = (raiz, aqui) => {
   const act = (k) => (aqui === k ? ' aria-current="page"' : '');
   return `<a class="salto" href="#contenido">Saltar al contenido</a>
@@ -82,6 +82,7 @@ const menu = (raiz, aqui) => {
 <a class="marca" href="${raiz || './'}">No se olvida</a>
 <nav aria-label="Principal">
 <a href="${raiz}#linea">Casos</a>
+<a class="solo-ancho" href="${raiz}documental/"${act('documental')}>Documental</a>
 <a class="solo-ancho" href="${raiz}juego/"${act('juego')}>¿Quién lo dijo?</a>
 <a class="solo-ancho" href="${raiz}herramientas/"${act('herramientas')}>Herramientas</a>
 <a class="solo-ancho" href="${raiz}mundo/"${act('mundo')}>El mundo</a>
@@ -102,7 +103,7 @@ const pie = (raiz) => `<footer class="pie">
 <div class="pie-cols">
 <p>Un sitio independiente, sin partido, sin anuncios y sin dinero de nadie. No usa cookies, no cuenta visitas y no guarda quién eres. Lo que marcas se queda en tu teléfono.</p>
 <p>¿Una duda, un error, un caso que falta? <a href="${raiz}contacto/">Tu mensaje ya está medio escrito</a>. O directo a <a class="correo" href="${esc(correo.mailto(correo.arma({ tipo: 'duda' })))}">${CORREO.replace('@', '<wbr>@')}</a></p>
-<p>${PAGINAS.slice(0, 6).map(([k, t]) => `<a href="${raiz}${k}/">${t}</a>`).join('<br>')}<br>Revisado el ${FECHA_TXT}</p>
+<p>${PAGINAS.slice(0, 7).map(([k, t]) => `<a href="${raiz}${k}/">${t}</a>`).join('<br>')}<br>Revisado el ${FECHA_TXT}</p>
 </div>
 </div>
 </footer>
@@ -227,6 +228,7 @@ ${menu('', '')}
 <div class="puertas-l">
 <form class="puerta naci js-solo"><label for="ano">Nací en</label><input id="ano" type="text" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" placeholder="1998" autocomplete="off" required><button class="boton">Ver qué me tocó vivir</button></form>
 <a class="puerta" href="rutas/#cinco-minutos"><b>Tengo cinco minutos</b><span>Siete casos que explican el resto</span></a>
+<a class="puerta" href="documental/"><b>Tengo una hora</b><span>El documental, con voces, música y subtítulos</span></a>
 <a class="puerta" href="#mapa"><b>Mi estado</b><span>El mapa, con los casos de cada lugar</span></a>
 <button type="button" class="puerta js-solo" data-azar><b>Uno que no me sepa</b><span>Al azar, de los que no has leído</span></button>
 <a class="puerta" href="rutas/"><b>Un tema</b><span>Dinero, mujeres, prensa, tu voto, la tierra</span></a>
@@ -493,8 +495,8 @@ ${guiones('../../')}
 }
 
 /* ---------- páginas nuevas ---------- */
-function pagina(k, { titulo, desc, h1, bajada, cuerpo, extra = '', ld, fijo }) {
-  escribe(`${k}/index.html`, `${cabeza({ titulo: titulo + ' | No se olvida', desc, url: k + '/', img: 'portada', raiz: '../', ld: ld || { '@context': 'https://schema.org', '@type': 'WebPage', name: titulo, url: `${BASE}${k}/`, inLanguage: 'es-MX', isPartOf: { '@type': 'WebSite', name: 'No se olvida', url: BASE } } })}
+function pagina(k, { titulo, desc, h1, bajada, cuerpo, extra = '', ld, fijo, img }) {
+  escribe(`${k}/index.html`, `${cabeza({ titulo: titulo + ' | No se olvida', desc, url: k + '/', img: img || 'portada', raiz: '../', ld: ld || { '@context': 'https://schema.org', '@type': 'WebPage', name: titulo, url: `${BASE}${k}/`, inLanguage: 'es-MX', isPartOf: { '@type': 'WebSite', name: 'No se olvida', url: BASE } } })}
 <body class="pag-${k}">
 ${filtros}
 ${menu('../', k)}
@@ -514,6 +516,47 @@ const liga = (id, q = '') => `<a href="../casos/${id}/${q}">${esc(porId[id].t)}<
 pagina('rutas', {
   titulo: 'Rutas para leer', desc: 'Siete casos en cinco minutos, y rutas por dinero, mujeres, prensa, voto y tierra.', h1: 'Escoge un camino', bajada: 'Cada ruta es una fila de casos en orden. Al terminar uno, la página te lleva al siguiente.',
   cuerpo: RUTAS.map((r) => `<section class="ruta-s caja" id="${r.id}"><div><h2>${r.t}</h2><p class="bajada">${r.p}</p><p><a class="boton" href="../casos/${r.c[0]}/?ruta=${r.id}">Empezar</a></p></div><ol>${r.c.map((id) => `<li data-leido="${id}"><span>${anio(porId[id])}</span>${liga(id, `?ruta=${r.id}`)}</li>`).join('')}</ol></section>`).join('\n'),
+});
+
+/* ---------- el documental ---------- */
+const DOC = JSON.parse(fs.readFileSync(path.join(AQUI, 'documental/tiempos.json'), 'utf8'));
+const DOC_MB = (f) => { const q = path.join(RAIZ, 'documental', f); return fs.existsSync(q) ? Math.round(fs.statSync(q).size / 1e6) : 0; };
+const reloj = (t) => `${Math.floor(t / 60)}:${String(Math.floor(t % 60)).padStart(2, '0')}`;
+const QUIEN = { O: 'Versión oficial' };
+const D1 = 'La cal es delgada', D2 = `El documental de No se olvida: ${Math.round(DOC.dur / 60)} minutos con más de cincuenta casos de abuso de poder en México, de Porfirio Díaz a hoy. Con voces, subtítulos y transcripción completa.`;
+pagina('documental', {
+  titulo: 'El documental', desc: D2, h1: 'El documental', img: 'documental',
+  bajada: 'Una hora. Más de cincuenta casos. Todos los partidos. Ponte audífonos.',
+  extra: `<script src="../js/documental.js?v=${V}" defer></script>\n`,
+  ld: { '@context': 'https://schema.org', '@type': 'VideoObject', name: 'No se olvida, el documental', description: D2, thumbnailUrl: [`${BASE}documental/portada.jpg`], uploadDate: `${FECHA}T12:00:00-06:00`, duration: `PT${Math.round(DOC.dur / 60)}M`, contentUrl: `${BASE}documental/no-se-olvida.mp4`, url: `${BASE}documental/`, inLanguage: 'es-MX', isFamilyFriendly: true, isAccessibleForFree: true, hasPart: DOC.caps.map((c, i) => ({ '@type': 'Clip', name: c.t, startOffset: Math.floor(c.t0), endOffset: Math.floor(DOC.caps[i + 1]?.t0 ?? DOC.dur), url: `${BASE}documental/#t=${Math.floor(c.t0)}` })) },
+  cuerpo: `<section class="cine" aria-label="Video">
+<video controls playsinline preload="metadata" poster="portada.jpg" width="1920" height="1080" data-dur="${DOC.dur}">
+<source src="no-se-olvida.mp4" type="video/mp4">
+<track kind="subtitles" src="subtitulos.vtt" srclang="es-MX" label="Español" default>
+<track kind="chapters" src="capitulos.vtt" srclang="es-MX" label="Capítulos">
+<p>Tu navegador no reproduce el video aquí. <a href="no-se-olvida.mp4">Ábrelo o descárgalo</a>.</p>
+</video>
+<div class="caja cine-acc">
+<button type="button" class="boton amarillo cine-sigue" hidden>Seguir</button>
+<button type="button" class="boton borde js-solo cine-minuto">Compartir este minuto</button>
+<a class="boton borde" href="no-se-olvida.mp4" download="No se olvida, el documental.mp4">Descargar (${DOC_MB('no-se-olvida.mp4')} MB)</a>
+<p class="cine-dice" role="status"></p>
+</div>
+</section>
+<section class="caja caps-s" id="capitulos"><h2>Los ${DOC.caps.length} capítulos</h2>
+<ol class="caps">${DOC.caps.map((c) => `<li><a href="no-se-olvida.mp4#t=${Math.floor(c.t0)}" data-t="${c.t0}"><b>${esc(c.t)}</b><span>${reloj(c.t0)}</span></a></li>`).join('')}</ol></section>
+<section class="avance p-anil" id="avance"><div class="caja avance-in"><div><h2>Para mandarlo</h2>
+<p class="bajada">¿No tienen una hora? Mándales el avance. Dura menos de un minuto y pesa ${DOC_MB('avance.mp4')} MB: cabe en WhatsApp.</p>
+<p class="acciones"><a class="boton amarillo" href="avance.mp4" download="No se olvida, avance.mp4">Descargar el avance</a></p></div>
+<video controls playsinline preload="none" poster="avance.jpg" width="1920" height="1080" aria-label="Avance del documental"><source src="avance.mp4" type="video/mp4"><track kind="subtitles" src="avance.vtt" srclang="es-MX" label="Español" default></video></div></section>
+<section class="caja doc-hecho" id="hecho"><h2>Cómo está hecho</h2><div class="intro-dos">
+<div><h3>Las voces son sintéticas</h3><p>Las generó una computadora. Nadie prestó la suya y ninguna imita a una persona real.</p>
+<h3>La versión oficial es un resumen</h3><p>Lo que suena con filtro de radio resume lo que dijo la autoridad en cada caso. No es una grabación ni una cita textual. Las palabras y las fuentes están en la página de cada caso.</p></div>
+<div><h3>Todo está dibujado</h3><p>No hay fotografías, ni víctimas retratadas, ni escenas reales. Tampoco cuerpos. Hay siluetas, velas y bardas. La música y los sonidos también se hicieron para esto.</p>
+<h3>Úsalo</h3><p>Proyéctalo en tu salón, en la plaza o en tu casa. Es libre y no hay que pedir permiso. Dura una clase larga; por capítulos cabe en varias.</p></div></div>
+<p class="bajada">El documental habla de hechos duros: matanzas, tortura, desaparición y violencia contra mujeres y niños. No enseña nada de eso, pero lo cuenta.</p></section>
+<section class="caja guion-s" id="guion"><h2>Todo lo que se dice</h2><p class="bajada">La transcripción completa, por si prefieres leer o no puedes oír.</p>
+${DOC.caps.map((c) => `<details><summary><h3>${esc(c.t)}</h3><span>${reloj(c.t0)}</span></summary><div class="guion">${c.l.reduce((a, [q, t]) => { const u = a[a.length - 1]; if (u && u[0] === q && q !== 'O' && u[1].length < 420) u[1] += ' ' + t; else a.push([q, t]); return a; }, []).map(([q, t]) => q === 'O' ? `<p class="g-of"><b>${QUIEN.O}:</b> ${esc(t)}</p>` : `<p>${esc(t)}</p>`).join('')}</div></details>`).join('\n')}</section>`,
 });
 
 pagina('juego', {
@@ -613,7 +656,7 @@ escribe('canal.xml', `<?xml version="1.0" encoding="utf-8"?>
 ${BITACORA.map((b, i) => `<entry><title>${esc(b.t)}</title><link href="${BASE}acerca/#bitacora"/><id>${BASE}acerca/#${b.f}-${BITACORA.length - i}</id><updated>${b.f}T${String(12 - i).padStart(2, '0')}:00:00-06:00</updated><summary>${esc(b.p)}</summary></entry>`).join('\n')}
 </feed>`);
 escribe('manifest.webmanifest', JSON.stringify({ name: 'No se olvida', short_name: 'No se olvida', lang: 'es-MX', start_url: './', scope: './', display: 'standalone', background_color: '#12163a', theme_color: '#1d2c8f', icons: [192, 512].map((x) => ({ src: `img/icono-${x}.png`, sizes: `${x}x${x}`, type: 'image/png', purpose: 'any maskable' })) }, null, 1));
-escribe('llms.txt', `# No se olvida\n\n> Línea del tiempo de abusos de poder en México (${CASOS.length} casos) y el mundo (${MUNDO.length}). Cada caso separa la versión oficial de los hechos documentados, dice cómo quedó y cita fuentes. «Condenado» se usa solo con sentencia; las cifras en disputa llevan rango.\n\n- [Datos completos en JSON](${BASE}datos/casos.json)\n- [Datos en CSV](${BASE}datos/casos.csv)\n- [Reglas y método](${BASE}acerca/)\n\n## Casos de México\n\n${CASOS.map((c) => `- [${c.t} (${anio(c)})](${BASE}casos/${c.id}/): ${c.corto}`).join('\n')}\n\n## Casos del mundo\n\n${MUNDO.map((c) => `- [${c.t} (${anio(c)})](${BASE}casos/${c.id}/): ${c.corto}`).join('\n')}\n`);
+escribe('llms.txt', `# No se olvida\n\n> Línea del tiempo de abusos de poder en México (${CASOS.length} casos) y el mundo (${MUNDO.length}). Cada caso separa la versión oficial de los hechos documentados, dice cómo quedó y cita fuentes. «Condenado» se usa solo con sentencia; las cifras en disputa llevan rango.\n\n- [Datos completos en JSON](${BASE}datos/casos.json)\n- [Datos en CSV](${BASE}datos/casos.csv)\n- [Documental de 60 minutos, con transcripción](${BASE}documental/)\n- [Reglas y método](${BASE}acerca/)\n\n## Casos de México\n\n${CASOS.map((c) => `- [${c.t} (${anio(c)})](${BASE}casos/${c.id}/): ${c.corto}`).join('\n')}\n\n## Casos del mundo\n\n${MUNDO.map((c) => `- [${c.t} (${anio(c)})](${BASE}casos/${c.id}/): ${c.corto}`).join('\n')}\n`);
 const estaticos = ['', ...PAGINAS.map(([k]) => k + '/')];
 escribe('sw.js', `/* Generado por _tools/genera.mjs. Solo se instala si la persona pide guardar el sitio. */
 const VERSION = 'nso-${V}';
@@ -641,6 +684,7 @@ self.addEventListener('fetch', (e) => {
   const u = new URL(e.request.url);
   if (e.request.method !== 'GET' || u.origin !== location.origin) return;
   const pagina = e.request.mode === 'navigate';
+  if (/\\.mp4$/.test(u.pathname)) return; // el video se pide por partes: eso lo resuelve el navegador
   if (pagina) {
     // primero la red, para no enseñar un caso viejo; si no hay, lo guardado
     e.respondWith(fetch(e.request).then((r) => { if (r.ok) { const k = r.clone(); caches.open(VERSION).then((c) => c.put(u.origin + u.pathname, k)); } return r; })

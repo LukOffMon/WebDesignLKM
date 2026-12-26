@@ -96,6 +96,7 @@ export const PREGUNTAS = [
 ];
 
 export const BITACORA = [
+  { f:'2026-12-26', t:'El documental', p:'Una hora de video con más de cincuenta casos, subtítulos, capítulos, transcripción y un avance para mandar. Las voces son sintéticas y todo está dibujado. No cambió ningún hecho de los casos.' },
   { f:'2026-12-26', t:'Segunda mano', p:'Cuarenta mejoras: mapa por estado, marcador de justicia, «Nací en…», rutas, juego, herramientas, material para la escuela, correo de contacto, datos abiertos y lectura sin internet. No cambió ningún hecho de los casos.' },
   { f:'2026-12-26', t:'Primera versión', p:'68 casos de México y 20 del mundo.' },
 ];

@@ -1,6 +1,7 @@
 // Revisa el sitio completo. Uso: servir la raíz del repo en :8123 (python3 -m http.server 8123) y
 // node no-se-olvida/_tools/prueba.mjs
 import fs from 'node:fs';
+import http from 'node:http';
 import path from 'node:path';
 import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
@@ -10,7 +11,7 @@ const B = process.argv[2] || 'http://localhost:8123/no-se-olvida/';
 let mal = 0; const ok = (c, m) => { if (!c) { mal++; console.log('FALLA  ' + m); } else if (process.env.V) console.log('ok  ' + m); };
 
 // 1. estático: enlaces internos, anclas, ids repetidos, imágenes
-const pags = ['index.html', ...['mundo', 'rutas', 'juego', 'herramientas', 'escuela', 'acerca', 'contacto'].map((d) => d + '/index.html'), ...fs.readdirSync(path.join(RAIZ, 'casos')).map((d) => `casos/${d}/index.html`)];
+const pags = ['index.html', ...['documental', 'mundo', 'rutas', 'juego', 'herramientas', 'escuela', 'acerca', 'contacto'].map((d) => d + '/index.html'), ...fs.readdirSync(path.join(RAIZ, 'casos')).map((d) => `casos/${d}/index.html`)];
 const ids = {};
 for (const p of pags) { const h = fs.readFileSync(path.join(RAIZ, p), 'utf8'); ids[p] = [...h.matchAll(/\sid="([^"]+)"/g)].map((m) => m[1]); ok(new Set(ids[p]).size === ids[p].length, p + ' ids repetidos'); }
 for (const p of pags) {
@@ -19,7 +20,7 @@ for (const p of pags) {
   ok(!/undefined|\[object|NaN/.test(h), p + ' sin basura de plantilla');
   const og = h.match(/og:image" content="[^"]*?no-se-olvida\/([^"]+)"/)[1]; ok(fs.existsSync(path.join(RAIZ, og)), p + ' imagen ' + og);
   JSON.parse(h.match(/ld\+json">([\s\S]*?)<\/script>/)[1]);
-  for (const [, u] of h.matchAll(/(?:href|src)="([^"]+)"/g)) {
+  for (const [, u] of h.matchAll(/(?:href|src|poster)="([^"]+)"/g)) {
     if (/^(https?:|tel:|mailto:)/.test(u)) { ok(/^(https:|tel:|mailto:tacosdonjorgeavenida112@gmail\.com)/.test(u), p + ' http ' + u); continue; }
     const [ruta, ancla] = u.split('?')[0].split('#');
     let f = ruta ? path.posix.normalize(path.posix.join(path.posix.dirname(p), ruta)) : p;
@@ -113,6 +114,16 @@ if (process.env.V) console.log('guardado KB:', await q.evaluate(async () => { le
 await q.context().setOffline(true); await q.goto(B + 'casos/acteal/?ruta=tierra'); ok(await q.isVisible('.dijeron') && await q.isVisible('.ruta'), 'un caso abre sin internet'); await q.goto(B); ok(await q.locator('.caso').count() === 68, 'la portada abre sin internet'); await q.context().setOffline(false);
 await q.goto(B + 'herramientas/'); await q.click('[data-olvidar]'); await q.waitForFunction(() => /Borrado/.test(document.querySelector('.guardado').textContent)); ok(await q.evaluate(async () => (await caches.keys()).length === 0), 'se borra lo guardado');
 await q.route('https://www.google.com/**', (r) => r.fulfill({ body: 'clima' })); q.removeAllListeners('request'); await q.click('.salir-fijo'); await q.waitForURL(/google/); ok(true, 'salir rápido');
+// el documental: con un servidor que entrega el video por partes, como GitHub Pages
+const srv = http.createServer((e, r) => { const f = path.join(RAIZ, decodeURIComponent(new URL(e.url, 'http://x').pathname).replace(/\/$/, '/index.html')); if (!f.startsWith(RAIZ) || !fs.existsSync(f)) { r.writeHead(404); r.end(); return; } const n = fs.statSync(f).size, m = /bytes=(\d+)-(\d*)/.exec(e.headers.range || ''), a = m ? +m[1] : 0, b = m && m[2] ? +m[2] : n - 1; r.writeHead(m ? 206 : 200, { 'content-type': { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.mp4': 'video/mp4', '.vtt': 'text/vtt', '.jpg': 'image/jpeg', '.svg': 'image/svg+xml' }[path.extname(f)] || 'application/octet-stream', 'accept-ranges': 'bytes', 'content-length': b - a + 1, ...(m && { 'content-range': `bytes ${a}-${b}/${n}` }) }); fs.createReadStream(f, { start: a, end: b }).on('error', () => r.end()).pipe(r); });
+await new Promise((r) => srv.listen(8124, r)); const D = 'http://localhost:8124/documental/';
+const v = await nav.newPage({ viewport: { width: 1280, height: 800 } }); errores(v, 'documental'); await v.goto(D);
+const est = () => v.evaluate(() => { const x = document.querySelector('.cine video'); return { t: x.currentTime, d: x.duration, w: x.videoWidth, e: x.error?.message, q: x.textTracks[0].cues?.length, k: x.textTracks[0].mode, c: document.querySelector('.caps [aria-current] b')?.textContent }; });
+await v.evaluate(() => { document.querySelector('.cine video').muted = true; }); await v.locator('.caps a').nth(8).click(); await v.waitForFunction(() => document.querySelector('.cine video').currentTime > 2134, null, { timeout: 20000 }).catch(() => {});
+let z = await est(); ok(Math.abs(z.d - 3600) < .2 && z.w === 1920 && !z.e && z.t > 2134 && z.c === 'La verdad histórica', 'el capítulo salta y corre: ' + JSON.stringify(z)); ok(z.q > 500 && z.k === 'showing', 'subtítulos puestos: ' + z.q);
+await v.waitForTimeout(6000); await v.reload(); ok(await v.isVisible('.cine-sigue') && /Seguir en 35:/.test(await v.textContent('.cine-sigue')), 'sigue donde se quedó');
+await v.goto('about:blank'); await v.goto(D + '#t=3400'); ok(/56:40/.test(await v.textContent('.cine-sigue')), 'el enlace al minuto'); await v.evaluate(() => { document.querySelector('.cine video').muted = true; }); await v.click('.cine-sigue'); await v.waitForFunction(() => document.querySelector('.cine video').currentTime > 3400, null, { timeout: 20000 }).catch(() => {}); z = await est(); ok(z.t > 3400 && z.c === 'Los que no se dejaron', 'abre en su minuto: ' + JSON.stringify(z)); if (process.env.SALIDA) await v.screenshot({ path: process.env.SALIDA + '/documental.png' });
+srv.close(); srv.closeAllConnections();
 const dat = JSON.parse(fs.readFileSync(path.join(RAIZ, 'datos/casos.json'), 'utf8')); ok(dat.casos.length === 88, 'datos abiertos completos');
 await nav.close();
 console.log(mal ? `${mal} fallas` : `Todo bien: ${pags.length} páginas revisadas`); process.exitCode = mal ? 1 : 0;
