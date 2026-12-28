@@ -33,7 +33,9 @@
   document.querySelectorAll(".op").forEach(function (s) {
     var id = s.closest("li").dataset.id, o = s.dataset.o, b = el("button", "op");
     b.type = "button"; b.dataset.id = id; b.dataset.o = o;
-    b.onclick = function () { agrega({ id: id, opcion: o, cant: 1, unidad: porId[id].unidad }); pinta(); };
+    b.onclick = function () { agrega({ id: id, opcion: o, cant: 1, unidad: porId[id].unidad }); pinta();
+      var dibujo = b.closest("li").querySelector("img");
+      if (dibujo.animate && !matchMedia("(prefers-reduced-motion: reduce)").matches) dibujo.animate([{ transform: "translateY(0)" }, { transform: "translateY(-15%) rotate(-7deg)" }, { transform: "translateY(0)" }], 320); };
     s.replaceWith(b);
   });
 
@@ -139,7 +141,17 @@
   };
   $("#pedir-otro").onclick = function () { cuaderno(q.value); q.value = ""; q.oninput(); };
 
+  // El fragmento lleva solo identificadores si la portada no pudo guardar la lista.
+  var entrada = /^#lista(?:=(p\d+(?:,p\d+)*))?$/.exec(location.hash);
+  if (entrada && entrada[1]) new Set(entrada[1].split(",")).forEach(function (id) {
+    var p = porId[id];
+    if (p) agrega({ id: id, opcion: p.opciones[0] || "", cant: 1, unidad: p.unidad });
+  });
   pinta();
+  if (entrada) {
+    history.replaceState(null, "", location.pathname + location.search);
+    if (lineas.length) dlg.showModal();
+  }
   var u = new URLSearchParams(location.search).get("l");
   if (u) { history.replaceState(null, "", location.pathname); cuaderno(u); }
   if ("serviceWorker" in navigator) navigator.serviceWorker.register("../sw.js").catch(function () {});

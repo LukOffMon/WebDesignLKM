@@ -94,8 +94,8 @@ Diagnóstico del 2026-12-28 con la caja de herramientas de LKM’r (versión 202
 
 - [x] Clabeo: tarjeta de muestra en `clabeo/t/?id=abarrotes-rubi-r7b1`, enlazada desde `rubi/tarjeta/`. Falta la cuenta oficial (pasos en `LEEME.md`).
 - [ ] Veraspei: no se construyó. Se ofrece cuando ya reciba transferencias.
-- [x] Carrito con ticket de WhatsApp: lista en `rubi/catalogo/`, con cantidad y pieza, paquete o caja. No suma total porque no hay precios.
-- [x] Catálogo: `rubi/catalogo/`, con buscador y lector de listas escritas. Sin fichas ni comparador: quien surte ya conoce el producto.
+- [x] Carrito con ticket de WhatsApp. Los seis huecos del anaquel en portada comparten la lista con `rubi/catalogo/`. Permite cambiar cantidad y unidad. No suma total porque no hay precios.
+- [x] Catálogo ilustrado en `rubi/catalogo/`, con cinco pasillos, buscador, presentaciones y lector de listas escritas.
 - [x] Calculadora del giro: «¿Cuánto dinero duerme en tu bodega?» en `rubi/`.
 - [ ] Kit de QR con código de origen: por ahora un solo QR, en la tarjeta; su mensaje dice «Vi su tarjeta».
 - [x] Instalable y sin señal: `rubi/sw.js`.
