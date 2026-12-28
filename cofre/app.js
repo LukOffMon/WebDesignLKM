@@ -38,7 +38,9 @@ const entero = (v) => { const n = parseInt(String(v ?? "").replace(/[^\d]/g, "")
 let guardable = true, E = vacio();
 function vacio() { return { v: 1, activo: null, respaldo: null, pospuesto: null, carros: [] }; }
 const txt = (v, n = 80) => String(v ?? "").slice(0, n);
-const numero = (v, max) => { const n = Number(v); return Number.isFinite(n) && n >= 0 && n <= max ? n : null; };
+const numero = (v, max) => { if (v == null || v === "") return null; const n = Number(v); return Number.isFinite(n) && n >= 0 && n <= max ? n : null; };
+// Versiones anteriores guardaban 0 donde no había dato; en estos campos un 0 real no existe.
+const dato = (v, max) => numero(v, max) || null;
 const COMB = { gas: "Gasolina", diesel: "Diésel", hibrido: "Híbrido", electrico: "Eléctrico" };
 // Un respaldo puede venir roto o editado a mano: se reconstruye campo por campo.
 function limpiar(d) {
@@ -48,15 +50,15 @@ function limpiar(d) {
   r.carros = arr(d.carros).map((c) => {
     const comb = COMB[c.comb] ? c.comb : "gas", f = c.ficha || {};
     return {
-      id: txt(c.id, 40) || uid(), marca: txt(c.marca, 40), modelo: txt(c.modelo), version: txt(c.version), alias: txt(c.alias, 40), anio: numero(c.anio, 2100), placas: txt(c.placas, 15), comb, ejemplo: !!c.ejemplo,
+      id: txt(c.id, 40) || uid(), marca: txt(c.marca, 40), modelo: txt(c.modelo), version: txt(c.version), alias: txt(c.alias, 40), anio: dato(c.anio, 2100), placas: txt(c.placas, 15), comb, ejemplo: !!c.ejemplo,
       ficha: Object.fromEntries(Object.keys(FICHA).map((k) => [k, txt(f[k], k === "notas" ? 600 : 80)])),
       kms: arr(c.kms).filter((x) => esFecha(x.f) && numero(x.km, 3e6) != null).map((x) => ({ f: x.f, km: Math.round(x.km) })),
       niveles: (Array.isArray(c.niveles) ? c.niveles : []).filter((k) => Object.hasOwn(PLAN.niveles, k)),
-      lecturas: arr(c.lecturas).filter((x) => esFecha(x.f)).map((x) => ({ id: txt(x.id, 40) || uid(), f: x.f, km: numero(x.km, 3e6), v: Object.fromEntries(Object.entries(x.v || {}).filter(([k, n]) => Object.hasOwn(PLAN.niveles, k) && numero(n, 100) != null).map(([k, n]) => [k, Number(n)])) })),
+      lecturas: arr(c.lecturas).filter((x) => esFecha(x.f)).map((x) => ({ id: txt(x.id, 40) || uid(), f: x.f, km: dato(x.km, 3e6), v: Object.fromEntries(Object.entries(x.v || {}).filter(([k, n]) => Object.hasOwn(PLAN.niveles, k) && numero(n, 100) != null).map(([k, n]) => [k, Number(n)])) })),
       tareas: arr(c.tareas).filter((t) => t.id && t.n).map((t) => ({ id: txt(t.id, 40), n: txt(t.n), km: numero(t.km, 1e6) || 0, m: numero(t.m, 600) || 0, on: t.on !== false, tipo: t.tipo === "tramite" ? "tramite" : undefined, vence: esFecha(t.vence) ? t.vence : undefined })),
-      servicios: arr(c.servicios).filter((s) => esFecha(s.f)).map((s) => ({ id: txt(s.id, 40) || uid(), f: s.f, km: numero(s.km, 3e6), t: (Array.isArray(s.t) ? s.t : []).map((x) => txt(x, 40)), costo: numero(s.costo, 1e8), taller: txt(s.taller), nota: txt(s.nota, 600) })),
-      llantas: arr(c.llantas).filter((l) => esFecha(l.f)).map((l) => ({ f: l.f, di: numero(l.di, 150), dd: numero(l.dd, 150), ti: numero(l.ti, 150), td: numero(l.td, 150) })),
-      cargas: arr(c.cargas).filter((g) => esFecha(g.f) && numero(g.km, 3e6) != null && numero(g.l, 2000)).map((g) => ({ id: txt(g.id, 40) || uid(), f: g.f, km: Math.round(g.km), l: Number(g.l), costo: numero(g.costo, 1e7), lleno: g.lleno !== false, salto: !!g.salto }))
+      servicios: arr(c.servicios).filter((s) => esFecha(s.f)).map((s) => ({ id: txt(s.id, 40) || uid(), f: s.f, km: dato(s.km, 3e6), t: (Array.isArray(s.t) ? s.t : []).map((x) => txt(x, 40)), costo: dato(s.costo, 1e8), taller: txt(s.taller), nota: txt(s.nota, 600) })),
+      llantas: arr(c.llantas).filter((l) => esFecha(l.f)).map((l) => ({ f: l.f, di: dato(l.di, 150), dd: dato(l.dd, 150), ti: dato(l.ti, 150), td: dato(l.td, 150) })),
+      cargas: arr(c.cargas).filter((g) => esFecha(g.f) && numero(g.km, 3e6) != null && numero(g.l, 2000)).map((g) => ({ id: txt(g.id, 40) || uid(), f: g.f, km: Math.round(g.km), l: Number(g.l), costo: dato(g.costo, 1e7), lleno: g.lleno !== false, salto: !!g.salto }))
     };
   });
   r.activo = r.carros.some((c) => c.id === d.activo) ? d.activo : r.carros[0]?.id || null;
