@@ -1,5 +1,5 @@
 /* Cofre · funciona sin señal. Sube VERSION con cada cambio del sitio o del índice. */
-const VERSION = "cofre-2026-12-28b";
+const VERSION = "cofre-2026-12-28c";
 const CORE = ["./", "index.html", "estilos.css", "app.js", "datos/plan.js", "datos/indice.json", "manifest.webmanifest", "img/icono.svg", "img/icono-192.png", "fonts/archivo.woff2"];
 self.addEventListener("install", (e) => e.waitUntil(caches.open(VERSION).then((c) => c.addAll(CORE)).then(() => self.skipWaiting())));
 // Solo borra las versiones viejas de Cofre: el dominio lo comparten otros sitios con su propio caché.
