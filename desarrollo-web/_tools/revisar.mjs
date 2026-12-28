@@ -100,7 +100,7 @@ async function revisar(pag) {
             ld: [...document.querySelectorAll('script[type="application/ld+json"]')].map((s) => s.textContent),
             h1: document.querySelectorAll('h1').length,
             sinAlt: [...document.images].filter((i) => !i.hasAttribute('alt')).length,
-            enlaces: [...new Set([...document.querySelectorAll('a[href]')].map((a) => a.href))],
+            enlaces: [...new Set([...document.querySelectorAll('a[href]')].map((a) => a.href.baseVal === undefined ? a.href : new URL(a.href.baseVal, document.baseURI).href))],
             anclas: [...document.querySelectorAll('a[href^="#"]')].map((a) => a.getAttribute('href').slice(1)).filter((i) => i && i !== 'top' && !/^[/!]/.test(i) && !document.getElementById(decodeURIComponent(i))),
           };
         });
