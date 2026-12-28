@@ -493,4 +493,10 @@
   <url><loc>https://lukoffmon.github.io/WebDesignLKM/no-se-olvida/casos/cuba/</loc><lastmod>2026-12-26</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://lukoffmon.github.io/WebDesignLKM/no-se-olvida/casos/gaza/</loc><lastmod>2026-12-26</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://lukoffmon.github.io/WebDesignLKM/no-se-olvida/casos/venezuela/</loc><lastmod>2026-12-26</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url>
+    <loc>https://lukoffmon.github.io/WebDesignLKM/cofre/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
 </urlset>
