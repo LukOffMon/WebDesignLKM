@@ -121,6 +121,9 @@ for ruta in sorted(glob.glob(os.path.join(sys.argv[2], '*.txt'))):
         for k, c in (('dist', 'wheelbase'), ('largo', 'length')):
             v = mm(b.get(c, ''))
             if v: o[k] = v
+        # Medidas imposibles (el artículo mezcla versiones o unidades): mejor sin dato.
+        if o.get('largo', 9999) < 2600 or o.get('dist', 0) > .8 * o.get('largo', 9999): o.pop('largo', None); o.pop('dist', None)
+        if y0 == y1 < 2024: sin.append(f'{titulo} {y0}'); continue
         modelos[(mk, mo)].append([y0, y1, gen(b, titulo), o]); fichas += 1
 
 # ---------- Verificados a mano con su fuente ----------
