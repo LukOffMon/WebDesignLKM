@@ -77,7 +77,9 @@ def limpia(s):
 MARCAS = ['Alfa Romeo', 'Land Rover', 'Mercedes-Benz', 'Mercedes-AMG', 'GWM', 'Haval', 'Great Wall']
 def nombre(t):
     base = re.sub(r'\s*\((?!.*Tourer).*?\)$', '', t); mk = next((m for m in MARCAS if base.startswith(m)), base.split()[0])
-    mo = base[len(mk):].strip(); mk = {'SEAT': 'Seat', 'Škoda': 'Skoda', 'Citroën': 'Citroen'}.get(mk, mk)
+    pegado = re.fullmatch(r'(Mazda|MG)(\d)', mk)  # el artículo escribe «Mazda3» y «MG5» sin espacio
+    if pegado: return pegado[1], pegado[2] if pegado[1] == 'Mazda' else base  # la EPA lista Mazda «3»
+    mo = base[len(mk):].strip(); mk = {'SEAT': 'Seat', 'Škoda': 'Skoda'}.get(mk, mk)
     mo = re.sub(r'\s+Mk\s?\d$', '', mo); mo = re.sub(r'^(\d) Series', r'Serie \1', mo); mo = re.sub(r'^([A-Z])-Class$', r'Clase \1', mo)
     return mk, mo
 # Nombre con el que se conoce en México, sin perder el del artículo.
@@ -93,7 +95,7 @@ def mm(s):
     v = float(m[1].replace(',', '')) * (25.4 if m[2].lower() == 'in' else 1); return round(v) if 1500 < v < 8000 else None
 def litros(s):
     s2 = re.sub(r'\{\{\s*(?:convert|cvt)\s*\|\s*([\d.,]+)\s*\|\s*(cc|l)\b[^}]*\}\}', r' \1 \2 ', s, flags=re.I); s2 = limpia(s2); r = set()
-    for a in re.findall(r'(?<![\d.])(\d\.\d)(?:\s*-?\s*(?:L\b|lit)|(?=\s*[-–/]\s*\d\.\d\s*L))', s2, re.I): r.add(float(a))
+    for a in re.findall(r'(?<![\d.])(\d\.\d)(?:\s*-?\s*(?:L\b|lit|T?F?SI\b|TDI\b)|(?=\s*[-–/]\s*\d\.\d\s*L))', s2, re.I): r.add(float(a))
     for a in re.findall(r'(?<![\d.])(\d[\d,]{2,5})\s*cc\b', s2, re.I): r.add(round(int(a.replace(',', '')) / 1000, 1))
     return sorted(x for x in r if .5 <= x <= 8.5)
 def anios(d):
@@ -112,7 +114,7 @@ for ruta in sorted(glob.glob(os.path.join(sys.argv[2], '*.txt'))):
     for b in con:
         y0, y1 = anios(b); e = b.get('engine', '') + ' ' + b.get('powertrain', ''); l = litros(e); tr = limpia(re.sub(r'[{}|]', ' ', b.get('transmission', '')))
         if y1 - y0 > 40: continue
-        elec = not l and (b.get('motor') or re.search('electric', e, re.I)); o = {'src': titulo}
+        elec = not l and ((not re.search(r'\w', limpia(e)) and (b.get('motor') or b.get('electric_motor') or b.get('battery'))) or (re.search('electric', e, re.I) and not re.search('petrol|gasoline|diesel', e, re.I))); o = {'src': titulo}
         if l: o['motor'] = ('Motor' if len(l) == 1 else 'Motores') + ' de ' + ', '.join(map(str, l)) + ' L' + (' (gasolina y diésel)' if re.search('diesel', e, re.I) and re.search('petrol|gasoline', e, re.I) else '')
         elif elec: o['motor'] = 'Eléctrico'; o['comb'] = 'electrico'
         ts = [n for p, n in (('manual', 'manual'), (r'(?<!clutch )automatic(?!ed)', 'automática'), ('CVT|continuously', 'CVT'), ('dual.?clutch|DCT|DSG|S.tronic', 'doble embrague')) if re.search(p, tr, re.I)]
@@ -123,6 +125,8 @@ for ruta in sorted(glob.glob(os.path.join(sys.argv[2], '*.txt'))):
             if v: o[k] = v
         # Medidas imposibles (el artículo mezcla versiones o unidades): mejor sin dato.
         if o.get('largo', 9999) < 2600 or o.get('dist', 0) > .8 * o.get('largo', 9999): o.pop('largo', None); o.pop('dist', None)
+        if not l and not elec and 'largo' not in o and 'dist' not in o: sin.append(f'{titulo} vacía'); continue
+        if titulo == 'BYD Shark 6': o['comb'] = 'hibrido'
         if y0 == y1 < 2024: sin.append(f'{titulo} {y0}'); continue
         modelos[(mk, mo)].append([y0, y1, gen(b, titulo), o]); fichas += 1
 

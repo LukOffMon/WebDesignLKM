@@ -16,19 +16,40 @@ const G = [
 ['bateria', 'Batería de 12 volts', 'Cómo saber si está por fallar.', pasos('Fíjate en el arranque: si gira lento o las luces bajan mucho, ya está débil.', 'Con el carro apagado varias horas, mide con un multímetro. Cerca de 12.6 V está cargada; 12.2 V o menos, descargada.', 'Con el motor encendido, muchos carros marcan entre 13.5 y 14.8 V. Los de alternador inteligente pueden variar.', 'Limpia el sarro de las terminales con el carro apagado, guantes y lentes.') + '<p>Algunos carros, entre ellos muchos BMW con Start-Stop, piden registrar la batería nueva con escáner. Pregunta antes de comprarla.</p>'],
 ['filtros', 'Filtros de aire y de cabina', 'Se revisan a simple vista.', pasos('El filtro de aire del motor va en una caja con broches o tornillos, con el motor apagado.', 'Sácalo y míralo a contraluz. Si casi no pasa la luz, toca cambiarlo.', 'El de cabina suele ir detrás de la guantera o bajo el parabrisas.', 'Respeta la flecha de flujo de aire al poner el nuevo.') + '<p>Si manejas en terracería o con mucho polvo, revísalos al doble de frecuencia.</p>'],
 ['calienta', 'Si se calienta el motor', 'Qué hacer en los primeros minutos.', pasos('Apaga el aire acondicionado y oríllate en un lugar seguro.', 'Apaga el motor y pon las intermitentes.', 'No abras el cofre si sale vapor. Espera a que pare.', 'Deja enfriar al menos 30 minutos antes de mirar el depósito, sin abrir el tapón.', 'Si falta líquido o hay fuga, pide grúa. Seguir manejando puede deformar la cabeza del motor.')],
+['corriente', 'Pasar corriente', 'Con cables y otro carro de 12 volts.', alto('No lo hagas si la batería está congelada, rota o tirando líquido. En híbridos y eléctricos, sigue solo lo que diga el manual.') + pasos('Acerca los carros sin que se toquen. Apaga los dos y todo lo eléctrico.', 'Rojo al positivo (+) de la batería descargada, y la otra punta al positivo de la buena.', 'Negro al negativo (−) de la buena. La última punta va a un metal sin pintura del motor descargado, lejos de la batería.', 'Enciende el carro bueno, espera unos minutos e intenta arrancar el otro.', 'Quita los cables en orden inverso, sin que las pinzas se toquen.') + '<p>Algunos carros llevan la batería en la cajuela y puntos de conexión bajo el cofre; búscalos en el manual. Si vuelve a descargarse, revisa batería y alternador.</p>'],
+['ponchada', 'Cambiar una llanta', 'En piso firme y plano, lejos del tráfico.', alto('Nunca te metas debajo de un carro sostenido solo por el gato.') + pasos('Pon intermitentes, freno de mano y las señales reflejantes. Calza la llanta contraria.', 'Con el carro todavía en el piso, afloja los birlos media vuelta.', 'Pon el gato en el punto que marca tu manual y levanta hasta que la llanta gire libre.', 'Quita los birlos, cambia la llanta y aprieta a mano, en cruz.', 'Baja el carro y aprieta con la llave, otra vez en cruz.', 'Revisa la presión, y el apriete después de unos 50 km.') + '<p>La refacción delgada suele limitarse a 80 km/h y pocos kilómetros. Algunos carros no traen refacción: usan llantas que ruedan sin aire o un kit de reparación. Revísalo antes de necesitarlo.</p>'],
 ];
+const GRUPOS = [['Revisiones completas', ['mensual', 'carretera']], ['Una por una', ['aceite', 'refrigerante', 'frenos', 'limpiaparabrisas', 'direccion', 'llantas', 'bateria', 'filtros']], ['Emergencias', ['calienta', 'corriente', 'ponchada']]];
+if (GRUPOS.flatMap((g) => g[1]).length !== G.length) throw new Error('Hay guías sin grupo');
+// Dibujos propios, con las formas usuales de los tableros. Lienzo de 48.
+const exc = '<path d="M24 17v9"/><path d="M24 31v.1"/>';
+const motor = '<path d="M12 19h6l3-4h11l4 5h3v-3h4v15h-4v-3h-3l-4 8H19l-5-5h-2zM7 19v13M7 25h5M26 15v-5M20 10h12"/>';
+const D = {
+ aceite: '<path d="M7 20l5-2 4 4h15l12-6-10 16H15l-2-7-5-2zM20 22v-4m-4 0h8"/><path d="M42 24c2 3 2.500 4 2.500 5a2.500 2.500 0 0 1-5 0c0-1 .5-2 2.500-5z" class="lleno"/>',
+ temp: '<path d="M24 7v18M24 9h6M24 15h6M24 21h6"/><circle cx="24" cy="28" r="3.500" class="lleno"/><path d="M6 33q4.500-4 9 0M33 33q4.500-4 9 0M6 41q4.500-4 9 0t9 0 9 0 9 0"/>',
+ freno: '<circle cx="24" cy="24" r="12"/>' + exc + '<path d="M9 12a19 19 0 0 0 0 24M39 12a19 19 0 0 1 0 24"/>',
+ bateria: '<path d="M7 16h34v21H7zM12 16v-5h6v5M30 16v-5h6v5M12 25h7M29 25h7M32.500 21.500v7"/>',
+ motor, motorp: '<g transform="translate(24 27) scale(.8) translate(-24 -24)">' + motor + '</g><path d="M24 4v4M10 8l3 3M38 8l-3 3"/>',
+ llanta: '<path d="M14 9c-7 9-7 18-2 26h24c5-8 5-17-2-26M12 35l2 5M18 35v5M24 35v5M30 35v5M36 35l-2 5"/><path d="M24 13v10"/><path d="M24 28.500v.1"/>',
+ abs: '<circle cx="24" cy="24" r="12"/><path d="M9 12a19 19 0 0 0 0 24M39 12a19 19 0 0 1 0 24"/><text x="24" y="27.500" text-anchor="middle">ABS</text>',
+ bolsa: '<circle cx="19" cy="10" r="3.500" class="lleno"/><path d="M18 17l3 14h10l5 9M12 18l5 19h11M20 22l8 3"/><circle cx="34" cy="19" r="6"/>',
+ agua: '<path d="M7 34C10 21 16 17 24 17s14 4 17 17c-11-4-23-4-34 0zM24 30v-7"/><path d="M24 13V6M20 12c-1-3-3-5-6-5M28 12c1-3 3-5 6-5"/>',
+};
+for (const k in D) D[k] = D[k].replace(/\.500/g, '.5');
 const T = [
-['Aceitera con gota', 'mal', 'Detente', 'Falta presión de aceite. Apaga el motor de inmediato y no lo enciendas hasta revisarlo.'],
-['Termómetro sobre olas', 'mal', 'Detente', 'Motor muy caliente. Oríllate, apágalo y sigue la guía «Si se calienta el motor».'],
-['Círculo con signo de exclamación', 'mal', 'Detente', 'Freno de mano puesto o falla de frenos. Si ya lo quitaste y sigue encendido, no manejes.'],
-['Batería', 'mal', 'Al taller hoy', 'No está cargando. Apaga lo que no necesites: el carro puede quedarse sin corriente en camino.'],
-['Silueta de motor, fija', 'ojo', 'Revisar pronto', 'Falla en motor o emisiones. Pide que lean el código con escáner.'],
-['Silueta de motor, parpadeando', 'mal', 'Baja la velocidad', 'El motor está fallando al encender y puede dañar el catalizador. Detente en cuanto puedas.'],
-['Llanta con signo de exclamación', 'ojo', 'Revisar pronto', 'Presión baja en alguna llanta. Mide las cuatro en frío.'],
-['ABS', 'ojo', 'Revisar pronto', 'El freno normal funciona, pero las llantas se pueden bloquear al frenar fuerte.'],
-['Persona con círculo al frente', 'ojo', 'Revisar pronto', 'Falla en bolsas de aire: podrían no abrir en un choque.'],
+['aceite', 'Aceitera con gota', 'mal', 'Detente', 'Falta presión de aceite. Apaga el motor de inmediato y no lo enciendas hasta revisarlo.', 'aceite'],
+['temp', 'Termómetro sobre olas', 'mal', 'Detente', 'Motor muy caliente. Oríllate y apágalo.', 'calienta'],
+['freno', 'Círculo con exclamación', 'mal', 'Detente', 'Freno de mano puesto o falla de frenos. Si ya lo quitaste y sigue encendido, no manejes.', 'frenos'],
+['motorp', 'Motor, parpadeando', 'mal', 'Baja la velocidad', 'El motor está fallando al encender y puede dañar el catalizador. Detente en cuanto puedas.'],
+['bateria', 'Batería', 'mal', 'Al taller hoy', 'No está cargando. Apaga lo que no necesites: el carro puede quedarse sin corriente en camino.', 'bateria'],
+['motor', 'Motor, fijo', 'ojo', 'Revisa pronto', 'Falla en motor o emisiones. Pide que lean el código con escáner.'],
+['llanta', 'Llanta con exclamación', 'ojo', 'Revisa pronto', 'Presión baja en alguna llanta. Mide las cuatro en frío.', 'llantas'],
+['abs', 'ABS', 'ojo', 'Revisa pronto', 'El freno normal funciona, pero las llantas se pueden bloquear al frenar fuerte.'],
+['bolsa', 'Persona con círculo', 'ojo', 'Revisa pronto', 'Falla en bolsas de aire: podrían no abrir en un choque.'],
+['agua', 'Parabrisas con chorro', 'ojo', 'Rellena', 'Queda poco líquido limpiaparabrisas.', 'limpiaparabrisas'],
 ];
-const guia = ([id, t, s, h]) => `<details class="guia" id="g-${id}"><summary><div><h3>${t}</h3><p>${s}</p></div></summary><div class="cuerpo">${h}</div></details>`;
+const luz = (k, c) => `<span class="luz ${c}"><svg viewBox="0 0 48 48" aria-hidden="true">${D[k]}</svg></span>`;
+const guia = ([id, t, s, h]) => `<details class="guia" id="g-${id}"><summary><div><h4>${t}</h4><p>${s}</p></div></summary><div class="cuerpo">${h}</div></details>`;
 const ic = { cochera: '<path d="M3 11 12 4l9 7v9H3zM7 20v-6h10v6M7 17h10"/>', guias: '<path d="M5 4h14v16H5zM9 9h6M9 13h6M9 17h3"/>', indice: '<circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/>', respaldo: '<path d="M12 4v11m-4.5-4.5L12 15l4.5-4.5M4 19h16"/>' };
 const marca = '<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M7 4h18v18a6 6 0 0 1-6 6h-6a6 6 0 0 1-6-6z" fill="#fff" fill-opacity=".18" stroke="#eaf3f1" stroke-width="2"/><path d="M8 17h16v5a5 5 0 0 1-5 5h-6a5 5 0 0 1-5-5z" fill="#cf8a22"/><path d="M3 10h26M3 21h26" stroke="#ffc61a" stroke-width="2.5"/></svg>';
 const desc = `Lleva en tu navegador los niveles, servicios y vencimientos de uno o varios carros. ${G.length} guías de revisión y un índice de ${nf(nMod)} modelos. Gratis y sin cuenta.`;
@@ -69,20 +90,27 @@ ${JSON.stringify({ '@context': 'https://schema.org', '@type': 'WebApplication', 
   <a class="marca" href="#cochera">${marca}Cofre</a>
   <nav class="menu" aria-label="Secciones">${[['cochera', 'Cochera'], ['guias', 'Guías'], ['indice', 'Índice'], ['respaldo', 'Respaldo']].map(([i, n]) => `<a href="#${i}"><svg viewBox="0 0 24 24" aria-hidden="true">${ic[i]}</svg>${n}</a>`).join('')}</nav>
 </div></header>
-<main class="ancho" id="contenido" tabindex="-1">
+<div class="lienzo"><main class="ancho" id="contenido" tabindex="-1">
 
 <section class="vista activa" id="cochera" aria-label="Cochera">
   <p class="aviso" id="sin-guardar" role="status" hidden>Este navegador no deja guardar datos, quizá por navegación privada o falta de espacio. Descarga un <a href="#respaldo">respaldo</a> antes de cerrar o abre Cofre en otro navegador.</p>
   <p class="aviso" id="datos-danados" role="status" hidden>Los datos guardados estaban dañados y no se pudieron abrir. Si tienes un <a href="#respaldo">respaldo</a>, cárgalo.</p>
   <div id="entrada">
-    <div class="entrada">
-      <div>
+    <div class="banda entrada">
+      <div class="quien">
         <h1>Anota los niveles. Cofre te dice qué sigue.</h1>
         <p class="lead">Aceite, anticongelante, frenos, limpiaparabrisas, llantas, servicios y vencimientos de uno o varios carros, guardados en tu navegador.</p>
         <div id="alta"><noscript><p class="aviso">Para guardar tu carro hace falta activar JavaScript. Las guías de abajo se leen sin él.</p></noscript></div>
       </div>
-      <div class="niveles" aria-hidden="true"><div class="depositos"><div class="marcas"><span class="max"><b>MAX</b></span><span class="min"><b>MIN</b></span></div>${[['Aceite', 62, '#cf8a22', 'Bien'], ['Anti&shy;congelante', 70, '#2fb894', 'Bien'], ['Frenos', 55, '#f0dc86', 'Bien'], ['Limpia&shy;parabrisas', 11, '#6fc3ee', 'Rellena']].map(([n, v, c, e]) => `<div class="dep" style="--n:${v};--c:${c}"><span class="tubo"><span class="liq"></span></span><span><span class="nom">${n}</span><span class="est${v < 20 ? ' mal' : ''}">${e}</span></span></div>`).join('')}</div></div>
+      <div class="muestra">
+        <div class="tablero" id="muestra" role="group" aria-label="Prueba los niveles" aria-hidden="true"><div class="marcas" aria-hidden="true"><span class="max"><b>MAX</b></span><span class="min"><b>MIN</b></span></div><div class="corre"><div class="depositos">${[['aceite', 'Aceite', 62, '#cf8a22', 'Bien'], ['refrigerante', 'Anti&shy;congelante', 70, '#2fb894', 'Bien'], ['frenos', 'Frenos', 55, '#f0dc86', 'Bien'], ['limpiaparabrisas', 'Limpia&shy;parabrisas', 11, '#6fc3ee', 'Rellena']].map(([k, n, v, c, e]) => `<div class="dep" data-nivel="${k}" style="--n:${v};--c:${c}"><span class="tubo"><span class="liq"></span><span class="mango"></span></span><span><span class="nom">${n}</span><span class="est${v < 20 ? ' mal' : ''}">${e}</span></span></div>`).join('')}</div></div></div>
+        <p class="suave" id="pista" hidden>Pruébalo: mueve un nivel.</p>
+      </div>
     </div>
+    <section class="bloque" aria-labelledby="t-luces">
+      <div class="cab"><h2 id="t-luces">¿Se encendió algo en el tablero?</h2><a class="btn" href="#testigos">Ver qué significa cada luz</a></div>
+      <ul class="luces">${T.map(([k, d, c, s]) => `<li><a href="#t-${k}">${luz(k, c)}<b>${d}</b><span>${s}</span></a></li>`).join('')}</ul>
+    </section>
     <ul class="promesas bloque">
       <li><h2>Una línea para todos</h2><p>Los depósitos van juntos y las marcas MAX y MIN los cruzan de lado a lado. Lo que quedó abajo salta a la vista.</p></li>
       <li><h2>Kilómetros o meses</h2><p>Cada servicio avisa por lo que ocurra primero. Con tu ritmo de uso calcula la fecha y la lleva a tu calendario.</p></li>
@@ -95,15 +123,17 @@ ${JSON.stringify({ '@context': 'https://schema.org', '@type': 'WebApplication', 
 <section class="vista" id="guias" aria-labelledby="t-guias">
   <h2 id="t-guias">Guías de revisión</h2>
   <p class="suave">Lo que puedes revisar tú, sin taller. Si algo aquí contradice el manual de tu carro, manda el manual.</p>
+${GRUPOS.map(([t, ids]) => `  <h3 class="grupo">${t}</h3>
   <div class="guias">
-${G.map(guia).join('\n')}
-  </div>
-  <section class="bloque" aria-labelledby="t-testigos">
+${ids.map((i) => guia(G.find((g) => g[0] === i))).join('\n')}
+  </div>`).join('\n')}
+  <section class="bloque" id="testigos" aria-labelledby="t-testigos">
     <h2 id="t-testigos">Testigos del tablero</h2>
     <p class="suave">Regla rápida: rojo es detenerse, ámbar es revisar pronto, verde o azul solo informa.</p>
-    <table class="testigos"><thead><tr><th scope="col">Dibujo</th><th scope="col">Qué significa</th></tr></thead><tbody>
-${T.map(([d, c, s, t]) => `<tr><th scope="row">${d}<br><span class="sello ${c}">${s}</span></th><td>${t}</td></tr>`).join('\n')}
-    </tbody></table>
+    <ul class="testigos">
+${T.map(([k, d, c, s, t, g]) => `<li id="t-${k}">${luz(k, c)}<div><h3>${d}</h3><span class="sello ${c}">${s}</span><p>${t}${g ? ` <a href="#g-${g}">Ver guía</a>` : ''}</p></div></li>`).join('\n')}
+    </ul>
+    <p class="nota-f">El dibujo cambia un poco entre marcas. El tuyo está en el manual.</p>
   </section>
 </section>
 
@@ -114,8 +144,11 @@ ${T.map(([d, c, s, t]) => `<tr><th scope="row">${d}<br><span class="sello ${c}">
     <label class="campo">Buscar<input id="i-q" type="search" autocomplete="off" placeholder="118i, Tsuru, Jetta" maxlength="80"></label>
     <label class="campo">Marca<select id="i-marca"><option value="">Todas</option></select></label>
     <label class="campo">Año<input id="i-anio" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="2016"></label>
+    <label class="campo">Combustible<select id="i-comb"><option value="">Todos</option><option value="gas">Gasolina</option><option value="diesel">Diésel</option><option value="hibrido">Híbrido</option><option value="electrico">Eléctrico</option></select></label>
+    <label class="campo">Ordenar por<select id="i-orden"><option value="nombre">Nombre</option><option value="nuevo">Más nuevos</option><option value="rinde">Más rendidores</option></select></label>
   </form>
-  <p class="cuenta" id="i-cuenta" role="status"></p>
+  <div class="cuenta"><p id="i-cuenta" role="status"></p><button class="btn texto" id="i-limpia" type="button" hidden>Quitar filtros</button></div>
+  <ul class="marcas-l" id="i-marcas" hidden></ul>
   <ul class="res" id="i-res"></ul>
   <p style="margin-top:1rem"><button class="btn" id="i-mas" type="button" hidden>Mostrar más</button></p>
   <p class="nota-f">${d.nota}</p>
@@ -127,8 +160,13 @@ ${T.map(([d, c, s, t]) => `<tr><th scope="row">${d}<br><span class="sello ${c}">
   <p id="d-estado" class="suave" style="margin-block:1rem"></p>
   <div class="btns"><button class="btn si" id="d-bajar" type="button">Descargar respaldo</button><label class="btn" for="d-subir">Cargar respaldo</label><input class="solo-lector" id="d-subir" type="file" accept=".json,application/json"></div>
   <p class="nota-f">Al cargar, los carros del archivo reemplazan a los mismos que ya tengas; los demás se quedan.</p>
+  <section class="bloque" aria-labelledby="t-app" style="max-width:42rem">
+    <h2 id="t-app">Ponlo en tu pantalla de inicio</h2>
+    <p style="margin-top:.5rem">Así abre como una app y sin señal. En iPhone, toca Compartir y luego «Agregar a inicio». En Android, abre el menú del navegador y elige «Instalar» o «Agregar a pantalla principal».</p>
+    <button class="btn si" id="d-instalar" type="button" hidden style="margin-top:1rem">Instalar Cofre</button>
+  </section>
 </section>
-</main>
+</main></div>
 <footer><div class="ancho"><p>Los intervalos y consejos son generales. No sustituyen el manual de tu carro ni a un mecánico.</p><p>Hecho por <a href="https://lukoffmon.github.io/LKMLPR/">LKM’r Company</a>, Aguascalientes. ¿Falta algo? <a href="https://wa.me/524492094034?text=${encodeURIComponent('Hola, tengo una sugerencia para Cofre: ')}">Escríbenos por WhatsApp al 449 209 4034</a>.</p></div></footer>
 <dialog id="dialogo" aria-labelledby="dlg-t"></dialog>
 <datalist id="marcas"></datalist>
