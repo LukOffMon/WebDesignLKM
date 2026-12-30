@@ -1,42 +1,10 @@
-/* Cantina Real · decoración y animaciones de fiestas (luces, guirnalda, piñata, cohetes y brindis de las doce uvas).
+/* Cantina Real · animaciones de fiestas (piñata, cuenta regresiva del aviso y brindis de las doce uvas).
    Las fechas en que aparece cada cosa están en temporada.js. */
 window.CRF = (() => {
   const $ = s => document.querySelector(s);
   const quieto = matchMedia("(prefers-reduced-motion:reduce)");
   const COLORES = ["#f3d795", "#d8343a", "#2f9a78", "#f8f0e0", "#e8842c"];
   const azar = (a, b) => a + Math.random() * (b - a);
-
-  // Luces colgadas: cuatro grupos que parpadean desfasados
-  const luces = () => {
-    const w = innerWidth, n = Math.max(3, Math.round(w / 150)), p = w / n, g = [[], [], [], []];
-    let hilo = "M0 6", k = 0;
-    for (let i = 0; i < n; i++) {
-      hilo += `Q${(i + .5) * p} 62 ${(i + 1) * p} 6`;
-      for (const t of [.12, .31, .5, .69, .88]) {
-        const x = (i + t) * p, y = 6 + 112 * t * (1 - t), c = ["#ffd97a", "#ff5a52", "#57d493", "#ffa94d"][k % 4];
-        g[k++ % 4].push(`<circle cx="${x}" cy="${y + 13}" r="13" fill="${c}" opacity=".16"/><path d="M${x} ${y + 5}c7 5 6 13 0 18c-6-5-7-13 0-18z" fill="${c}"/><path d="M${x - 3} ${y}h6v6h-6z" fill="#1d6b4a"/>`);
-      }
-    }
-    $("#luces").innerHTML = `<svg width="${w}" height="72" viewBox="0 0 ${w} 72"><path d="${hilo}" fill="none" stroke="#1d6b4a" stroke-width="2.5"/>${g.map(x => `<g class="foco">${x.join("")}</g>`).join("")}</svg>`;
-  };
-  // Guirnalda de pino con esferas sobre la contrabarra
-  const guirnalda = () => {
-    const c = $("#guirnalda"), w = c.clientWidth;
-    if (!w) return;
-    const n = Math.max(2, Math.round(w / 210)), p = w / n;
-    let a = "", b = "", e = "";
-    for (let x = 0, i = 0; x <= w; x += 4, i++) {
-      const t = (x % p) / p, y = 12 + 78 * t * (1 - t), s = i % 2 ? 1 : -1, l = 11 + (i * 7) % 6;
-      const h = `M${x} ${y}l${(i * 5) % 9 - 4} ${s * l}M${x} ${y}l${6 - (i * 3) % 13} ${-s * (l - 2)}`;
-      i % 3 ? a += h : b += h;
-    }
-    for (let i = 0; i < n; i++) for (const [t, col] of [[.2, "#d8343a"], [.5, "#f0c04f"], [.8, "#d8343a"]]) {
-      const x = (i + t) * p, y = 20 + 78 * t * (1 - t);
-      e += `<circle cx="${x}" cy="${y}" r="9" fill="${col}"/><circle cx="${x - 3}" cy="${y - 3}" r="2.4" fill="#fff" opacity=".75"/>`;
-    }
-    for (let i = 1; i < n; i++) e += `<use href="#nochebuena" x="${i * p - 21}" y="-6" width="42" height="42"/>`;
-    c.innerHTML = `<svg width="${w}" height="64" viewBox="0 0 ${w} 64"><g fill="none" stroke-width="2.6" stroke-linecap="round"><path d="${a}" stroke="#2a8455"/><path d="${b}" stroke="#14553a"/></g>${e}</svg>`;
-  };
 
   // Un solo motor de partículas para cohetes y confeti
   const motor = lienzo => {
@@ -81,21 +49,11 @@ window.CRF = (() => {
   $("#pinata").onclick = e => {
     const b = e.currentTarget, r = b.getBoundingClientRect();
     if (quieto.matches) return;
-    b.classList.add("pum"); setTimeout(() => b.classList.remove("pum"), 500);
+    const g = $("#pinataG"); g.classList.add("pum"); setTimeout(() => g.classList.remove("pum"), 600);
     const c = Object.assign(document.createElement("canvas"), { className: "confeti" });
-    document.body.append(c); motor(c).papel(r.left + r.width / 2, r.top + r.height * .56);
+    document.body.append(c); motor(c).papel(r.left + r.width / 2, r.top + r.height * .5);
     setTimeout(() => c.remove(), 3400);
   };
-
-  // Cohetes discretos al inicio, solo mientras se ve esa parte
-  const fondo = motor($("#cohetes"));
-  let aLaVista = false;
-  const cohetes = () => {
-    const si = aLaVista && !quieto.matches && !document.hidden && !$("#brindis").open && document.documentElement.classList.contains("nuevo");
-    si ? fondo.cada(() => { fondo.flor(azar(.08, .92), azar(.06, .3)); return azar(1700, 3000); }) : fondo.para();
-  };
-  new IntersectionObserver(x => { aLaVista = x[0].isIntersecting; cohetes(); }).observe($("#cohetes"));
-  document.addEventListener("visibilitychange", cohetes);
 
   // Brindis: doce campanadas, doce uvas y el año nuevo
   const dlg = $("#brindis"), cielo = motor(dlg.querySelector("canvas")), uvas = [...dlg.querySelectorAll(".uva")];
@@ -105,13 +63,13 @@ window.CRF = (() => {
     const luego = (ms, fn) => reloj.push(setTimeout(fn, ms));
     $("#brindisA").textContent = `${CRT.partes().anio}!`;
     dlg.classList.remove("fin"); uvas.forEach(u => u.classList.remove("on")); $("#campanada").textContent = "";
-    dlg.showModal(); cielo.mide(); cohetes();
+    dlg.showModal(); cielo.mide();
     const final = () => { dlg.classList.add("fin"); dlg.querySelector(".deseo button").focus({ preventScroll: true }); };
     if (quieto.matches) return final();
     uvas.forEach((u, i) => luego(500 + i * 300, () => { u.classList.add("on"); $("#campanada").textContent = i + 1; }));
     luego(4350, () => { final(); let k = 0; cielo.flor(.5, .4); cielo.cada(() => { cielo.cohete(); return ++k < 9 ? 420 : 1500; }); });
   };
-  dlg.addEventListener("close", () => { reloj.forEach(clearTimeout); reloj = []; cielo.para(); cohetes(); });
+  dlg.addEventListener("close", () => { reloj.forEach(clearTimeout); reloj = []; cielo.para(); });
   $("#verBrindis").onclick = brindis;
 
   // Al entrar, una vez por visita y solo del 1 al 15 de enero
@@ -123,15 +81,11 @@ window.CRF = (() => {
 
   const pinta = () => {
     const e = CRT.aplicar();
-    $("#saludo").textContent = e.nuevo ? `¡Feliz ${e.anio}! Gracias por brindar con nosotros` : "Felices fiestas de parte de Cantina Real";
-    if (e.navidad) { luces(); guirnalda(); }
-    cohetes();
-    const f = $("#faltan"), dia = d => Date.UTC(d.anio, d.mes - 1, d.dia) / 864e5;
-    const n = dia(CRT.partes(new Date(CRT.AVISO.inicio))) - dia(e), ya = CRT.ahora() >= new Date(CRT.AVISO.inicio);
-    f.textContent = ya ? "Ya empezó, te esperamos" : n === 0 ? "Es hoy a las 8 pm" : n === 1 ? "Es mañana" : `Faltan ${n} días`;
-    f.hidden = false;
+    $("#saludo").textContent = `¡Feliz ${e.anio}! Gracias por brindar con nosotros.`;
+    const dia = d => Date.UTC(d.anio, d.mes - 1, d.dia) / 864e5, ini = new Date(CRT.AVISO.inicio);
+    const n = dia(CRT.partes(ini)) - dia(e);
+    $("#faltan").textContent = CRT.ahora() >= ini ? "ya empezó" : n === 0 ? "es hoy" : n === 1 ? "es mañana" : `faltan ${n} días`;
   };
-  let ancho = innerWidth;
-  addEventListener("resize", () => { if (innerWidth !== ancho) { ancho = innerWidth; pinta(); if (dlg.open) cielo.mide(); } });
-  return { pinta, alEntrar };
+  addEventListener("resize", () => { if (dlg.open) cielo.mide(); });
+  return { pinta, alEntrar, quieto };
 })();

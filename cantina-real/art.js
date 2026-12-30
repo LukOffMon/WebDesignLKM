@@ -46,3 +46,35 @@ window.CRART = (() => {
 
   return { ICONS, papel, cross };
 })();
+
+/* Portavasos de las promos y mesa vista desde arriba (solo el sitio). */
+(() => {
+  const { ICONS } = window.CRART, TAU = Math.PI * 2;
+  const COLOR = { 1: "#0f4b3b", 2: "#c4531f", 3: "#a3215b", 4: "#1f3a6e", 5: "#a8741a", 6: "#3f2a63", 0: "#a11d27" };
+  const borde = (n = 32, r1 = 97, r2 = 92.5) => { let d = ""; for (let i = 0; i <= n * 4; i++) { const a = i / (n * 4) * TAU, r = r1 - (r1 - r2) * (.5 + .5 * Math.cos(a * n)); d += `${i ? "L" : "M"}${(100 + Math.cos(a) * r).toFixed(1)} ${(100 + Math.sin(a) * r).toFixed(1)}`; } return d + "z"; };
+  const B = borde();
+  const base = c => `<path d="${B}" fill="${c}"/><circle cx="100" cy="100" r="87" fill="none" stroke="#fbf4e2" stroke-width="1.4"/><circle cx="100" cy="100" r="59" fill="#fbf4e2"/><circle cx="100" cy="100" r="55" fill="none" stroke="${c}" stroke-width="1.2"/>`;
+  const icono = (k, c, t) => `<g transform="translate(${100 - t / 2} ${100 - t / 2}) scale(${t / 200})" color="${c}" stroke="${c}">${ICONS[k]}</g>`;
+  const aro = (id, arriba, abajo) => `<defs><path id="${id}a" d="M32.5 100a67.5 67.5 0 0 1 135 0"/><path id="${id}b" d="M24 100a76 76 0 0 0 152 0"/></defs><g fill="#fbf4e2" font-family="Texto,sans-serif" font-weight="600" font-size="12.5" letter-spacing=".6" text-anchor="middle"><text><textPath href="#${id}a" startOffset="50%">${arriba}</textPath></text><text><textPath href="#${id}b" startOffset="50%">${abajo}</textPath></text></g><path d="M25 96l4 4-4 4-4-4zM175 96l4 4-4 4-4-4z" fill="#efd292"/>`;
+  window.CRART.portavasos = {
+    chico: p => `<svg viewBox="0 0 200 200" aria-hidden="true">${base(COLOR[p.day])}${icono(p.icon, COLOR[p.day], 84)}</svg>`,
+    frente: p => `<svg viewBox="0 0 200 200" aria-hidden="true">${base(COLOR[p.day])}${aro("pf", p.title, "Cantina Real")}${icono(p.icon, COLOR[p.day], 82)}</svg>`,
+    vuelta: (p, grande, chico) => `<svg viewBox="0 0 200 200" aria-hidden="true">${base(COLOR[p.day])}${aro("pv", "¡Salud!", "Jesús María, Ags.")}<text x="100" y="${chico ? 104 : 112}" text-anchor="middle" font-family="Titulo,serif" font-weight="600" font-size="${grande.length > 6 ? 19 : 37}" fill="${COLOR[p.day]}">${grande}</text>${chico ? `<text x="100" y="124" text-anchor="middle" font-family="Texto,sans-serif" font-weight="500" font-size="11" fill="${COLOR[p.day]}">${chico}</text>` : ""}</svg>`,
+  };
+  // Hasta 12, mesa redonda; de 13 a 40, mesa larga
+  window.CRART.mesa = (n, antes = n) => {
+    const silla = (x, y, g, i) => `<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${g.toFixed(1)})"><g ${i >= antes ? 'class="silla"' : ""}><rect x="-21" y="-19" width="42" height="36" rx="14" fill="#1f7a60"/><path d="M-19 -8Q0 -25 19 -8" fill="none" stroke="#dcb262" stroke-width="5" stroke-linecap="round"/></g></g>`;
+    const vaso = (x, y) => `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="9" fill="#fff" opacity=".85"/><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="6" fill="#e9a93a"/>`;
+    let s = "", v = "";
+    const flor = (x, y, r = 1) => `<g transform="translate(${x} ${y}) scale(${r})" fill="#1f3a6e"><path d="M0-34c11 11 11 22 0 31-11-9-11-20 0-31zM0 34c11-11 11-22 0-31-11 9-11 20 0 31zM-34 0c11-11 22-11 31 0-9 11-20 11-31 0zM34 0C23-11 12-11 3 0c9 11 20 11 31 0z"/><circle r="5" fill="#d39a35"/></g>`;
+    if (n <= 12) {
+      const r = 92 + Math.max(0, n - 7) * 7, R = r + 27;
+      for (let i = 0; i < n; i++) { const a = i / n * TAU - Math.PI / 2, x = Math.cos(a), y = Math.sin(a); s += silla(200 + x * R, 200 + y * R, a * 57.296 + 90, i); v += vaso(200 + x * (r - 24), 200 + y * (r - 24)); }
+      return `<svg viewBox="${165 - R} ${165 - R} ${70 + R * 2} ${70 + R * 2}">${s}<circle cx="200" cy="200" r="${r}" fill="#c79a4b"/><circle cx="200" cy="200" r="${r - 5}" fill="#fbf6e8"/><circle cx="200" cy="200" r="${r - 42}" fill="none" stroke="#1f3a6e" stroke-width="2"/>${flor(200, 200, r > 100 ? 1.25 : 1)}${v}</svg>`;
+    }
+    const lado = Math.ceil(n / 2), paso = Math.min(50, 1180 / lado), W = Math.max(400, lado * paso + 60), k = Math.min(1, paso / 46), H = 400 * W / 400 > 700 ? 420 : 400, my = H / 2;
+    for (let i = 0; i < n; i++) { const c = i >> 1, x = W / 2 + (c - (lado - 1) / 2) * paso, u = i % 2; s += `<g transform="translate(${x} ${my + (u ? 88 : -88)}) scale(${k})">${silla(0, 0, u ? 180 : 0, i)}</g>`; v += vaso(x, my + (u ? 42 : -42)); }
+    let f = ""; for (let x = 50; x < W - 30; x += 90) f += flor(x + ((W - 100) % 90) / 2, my, .62);
+    return `<svg viewBox="0 0 ${W} ${H}">${s}<rect x="14" y="${my - 68}" width="${W - 28}" height="136" rx="20" fill="#c79a4b"/><rect x="19" y="${my - 63}" width="${W - 38}" height="126" rx="16" fill="#fbf6e8"/>${f}${v}</svg>`;
+  };
+})();
