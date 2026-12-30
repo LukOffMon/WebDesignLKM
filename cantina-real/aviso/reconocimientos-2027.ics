@@ -1,0 +1,17 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Cantina Real//Aviso//ES
+BEGIN:VEVENT
+UID:reconocimientos-2027@cantinareal
+DTSTAMP:20261230T000000Z
+DTSTART:20270102T020000Z
+SUMMARY:Entrega de Reconocimientos 2027 y rifa de Arcones · Cantina Real
+LOCATION:Emiliano Zapata 822\, Jesús María\, Aguascalientes
+DESCRIPTION:1 de enero\, 8 pm. Tel. 449 415 94 66
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Hoy a las 8 pm: Cantina Real
+TRIGGER:-PT3H
+END:VALARM
+END:VEVENT
+END:VCALENDAR
