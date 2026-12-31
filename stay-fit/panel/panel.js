@@ -45,7 +45,7 @@
     if (b && base) pon("stayfit-borrador", n ? JSON.stringify({ base: base, datos: b }) : "");
   }
   /* Junta mi borrador con lo que alguien más publicó: solo se conservan las partes que yo toqué. */
-  function junta(viejo, mio, nuevo) { var r = clon(nuevo); Object.keys(nuevo).forEach(function (k) { if (!igual(viejo[k], mio[k])) r[k] = clon(mio[k]); }); return r; }
+  function junta(viejo, mio, nuevo) { var r = clon(nuevo); Object.keys(Object.assign({}, nuevo, mio)).forEach(function (k) { if (igual(viejo[k], mio[k])) return; if (mio[k] === undefined) delete r[k]; else r[k] = clon(mio[k]); }); return r; }
   function carga() {
     return pide("panel", { p_token: token }).then(function (r) {
       if (!r.ok) { sale(); return false; }
@@ -59,6 +59,8 @@
   function guarda(datos, listo, error) {
     var d = clon(datos), limite = SF.suma(hoy(), -30);
     d.especiales = d.especiales.filter(function (e) { return e.hasta >= limite; });
+    d.planes.forEach(function (p) { if (p.promo && p.promo.hasta < hoy()) delete p.promo; });
+    if (d.inscripcionPromo && d.inscripcionPromo.hasta < hoy()) delete d.inscripcionPromo;
     pide("guardar", { p_token: token, p_datos: d, p_base: idBase }).then(function (r) {
       if (r.ok) { b = null; pon("stayfit-borrador", ""); return carga().then(function (ok) { if (ok) listo(); }, function () { base = d; b = clon(d); idBase = r.id; listo(); }); }
       if (r.motivo === "cambio") return carga().then(function (ok) { if (ok) error("Alguien más publicó un cambio hace un momento. Ya lo juntamos con el tuyo: revisa otra vez.", true); });
@@ -68,7 +70,21 @@
   }
   function dialogo(h) { var d = $("dialogo"); d.textContent = ""; h.forEach(function (x) { if (x) d.appendChild(x); }); if (!d.open) d.showModal(); d.scrollTop = 0; }
   function precioRaro(c) { var n = function (t) { return /^\$[\d,]+$/.test(t) ? +t.replace(/[$,]/g, "") : 0; }, x = n(c.antes), y = n(c.ahora); return x >= 1 && Math.abs(y - x) / x > .4; }
+  /* Lo que el servidor rechazaría, dicho antes y con el nombre del plan. */
+  function falta() {
+    var r = b.planes.some(function (p) { return !p.nombre.trim(); }) ? "Hay un plan sin nombre." : "";
+    function f(n, p, normal) {
+      if (r || !p) return;
+      if (!p.hasta) r = "A la promoción de " + n + " le falta su último día.";
+      else if (p.precio >= normal) r = "La promoción de " + n + " debe costar menos que " + SF.pesos(normal) + ".";
+    }
+    b.planes.forEach(function (p) { f(p.nombre, p.promo, p.precio); });
+    f("inscripción", b.inscripcionPromo, b.inscripcion);
+    return r;
+  }
+  function previa() { try { localStorage.setItem("stayfit-previa", JSON.stringify(b)); } catch (e) { return brindis("Este navegador no permite la vista previa."); } window.open("../?previa", "_blank"); }
   function revisa(nota) {
+    var x = falta(); if (x) { if ($("dialogo").open) $("dialogo").close(); if (location.hash !== "#precios") location.hash = "precios"; return brindis(x); }
     var l = SF.cambios(base, b); if (!l.length) { $("dialogo").close(); return pinta(); }
     var raros = l.some(precioRaro), msj = el("p", { class: "mal", role: "alert", text: nota || "" });
     var si = boton(raros ? "Sí, está bien. Publicar" : "Publicar", function () {
@@ -83,14 +99,14 @@
       el("ul", { class: "cambios" }, l.map(function (c) {
         var raro = precioRaro(c);
         return el("li", raro ? { class: "ojo" } : {}, [el("b", { text: c.que }), c.antes ? el(c.ahora ? "s" : "span", { text: c.antes }) : null, c.antes && c.ahora ? " → " : null, c.ahora ? el("strong", { text: c.ahora }) : null, raro ? el("p", { class: "mal", text: "Cambió mucho. ¿Seguro que es correcto?" }) : null]);
-      })), msj, si, boton("Seguir editando", function () { $("dialogo").close(); }, "linea"),
+      })), msj, si, boton("Ver cómo quedaría", previa, "linea"), boton("Seguir editando", function () { $("dialogo").close(); }, "linea"),
       boton("Olvidar estos cambios", function () { b = clon(base); $("dialogo").close(); pinta(); brindis("Quedó como estaba."); }, "quitar")
     ]);
   }
   $("revisar").onclick = function () { revisa(); };
 
   /* ---------- Piezas ---------- */
-  function interruptor(t, v, f) { var i = el("input", { type: "checkbox", role: "switch", onchange: function () { f(i.checked); } }); i.checked = v; return el("label", { class: "sw" }, [i, el("i"), el("span", { text: t })]); }
+  function interruptor(t, v, f, de) { var i = el("input", { type: "checkbox", role: "switch", "aria-label": de ? de + ": " + t : t, onchange: function () { f(i.checked); } }); i.checked = v; return el("label", { class: "sw" }, [i, el("i"), el("span", { text: t })]); }
   function precio(nombre, v, orig, min, f) {
     var era = el("p", { class: "era" }), i = el("input", { type: "text", inputmode: "numeric", maxlength: 6, "aria-label": "Precio de " + nombre, value: v });
     var pone = function (n, escribe) {
@@ -102,6 +118,25 @@
     i.onblur = function () { i.value = v; }; i.onfocus = function () { i.select(); };
     var r = el("div", {}, [el("div", { class: "paso" }, [el("button", { type: "button", "aria-label": "Bajar 10 pesos " + nombre, text: "−", onclick: function () { pone(v - 10, true); } }), el("label", {}, ["$", i]), el("button", { type: "button", "aria-label": "Subir 10 pesos " + nombre, text: "+", onclick: function () { pone(v + 10, true); } })]), era]);
     pone(v, true); return r;
+  }
+  /* Promoción de un precio: o es {plan} con .promo, o el documento con .inscripcionPromo */
+  function promo(nombre, o, k, normal, min) {
+    var c = el("div", { class: "promo" }), h = hoy();
+    (function arma() {
+      var p = o[k];
+      c.textContent = "";
+      if (!p) {
+        c.appendChild(boton("Ponerle promoción", function () {
+          var n = normal(); if (n <= min) return brindis("Ese precio ya no puede bajar.");
+          o[k] = { precio: min ? Math.min(n - 1, Math.max(min, Math.round(n * .09) * 10)) : 0, hasta: SF.suma(h, 14) }; arma(); pie();
+        }, "linea chico")); return;
+      }
+      c.appendChild(el("h3", { text: "Promoción" }));
+      c.appendChild(precio("la promoción de " + nombre, p.precio, null, min, function (v) { p.precio = v; }));
+      c.appendChild(campo("Último día de la promoción", p.hasta, { type: "date", min: h, max: SF.suma(h, 365) }, function (v) { p.hasta = v; pie(); }, "Al día siguiente vuelve solo el precio normal."));
+      c.appendChild(boton("Quitar la promoción", function () { delete o[k]; arma(); pie(); }, "quitar chico"));
+    })();
+    return c;
   }
   function selHora(t, v, desde, f) {
     var s = el("select", { onchange: function () { f(s.value); } }), l = [], m, h;
@@ -128,6 +163,59 @@
   }
   var ICONO = { precios: "M12 3v18M16 7.5C16 5.5 8 5 8 8.5s8 2.5 8 6.5-8 3.5-8 1", horario: "M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 7v5l3 2", especiales: "M4 6h16v14H4zM4 10h16M8 3v4M16 3v4M10 15l1.5 1.5 3-3", aviso: "M4 10v4h3l7 4V6l-7 4zM18 9a4 4 0 0 1 0 6", contacto: "M6 3h3l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v3a3 3 0 0 1-3 3A15 15 0 0 1 3 6a3 3 0 0 1 3-3z", anteriores: "M4 12a8 8 0 1 0 3-6.2L4 8M4 3v5h5" };
   function icono(k) { var s = document.createElementNS("http://www.w3.org/2000/svg", "svg"), p = document.createElementNS("http://www.w3.org/2000/svg", "path"); s.setAttribute("viewBox", "0 0 24 24"); s.setAttribute("aria-hidden", "true"); p.setAttribute("d", ICONO[k]); s.appendChild(p); return s; }
+
+  /* ---------- Imagen de 1080 × 1920 para historias y estados ---------- */
+  function historia(arriba, titulo, abajo, lista) {
+    var c = el("canvas", { width: 1080, height: 1920, role: "img", "aria-label": [arriba, titulo, abajo].filter(Boolean).join(". ") }), x = c.getContext("2d"), T = "#141412", O = "#facc15", y;
+    function parte(t, ancho) { /* en renglones; una palabra más ancha que el renglón se corta */
+      var l = [], u = "";
+      t.split(/\s+/).forEach(function (p) {
+        if (u && x.measureText(u + " " + p).width <= ancho) { u += " " + p; return; }
+        if (u) l.push(u);
+        while (x.measureText(p).width > ancho) { var k = p.length; while (k > 1 && x.measureText(p.slice(0, k)).width > ancho) k--; l.push(p.slice(0, k)); p = p.slice(k); }
+        u = p;
+      });
+      return u ? l.concat(u) : l;
+    }
+    function escribe(t, fuente, tam, alto, max) { /* baja la letra hasta que quepa */
+      var l;
+      for (;; tam -= 6) { x.font = fuente.replace("#", tam); l = parte(t, 920); if (l.length <= max || tam <= 40) break; }
+      l.forEach(function (r) { x.fillText(r, 80, y); y += tam * alto; });
+    }
+    function dibuja() {
+      x.fillStyle = O; x.fillRect(0, 0, 1080, 1920);
+      [[560, "#0e0e0c"], [532, "#262622"], [300, "#0e0e0c"], [290, T]].forEach(function (d) { x.fillStyle = d[1]; x.beginPath(); x.arc(540, 2010, d[0], 0, 7); x.fill(); });
+      x.fillStyle = O; x.font = "150px Bebas"; x.textAlign = "center"; x.textBaseline = "alphabetic";
+      "STAY FIT".split("").forEach(function (l, i) { x.save(); x.translate(540, 2010); x.rotate((i - 3.5) * .2); x.fillText(l, 0, -365); x.restore(); });
+      x.fillStyle = T; x.textAlign = "left"; x.textBaseline = "top"; y = 230;
+      escribe(arriba, lista ? "#px Bebas" : "600 #px Barlow", lista ? 190 : 60, lista ? 1.05 : 1.25, 2); y += 20;
+      if (titulo) { escribe(titulo.toUpperCase(), "#px Bebas", titulo.length > 60 ? 120 : 190, .95, 6); y += 30; }
+      if (lista) {
+        var alto = Math.min(170, 850 / lista.length), n = Math.min(100, alto * .62);
+        lista.forEach(function (f) {
+          x.fillRect(80, y, 920, 5); x.font = n + "px Bebas"; x.textAlign = "right"; x.fillText(f[1], 1000, y + alto * .2); x.textAlign = "left";
+          for (var t = n; t > 24 && x.measureText(f[0].toUpperCase()).width > 640; t -= 4) x.font = t - 4 + "px Bebas";
+          x.fillText(f[0].toUpperCase(), 80, y + alto * .2);
+          if (f[2]) { x.font = "600 " + Math.min(30, alto * .2) + "px Barlow"; x.fillText(f[2], 80, y + alto * .2 + n * .9); }
+          y += alto;
+        });
+        y += 25;
+      }
+      if (abajo) escribe(abajo, "600 #px Barlow", lista ? 44 : 58, 1.3, 5);
+    }
+    var nombre = "stay-fit.png", archivo = null;
+    var comp = boton("Compartir", function () { navigator.share({ files: [archivo] }).catch(function () { /* la cerró */ }); }, "oro");
+    var baja = boton("Guardar imagen", function () {
+      var u = URL.createObjectURL(archivo), a = el("a", { href: u, download: nombre }); document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(function () { URL.revokeObjectURL(u); }, 9000); $("dialogo").close(); brindis("Imagen guardada en tus descargas.");
+    }, "linea");
+    comp.hidden = true; baja.disabled = true;
+    Promise.all([document.fonts.load("100px Bebas"), document.fonts.load("600 50px Barlow")]).catch(function () { /* con la letra del teléfono */ }).then(function () {
+      dibuja();
+      c.toBlob(function (bl) { archivo = new File([bl], nombre, { type: "image/png" }); baja.disabled = false; comp.hidden = !(navigator.canShare && navigator.canShare({ files: [archivo] })); }, "image/png");
+    });
+    dialogo([el("h2", { id: "dlg-t", text: "Para tus historias" }), c, comp, baja, boton("Cerrar", function () { $("dialogo").close(); }, "linea")]);
+  }
 
   /* ---------- Pantallas ---------- */
   var V = {};
@@ -163,24 +251,28 @@
     var fijo = { visita: 1, semana: 1, mensualidad: 1 };
     var r = [el("h1", { text: "Precios" })].concat(b.planes.map(function (p) {
       var c = el("section", { class: "caja" + (p.visible ? "" : " oculta") }, [
-        el("div", { class: "cab" }, [el("h2", { text: p.nombre || "Plan nuevo" }), interruptor("A la vista", p.visible, function (v) { p.visible = v; c.classList.toggle("oculta", !v); pie(); })]),
+        el("div", { class: "cab" }, [el("h2", { text: p.nombre || "Plan nuevo" }), interruptor("A la vista", p.visible, function (v) { p.visible = v; c.classList.toggle("oculta", !v); pie(); }, p.nombre)]),
         fijo[p.id] ? null : campo("¿Cómo se llama?", p.nombre, { maxlength: 30, placeholder: "Trimestre" }, function (v) { p.nombre = v; c.querySelector("h2").textContent = v || "Plan nuevo"; pie(); }),
-        precio(p.nombre, p.precio, orig(p.id, "precio"), 1, function (v) { p.precio = v; }),
+        precio(p.nombre, p.precio, orig(p.id, "precio"), 1, function (v) { p.precio = v; }), promo(p.nombre || "este plan", p, "promo", function () { return p.precio; }, 1),
         fijo[p.id] ? null : campo("¿Qué incluye?", p.detalle, { maxlength: 80, placeholder: "3 meses de acceso" }, function (v) { p.detalle = v; pie(); }),
         fijo[p.id] ? null : boton("Quitar este plan", function () { b.planes = b.planes.filter(function (x) { return x !== p; }); pinta(); }, "quitar chico")
       ]);
       return c;
     }));
     if (b.planes.length < 8) r.push(boton("Agregar otro plan", function () { b.planes.push({ id: idNuevo(), nombre: "Plan nuevo", precio: 1000, detalle: "", visible: true }); pinta(); var i = document.querySelectorAll("section input[maxlength='30']"); i[i.length - 1].focus(); i[i.length - 1].select(); }, "linea"));
-    r.push(el("section", { class: "caja" }, [el("h2", { text: "Inscripción" }), el("p", { class: "ayuda", text: "Se cobra una vez, junto con la mensualidad. Ponla en 0 y el sitio dice «Sin inscripción»." }), precio("la inscripción", b.inscripcion, base.inscripcion, 0, function (v) { b.inscripcion = v; })]));
-    var es = el("section", { class: "caja" + (b.estudiante.activa ? "" : " oculta") }, [el("div", { class: "cab" }, [el("h2", { text: "Estudiante" }), interruptor("A la vista", b.estudiante.activa, function (v) { b.estudiante.activa = v; es.classList.toggle("oculta", !v); pie(); })]), el("p", { class: "ayuda", text: "Mensualidad sin inscripción, con credencial." }), precio("estudiante", b.estudiante.precio, base.estudiante.precio, 1, function (v) { b.estudiante.precio = v; })]);
-    r.push(es); return r;
+    r.push(el("section", { class: "caja" }, [el("h2", { text: "Inscripción" }), el("p", { class: "ayuda", text: "Se cobra una vez, junto con la mensualidad. Ponla en 0 y el sitio dice «Sin inscripción»." }), precio("la inscripción", b.inscripcion, base.inscripcion, 0, function (v) { b.inscripcion = v; }), promo("la inscripción", b, "inscripcionPromo", function () { return b.inscripcion; }, 0)]));
+    var es = el("section", { class: "caja" + (b.estudiante.activa ? "" : " oculta") }, [el("div", { class: "cab" }, [el("h2", { text: "Estudiante" }), interruptor("A la vista", b.estudiante.activa, function (v) { b.estudiante.activa = v; es.classList.toggle("oculta", !v); pie(); }, "Estudiante")]), el("p", { class: "ayuda", text: "Mensualidad sin inscripción, con credencial." }), precio("estudiante", b.estudiante.precio, base.estudiante.precio, 1, function (v) { b.estudiante.precio = v; })]);
+    r.push(es, boton("Imagen de precios para historias", function () {
+      var h = hoy(), l = b.planes.filter(function (p) { return p.visible; }).map(function (p) { return [p.nombre, SF.pesos(SF.precioDe(p, h)), SF.enPromo(p.promo, h) ? "Hasta el " + SF.fechaTexto(p.promo.hasta, false) : ""]; });
+      if (b.estudiante.activa) l.push(["Estudiante", SF.pesos(b.estudiante.precio), "Sin inscripción"]);
+      var i = SF.inscripcionDe(b, h); historia("Precios", "", i ? "Mensualidad más " + SF.pesos(i) + " de inscripción, un solo pago." : "Mensualidad sin inscripción.", l);
+    }, "oro")); return r;
   };
   V.horario = function () {
     var r = [el("h1", { text: "Horario de siempre" }), el("p", { class: "ayuda" }, ["Lo que abres cada semana. Si es solo por un día, usa ", el("a", { href: "#especiales", text: "Días especiales" }), "."])];
     [1, 2, 3, 4, 5, 6, 0].forEach(function (i) {
       var h = b.horario[i], o = { abre: h ? h[0] : "08:00", cierra: h ? h[1] : "14:00" }, n = SF.mayus(SF.DIAS[i]);
-      r.push(el("section", { class: "caja" }, [el("div", { class: "cab" }, [el("h2", { text: n }), interruptor(h ? "Abierto" : "Cerrado", !!h, function (v) { b.horario[i] = v ? [o.abre, o.cierra] : null; pinta(true); })]),
+      r.push(el("section", { class: "caja" }, [el("div", { class: "cab" }, [el("h2", { text: n }), interruptor(h ? "Abierto" : "Cerrado", !!h, function (v) { b.horario[i] = v ? [o.abre, o.cierra] : null; pinta(true); }, n)]),
         h ? horas(o, function () { b.horario[i] = [o.abre, o.cierra]; pie(); }) : null,
         i === 1 ? boton("Poner igual de martes a viernes", function () { [2, 3, 4, 5].forEach(function (k) { b.horario[k] = clon(b.horario[1]); }); pinta(true); brindis("Lunes a viernes quedaron iguales."); }, "linea chico") : null]));
     });
@@ -194,7 +286,7 @@
       sug.length ? el("section", { class: "caja" }, [el("h2", { text: "Ya vienen" }), el("p", { class: "ayuda", text: "¿Vas a cerrar o a cambiar el horario?" })].concat(sug.map(function (f) { return boton(f.nombre + ", " + SF.fechaTexto(f.fecha), function () { abre(null, f); }, "linea chico"); }))) : null
     ].concat(l.length ? l.map(function (e) {
       return el("section", { class: "caja" }, [el("h2", { text: e.nombre }), el("p", {}, [SF.mayus(SF.fechasTexto(e.desde, e.hasta)) + ". " + SF.describe(e) + "."]), e.nota ? el("p", { class: "ayuda", text: e.nota }) : null,
-        el("div", { class: "filas" }, [boton("Cambiar", function () { abre(e); }, "linea chico"), boton("Quitar", function () { b.especiales = b.especiales.filter(function (x) { return x !== e; }); pinta(); brindis("Quitado. Falta publicarlo."); }, "quitar chico")])]);
+        el("div", { class: "filas" }, [boton("Imagen para historias", function () { historia(SF.mayus(SF.fechasTexto(e.desde, e.hasta)), e.nombre, SF.describe(e) + "." + (e.nota ? " " + e.nota : "")); }, "oro chico"), boton("Cambiar", function () { abre(e); }, "linea chico"), boton("Quitar", function () { b.especiales = b.especiales.filter(function (x) { return x !== e; }); pinta(); brindis("Quitado. Falta publicarlo."); }, "quitar chico")])]);
     }) : [el("p", { class: "ayuda", text: "No tienes ninguno programado." })]);
   };
   function abre(e, f) {
@@ -239,6 +331,7 @@
       campo("¿Qué quieres decir?", b.aviso.texto, { area: true, maxlength: 140 }, function (x) { b.aviso.texto = x.replace(/\s*\n\s*/g, " "); previa(); }, "Máximo 140 letras. Bórralo y desaparece."),
       opciones("¿Hasta cuándo?", "hasta", [[h, "Solo hoy"], [SF.suma(h, 6), "Una semana"], ["x", "Otra fecha"], ["", "Hasta que lo quite"]], cual, nuevo)];
     if (cual === "x") r.push(campo("Último día", f, { type: "date", min: h }, function (x) { if (x) { b.aviso.hasta = x; pie(); } }));
+    if (b.aviso.texto) r.push(boton("Imagen para historias", function () { historia("Aviso", b.aviso.texto, ""); }, "oro"));
     if (b.aviso.texto) r.push(boton("Quitar el aviso", function () { b.aviso = { texto: "", hasta: "" }; pinta(); }, "quitar"));
     previa(); return r;
   };

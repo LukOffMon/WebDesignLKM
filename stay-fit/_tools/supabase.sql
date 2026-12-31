@@ -59,24 +59,33 @@ create function public.stayfit_llaves(p jsonb, variadic p_ok text[]) returns boo
     else false end
 $$;
 
+-- Promoción opcional: { precio, hasta }. Siempre más barata que el precio normal.
+create function public.stayfit_promo_ok(p jsonb, p_min int, p_normal int) returns boolean language sql immutable set search_path = '' as $$
+  select coalesce(case when public.stayfit_llaves(p, 'precio', 'hasta') and public.stayfit_entero(p->'precio', 20000)
+    then (p->>'precio')::int >= p_min and (p->>'precio')::int < p_normal and public.stayfit_fecha(p->>'hasta') else false end, false)
+$$;
+
 -- Devuelve null si el documento sirve; si no, qué está mal, en palabras del dueño.
 create function public.stayfit_error(d jsonb) returns text language plpgsql immutable set search_path = '' as $$
 declare x jsonb; ids text[] := '{}';
 begin
   if d is null or length(d::text) > 40000 then return 'Son demasiados datos.'; end if;
-  if not public.stayfit_llaves(d, 'planes', 'inscripcion', 'estudiante', 'horario', 'especiales', 'aviso', 'telefono', 'whatsapp') then return 'Faltan datos.'; end if;
+  if jsonb_typeof(d) <> 'object' then return 'Faltan datos.'; end if;
+  if not public.stayfit_llaves(d - 'inscripcionPromo', 'planes', 'inscripcion', 'estudiante', 'horario', 'especiales', 'aviso', 'telefono', 'whatsapp') then return 'Faltan datos.'; end if;
 
   if jsonb_typeof(d->'planes') <> 'array' or jsonb_array_length(d->'planes') not between 3 and 8 then return 'Puede haber entre 3 y 8 planes.'; end if;
   for x in select * from jsonb_array_elements(d->'planes') loop
-    if not public.stayfit_llaves(x, 'id', 'nombre', 'precio', 'detalle', 'visible') or jsonb_typeof(x->'visible') <> 'boolean'
+    if jsonb_typeof(x) <> 'object' or not public.stayfit_llaves(case when jsonb_typeof(x) = 'object' then x - 'promo' end, 'id', 'nombre', 'precio', 'detalle', 'visible') or jsonb_typeof(x->'visible') <> 'boolean'
       or coalesce(x->>'id', '') !~ '^[a-z0-9]{1,20}$' or not public.stayfit_texto(x->'nombre', 1, 30) or not public.stayfit_texto(x->'detalle', 0, 80)
       then return 'Revisa el nombre de los planes.'; end if;
     if not public.stayfit_entero(x->'precio', 20000) or (x->>'precio')::int < 1 then return 'Revisa el precio de «' || (x->>'nombre') || '».'; end if;
+    if x ? 'promo' and not public.stayfit_promo_ok(x->'promo', 1, (x->>'precio')::int) then return 'La promoción de «' || (x->>'nombre') || '» debe costar menos que el precio normal y llevar fecha.'; end if;
     ids := ids || (x->>'id');
   end loop;
   if not ids @> array['visita', 'semana', 'mensualidad'] or cardinality(ids) <> (select count(distinct i) from unnest(ids) i) then return 'Faltan los planes de siempre.'; end if;
 
   if not public.stayfit_entero(d->'inscripcion', 20000) then return 'Revisa la inscripción.'; end if;
+  if d ? 'inscripcionPromo' and not public.stayfit_promo_ok(d->'inscripcionPromo', 0, (d->>'inscripcion')::int) then return 'La promoción de inscripción debe costar menos que la normal y llevar fecha.'; end if;
   x := d->'estudiante';
   if not public.stayfit_llaves(x, 'activa', 'precio') or jsonb_typeof(x->'activa') <> 'boolean' or not public.stayfit_entero(x->'precio', 20000) or (x->>'precio')::int < 1
     then return 'Revisa la promo de estudiante.'; end if;
@@ -188,7 +197,7 @@ create function public.stayfit_salir(p_token text) returns jsonb language sql se
 $$;
 
 revoke all on function public.stayfit_norma(text), public.stayfit_hora(text), public.stayfit_fecha(text), public.stayfit_entero(jsonb, int),
-  public.stayfit_texto(jsonb, int, int), public.stayfit_llaves(jsonb, text[]), public.stayfit_error(jsonb), public.stayfit_sesion_ok(text) from public, anon, authenticated;
+  public.stayfit_texto(jsonb, int, int), public.stayfit_promo_ok(jsonb, int, int), public.stayfit_llaves(jsonb, text[]), public.stayfit_error(jsonb), public.stayfit_sesion_ok(text) from public, anon, authenticated;
 revoke all on function public.stayfit_publico(), public.stayfit_entrar(text), public.stayfit_panel(text), public.stayfit_guardar(text, jsonb, bigint),
   public.stayfit_cambiar_clave(text, text), public.stayfit_salir(text) from public, authenticated;
 grant execute on function public.stayfit_publico(), public.stayfit_entrar(text), public.stayfit_panel(text), public.stayfit_guardar(text, jsonb, bigint),

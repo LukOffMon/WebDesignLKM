@@ -41,6 +41,16 @@ es(mejor({ dias: 2, estudiante: true }), 'mensualidad 400'); es(mejor({ dias: 3,
 es(mejor({ dias: 2, modo: 'semana' }), 'visita 100'); es(mejor({ dias: 3, modo: 'semana' }), 'semana 150'); es(mejor({ dias: 7, modo: 'semana' }), 'semana 150');
 es(mejor({ dias: 3 }, con({ planes: base.planes.map((p) => ({ ...p, visible: false })) })), null);
 
+// Promociones: valen hasta su último día y se quitan solas
+const promo = con({ inscripcionPromo: { precio: 0, hasta: '2027-01-15' } }); promo.planes[2].promo = { precio: 399, hasta: '2027-01-31' };
+const pr = (f) => { const o = SF.comparar(promo, { dias: 5, modo: 'mes' }, f).opciones[0]; return [o.total, o.despues]; };
+es(pr('2027-01-15'), [399, 450]); es(pr('2027-01-31'), [499, 450]); es(pr('2027-02-01'), [550, 450]);
+es(pr('2027-01-01'), [399, 0]);                                              // en 30 días la promo sigue: paga lo mismo
+es(SF.precioDe(promo.planes[2], '2027-01-31'), 399); es(SF.precioDe(promo.planes[2], '2027-02-01'), 450);
+es(SF.jsonLd(promo, en('2027-01-20T18:00:00Z'), 'x/', 'm').makesOffer[2].priceValidUntil, '2027-01-31');
+es(SF.jsonLd(promo, en('2027-02-20T18:00:00Z'), 'x/', 'm').makesOffer[2].priceValidUntil, undefined);
+es(SF.cambios(base, promo).map((x) => `${x.que}: ${x.antes} → ${x.ahora}`), ['Promoción de Mensualidad: sin promoción → $399 hasta el domingo 31 de enero', 'Promoción de inscripción: sin promoción → $0 hasta el viernes 15 de enero']);
+
 // Discos
 es(SF.discos(100, 20, [25, 20, 15, 10, 5, 2.5, 1.25]), { lado: [25, 15], falta: 0 });
 es(SF.discos(20, 20, [25]), { lado: [], falta: 0 }); es(SF.discos(10, 20, [25]), null); es(SF.discos(NaN, 20, [25]), null);

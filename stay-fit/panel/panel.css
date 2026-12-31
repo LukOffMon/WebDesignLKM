@@ -73,3 +73,5 @@ dialog .btn{width:100%;margin-top:.6rem}
 #brindis button{background:var(--oro);color:var(--tinta);border:0;border-radius:.4rem;min-height:2.75rem;padding:0 1.1rem;font:700 1.0625rem/1 Barlow,sans-serif;cursor:pointer}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important}}
 #pie:not([hidden])~#brindis.ver{bottom:9.5rem}
+.promo{display:grid;gap:.75rem;justify-items:start;border-top:2px dashed var(--linea);padding-top:.9rem}.promo>div,.promo>label{width:100%}
+dialog canvas{display:block;height:min(52vh,30rem);width:auto;max-width:100%;margin:auto;border-radius:.5rem}
