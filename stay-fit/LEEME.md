@@ -1,0 +1,64 @@
+# STAY fit Gym
+
+Blvd. El Chichimeco 1104, El Barreno, Jesús María, Ags. Ficha de herramientas: [HERRAMIENTAS.md](HERRAMIENTAS.md), de [entorno.json](entorno.json). Plan completo: [`prompts/stay-fit.md`](../prompts/stay-fit.md).
+
+| Enlace | Qué es |
+|---|---|
+| [`/stay-fit/`](https://lukoffmon.github.io/WebDesignLKM/stay-fit/) | Sitio nuevo. Indexable. |
+| [`/stay-fit/panel/`](https://lukoffmon.github.io/WebDesignLKM/stay-fit/panel/) | Panel del dueño. Con [`?demo`](https://lukoffmon.github.io/WebDesignLKM/stay-fit/panel/?demo) se practica sin clave y sin publicar. |
+| [`/stay-fit/original/`](https://lukoffmon.github.io/WebDesignLKM/stay-fit/original/) | Copia 1:1 del sitio anterior. `noindex`. |
+
+## Para que Google enseñe este sitio y no el anterior
+
+En orden de importancia. Los pasos 1 a 3 no se pueden hacer desde el repositorio.
+
+1. **Redirección 301** de `stayfitgym.jmaguascalientes.com` a la dirección nueva. Es lo que le dice a Google «se mudó». La pone quien administre `jmaguascalientes.com` (está en Cloudflare): Rules → Redirect Rules → hostname igual a `stayfitgym.jmaguascalientes.com`, destino la dirección nueva, código 301. Déjala al menos un año. Un aviso en la página vieja no basta y borrarla sin redirigir desperdicia lo que ya tiene ganado.
+2. **Google Business Profile** (la ficha de Maps): cambiar el campo «Sitio web». Es el enlace que más gente toca. Lo hace el dueño de la ficha.
+3. **Search Console**: con la cuenta que ya verificó `lukoffmon.github.io`, enviar `https://lukoffmon.github.io/WebDesignLKM/sitemap.xml` y pedir la indexación de `/stay-fit/` en «Inspección de URLs». Si también se verifica el sitio viejo, ahí se ve cómo baja.
+4. Cambiar el enlace en Facebook, Instagram y donde esté el viejo.
+
+**Mejor todavía: dominio propio.** Con uno del gimnasio, la dirección ya no depende de quién haga el sitio. Al ponerlo, cambia la dirección en `index.html` (canonical, Open Graph, JSON-LD), `datos.js` (`sitio`), `panel/index.html` y `sitemap.xml`, y apunta ahí la redirección del paso 1.
+
+## Panel
+
+Precios, horario de siempre, días especiales y eventos, aviso, teléfono y clave. Nada se publica sin confirmar una lista de cambios; se puede deshacer y volver a cualquiera de las últimas 20 versiones.
+
+**Entregar al dueño:** abrir el panel en su teléfono, entrar con la clave y «Agregar a pantalla de inicio». La clave no está en el repositorio.
+
+**Si se pierde la clave:** en el editor SQL de Supabase (proyecto «LukOffMon's Project»). También cierra la sesión en todos los teléfonos.
+
+```sql
+update public.stayfit_clave set hash = extensions.crypt(public.stayfit_norma('LA CLAVE NUEVA'), extensions.gen_salt('bf', 10)), cambiada = now();
+delete from public.stayfit_sesiones;
+```
+
+## Archivos
+
+| Archivo | Qué es |
+|---|---|
+| `datos.js` | Conexión y datos de respaldo. Los vivos están en Supabase. |
+| `logica.js` | Reglas que comparten sitio y panel: abierto o cerrado, plan más barato, cambios. |
+| `app.js`, `estilos.css` | Sitio. |
+| `panel/` | Panel. |
+| `sw.js` | Sin señal. **Sube `VERSION` en cada cambio.** |
+| `_tools/supabase.sql` | Tablas y funciones, ya aplicadas. |
+| `_tools/probar.mjs` | Pruebas de las reglas. |
+| `_tools/recorrido.cjs` | Recorrido real del panel. Publica y al final deja los datos como estaban, pero suma versiones al historial: córrelo a una hora tranquila. |
+
+Si el dueño cambia precios, conviene copiar los nuevos a `datos.js` y al HTML de vez en cuando: es lo que se ve sin JavaScript o si Supabase no contesta en la primera visita. Los proyectos gratuitos de Supabase se pausan si pasan días sin uso.
+
+## Avisos del revisor que se quedan
+
+- «Pide algo a un tercero»: es Supabase, de donde salen los precios. Sin él, el sitio funciona con lo último conocido.
+- «Sin JSON-LD» en el panel: es privado y no se indexa.
+- La copia 1:1 no se pasa por el revisor: conserva a propósito los defectos del original.
+
+## Por confirmar con el dueño
+
+- [ ] **Teléfono.** El sitio anterior enseña 449 412 8353 pero su botón marca 449 412 0353. Se usó el que se lee.
+- [ ] Número de WhatsApp. Al ponerlo en el panel aparecen los botones.
+- [ ] Que precios y horario sigan vigentes: vienen del sitio anterior (30 dic. 2026).
+- [ ] Horario del 31 de diciembre y del 1 de enero.
+- [ ] Fotos reales. Las cinco del sitio anterior eran de banco; hoy las zonas van dibujadas.
+- [ ] Si sus discos son en kilos o en libras.
+- [ ] Logo, si tiene uno distinto a las letras del sitio anterior.
