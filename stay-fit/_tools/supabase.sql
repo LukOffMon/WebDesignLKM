@@ -71,7 +71,7 @@ declare x jsonb; ids text[] := '{}';
 begin
   if d is null or length(d::text) > 40000 then return 'Son demasiados datos.'; end if;
   if jsonb_typeof(d) <> 'object' then return 'Faltan datos.'; end if;
-  if not public.stayfit_llaves(d - 'inscripcionPromo', 'planes', 'inscripcion', 'estudiante', 'horario', 'especiales', 'aviso', 'telefono', 'whatsapp') then return 'Faltan datos.'; end if;
+  if not public.stayfit_llaves(d - 'inscripcionPromo' - 'proximo', 'planes', 'inscripcion', 'estudiante', 'horario', 'especiales', 'aviso', 'telefono', 'whatsapp') then return 'Faltan datos.'; end if;
 
   if jsonb_typeof(d->'planes') <> 'array' or jsonb_array_length(d->'planes') not between 3 and 8 then return 'Puede haber entre 3 y 8 planes.'; end if;
   for x in select * from jsonb_array_elements(d->'planes') loop
@@ -121,6 +121,12 @@ begin
     then return 'Revisa el aviso.'; end if;
   if jsonb_typeof(d->'telefono') <> 'string' or d->>'telefono' !~ '^[0-9]{10}$' then return 'El teléfono lleva 10 números.'; end if;
   if jsonb_typeof(d->'whatsapp') <> 'string' or d->>'whatsapp' !~ '^([0-9]{10})?$' then return 'El WhatsApp lleva 10 números.'; end if;
+  -- Precios programados: el documento que resultaría ese día tiene que pasar estas mismas reglas.
+  if d ? 'proximo' then
+    x := d->'proximo';
+    if not public.stayfit_llaves(x, 'desde', 'planes', 'inscripcion', 'estudiante') or not public.stayfit_fecha(x->>'desde') then return 'Revisa el día en que empiezan los precios nuevos.'; end if;
+    return 'Precios nuevos: ' || public.stayfit_error((d - 'proximo' - 'inscripcionPromo') || (x - 'desde'));
+  end if;
   return null;
 end $$;
 

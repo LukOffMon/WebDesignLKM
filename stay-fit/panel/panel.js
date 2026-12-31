@@ -49,15 +49,15 @@
   function carga() {
     return pide("panel", { p_token: token }).then(function (r) {
       if (!r.ok) { sale(); return false; }
-      var antes = base, mio = b; versiones = r.versiones; idBase = versiones[0].id; base = versiones[0].datos;
+      var antes = base, mio = b; versiones = r.versiones; idBase = versiones[0].id; base = SF.vigente(versiones[0].datos, hoy());
       if (!mio) { try { var g = JSON.parse(lee("stayfit-borrador")); if (SF.sirve(g.base) && SF.sirve(g.datos)) { antes = g.base; mio = g.datos; } } catch (e) { /* sin borrador */ } }
-      b = mio && antes ? junta(antes, mio, base) : clon(base); return true;
+      b = mio && antes ? SF.vigente(junta(antes, mio, base), hoy()) : clon(base); return true;
     });
   }
   function sale() { token = ""; base = null; b = null; versiones = []; pon("stayfit-token", ""); pinta(); }
 
   function guarda(datos, listo, error) {
-    var d = clon(datos), limite = SF.suma(hoy(), -30);
+    var d = clon(SF.vigente(datos, hoy())), limite = SF.suma(hoy(), -30);
     d.especiales = d.especiales.filter(function (e) { return e.hasta >= limite; });
     d.planes.forEach(function (p) { if (p.promo && p.promo.hasta < hoy()) delete p.promo; });
     if (d.inscripcionPromo && d.inscripcionPromo.hasta < hoy()) delete d.inscripcionPromo;
@@ -80,11 +80,13 @@
     }
     b.planes.forEach(function (p) { f(p.nombre, p.promo, p.precio); });
     f("inscripción", b.inscripcionPromo, b.inscripcion);
-    return r;
+    if (r) return { t: r, k: "precios" };
+    if (b.proximo) r = !b.proximo.desde ? "A los precios nuevos les falta el día en que empiezan." : b.proximo.planes.some(function (p) { return !p.nombre.trim(); }) ? "Hay un plan sin nombre." : "";
+    return r ? { t: r, k: "nuevos" } : null;
   }
   function previa() { try { localStorage.setItem("stayfit-previa", JSON.stringify(b)); } catch (e) { return brindis("Este navegador no permite la vista previa."); } window.open("../?previa", "_blank"); }
   function revisa(nota) {
-    var x = falta(); if (x) { if ($("dialogo").open) $("dialogo").close(); if (location.hash !== "#precios") location.hash = "precios"; return brindis(x); }
+    var x = falta(); if (x) { if ($("dialogo").open) $("dialogo").close(); if (location.hash !== "#" + x.k) location.hash = x.k; return brindis(x.t); }
     var l = SF.cambios(base, b); if (!l.length) { $("dialogo").close(); return pinta(); }
     var raros = l.some(precioRaro), msj = el("p", { class: "mal", role: "alert", text: nota || "" });
     var si = boton(raros ? "Sí, está bien. Publicar" : "Publicar", function () {
@@ -238,7 +240,7 @@
     var it = function (k, t, s, c) { return el("a", { href: "#" + k, class: c || "" }, [icono(k), el("b", { text: t }), el("span", { text: s })]); };
     return [el("h1", { text: "¿Qué quieres cambiar?" }), el("p", { class: "vista", text: "Tu sitio dice ahora: " + (e.corto + (e.largo ? ", " + e.largo : "")).toLowerCase() + "." }),
       el("nav", { class: "menu", "aria-label": "Secciones del panel" }, [
-        it("precios", "Precios", vis.map(function (p) { return p.nombre + " " + SF.pesos(p.precio); }).join(", ") || "Ninguno a la vista"),
+        it("precios", "Precios", vis.map(function (p) { return p.nombre + " " + SF.pesos(p.precio); }).join(", ") + (base.proximo ? ". Cambian el " + SF.fechaTexto(base.proximo.desde, false) : "") || "Ninguno a la vista"),
         it("horario", "Horario de siempre", "Lo que abres cada semana"),
         it("especiales", "Días especiales y eventos", n ? (n === 1 ? "Tienes 1 programado" : "Tienes " + n + " programados") : "Festivos, puentes, vacaciones, torneos"),
         it("aviso", "Aviso en la página", SF.aviso(base, a) ? "Puesto: " + base.aviso.texto : "Una frase arriba de todo"),
@@ -247,27 +249,45 @@
       ])];
   };
   V.precios = function () {
-    var orig = function (id, k) { var p = base.planes.filter(function (x) { return x.id === id; })[0]; return p ? p[k] : null; };
+    var n = b.proximo;
+    return listaPrecios(b, base, el("section", { class: "caja" }, n ? [
+      el("h2", { text: "Precios nuevos" }), el("p", { text: n.desde ? "El " + SF.fechaTexto(n.desde) + " se cambian solos por los que programaste." : "Falta decir qué día empiezan." }), el("a", { class: "btn linea", href: "#nuevos", text: "Ver los precios nuevos" })
+    ] : [
+      el("h2", { text: "¿Van a cambiar?" }), el("p", { class: "ayuda", text: "Deja listos los precios nuevos y el día en que empiezan. El sitio avisa antes y ese día los cambia solo." }),
+      boton("Programar precios nuevos", function () { b.proximo = clon({ desde: SF.suma(hoy(), 1), planes: b.planes.map(function (p) { var c = clon(p); delete c.promo; return c; }), inscripcion: b.inscripcion, estudiante: b.estudiante }); location.hash = "nuevos"; }, "linea")
+    ]));
+  };
+  V.nuevos = function () {
+    var n = b.proximo; if (!n) return V.precios();
+    return listaPrecios(n, b, el("section", { class: "caja" }, [
+      campo("¿Qué día empiezan?", n.desde, { type: "date", min: SF.suma(hoy(), 1), max: SF.suma(hoy(), 365) }, function (v) { n.desde = v; pie(); }, "Hasta un día antes, el sitio enseña los precios de hoy."),
+      boton("Cancelar los precios nuevos", function () { delete b.proximo; location.hash = "precios"; }, "quitar chico")
+    ]));
+  };
+  /* t: los precios que se editan (los de hoy o los programados). o: contra cuáles se comparan. */
+  function listaPrecios(t, o, arriba) {
+    var nuevos = t !== b;
+    var orig = function (id, k) { var p = o.planes.filter(function (x) { return x.id === id; })[0]; return p ? p[k] : null; };
     var fijo = { visita: 1, semana: 1, mensualidad: 1 };
-    var r = [el("h1", { text: "Precios" })].concat(b.planes.map(function (p) {
+    var r = [el("h1", { text: nuevos ? "Precios nuevos" : "Precios" }), arriba].concat(t.planes.map(function (p) {
       var c = el("section", { class: "caja" + (p.visible ? "" : " oculta") }, [
         el("div", { class: "cab" }, [el("h2", { text: p.nombre || "Plan nuevo" }), interruptor("A la vista", p.visible, function (v) { p.visible = v; c.classList.toggle("oculta", !v); pie(); }, p.nombre)]),
         fijo[p.id] ? null : campo("¿Cómo se llama?", p.nombre, { maxlength: 30, placeholder: "Trimestre" }, function (v) { p.nombre = v; c.querySelector("h2").textContent = v || "Plan nuevo"; pie(); }),
-        precio(p.nombre, p.precio, orig(p.id, "precio"), 1, function (v) { p.precio = v; }), promo(p.nombre || "este plan", p, "promo", function () { return p.precio; }, 1),
+        precio(p.nombre, p.precio, orig(p.id, "precio"), 1, function (v) { p.precio = v; }), nuevos ? null : promo(p.nombre || "este plan", p, "promo", function () { return p.precio; }, 1),
         fijo[p.id] ? null : campo("¿Qué incluye?", p.detalle, { maxlength: 80, placeholder: "3 meses de acceso" }, function (v) { p.detalle = v; pie(); }),
-        fijo[p.id] ? null : boton("Quitar este plan", function () { b.planes = b.planes.filter(function (x) { return x !== p; }); pinta(); }, "quitar chico")
+        fijo[p.id] ? null : boton("Quitar este plan", function () { t.planes = t.planes.filter(function (x) { return x !== p; }); if (!nuevos && b.proximo) b.proximo.planes = b.proximo.planes.filter(function (x) { return x.id !== p.id; }); pinta(); }, "quitar chico")
       ]);
       return c;
     }));
-    if (b.planes.length < 8) r.push(boton("Agregar otro plan", function () { b.planes.push({ id: idNuevo(), nombre: "Plan nuevo", precio: 1000, detalle: "", visible: true }); pinta(); var i = document.querySelectorAll("section input[maxlength='30']"); i[i.length - 1].focus(); i[i.length - 1].select(); }, "linea"));
-    r.push(el("section", { class: "caja" }, [el("h2", { text: "Inscripción" }), el("p", { class: "ayuda", text: "Se cobra una vez, junto con la mensualidad. Ponla en 0 y el sitio dice «Sin inscripción»." }), precio("la inscripción", b.inscripcion, base.inscripcion, 0, function (v) { b.inscripcion = v; }), promo("la inscripción", b, "inscripcionPromo", function () { return b.inscripcion; }, 0)]));
-    var es = el("section", { class: "caja" + (b.estudiante.activa ? "" : " oculta") }, [el("div", { class: "cab" }, [el("h2", { text: "Estudiante" }), interruptor("A la vista", b.estudiante.activa, function (v) { b.estudiante.activa = v; es.classList.toggle("oculta", !v); pie(); }, "Estudiante")]), el("p", { class: "ayuda", text: "Mensualidad sin inscripción, con credencial." }), precio("estudiante", b.estudiante.precio, base.estudiante.precio, 1, function (v) { b.estudiante.precio = v; })]);
+    if (t.planes.length < 8) r.push(boton("Agregar otro plan", function () { var x = { id: idNuevo(), nombre: "Plan nuevo", precio: 1000, detalle: "", visible: true }; t.planes.push(x); pinta(); var i = document.querySelectorAll("section input[maxlength='30']"); i[i.length - 1].focus(); i[i.length - 1].select(); }, "linea"));
+    r.push(el("section", { class: "caja" }, [el("h2", { text: "Inscripción" }), el("p", { class: "ayuda", text: "Se cobra una vez, junto con la mensualidad. Ponla en 0 y el sitio dice «Sin inscripción»." }), precio("la inscripción", t.inscripcion, o.inscripcion, 0, function (v) { t.inscripcion = v; }), nuevos ? null : promo("la inscripción", b, "inscripcionPromo", function () { return b.inscripcion; }, 0)]));
+    var es = el("section", { class: "caja" + (t.estudiante.activa ? "" : " oculta") }, [el("div", { class: "cab" }, [el("h2", { text: "Estudiante" }), interruptor("A la vista", t.estudiante.activa, function (v) { t.estudiante.activa = v; es.classList.toggle("oculta", !v); pie(); }, "Estudiante")]), el("p", { class: "ayuda", text: "Mensualidad sin inscripción, con credencial." }), precio("estudiante", t.estudiante.precio, o.estudiante.precio, 1, function (v) { t.estudiante.precio = v; })]);
     r.push(es, boton("Imagen de precios para historias", function () {
-      var h = hoy(), l = b.planes.filter(function (p) { return p.visible; }).map(function (p) { return [p.nombre, SF.pesos(SF.precioDe(p, h)), SF.enPromo(p.promo, h) ? "Hasta el " + SF.fechaTexto(p.promo.hasta, false) : ""]; });
-      if (b.estudiante.activa) l.push(["Estudiante", SF.pesos(b.estudiante.precio), "Sin inscripción"]);
-      var i = SF.inscripcionDe(b, h); historia("Precios", "", i ? "Mensualidad más " + SF.pesos(i) + " de inscripción, un solo pago." : "Mensualidad sin inscripción.", l);
+      var h = hoy(), l = t.planes.filter(function (p) { return p.visible; }).map(function (p) { return [p.nombre, SF.pesos(SF.precioDe(p, h)), SF.enPromo(p.promo, h) ? "Hasta el " + SF.fechaTexto(p.promo.hasta, false) : ""]; });
+      if (t.estudiante.activa) l.push(["Estudiante", SF.pesos(t.estudiante.precio), "Sin inscripción"]);
+      var i = SF.inscripcionDe(t, h); historia("Precios", "", (nuevos && t.desde ? "Desde el " + SF.fechaTexto(t.desde, false) + ". " : "") + (i ? "Mensualidad más " + SF.pesos(i) + " de inscripción, un solo pago." : "Mensualidad sin inscripción."), l);
     }, "oro")); return r;
-  };
+  }
   V.horario = function () {
     var r = [el("h1", { text: "Horario de siempre" }), el("p", { class: "ayuda" }, ["Lo que abres cada semana. Si es solo por un día, usa ", el("a", { href: "#especiales", text: "Días especiales" }), "."])];
     [1, 2, 3, 4, 5, 6, 0].forEach(function (i) {
@@ -365,7 +385,7 @@
     var k = location.hash.slice(1), y = scrollY, m = $("vista"), foco = quieto && document.activeElement && document.activeElement.name ? document.activeElement : null, lugar = foco ? [].indexOf.call(document.getElementsByName(foco.name), foco) : -1;
     if (!token || !base) k = "entrar"; else if (!V[k] || k === "entrar") k = "inicio";
     if (k !== "especial") forma = null;
-    $("volver").hidden = k === "entrar" || k === "inicio"; $("volver").href = k === "especial" ? "#especiales" : "#"; $("volver").textContent = k === "especial" ? "← Atrás" : "← Inicio";
+    $("volver").hidden = k === "entrar" || k === "inicio"; $("volver").href = k === "especial" ? "#especiales" : k === "nuevos" ? "#precios" : "#"; $("volver").textContent = k === "especial" || k === "nuevos" ? "← Atrás" : "← Inicio";
     m.textContent = ""; V[k]().forEach(function (n) { if (n) m.appendChild(n); }); pie();
     if (quieto) { scrollTo(0, y); if (lugar >= 0) { var n = document.getElementsByName(foco.name)[lugar]; if (n) n.focus({ preventScroll: true }); } } else { scrollTo(0, 0); if (k !== "entrar") m.focus({ preventScroll: true }); }
   }
