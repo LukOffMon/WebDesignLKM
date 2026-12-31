@@ -393,4 +393,10 @@
   <url>
     <loc>https://lukoffmon.github.io/WebDesignLKM/cantina-real/</loc>
   </url>
+  <url>
+    <loc>https://lukoffmon.github.io/WebDesignLKM/stay-fit/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
 </urlset>

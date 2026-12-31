@@ -71,7 +71,7 @@ async function revisar(pag) {
   const aviso = (m) => avisos.add(m);
 
   async function conPagina(opciones, fn, preparar) {
-    const ctx = await navegador.newContext({ locale: 'es-MX', timezoneId: 'America/Mexico_City', viewport: { width: 390, height: 844 }, ...opciones });
+    const ctx = await navegador.newContext({ bypassCSP: true, locale: 'es-MX', timezoneId: 'America/Mexico_City', viewport: { width: 390, height: 844 }, ...opciones });
     try {
       const p = await ctx.newPage();
       if (preparar) await preparar(p, ctx);
