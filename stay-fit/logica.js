@@ -71,13 +71,24 @@ var SF = (function () {
   var precioDe = function (p, f) { return enPromo(p.promo, f) ? p.promo.precio : p.precio; };
   var inscripcionDe = function (d, f) { return enPromo(d.inscripcionPromo, f) ? d.inscripcionPromo.precio : d.inscripcion; };
 
+  /* Precios programados: d.proximo = { desde, planes, inscripcion, estudiante }. Desde ese día son los de siempre. */
+  function vigente(d, f) {
+    var n = d.proximo; if (!n || !n.desde || f < n.desde) return d;
+    var r = JSON.parse(JSON.stringify(d)); delete r.proximo;
+    r.planes = JSON.parse(JSON.stringify(n.planes)); r.inscripcion = n.inscripcion; r.estudiante = { activa: n.estudiante.activa, precio: n.estudiante.precio };
+    r.planes.forEach(function (p) { d.planes.forEach(function (v) { if (v.id === p.id && v.promo && v.promo.precio < p.precio) p.promo = v.promo; }); });
+    if (r.inscripcionPromo && r.inscripcionPromo.precio >= r.inscripcion) delete r.inscripcionPromo;
+    return r;
+  }
+
   /* Qué plan sale más barato. Un mes se cuenta como 4 semanas. */
   function comparar(d, q, f) {
     var p = {}, op = [], sem = q.modo === "mes" ? 4 : 1, est = q.estudiante && d.estudiante.activa;
     d.planes.forEach(function (x) { if (x.visible) p[x.id] = x; });
     var visitas = q.dias * sem;
     if (p.mensualidad || est) {
-      var m = est ? d.estudiante.precio : precioDe(p.mensualidad, f), ins = est || q.inscrito ? 0 : inscripcionDe(d, f), luego = est ? m : precioDe(p.mensualidad, f && suma(f, 30));
+      var m = est ? d.estudiante.precio : precioDe(p.mensualidad, f), ins = est || q.inscrito ? 0 : inscripcionDe(d, f), f2 = f && suma(f, 30), d2 = f ? vigente(d, f2) : d;
+      var luego = est ? d2.estudiante.precio : precioDe(d2.planes.filter(function (x) { return x.id === "mensualidad"; })[0], f2);
       op.push({ id: "mensualidad", nombre: est ? "Mensualidad de estudiante" : "Mensualidad", total: m + ins, cuenta: ins ? pesos(m) + " + " + pesos(ins) + " de inscripción" : est ? pesos(m) + ", sin inscripción" : "30 días completos", despues: luego !== m + ins ? luego : 0 });
     }
     var ps = p.semana && precioDe(p.semana, f), pv = p.visita && precioDe(p.visita, f);
@@ -107,6 +118,12 @@ var SF = (function () {
   }
 
   /* Los cambios entre dos versiones, en palabras del dueño. */
+  /* Los precios en pares [nombre, precio]; sirve igual para los de hoy y los programados. */
+  function lista(x) {
+    var r = x.planes.filter(function (p) { return p.visible; }).map(function (p) { return [p.nombre, pesos(p.precio)]; });
+    if (x.estudiante.activa) r.push(["Estudiante", pesos(x.estudiante.precio)]);
+    return r.concat([["Inscripción", x.inscripcion ? pesos(x.inscripcion) : "gratis"]]);
+  }
   function cambios(a, b) {
     var r = [], di = function (n, x, y) { r.push({ que: n, antes: x, ahora: y }); }, igual = function (x, y) { return JSON.stringify(x) === JSON.stringify(y); };
     var busca = function (l, id) { return l.filter(function (x) { return x.id === id; })[0]; };
@@ -125,6 +142,8 @@ var SF = (function () {
     if (!igual(a.inscripcionPromo, b.inscripcionPromo)) di("Promoción de inscripción", pp(a.inscripcionPromo), pp(b.inscripcionPromo));
     if (a.estudiante.precio !== b.estudiante.precio) di("Estudiante", pesos(a.estudiante.precio), pesos(b.estudiante.precio));
     if (a.estudiante.activa !== b.estudiante.activa) di("Promo de estudiante", a.estudiante.activa ? "a la vista" : "oculta", b.estudiante.activa ? "a la vista" : "oculta");
+    var nn = function (x) { return x ? "desde el " + fechaTexto(x.desde) + ": " + lista(x).map(function (l) { return l[0] + " " + l[1]; }).join(", ") : "sin programar"; };
+    if (!igual(a.proximo, b.proximo)) di("Precios nuevos", nn(a.proximo), nn(b.proximo));
     var hh = function (h) { return h ? rango(h[0], h[1]) : "cerrado"; };
     [1, 2, 3, 4, 5, 6, 0].forEach(function (i) { if (!igual(a.horario[i], b.horario[i])) di(mayus(DIAS[i]), hh(a.horario[i]), hh(b.horario[i])); });
     var ee = function (e) { return e.nombre + ", " + fechasTexto(e.desde, e.hasta) + ": " + describe(e).toLowerCase(); };
@@ -155,7 +174,7 @@ var SF = (function () {
       "@context": "https://schema.org", "@type": "HealthClub", "@id": sitio + "#gimnasio", name: "STAY fit Gym", url: sitio, image: sitio + "img/og.png", logo: sitio + "img/icono-512.png",
       description: "Gimnasio en El Barreno, Jesús María, Aguascalientes, con entrenadores, vestidores, lockers, regaderas con agua caliente y estacionamiento.",
       telephone: "+52" + d.telefono, foundingDate: "2024", currenciesAccepted: "MXN", hasMap: mapa,
-      address: { "@type": "PostalAddress", streetAddress: "Blvd. El Chichimeco 1104, El Barreno", addressLocality: "Jesús María", addressRegion: "Aguascalientes", addressCountry: "MX" },
+      address: { "@type": "PostalAddress", streetAddress: "Blvd. El Chichimeco 1103, El Barreno", addressLocality: "Jesús María", addressRegion: "Aguascalientes", addressCountry: "MX" },
       amenityFeature: ["Entrenadores", "Vestidores", "Lockers", "Regaderas con agua caliente", "Estacionamiento"].map(function (n) { return { "@type": "LocationFeatureSpecification", name: n, value: true }; }),
       openingHoursSpecification: grupos(d.horario).filter(function (g) { return g.horas; }).map(function (g) { return { "@type": "OpeningHoursSpecification", dayOfWeek: g.dias.map(function (i) { return EN[i]; }), opens: g.horas[0], closes: c(g.horas[1]) }; }),
       makesOffer: d.planes.filter(function (p) { return p.visible; }).map(function (p) { var o = { "@type": "Offer", name: p.nombre, description: p.detalle, price: precioDe(p, a.fecha), priceCurrency: "MXN" }; if (enPromo(p.promo, a.fecha)) o.priceValidUntil = p.promo.hasta; return o; })
@@ -171,11 +190,11 @@ var SF = (function () {
   /* Un documento guardado en el teléfono puede ser viejo o estar roto: se revisa la forma antes de usarlo. */
   function sirve(d) {
     try {
-      return !!(d.planes.length >= 3 && d.horario.length === 7 && d.especiales.filter && d.estudiante.precio && typeof d.aviso.texto === "string" && typeof d.inscripcion === "number" && /^\d{10}$/.test(d.telefono) && typeof d.whatsapp === "string");
+      return !!(d.planes.length >= 3 && d.horario.length === 7 && d.especiales.filter && d.estudiante.precio && typeof d.aviso.texto === "string" && typeof d.inscripcion === "number" && /^\d{10}$/.test(d.telefono) && typeof d.whatsapp === "string" && (!d.proximo || d.proximo.planes.length >= 3 && d.proximo.estudiante.precio && typeof d.proximo.inscripcion === "number"));
     } catch (e) { return false; }
   }
 
   return { DIAS: DIAS, ahora: ahora, suma: suma, dia: dia, minutos: minutos, hora: hora, rango: rango, pesos: pesos, mayus: mayus, tel: tel, fechaTexto: fechaTexto, fechasTexto: fechasTexto, jornada: jornada, estado: estado,
-    enPromo: enPromo, precioDe: precioDe, inscripcionDe: inscripcionDe, proximos: proximos, describe: describe, aviso: aviso, comparar: comparar, discos: discos, grupos: grupos, cambios: cambios, festivos: festivos, jsonLd: jsonLd, sirve: sirve };
+    enPromo: enPromo, vigente: vigente, lista: lista, precioDe: precioDe, inscripcionDe: inscripcionDe, proximos: proximos, describe: describe, aviso: aviso, comparar: comparar, discos: discos, grupos: grupos, cambios: cambios, festivos: festivos, jsonLd: jsonLd, sirve: sirve };
 })();
 if (typeof module !== "undefined") module.exports = SF;
