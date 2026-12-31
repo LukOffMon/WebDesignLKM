@@ -66,17 +66,23 @@ var SF = (function () {
   }
   var aviso = function (d, a) { return d.aviso.texto && (!d.aviso.hasta || d.aviso.hasta >= a.fecha) ? d.aviso.texto : ""; };
 
+  /* Una promoción vale hasta su último día y se quita sola. */
+  var enPromo = function (promo, f) { return !!(promo && f && promo.hasta >= f); };
+  var precioDe = function (p, f) { return enPromo(p.promo, f) ? p.promo.precio : p.precio; };
+  var inscripcionDe = function (d, f) { return enPromo(d.inscripcionPromo, f) ? d.inscripcionPromo.precio : d.inscripcion; };
+
   /* Qué plan sale más barato. Un mes se cuenta como 4 semanas. */
-  function comparar(d, q) {
+  function comparar(d, q, f) {
     var p = {}, op = [], sem = q.modo === "mes" ? 4 : 1, est = q.estudiante && d.estudiante.activa;
     d.planes.forEach(function (x) { if (x.visible) p[x.id] = x; });
     var visitas = q.dias * sem;
     if (p.mensualidad || est) {
-      var m = est ? d.estudiante.precio : p.mensualidad.precio, ins = est || q.inscrito ? 0 : d.inscripcion;
-      op.push({ id: "mensualidad", nombre: est ? "Mensualidad de estudiante" : "Mensualidad", total: m + ins, cuenta: ins ? pesos(m) + " + " + pesos(ins) + " de inscripción" : est ? pesos(m) + ", sin inscripción" : "30 días completos", despues: ins ? m : 0 });
+      var m = est ? d.estudiante.precio : precioDe(p.mensualidad, f), ins = est || q.inscrito ? 0 : inscripcionDe(d, f), luego = est ? m : precioDe(p.mensualidad, f && suma(f, 30));
+      op.push({ id: "mensualidad", nombre: est ? "Mensualidad de estudiante" : "Mensualidad", total: m + ins, cuenta: ins ? pesos(m) + " + " + pesos(ins) + " de inscripción" : est ? pesos(m) + ", sin inscripción" : "30 días completos", despues: luego !== m + ins ? luego : 0 });
     }
-    if (p.semana) op.push({ id: "semana", nombre: sem > 1 ? "Pagar por semana" : p.semana.nombre, total: p.semana.precio * sem, cuenta: sem > 1 ? sem + " semanas de " + pesos(p.semana.precio) : "7 días de acceso", despues: 0 });
-    if (p.visita) op.push({ id: "visita", nombre: "Pagar por visita", total: p.visita.precio * visitas, cuenta: visitas + (visitas === 1 ? " visita de " : " visitas de ") + pesos(p.visita.precio), despues: 0 });
+    var ps = p.semana && precioDe(p.semana, f), pv = p.visita && precioDe(p.visita, f);
+    if (p.semana) op.push({ id: "semana", nombre: sem > 1 ? "Pagar por semana" : p.semana.nombre, total: ps * sem, cuenta: sem > 1 ? sem + " semanas de " + pesos(ps) : "7 días de acceso", despues: 0 });
+    if (p.visita) op.push({ id: "visita", nombre: "Pagar por visita", total: pv * visitas, cuenta: visitas + (visitas === 1 ? " visita de " : " visitas de ") + pesos(pv), despues: 0 });
     /* Con el mismo costo gana el que da más días: por eso el orden de arriba y sort estable. */
     op.sort(function (x, y) { return x.total - y.total; });
     return { opciones: op, visitas: visitas };
@@ -104,16 +110,19 @@ var SF = (function () {
   function cambios(a, b) {
     var r = [], di = function (n, x, y) { r.push({ que: n, antes: x, ahora: y }); }, igual = function (x, y) { return JSON.stringify(x) === JSON.stringify(y); };
     var busca = function (l, id) { return l.filter(function (x) { return x.id === id; })[0]; };
+    var pp = function (x) { return x ? pesos(x.precio) + " hasta el " + fechaTexto(x.hasta) : "sin promoción"; };
     b.planes.forEach(function (n) {
       var v = busca(a.planes, n.id);
-      if (!v) return di("Plan nuevo", "", n.nombre + " " + pesos(n.precio) + (n.visible ? "" : " (oculto)"));
+      if (!v) return di("Plan nuevo", "", n.nombre + " " + pesos(n.precio) + (n.promo ? ", en promoción a " + pp(n.promo) : "") + (n.visible ? "" : " (oculto)"));
       if (v.nombre !== n.nombre) di("Nombre del plan", v.nombre, n.nombre);
       if (v.precio !== n.precio) di(n.nombre, pesos(v.precio), pesos(n.precio));
+      if (!igual(v.promo, n.promo)) di("Promoción de " + n.nombre, pp(v.promo), pp(n.promo));
       if (v.detalle !== n.detalle) di("Qué incluye " + n.nombre, v.detalle || "nada", n.detalle || "nada");
       if (v.visible !== n.visible) di(n.nombre, v.visible ? "a la vista" : "oculto", n.visible ? "a la vista" : "oculto");
     });
     a.planes.forEach(function (v) { if (!busca(b.planes, v.id)) di("Plan que se quita", v.nombre + " " + pesos(v.precio), ""); });
     if (a.inscripcion !== b.inscripcion) di("Inscripción", pesos(a.inscripcion), pesos(b.inscripcion));
+    if (!igual(a.inscripcionPromo, b.inscripcionPromo)) di("Promoción de inscripción", pp(a.inscripcionPromo), pp(b.inscripcionPromo));
     if (a.estudiante.precio !== b.estudiante.precio) di("Estudiante", pesos(a.estudiante.precio), pesos(b.estudiante.precio));
     if (a.estudiante.activa !== b.estudiante.activa) di("Promo de estudiante", a.estudiante.activa ? "a la vista" : "oculta", b.estudiante.activa ? "a la vista" : "oculta");
     var hh = function (h) { return h ? rango(h[0], h[1]) : "cerrado"; };
@@ -149,7 +158,7 @@ var SF = (function () {
       address: { "@type": "PostalAddress", streetAddress: "Blvd. El Chichimeco 1104, El Barreno", addressLocality: "Jesús María", addressRegion: "Aguascalientes", addressCountry: "MX" },
       amenityFeature: ["Entrenadores", "Vestidores", "Lockers", "Regaderas con agua caliente", "Estacionamiento"].map(function (n) { return { "@type": "LocationFeatureSpecification", name: n, value: true }; }),
       openingHoursSpecification: grupos(d.horario).filter(function (g) { return g.horas; }).map(function (g) { return { "@type": "OpeningHoursSpecification", dayOfWeek: g.dias.map(function (i) { return EN[i]; }), opens: g.horas[0], closes: c(g.horas[1]) }; }),
-      makesOffer: d.planes.filter(function (p) { return p.visible; }).map(function (p) { return { "@type": "Offer", name: p.nombre, description: p.detalle, price: p.precio, priceCurrency: "MXN" }; })
+      makesOffer: d.planes.filter(function (p) { return p.visible; }).map(function (p) { var o = { "@type": "Offer", name: p.nombre, description: p.detalle, price: precioDe(p, a.fecha), priceCurrency: "MXN" }; if (enPromo(p.promo, a.fecha)) o.priceValidUntil = p.promo.hasta; return o; })
     };
     if (d.estudiante.activa) ld.makesOffer.push({ "@type": "Offer", name: "Mensualidad de estudiante", description: "Sin inscripción, con credencial vigente", price: d.estudiante.precio, priceCurrency: "MXN" });
     var pr = ld.makesOffer.map(function (o) { return o.price; });
@@ -167,6 +176,6 @@ var SF = (function () {
   }
 
   return { DIAS: DIAS, ahora: ahora, suma: suma, dia: dia, minutos: minutos, hora: hora, rango: rango, pesos: pesos, mayus: mayus, tel: tel, fechaTexto: fechaTexto, fechasTexto: fechasTexto, jornada: jornada, estado: estado,
-    proximos: proximos, describe: describe, aviso: aviso, comparar: comparar, discos: discos, grupos: grupos, cambios: cambios, festivos: festivos, jsonLd: jsonLd, sirve: sirve };
+    enPromo: enPromo, precioDe: precioDe, inscripcionDe: inscripcionDe, proximos: proximos, describe: describe, aviso: aviso, comparar: comparar, discos: discos, grupos: grupos, cambios: cambios, festivos: festivos, jsonLd: jsonLd, sirve: sirve };
 })();
 if (typeof module !== "undefined") module.exports = SF;

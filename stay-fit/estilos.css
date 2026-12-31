@@ -23,6 +23,7 @@ a{color:inherit}
 .intro{font-size:1.2rem;max-width:36rem;margin-top:.9rem}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:3.25rem;padding:.6rem 1.5rem;border:2px solid var(--tinta);border-radius:.5rem;background:var(--tinta);color:var(--oro);font:700 1.0625rem/1.2 Barlow,sans-serif;text-decoration:none;text-align:center;cursor:pointer;transition:transform .15s}
 .btn:active{transform:scale(.97)}
+@media(max-width:47.99rem){.hero .acc .btn{flex:1 1 auto;padding-inline:1rem}}
 .btn.linea{background:transparent;color:inherit;border-color:currentColor}
 .acc{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:1.75rem}
 
@@ -51,7 +52,8 @@ a{color:inherit}
 
 /* Tope */
 .cinta{background:var(--tinta);color:var(--cal);text-align:center;padding:.7rem 1rem;font-weight:600}
-.cinta a{color:var(--oro)}
+.cinta a{color:var(--oro)}.cinta>*{display:block}.cinta>*+*{margin-top:.25rem}
+.previa{position:sticky;top:0;z-index:11;background:#2f67c9;color:#fff;text-align:center;font-weight:600;padding:.7rem 1rem}
 .tope{position:sticky;top:0;z-index:10;display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.4rem clamp(1.1rem,4vw,2.5rem);background:var(--oro);border-bottom:2px solid var(--tinta)}
 .tope a{text-decoration:none;min-height:2.75rem;display:inline-flex;align-items:center}
 .tope .marca{font-size:2rem;text-transform:none;letter-spacing:.02em}
@@ -88,6 +90,8 @@ h1{font-size:clamp(3.5rem,16.5vw,8.6rem);line-height:.86;margin:1.1rem 0 1rem;ma
 .lado.izq b.nuevo{animation:cae-i .28s cubic-bezier(.4,0,.5,1.3)}.lado.der b.nuevo{animation:cae-d .28s cubic-bezier(.4,0,.5,1.3)}
 @keyframes cae-i{from{transform:translateX(-5rem);opacity:0}}
 @keyframes cae-d{from{transform:translateX(5rem);opacity:0}}
+.barra.espera .lado b{opacity:0}
+.carga .nuevo:nth-child(2){animation-delay:.12s!important;animation-fill-mode:backwards!important}.carga .nuevo:nth-child(3){animation-delay:.24s!important;animation-fill-mode:backwards!important}.carga .nuevo:nth-child(n+4){animation-delay:.36s!important;animation-fill-mode:backwards!important}
 .mango{flex:0 0 clamp(3.5rem,20vw,12rem);height:.7rem;background:repeating-linear-gradient(60deg,#77776f 0 2px,#a9a99f 2px 4px);position:relative}
 .mango::before,.mango::after{content:"";position:absolute;top:-.55rem;width:.6rem;height:1.8rem;background:#c9c9bf;border-radius:.15rem}.mango::before{left:0}.mango::after{right:0}
 .cuenta{display:flex;flex-wrap:wrap;gap:1.25rem 2.5rem}
@@ -124,6 +128,7 @@ h1{font-size:clamp(3.5rem,16.5vw,8.6rem);line-height:.86;margin:1.1rem 0 1rem;ma
 .t2 .plato{--t:8rem}.t3 .plato{--t:9.5rem}
 .est .plato{color:var(--tinta);background:radial-gradient(circle,transparent 0 58%,#8a6d00 58.5% 60%,transparent 60.5%),radial-gradient(circle at 38% 30%,#ffe06a,var(--oro) 60%,#dcb008);box-shadow:inset 0 0 0 3px #c79f05}
 .discos .mas{font-weight:600}
+.promo{display:flex;flex-wrap:wrap;gap:0 .5rem;font-weight:700}.promo s{font-weight:400}
 
 /* Horario */
 .horario{background:var(--oro)}
