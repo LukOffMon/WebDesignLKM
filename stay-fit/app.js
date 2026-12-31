@@ -1,6 +1,6 @@
 (function () {
   "use strict";
-  var S = STAYFIT, datos = S.datos, $ = function (i) { return document.getElementById(i); };
+  var S = STAYFIT, crudo = S.datos, datos = crudo, $ = function (i) { return document.getElementById(i); };
   var quieto = matchMedia("(prefers-reduced-motion: reduce)").matches;
   var guarda = function (k, v) { try { localStorage.setItem(k, v); } catch (e) { /* sin almacenamiento: se vuelve a pedir */ } };
   var lee = function (k) { try { return localStorage.getItem(k); } catch (e) { return null; } };
@@ -46,9 +46,9 @@
     c.lastChild.textContent = e.corto + (e.largo ? ", " + e.largo : "");
     $("hoy").textContent = "Ahora: " + (e.corto + (e.largo ? ", " + e.largo : "")).toLowerCase() + ".";
 
-    var aviso = SF.aviso(datos, a), prox = SF.proximos(datos, a, 7)[0], cinta = $("cinta");
-    pon(cinta, [aviso ? el("span", { text: aviso }) : null, prox ? el("a", { href: "#horario", text: SF.mayus(prox.desde <= a.fecha && prox.desde === prox.hasta ? "hoy" : SF.fechasTexto(prox.desde, prox.hasta)) + ": " + prox.nombre + ". " + SF.describe(prox) + "." }) : null]);
-    cinta.hidden = !aviso && !prox;
+    var aviso = SF.aviso(datos, a), avisaPrecios = datos.proximo && datos.proximo.desde <= SF.suma(a.fecha, 15), prox = SF.proximos(datos, a, 7)[0], cinta = $("cinta");
+    pon(cinta, [aviso ? el("span", { text: aviso }) : null, prox ? el("a", { href: "#horario", text: SF.mayus(prox.desde <= a.fecha && prox.desde === prox.hasta ? "hoy" : SF.fechasTexto(prox.desde, prox.hasta)) + ": " + prox.nombre + ". " + SF.describe(prox) + "." }) : null, avisaPrecios ? el("a", { href: "#planes", text: "Los precios cambian el " + SF.fechaTexto(datos.proximo.desde, false) + "." }) : null]);
+    cinta.hidden = !aviso && !prox && !avisaPrecios;
 
     pon($("franjas"), [1, 2, 3, 4, 5, 6, 0].map(function (i) {
       var es = i === hoy, h = es ? j : datos.horario[i] ? { abre: datos.horario[i][0], cierra: datos.horario[i][1] } : { cerrado: true }, l = el("div", { class: "linea-t", "aria-hidden": "true" });
@@ -71,7 +71,7 @@
     var l = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//STAY fit Gym//ES", "BEGIN:VEVENT", "UID:" + x.id + "-" + f(x.desde) + "@stayfit", "DTSTAMP:" + h(SF.ahora().fecha, "00:00"),
       todo ? "DTSTART;VALUE=DATE:" + f(x.desde) : "DTSTART:" + h(x.desde, x.abre), todo ? "DTEND;VALUE=DATE:" + f(SF.suma(x.hasta, 1)) : "DTEND:" + h(x.desde, x.cierra)];
     if (!todo && x.desde !== x.hasta) l.push("RRULE:FREQ=DAILY;UNTIL=" + h(x.hasta, x.cierra));
-    l.push("SUMMARY:" + esc("STAY fit: " + x.nombre + (todo ? " (" + SF.describe(x).toLowerCase() + ")" : "")), "DESCRIPTION:" + esc(x.nota || SF.describe(x)), "LOCATION:" + esc("Blvd. El Chichimeco 1104, El Barreno, Jesús María, Ags."), "END:VEVENT", "END:VCALENDAR", "");
+    l.push("SUMMARY:" + esc("STAY fit: " + x.nombre + (todo ? " (" + SF.describe(x).toLowerCase() + ")" : "")), "DESCRIPTION:" + esc(x.nota || SF.describe(x)), "LOCATION:" + esc("Blvd. El Chichimeco 1103, El Barreno, Jesús María, Ags."), "END:VEVENT", "END:VCALENDAR", "");
     var u = URL.createObjectURL(new Blob([l.join("\r\n")], { type: "text/calendar" })), n = el("a", { href: u, download: "stay-fit.ics" });
     document.body.appendChild(n); n.click(); n.remove(); setTimeout(function () { URL.revokeObjectURL(u); }, 5000);
   }
@@ -99,6 +99,8 @@
     if (datos.estudiante.activa) r.push(li("t3 est", datos.estudiante.precio, "Estudiante", "Mensualidad sin inscripción", "Con credencial de estudiante vigente"));
     pon($("lista-planes"), r.length ? r : [el("li", {}, [el("div", {}, [el("p", { text: "Pregunta los precios de hoy al " + SF.tel(datos.telefono) + "." })])])]);
 
+    var n = datos.proximo, cp = $("cambio"); cp.hidden = !n;
+    if (n) pon(cp, [el("h3", { text: "Desde el " + SF.fechaTexto(n.desde, false) }), el("dl", {}, SF.lista(n).map(function (l) { return el("div", {}, [el("dt", { text: l[0] }), el("dd", { text: l[1] })]); }))]);
     var v = datos.planes.filter(function (p) { return p.id === "visita"; })[0], e = datos.estudiante;
     $("r-ins").textContent = ins ? "Solo con la mensualidad: son " + SF.pesos(ins) + ", una sola vez. La visita" + (e.activa ? ", la semana y el precio de estudiante" : " y la semana") + " no la llevan." : "No. Por ahora la inscripción es gratis.";
     $("r-vis").textContent = v.visible ? "Sí. La visita cuesta " + SF.pesos(SF.precioDe(v, hoy)) + ". " + (v.detalle ? v.detalle + "." : "") : "Llámanos al " + SF.tel(datos.telefono) + " y te decimos cuándo puedes venir a conocer.";
@@ -195,10 +197,11 @@
   };
   [].forEach.call(document.querySelectorAll("[name=seg]"), function (r) { r.onchange = function () { total = +r.value; para(); limpia(); muestra(total); }; });
 
-  $("copiar").onclick = function () { copia("STAY fit Gym, Blvd. El Chichimeco 1104, El Barreno, Jesús María, Aguascalientes", "Dirección copiada"); };
+  $("copiar").onclick = function () { copia("STAY fit Gym, Blvd. El Chichimeco 1103, El Barreno, Jesús María, Aguascalientes", "Dirección copiada"); };
 
   /* ---------- Datos: teléfono primero, luego Supabase ---------- */
   function pinta() {
+    datos = SF.vigente(crudo, SF.ahora().fecha);
     pintaHora(); pintaContacto(); pintaPlanes(); pintaTicket();
     $("ld").textContent = JSON.stringify(SF.jsonLd(datos, SF.ahora(), S.sitio, S.mapa));
   }
@@ -206,13 +209,13 @@
     if (!window.fetch || PREVIA) return;
     fetch(S.api + "stayfit_publico", { method: "POST", headers: { apikey: S.llave, "Content-Type": "application/json" }, body: "{}" })
       .then(function (r) { return r.ok ? r.json() : null; })
-      .then(function (d) { if (!SF.sirve(d)) return; var t = JSON.stringify(d); guarda("stayfit-datos", t); if (t !== JSON.stringify(datos)) { datos = d; pinta(); } })
+      .then(function (d) { if (!SF.sirve(d)) return; var t = JSON.stringify(d); guarda("stayfit-datos", t); if (t !== JSON.stringify(crudo)) { crudo = d; pinta(); } })
       .catch(function () { /* sin señal: se queda lo último conocido */ });
   }
   /* ?previa: el panel enseña el borrador en este mismo teléfono, sin publicarlo */
   var PREVIA = /[?&]previa\b/.test(location.search);
   if (PREVIA) { document.body.insertBefore(el("p", { class: "previa", text: "Así quedaría. Todavía no está publicado: cierra esta pestaña y vuelve al panel." }), document.body.firstChild); fuera(); }
-  try { var g = JSON.parse(lee(PREVIA ? "stayfit-previa" : "stayfit-datos")); if (SF.sirve(g)) datos = g; } catch (e) { /* copia dañada: se ignora */ }
+  try { var g = JSON.parse(lee(PREVIA ? "stayfit-previa" : "stayfit-datos")); if (SF.sirve(g)) crudo = g; } catch (e) { /* copia dañada: se ignora */ }
   if (!quieto && "IntersectionObserver" in window) {
     pintaBarra(-1); $("barra").classList.add("espera");
     new IntersectionObserver(function (e, o) { if (!e[0].isIntersecting) return; o.disconnect(); $("barra").classList.remove("espera"); $("barra").classList.add("carga"); pintaBarra("todos"); setTimeout(function () { $("barra").classList.remove("carga"); }, 900); }, { threshold: .6 }).observe($("barra"));

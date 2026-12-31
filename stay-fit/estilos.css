@@ -128,6 +128,7 @@ h1{font-size:clamp(3.5rem,16.5vw,8.6rem);line-height:.86;margin:1.1rem 0 1rem;ma
 .t2 .plato{--t:8rem}.t3 .plato{--t:9.5rem}
 .est .plato{color:var(--tinta);background:radial-gradient(circle,transparent 0 58%,#8a6d00 58.5% 60%,transparent 60.5%),radial-gradient(circle at 38% 30%,#ffe06a,var(--oro) 60%,#dcb008);box-shadow:inset 0 0 0 3px #c79f05}
 .discos .mas{font-weight:600}
+.cambio{margin-top:2.5rem;border:3px solid var(--tinta);border-radius:.6rem;padding:1.25rem;max-width:34rem}.cambio dl{margin:.75rem 0 0;display:grid;gap:.4rem}.cambio dl div{display:flex;justify-content:space-between;gap:1rem;border-top:1px solid currentColor;padding-top:.4rem}.cambio dd{margin:0;font-weight:700}
 .promo{display:flex;flex-wrap:wrap;gap:0 .5rem;font-weight:700}.promo s{font-weight:400}
 
 /* Horario */

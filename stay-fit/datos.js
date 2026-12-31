@@ -18,7 +18,19 @@ var STAYFIT = {
     especiales: [],
     aviso: { texto: "", hasta: "" },
     telefono: "4494128353",
-    whatsapp: ""
+    whatsapp: "",
+    /* del cartel del gimnasio: entran solos ese día */
+    proximo: {
+      desde: "2027-01-02",
+      planes: [
+        { id: "visita", nombre: "Visita", precio: 100, detalle: "Acceso por un día", visible: true },
+        { id: "semana", nombre: "Semana", precio: 200, detalle: "7 días de acceso", visible: true },
+        { id: "mensualidad", nombre: "Mensualidad", precio: 500, detalle: "Acceso ilimitado por 30 días", visible: true },
+        { id: "anualidad", nombre: "Anualidad", precio: 5400, detalle: "Un año de acceso", visible: true }
+      ],
+      inscripcion: 100,
+      estudiante: { activa: true, precio: 450 }
+    }
   }
 };
 if (typeof module !== "undefined") module.exports = STAYFIT;

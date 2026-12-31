@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import { createRequire } from 'node:module';
 const require = createRequire(import.meta.url);
 const SF = require('../logica.js');
-const base = require('../datos.js').datos;
+const { proximo: _, ...base } = require('../datos.js').datos; // las reglas se prueban sin precios programados
 const con = (x) => ({ ...structuredClone(base), ...x });
 const esp = (x) => ({ id: 'a', tipo: 'cerrado', nombre: 'Prueba', desde: '2027-01-01', hasta: '2027-01-01', abre: '', cierra: '', nota: '', ...x });
 const en = (iso) => SF.ahora(new Date(iso)); // Aguascalientes es UTC-6 todo el año
@@ -50,6 +50,13 @@ es(SF.precioDe(promo.planes[2], '2027-01-31'), 399); es(SF.precioDe(promo.planes
 es(SF.jsonLd(promo, en('2027-01-20T18:00:00Z'), 'x/', 'm').makesOffer[2].priceValidUntil, '2027-01-31');
 es(SF.jsonLd(promo, en('2027-02-20T18:00:00Z'), 'x/', 'm').makesOffer[2].priceValidUntil, undefined);
 es(SF.cambios(base, promo).map((x) => `${x.que}: ${x.antes} → ${x.ahora}`), ['Promoción de Mensualidad: sin promoción → $399 hasta el domingo 31 de enero', 'Promoción de inscripción: sin promoción → $0 hasta el viernes 15 de enero']);
+
+// Precios programados: entran solos ese día
+const prog = con({ proximo: { desde: '2027-01-02', planes: base.planes.map((p) => ({ ...p, precio: p.precio + 50 })), inscripcion: 100, estudiante: { activa: true, precio: 450 } } });
+es(SF.vigente(prog, '2027-01-01').planes[2].precio, 450); es(SF.vigente(prog, '2027-01-02').planes[2].precio, 500); es(SF.vigente(prog, '2027-01-02').proximo, undefined); es(SF.vigente(base, '2027-01-02'), base);
+es(SF.comparar(prog, { dias: 5, modo: 'mes', inscrito: true }, '2026-12-31').opciones[0].despues, 500);   // al renovar ya cuesta lo nuevo
+es(SF.comparar(prog, { dias: 5, modo: 'mes', estudiante: true }, '2026-12-31').opciones[0].despues, 450);
+es(SF.cambios(base, prog).length, 1); es(SF.cambios(prog, base)[0].ahora, 'sin programar'); es(SF.sirve(prog), true);
 
 // Discos
 es(SF.discos(100, 20, [25, 20, 15, 10, 5, 2.5, 1.25]), { lado: [25, 15], falta: 0 });

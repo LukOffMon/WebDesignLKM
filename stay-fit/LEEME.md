@@ -1,6 +1,6 @@
 # STAY fit Gym
 
-Blvd. El Chichimeco 1104, El Barreno, Jesús María, Ags. Ficha de herramientas: [HERRAMIENTAS.md](HERRAMIENTAS.md), de [entorno.json](entorno.json). Plan completo: [`prompts/stay-fit.md`](../prompts/stay-fit.md).
+Blvd. El Chichimeco 1103, El Barreno, Jesús María, Ags. Ficha de herramientas: [HERRAMIENTAS.md](HERRAMIENTAS.md), de [entorno.json](entorno.json). Plan completo: [`prompts/stay-fit.md`](../prompts/stay-fit.md).
 
 | Enlace | Qué es |
 |---|---|
@@ -11,6 +11,8 @@ Blvd. El Chichimeco 1104, El Barreno, Jesús María, Ags. Ficha de herramientas:
 ## Para que Google enseñe este sitio y no el anterior
 
 En orden de importancia. Los pasos 1 a 3 no se pueden hacer desde el repositorio.
+
+Lo que sí hace GitHub solo: cada vez que se publica en `gh-pages`, `indexnow.yml` avisa a Bing, Yahoo y DuckDuckGo. Google no usa IndexNow.
 
 1. **Redirección 301** de `stayfitgym.jmaguascalientes.com` a la dirección nueva. Es lo que le dice a Google «se mudó». La pone quien administre `jmaguascalientes.com` (está en Cloudflare): Rules → Redirect Rules → hostname igual a `stayfitgym.jmaguascalientes.com`, destino la dirección nueva, código 301. Déjala al menos un año. Un aviso en la página vieja no basta y borrarla sin redirigir desperdicia lo que ya tiene ganado.
 2. **Google Business Profile** (la ficha de Maps): cambiar el campo «Sitio web». Es el enlace que más gente toca. Lo hace el dueño de la ficha.
@@ -33,6 +35,8 @@ delete from public.stayfit_sesiones;
 ```
 
 Además del precio normal, cada plan y la inscripción aceptan una **promoción con último día**: el sitio tacha el precio normal y al día siguiente lo regresa solo. «Ver cómo quedaría» abre el sitio con el borrador sin publicarlo (`?previa`). Precios, avisos y días especiales tienen «Imagen para historias» (1080 × 1920), que se dibuja en el teléfono.
+
+**Precios programados** (Precios → «Programar precios nuevos»): se dejan listos con su día de inicio; el sitio lo avisa desde 15 días antes y los cambia solo a la medianoche. En los datos es `proximo`. El HTML sin JavaScript ya trae los del 2 de enero de 2027, con esa fecha escrita.
 
 ## Archivos
 
@@ -58,10 +62,11 @@ Si el dueño cambia precios, conviene copiar los nuevos a `datos.js` y al HTML d
 
 ## Por confirmar con el dueño
 
-- [ ] **Teléfono.** El sitio anterior enseña 449 412 8353 pero su botón marca 449 412 0353. Se usó el que se lee.
+- [x] Teléfono 449 412 8353, precios (desde el 2 ene. 2027) y horario: cartel del gimnasio, 30 dic. 2026.
+- [ ] **Número de la calle.** El cartel dice 1103 y el sitio anterior 1104. Se usa el del cartel; revisar que Google Maps diga lo mismo.
+- [ ] A dónde manda el **QR del cartel** (en la foto no se alcanza a leer). Si es el sitio viejo, la redirección 301 también lo arregla.
 - [ ] Número de WhatsApp. Al ponerlo en el panel aparecen los botones.
-- [ ] Que precios y horario sigan vigentes: vienen del sitio anterior (30 dic. 2026).
 - [ ] Horario del 31 de diciembre y del 1 de enero.
 - [ ] Fotos reales. Las cinco del sitio anterior eran de banco; hoy las zonas van dibujadas.
 - [ ] Si sus discos son en kilos o en libras.
-- [ ] Logo, si tiene uno distinto a las letras del sitio anterior.
+- [ ] Archivo original del logo (el hombre con la barra, «Est. 2024»): en la foto del cartel sale con brillo y baja calidad.

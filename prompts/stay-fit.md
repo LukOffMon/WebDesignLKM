@@ -18,7 +18,7 @@ Antes de tocar nada lee `CLAUDE.md`, la skill `sitio-maestro` y `desarrollo-web/
 
 Todo sale de `stayfitgym.jmaguascalientes.com`, leído el 30 de diciembre de 2026.
 
-- STAY fit Gym, EST. 2024. Blvd. El Chichimeco 1104, El Barreno, Jesús María, Aguascalientes.
+- STAY fit Gym, EST. 2024. Blvd. El Chichimeco 1103, El Barreno, Jesús María, Aguascalientes.
 - Visita $50 (un día). Semana $150 (7 días). Mensualidad $450 (30 días) más $100 de inscripción, pago único.
 - Estudiante con credencial vigente: $400 al mes y sin inscripción.
 - Lunes a viernes de 6:00 a 23:00, sábado de 8:00 a 16:00, domingo de 8:00 a 14:00.
