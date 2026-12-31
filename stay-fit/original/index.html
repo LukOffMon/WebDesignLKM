@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="es-MX" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>STAY fit Gym - Transforma Tu Cuerpo</title>
+    <meta name="description" content="Descubre STAY fit Gym en Jesús María, Ags. Transforma tu cuerpo con entrenadores expertos, instalaciones de primera y un ambiente increíble. ¡Conoce nuestros planes y únete hoy!">
+    <meta name="robots" content="noindex,nofollow">
+    <link rel="canonical" href="https://stayfitgym.jmaguascalientes.com/">
+    <link rel="stylesheet" href="fuentes.css">
+    <link rel="stylesheet" href="vendor/aos.css" />
+    <link rel="stylesheet" href="vendor/swiper-bundle.min.css" />
+    <link rel="icon" href="img/icono.png">
+    <style>
+    /* 1) Bloquear overflow horizontal global */
+html, body { overflow-x: hidden; }
+
+/* 2) Asegurar que Swiper no se salga del contenedor */
+.swiper-container { overflow: hidden; }
+
+/* 3) Evitar que los botones de Swiper empujen el layout */
+.swiper-button-next, .swiper-button-prev { 
+  transform: translateY(-50%); /* normal en Swiper */
+  /* Limitar su área táctil al contenedor */
+  right: 10px; left: auto; 
+}
+.swiper-button-prev { left: 10px; right: auto; }
+
+/* 4) Evitar que los “hover:scale-105” generen scroll lateral */
+.card-scale-wrap { overflow: hidden; }
+
+/* 5) Por si algún elemento usa width:100vw dentro de “.container” */
+* { box-sizing: border-box; }
+        body {
+            font-family: 'Inter', sans-serif;
+        
+        }
+        h1, h2, h3 {
+            font-family: 'Bebas Neue', cursive;
+        }
+        .hero-bg {
+            background-color: #111;
+            background-image: 
+                linear-gradient(rgba(0, 0, 0, 0.8), rgba(0, 0, 0, 0.8)),
+                url('img/portada.jpg');
+            background-size: cover;
+            background-position: center;
+        }
+        .brand-yellow { color: #facc15; }
+        .bg-brand-yellow { background-color: #facc15; }
+        .border-brand-yellow { border-color: #facc15; }
+        .outline-brand-yellow { outline-color: #facc15; }
+        
+        .scrolled {
+            background-color: rgba(18, 18, 18, 0.85);
+            backdrop-filter: blur(10px);
+        }
+
+        .btn-glow:hover {
+            box-shadow: 0 0 5px #facc15, 0 0 15px #facc15, 0 0 25px #facc15;
+        }
+        
+        @keyframes pulse-green {
+          0%, 100% {
+            transform: scale(1);
+            box-shadow: 0 0 7px #10B981, 0 0 15px rgba(16, 185, 129, 0.7);
+          }
+          50% {
+            transform: scale(1.05);
+            box-shadow: 0 0 15px #10B981, 0 0 30px rgba(16, 185, 129, 0.7);
+          }
+        }
+
+        .animate-pulse-green {
+          animation: pulse-green 2.5s infinite ease-in-out;
+        }
+
+        .gallery-item .overlay {
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+        .gallery-item:hover .overlay {
+            opacity: 1;
+        }
+        .gallery-item img {
+            transition: transform 0.4s ease;
+        }
+        .gallery-item:hover img {
+            transform: scale(1.05);
+        }
+
+        /* Estilos para el carrusel Swiper */
+        .swiper-container {
+            width: 100%;
+            padding-top: 20px;
+            padding-bottom: 50px;
+        }
+        .swiper-slide {
+            height: auto; /* Altura automática para que se ajuste al contenido */
+            display: flex;
+            justify-content: center;
+            align-items: stretch; /* Asegura que todos los slides tengan la misma altura */
+        }
+        .swiper-button-next, .swiper-button-prev {
+            color: #facc15;
+        }
+        .swiper-pagination-bullet-active {
+            background: #facc15;
+        }
+    </style>
+    <link rel="stylesheet" href="tailwind.css">
+</head>
+<body class="bg-zinc-900 text-white">
+
+    <!-- Navbar -->
+    <nav id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300">
+        <!-- ... existing navbar code ... -->
+        <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <a href="#inicio" class="text-3xl font-bold tracking-wider brand-yellow" style="font-family: 'Bebas Neue', cursive;">STAY fit</a>
+            <div class="hidden md:flex items-center space-x-8">
+                <a href="#servicios" class="text-zinc-300 hover:brand-yellow transition-colors">Servicios</a>
+                <a href="#precios" class="text-zinc-300 hover:brand-yellow transition-colors">Precios</a>
+                <a href="#horarios" class="text-zinc-300 hover:brand-yellow transition-colors">Horarios</a>
+                <a href="#contacto" class="text-zinc-300 hover:brand-yellow transition-colors">Contacto</a>
+            </div>
+             <a href="#precios" class="hidden md:inline-block bg-brand-yellow text-zinc-900 font-bold py-2 px-6 rounded-lg text-sm uppercase transition-transform transform hover:scale-105">Únete</a>
+        </div>
+    </nav>
+
+    <!-- Header & Hero Section -->
+    <header id="inicio" class="hero-bg pt-24">
+        <!-- ... existing header code ... -->
+        <div class="container mx-auto px-6 py-16 text-center" data-aos="fade-in" data-aos-duration="1000">
+            <h1 class="text-6xl md:text-8xl font-bold tracking-wider brand-yellow">STAY fit</h1>
+            <p class="text-xl md:text-2xl text-zinc-300 mt-2 tracking-wide">EST. 2024</p>
+            <h2 class="text-4xl md:text-6xl mt-8 font-semibold uppercase">Transforma tu cuerpo,</h2>
+            <h2 class="text-4xl md:text-6xl font-semibold uppercase brand-yellow">alcanza tus metas</h2>
+            <p class="mt-6 max-w-2xl mx-auto text-zinc-300">
+                Únete a nuestra comunidad y descubre tu máximo potencial con el mejor equipo, entrenadores expertos y un ambiente inigualable.
+            </p>
+            <a href="#precios" class="mt-10 inline-block bg-brand-yellow text-zinc-900 font-bold py-3 px-8 rounded-lg text-lg uppercase transition-all duration-300 transform hover:scale-105 btn-glow">
+                Inscríbete hoy
+            </a>
+        </div>
+    </header>
+
+    <main>
+        <!-- Servicios/Features Section -->
+        <section id="servicios" class="py-20 bg-zinc-800">
+            <!-- ... existing servicios code ... -->
+            <div class="container mx-auto px-6">
+                <h2 class="text-4xl text-center font-bold mb-12" data-aos="fade-up">¿Qué ofrecemos?</h2>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8 text-center">
+                    <div class="bg-zinc-900 p-8 rounded-xl shadow-lg transition-transform transform hover:-translate-y-2" data-aos="fade-up" data-aos-delay="100">
+                        <div class="flex items-center justify-center h-16 w-16 mx-auto rounded-full bg-brand-yellow mb-4">
+                            <svg class="w-8 h-8 text-zinc-900" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M15 21v-1a6 6 0 00-5.176-5.97m5.176 5.97a3 3 0 00-3.163-3.873A3 3 0 009.02 14.05 6 6 0 003 20v1h12z"></path></svg>
+                        </div>
+                        <h3 class="text-2xl font-semibold brand-yellow mb-2">Entrenadores Capacitados</h3>
+                        <p class="text-zinc-400">Te ayudamos a estructurar tu rutina y alcanzar tus objetivos de forma segura y eficiente.</p>
+                    </div>
+                    <div class="bg-zinc-900 p-8 rounded-xl shadow-lg transition-transform transform hover:-translate-y-2" data-aos="fade-up" data-aos-delay="200">
+                        <div class="flex items-center justify-center h-16 w-16 mx-auto rounded-full bg-brand-yellow mb-4">
+                            <svg class="w-8 h-8 text-zinc-900" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 6l3 1m0 0l-3 9a5.002 5.002 0 006.001 0M6 7l3 9M6 7l6-2m6 2l-6-2m0 0l-3 9"></path></svg>
+                        </div>
+                        <h3 class="text-2xl font-semibold brand-yellow mb-2">Instalaciones Completas</h3>
+                        <p class="text-zinc-400">Contamos con vestidores, lockers y regaderas con agua caliente para tu comodidad.</p>
+                    </div>
+                    <div class="bg-zinc-900 p-8 rounded-xl shadow-lg transition-transform transform hover:-translate-y-2" data-aos="fade-up" data-aos-delay="300">
+                         <div class="flex items-center justify-center h-16 w-16 mx-auto rounded-full bg-brand-yellow mb-4">
+                            <svg class="w-8 h-8 text-zinc-900" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                        </div>
+                        <h3 class="text-2xl font-semibold brand-yellow mb-2">Estacionamiento Disponible</h3>
+                        <p class="text-zinc-400">No te preocupes por tu vehículo, tenemos un lugar seguro para ti mientras entrenas.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Precios Section -->
+        <section id="precios" class="py-20 overflow-hidden">
+            <div class="container mx-auto px-6">
+                <div class="text-center mb-12" data-aos="fade-up">
+                    <h2 class="text-4xl text-center font-bold">Nuestros Planes</h2>
+                    <button id="promoBtn" class="mt-4 bg-green-500 text-white font-bold py-3 px-6 rounded-lg uppercase transition-transform transform hover:scale-110 animate-pulse-green">
+                        <span class="block text-lg">¡Click Aquí!</span>
+                        <span class="block text-xs font-normal">Para Promo Estudiante</span>
+                    </button>
+                </div>
+
+                <!-- Swiper Carousel -->
+                <div class="swiper-container relative" data-aos="fade-up">
+                    <div class="swiper-wrapper">
+                        <!-- Slide 1: Visita -->
+                        <div class="swiper-slide">
+                             <div class="bg-zinc-800 p-8 rounded-xl border-2 border-zinc-700 text-center w-full transition-transform transform hover:scale-105">
+                                <h3 class="text-2xl font-bold">Visita</h3>
+                                <p class="text-5xl font-bold brand-yellow my-4">$50</p>
+                                <p class="text-zinc-400">Acceso por un día</p>
+                            </div>
+                        </div>
+                        <!-- Slide 2: Semana -->
+                        <div class="swiper-slide">
+                            <div class="bg-zinc-800 p-8 rounded-xl border-2 border-zinc-700 text-center w-full transition-transform transform hover:scale-105">
+                                <h3 class="text-2xl font-bold">Semana</h3>
+                                <p class="text-5xl font-bold brand-yellow my-4">$150</p>
+                                <p class="text-zinc-400">7 días de acceso</p>
+                            </div>
+                        </div>
+                        <!-- Slide 3: Mensualidad -->
+                        <div class="swiper-slide">
+                           <div class="bg-zinc-800 p-8 rounded-xl border-2 border-brand-yellow text-center shadow-2xl relative w-full transition-transform transform hover:scale-105">
+                                <span class="absolute top-0 right-0 -mt-3 mr-3 bg-brand-yellow text-zinc-900 text-xs font-bold uppercase px-3 py-1 rounded-full">Más Popular</span>
+                                <h3 class="text-2xl font-bold">Mensualidad</h3>
+                                <p class="text-5xl font-bold brand-yellow my-4">$450</p>
+                                <p class="text-zinc-400">Acceso ilimitado por 30 días</p>
+                                <p class="text-sm mt-4">+ Inscripción <span class="font-bold">$100</span> (pago único)</p>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Add Pagination -->
+                    <div class="swiper-pagination"></div>
+                    <!-- Add Navigation -->
+                    <div class="swiper-button-next"></div>
+                    <div class="swiper-button-prev"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Horarios Section -->
+        <section id="horarios" class="py-20 bg-zinc-800">
+            <!-- ... existing horarios code ... -->
+            <div class="container mx-auto px-6 flex flex-wrap items-center justify-center gap-12">
+                <div class="w-full lg:w-1/3 text-center lg:text-left" data-aos="fade-right">
+                    <h2 class="text-4xl font-bold mb-4">Nuestros Horarios</h2>
+                    <p class="text-zinc-400">Tenemos horarios amplios para que puedas entrenar cuando mejor te convenga. ¡No hay pretextos!</p>
+                </div>
+                <div class="w-full lg:w-auto" data-aos="fade-left">
+                    <ul class="text-lg space-y-4 bg-zinc-900 p-8 rounded-lg">
+                        <li class="flex justify-between items-baseline border-b-2 border-dashed border-zinc-600 pb-2">
+                            <span class="font-bold text-xl brand-yellow">Lunes a Viernes</span>
+                            <span class="font-mono ml-8">6:00 AM - 11:00 PM</span>
+                        </li>
+                        <li class="flex justify-between items-baseline border-b-2 border-dashed border-zinc-600 pb-2">
+                            <span class="font-bold text-xl brand-yellow">Sábado</span>
+                            <span class="font-mono ml-8">8:00 AM - 4:00 PM</span>
+                        </li>
+                        <li class="flex justify-between items-baseline border-b-2 border-dashed border-zinc-600 pb-2">
+                            <span class="font-bold text-xl brand-yellow">Domingo</span>
+                            <span class="font-mono ml-8">8:00 AM - 2:00 PM</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Galeria Section -->
+        <section class="py-20">
+            <!-- ... existing galeria code ... -->
+            <div class="container mx-auto px-6">
+                <h2 class="text-4xl text-center font-bold mb-12" data-aos="fade-up">Conoce Nuestras Instalaciones</h2>
+                 <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                    <div class="overflow-hidden rounded-lg gallery-item" data-aos="zoom-in">
+                        <div class="relative h-full">
+                           <img class="h-full w-full object-cover" src="img/peso-libre.jpg" alt="[Imagen de equipo de peso libre en el gimnasio]">
+                           <div class="absolute inset-0 bg-black bg-opacity-60 flex items-center justify-center overlay">
+                               <p class="text-xl font-bold">Peso Libre</p>
+                           </div>
+                        </div>
+                    </div>
+                     <div class="overflow-hidden rounded-lg gallery-item" data-aos="zoom-in" data-aos-delay="100">
+                        <div class="relative h-full">
+                           <img class="h-full w-full object-cover" src="img/cardio.jpg" alt="[Imagen del área de cardio con caminadoras y elípticas]">
+                           <div class="absolute inset-0 bg-black bg-opacity-60 flex items-center justify-center overlay">
+                               <p class="text-xl font-bold">Cardio</p>
+                           </div>
+                        </div>
+                    </div>
+                     <div class="overflow-hidden rounded-lg gallery-item" data-aos="zoom-in" data-aos-delay="200">
+                        <div class="relative h-full">
+                           <img class="h-full w-full object-cover" src="img/maquinas.jpg" alt="[Imagen de máquinas de entrenamiento de fuerza]">
+                           <div class="absolute inset-0 bg-black bg-opacity-60 flex items-center justify-center overlay">
+                               <p class="text-xl font-bold">Maquinas</p>
+                           </div>
+                        </div>
+                    </div>
+                     <div class="overflow-hidden rounded-lg gallery-item" data-aos="zoom-in" data-aos-delay="300">
+                        <div class="relative h-full">
+                           <img class="h-full w-full object-cover" src="img/fuerza.jpg" alt="[Imagen del ambiente general del gimnasio]">
+                           <div class="absolute inset-0 bg-black bg-opacity-60 flex items-center justify-center overlay">
+                               <p class="text-xl font-bold">Fuerza</p>
+                           </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Ubicacion & Contacto Section -->
+        <section id="contacto" class="py-20 bg-zinc-800">
+            <!-- ... existing contacto code ... -->
+            <div class="container mx-auto px-6">
+                <h2 class="text-4xl text-center font-bold mb-12" data-aos="fade-up">Visítanos</h2>
+                <div class="flex flex-col lg:flex-row gap-8">
+                    <div class="lg:w-1/2" data-aos="fade-right">
+                        <a href="https://share.google/bfn5QfdIVkXFERWqu" target="_blank" rel="noopener noreferrer" class="block bg-zinc-900 p-8 rounded-lg shadow-2xl h-full flex flex-col items-center justify-center text-center transition-transform transform hover:scale-105">
+                             <svg class="w-16 h-16 text-brand-yellow mb-4" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                              <path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z" />
+                              <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z" />
+                            </svg>
+                            <h3 class="text-3xl font-bold brand-yellow">¡Llega Fácil!</h3>
+                            <p class="mt-2 text-zinc-300">Haz clic para abrir la ubicación en Google Maps y obtener la ruta directa al gimnasio.</p>
+                            <span class="mt-6 inline-block bg-brand-yellow text-zinc-900 font-bold py-3 px-8 rounded-lg uppercase btn-glow">
+                                Abrir en Google Maps
+                            </span>
+                        </a>
+                    </div>
+                    <div class="lg:w-1/2 flex flex-col justify-center" data-aos="fade-left">
+                        <div class="bg-zinc-900 p-8 rounded-lg">
+                            <h3 class="text-3xl font-bold brand-yellow">Dirección</h3>
+                            <p class="mt-2 text-lg text-zinc-300">Blvd. El Chichimeco 1104, El Barreno</p>
+                            <p class="text-lg text-zinc-300">Jesús María, Aguascalientes</p>
+                            
+                            <h3 class="text-3xl font-bold brand-yellow mt-8">Teléfono</h3>
+                            <p class="mt-2 text-lg text-zinc-300">
+                                <a href="tel:4494120353" class="hover:text-yellow-300 transition-colors">449 412 8353</a>
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+    
+    <!-- Footer -->
+    <footer class="bg-black py-8">
+        <!-- ... existing footer code ... -->
+        <div class="container mx-auto px-6 text-center text-zinc-400">
+            <p>&copy; 2025 STAY fit Gym. Todos los derechos reservados.</p>
+            <p class="text-sm mt-2">Diseñado por JM Aguascalientes.</p>
+        </div>
+    </footer>
+    
+    <!-- Student Promo Modal -->
+    <div id="promoModal" class="fixed inset-0 bg-black bg-opacity-75 flex items-center justify-center z-50 hidden transition-opacity duration-300">
+        <div class="bg-zinc-800 rounded-xl shadow-2xl p-8 max-w-lg w-11/12 text-center transform scale-95 transition-transform duration-300" id="modalContent">
+            <h3 class="text-3xl font-bold text-green-400">¡Promo Estudiante!</h3>
+            <div class="my-6">
+                <p class="text-5xl font-bold brand-yellow">$400</p>
+                <p class="text-lg text-zinc-300 mt-2">Mensualidad</p>
+            </div>
+            <p class="text-2xl font-bold text-green-400">¡NO PAGAS INSCRIPCIÓN!</p>
+            <p class="text-zinc-400 mt-2">Solo necesitas presentar tu credencial de estudiante vigente.</p>
+            <button id="closeModal" class="mt-8 bg-brand-yellow text-zinc-900 font-bold py-2 px-8 rounded-lg uppercase hover:scale-105 transition-transform">
+                Entendido
+            </button>
+        </div>
+    </div>
+
+
+    <script src="vendor/aos.js"></script>
+    <script src="vendor/swiper-bundle.min.js"></script>
+    <script>
+      AOS.init({
+        duration: 800,
+        once: true,
+      });
+
+      // Lógica para la barra de navegación
+      const nav = document.getElementById('navbar');
+      window.addEventListener('scroll', () => {
+        if (window.scrollY > 50) {
+          nav.classList.add('scrolled');
+        } else {
+          nav.classList.remove('scrolled');
+        }
+      });
+
+      // Lógica del carrusel de precios con Swiper
+      const swiper = new Swiper('.swiper-container', {
+        slidesPerView: 1,
+        spaceBetween: 30,
+        loop: true,
+        autoplay: {
+          delay: 3000,
+          disableOnInteraction: false,
+        },
+        pagination: {
+          el: '.swiper-pagination',
+          clickable: true,
+        },
+        navigation: {
+          nextEl: '.swiper-button-next',
+          prevEl: '.swiper-button-prev',
+        },
+        breakpoints: {
+          // when window width is >= 640px
+          640: {
+            slidesPerView: 2,
+            spaceBetween: 20,
+          },
+          // when window width is >= 1024px
+          1024: {
+            slidesPerView: 3,
+            spaceBetween: 30,
+          },
+        }
+      });
+
+      // Lógica del Modal de Promoción
+      const promoModal = document.getElementById('promoModal');
+      const modalContent = document.getElementById('modalContent');
+      const promoBtn = document.getElementById('promoBtn');
+      const closeModalBtn = document.getElementById('closeModal');
+
+      const openModal = () => {
+        promoModal.classList.remove('hidden');
+        setTimeout(() => {
+            promoModal.classList.add('opacity-100');
+            modalContent.classList.remove('scale-95');
+        }, 10);
+      };
+
+      const closeModal = () => {
+        promoModal.classList.remove('opacity-100');
+        modalContent.classList.add('scale-95');
+        setTimeout(() => {
+            promoModal.classList.add('hidden');
+        }, 300);
+      };
+
+      promoBtn.addEventListener('click', openModal);
+      closeModalBtn.addEventListener('click', closeModal);
+      promoModal.addEventListener('click', (e) => {
+        if (e.target === promoModal) {
+            closeModal();
+        }
+      });
+
+    </script>
+</body>
+</html>
+
+
+
+
