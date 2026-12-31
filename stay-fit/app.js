@@ -28,19 +28,28 @@
     addEventListener("scroll", function () { if (pide || scrollY > innerHeight * 1.3) return; pide = true; requestAnimationFrame(function () { disco.style.transform = "rotate(" + scrollY / 12 + "deg)"; pide = false; }); }, { passive: true });
   }
 
-  /* ---------- Estado, cinta y horario ---------- */
+  /* ---------- Estado, cinta y horario ----------
+     Se revisa cada 30 s, pero solo se redibuja lo que cambió: si no, se pierde el foco y el lector de pantalla repite. */
+  var firma = "", diaPintado = "";
   function pintaHora() {
-    var a = SF.ahora(), e = SF.estado(datos, a), c = $("estado"), hoy = SF.dia(a.fecha), j = SF.jornada(datos, a.fecha);
+    var a = SF.ahora();
+    if (diaPintado && diaPintado !== a.fecha) { diaPintado = a.fecha; return pinta(); } /* cambió el día: también promociones */
+    diaPintado = a.fecha;
+    var marca = document.querySelector(".linea-t u"); if (marca) marca.style.left = pc(a.min) + "%";
+    var f = JSON.stringify([datos, a.fecha, a.min >= D, SF.estado(datos, a), SF.proximos(datos, a, 45)]);
+    if (f !== firma) { firma = f; dibujaHora(a); }
+  }
+  var D = 5 * 60, W = 19 * 60, pc = function (m) { return Math.max(0, Math.min(100, (m - D) / W * 100)); };
+  function dibujaHora(a) {
+    var e = SF.estado(datos, a), c = $("estado"), hoy = SF.dia(a.fecha), j = SF.jornada(datos, a.fecha);
     c.className = "chip " + (e.abierto ? (e.pronto ? "pronto" : "si") : "no");
     c.lastChild.textContent = e.corto + (e.largo ? ", " + e.largo : "");
     $("hoy").textContent = "Ahora: " + (e.corto + (e.largo ? ", " + e.largo : "")).toLowerCase() + ".";
 
     var aviso = SF.aviso(datos, a), prox = SF.proximos(datos, a, 7)[0], cinta = $("cinta");
-    if (aviso) cinta.textContent = aviso;
-    else if (prox) pon(cinta, [el("a", { href: "#horario", text: SF.mayus(prox.desde <= a.fecha && prox.desde === prox.hasta ? "hoy" : SF.fechasTexto(prox.desde, prox.hasta)) + ": " + prox.nombre + ". " + SF.describe(prox) + "." })]);
+    pon(cinta, [aviso ? el("span", { text: aviso }) : null, prox ? el("a", { href: "#horario", text: SF.mayus(prox.desde <= a.fecha && prox.desde === prox.hasta ? "hoy" : SF.fechasTexto(prox.desde, prox.hasta)) + ": " + prox.nombre + ". " + SF.describe(prox) + "." }) : null]);
     cinta.hidden = !aviso && !prox;
 
-    var D = 5 * 60, W = 19 * 60, pc = function (m) { return Math.max(0, Math.min(100, (m - D) / W * 100)); };
     pon($("franjas"), [1, 2, 3, 4, 5, 6, 0].map(function (i) {
       var es = i === hoy, h = es ? j : datos.horario[i] ? { abre: datos.horario[i][0], cierra: datos.horario[i][1] } : { cerrado: true }, l = el("div", { class: "linea-t", "aria-hidden": "true" });
       if (!h.cerrado) { var b = el("i"); b.style.left = pc(SF.minutos(h.abre)) + "%"; b.style.right = 100 - pc(SF.minutos(h.cierra)) + "%"; l.appendChild(b); }
@@ -79,24 +88,27 @@
 
   /* ---------- Planes ---------- */
   function pintaPlanes() {
-    var clase = { visita: "t1", semana: "t2", mensualidad: "t3" }, mes = datos.planes.filter(function (p) { return p.id === "mensualidad"; })[0].precio, li = function (c, precio, nombre, det, mas) {
+    var clase = { visita: "t1", semana: "t2", mensualidad: "t3" }, mes = datos.planes.filter(function (p) { return p.id === "mensualidad"; })[0].precio, hoy = SF.ahora().fecha, li = function (c, precio, nombre, det, mas, promo) {
       var p = SF.pesos(precio);
-      return el("li", { class: c }, [el("span", { class: "plato" + (p.length > 5 ? " largo" : "") }, [el("b", { text: p })]), el("div", {}, [el("h3", { text: nombre }), det ? el("p", { text: det }) : null, mas ? el("p", { class: "mas", text: mas }) : null])]);
+      return el("li", { class: c }, [el("span", { class: "plato" + (p.length > 5 ? " largo" : "") }, [el("b", { text: p })]), el("div", {}, [el("h3", { text: nombre }), promo ? el("p", { class: "promo" }, [el("s", { text: promo[0] }), el("span", { text: "Promoción hasta el " + SF.fechaTexto(promo[1], false) })]) : null, det ? el("p", { text: det }) : null, mas ? el("p", { class: "mas", text: mas }) : null])]);
     };
+    var ins = SF.inscripcionDe(datos, hoy);
     var r = datos.planes.filter(function (p) { return p.visible; }).map(function (p) {
-      return li(clase[p.id] || (p.precio >= mes ? "t3" : "t2"), p.precio, p.nombre, p.detalle, p.id === "mensualidad" ? (datos.inscripcion ? "Inscripción de " + SF.pesos(datos.inscripcion) + ", un solo pago" : "Sin inscripción") : "");
+      return li(clase[p.id] || (p.precio >= mes ? "t3" : "t2"), SF.precioDe(p, hoy), p.nombre, p.detalle, p.id === "mensualidad" ? (ins ? "Inscripción de " + SF.pesos(ins) + ", un solo pago" : "Sin inscripción" + (datos.inscripcion ? " hasta el " + SF.fechaTexto(datos.inscripcionPromo.hasta, false) : "")) : "", SF.enPromo(p.promo, hoy) ? [SF.pesos(p.precio), p.promo.hasta] : null);
     });
     if (datos.estudiante.activa) r.push(li("t3 est", datos.estudiante.precio, "Estudiante", "Mensualidad sin inscripción", "Con credencial de estudiante vigente"));
     pon($("lista-planes"), r.length ? r : [el("li", {}, [el("div", {}, [el("p", { text: "Pregunta los precios de hoy al " + SF.tel(datos.telefono) + "." })])])]);
 
     var v = datos.planes.filter(function (p) { return p.id === "visita"; })[0], e = datos.estudiante;
-    $("r-ins").textContent = datos.inscripcion ? "Solo con la mensualidad: son " + SF.pesos(datos.inscripcion) + ", una sola vez. La visita" + (e.activa ? ", la semana y el precio de estudiante" : " y la semana") + " no la llevan." : "No. Por ahora la inscripción es gratis.";
-    $("r-vis").textContent = v.visible ? "Sí. La visita cuesta " + SF.pesos(v.precio) + ". " + (v.detalle ? v.detalle + "." : "") : "Llámanos al " + SF.tel(datos.telefono) + " y te decimos cuándo puedes venir a conocer.";
+    $("r-ins").textContent = ins ? "Solo con la mensualidad: son " + SF.pesos(ins) + ", una sola vez. La visita" + (e.activa ? ", la semana y el precio de estudiante" : " y la semana") + " no la llevan." : "No. Por ahora la inscripción es gratis.";
+    $("r-vis").textContent = v.visible ? "Sí. La visita cuesta " + SF.pesos(SF.precioDe(v, hoy)) + ". " + (v.detalle ? v.detalle + "." : "") : "Llámanos al " + SF.tel(datos.telefono) + " y te decimos cuándo puedes venir a conocer.";
     $("r-est").textContent = e.activa ? "Tu credencial de estudiante vigente. Pagas " + SF.pesos(e.precio) + " al mes y no pagas inscripción." : "Por ahora no hay precio especial de estudiante.";
   }
 
   /* ---------- Arma tu semana ---------- */
-  var elegidos = [1, 3, 5], LETRA = ["D", "L", "M", "Mi", "J", "V", "S"], ORDEN = [1, 2, 3, 4, 5, 6, 0];
+  /* Un enlace compartido (?s=135) abre con esos mismos días */
+  var pedidos = (/[?&]s=([0-6]{1,7})(?:&|$)/.exec(location.search) || [])[1];
+  var elegidos = pedidos ? pedidos.split("").map(Number).filter(function (x, i, l) { return l.indexOf(x) === i; }) : [1, 3, 5], LETRA = ["D", "L", "M", "Mi", "J", "V", "S"], ORDEN = [1, 2, 3, 4, 5, 6, 0];
   pon($("dias"), ORDEN.map(function (i) {
     var b = el("button", { type: "button", "aria-pressed": String(elegidos.indexOf(i) >= 0), "aria-label": SF.DIAS[i], text: LETRA[i] });
     b.onclick = function () {
@@ -105,16 +117,16 @@
     };
     return b;
   }));
-  function pintaBarra(nuevo) {
+  function pintaBarra(nuevo) { /* nuevo: el día recién tocado, o "todos" la primera vez que se ve la sección */
     [].forEach.call(document.querySelectorAll("#barra .lado"), function (l) {
-      pon(l, ORDEN.filter(function (i) { return elegidos.indexOf(i) >= 0; }).map(function (i) { return el("b", { text: LETRA[i], class: i === nuevo ? "nuevo" : "" }); }));
+      pon(l, ORDEN.filter(function (i) { return elegidos.indexOf(i) >= 0; }).map(function (i) { return el("b", { text: LETRA[i], class: i === nuevo || nuevo === "todos" ? "nuevo" : "" }); }));
     });
   }
   function pintaTicket() {
     var t = $("ticket"), modo = document.querySelector("[name=modo]:checked").value, dias = elegidos.length;
     $("l-est").hidden = !datos.estudiante.activa;
     if (!dias) return pon(t, [el("p", { text: "La barra está vacía. Toca al menos un día y te decimos cuánto pagarías." })]);
-    var q = { dias: dias, modo: modo, estudiante: $("q-est").checked, inscrito: $("q-ins").checked }, r = SF.comparar(datos, q), m = r.opciones[0];
+    var q = { dias: dias, modo: modo, estudiante: $("q-est").checked, inscrito: $("q-ins").checked }, r = SF.comparar(datos, q, SF.ahora().fecha), m = r.opciones[0];
     if (!m) return pon(t, [el("p", { text: "Pregunta los precios de hoy al " + SF.tel(datos.telefono) + "." })]);
     var nombres = ORDEN.filter(function (i) { return elegidos.indexOf(i) >= 0; }).map(function (i) { return SF.DIAS[i]; });
     var lista = nombres.length > 1 ? nombres.slice(0, -1).join(", ") + " y " + nombres[nombres.length - 1] : nombres[0];
@@ -123,8 +135,8 @@
     var ir = datos.whatsapp ? el("a", { class: "btn", href: enlaceWa(texto), target: "_blank", rel: "noopener", text: "Mandarlo por WhatsApp" }) : el("a", { class: "btn", href: "tel:+52" + datos.telefono, text: "Llamar para inscribirme" });
     var comp = el("button", { type: "button", class: "btn linea", text: "Compartir" });
     comp.onclick = function () {
-      var msj = "Mi semana en STAY fit: " + lista + ". " + m.nombre + ", " + SF.pesos(m.total) + ".";
-      if (navigator.share) navigator.share({ text: msj, url: S.sitio }).catch(function () {}); else copia(msj + " " + S.sitio, "Copiado");
+      var liga = S.sitio + "?s=" + elegidos.slice().sort().join("") + "#semana", msj = "Mi semana en STAY fit: " + lista + ". " + m.nombre + ", " + SF.pesos(m.total) + ".";
+      if (navigator.share) navigator.share({ text: msj, url: liga }).catch(function () {}); else copia(msj + " " + liga, "Copiado");
     };
     pon(t, [
       el("div", {}, [el("p", { text: "Te conviene" }), el("h3", { text: m.nombre }), el("p", { class: "total", text: SF.pesos(m.total) }, [el("small", { text: "Sale a " + SF.pesos(Math.round(m.total / r.visitas)) + " por día que vienes" + (m.despues ? ". El siguiente mes pagas " + SF.pesos(m.despues) + "." : ".") })])]),
@@ -191,14 +203,21 @@
     $("ld").textContent = JSON.stringify(SF.jsonLd(datos, SF.ahora(), S.sitio, S.mapa));
   }
   function trae() {
-    if (!window.fetch) return;
+    if (!window.fetch || PREVIA) return;
     fetch(S.api + "stayfit_publico", { method: "POST", headers: { apikey: S.llave, "Content-Type": "application/json" }, body: "{}" })
       .then(function (r) { return r.ok ? r.json() : null; })
       .then(function (d) { if (!SF.sirve(d)) return; var t = JSON.stringify(d); guarda("stayfit-datos", t); if (t !== JSON.stringify(datos)) { datos = d; pinta(); } })
       .catch(function () { /* sin señal: se queda lo último conocido */ });
   }
-  try { var g = JSON.parse(lee("stayfit-datos")); if (SF.sirve(g)) datos = g; } catch (e) { /* copia dañada: se ignora */ }
-  pintaBarra(-1); pintaBarras(); pintaDiscos(); pinta(); trae();
+  /* ?previa: el panel enseña el borrador en este mismo teléfono, sin publicarlo */
+  var PREVIA = /[?&]previa\b/.test(location.search);
+  if (PREVIA) { document.body.insertBefore(el("p", { class: "previa", text: "Así quedaría. Todavía no está publicado: cierra esta pestaña y vuelve al panel." }), document.body.firstChild); fuera(); }
+  try { var g = JSON.parse(lee(PREVIA ? "stayfit-previa" : "stayfit-datos")); if (SF.sirve(g)) datos = g; } catch (e) { /* copia dañada: se ignora */ }
+  if (!quieto && "IntersectionObserver" in window) {
+    pintaBarra(-1); $("barra").classList.add("espera");
+    new IntersectionObserver(function (e, o) { if (!e[0].isIntersecting) return; o.disconnect(); $("barra").classList.remove("espera"); $("barra").classList.add("carga"); pintaBarra("todos"); setTimeout(function () { $("barra").classList.remove("carga"); }, 900); }, { threshold: .6 }).observe($("barra"));
+  } else pintaBarra(-1);
+  pintaBarras(); pintaDiscos(); pinta(); trae();
   setInterval(pintaHora, 30000);
   document.addEventListener("visibilitychange", function () { if (!document.hidden) { pintaHora(); trae(); } });
   if ("serviceWorker" in navigator && location.protocol !== "file:") navigator.serviceWorker.register("sw.js").catch(function () { /* sin modo sin señal */ });
