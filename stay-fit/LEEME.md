@@ -32,6 +32,8 @@ update public.stayfit_clave set hash = extensions.crypt(public.stayfit_norma('LA
 delete from public.stayfit_sesiones;
 ```
 
+Además del precio normal, cada plan y la inscripción aceptan una **promoción con último día**: el sitio tacha el precio normal y al día siguiente lo regresa solo. «Ver cómo quedaría» abre el sitio con el borrador sin publicarlo (`?previa`). Precios, avisos y días especiales tienen «Imagen para historias» (1080 × 1920), que se dibuja en el teléfono.
+
 ## Archivos
 
 | Archivo | Qué es |
@@ -43,7 +45,8 @@ delete from public.stayfit_sesiones;
 | `sw.js` | Sin señal. **Sube `VERSION` en cada cambio.** |
 | `_tools/supabase.sql` | Tablas y funciones, ya aplicadas. |
 | `_tools/probar.mjs` | Pruebas de las reglas. |
-| `_tools/recorrido.cjs` | Recorrido real del panel. Publica y al final deja los datos como estaban, pero suma versiones al historial: córrelo a una hora tranquila. |
+| `_tools/practica.cjs` | Recorrido del panel en modo de práctica. No publica nada: es la que se corre normalmente. |
+| `_tools/recorrido.cjs` | Recorrido real del panel. Publica y al final deja los datos como estaban, pero suma versiones al historial: el sitio ya es público, así que las pruebas se verían unos segundos. |
 
 Si el dueño cambia precios, conviene copiar los nuevos a `datos.js` y al HTML de vez en cuando: es lo que se ve sin JavaScript o si Supabase no contesta en la primera visita. Los proyectos gratuitos de Supabase se pausan si pasan días sin uso.
 
